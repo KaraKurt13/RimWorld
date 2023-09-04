@@ -4,15 +4,17 @@ using UnityEngine;
 
 public class Engine : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public TileSprites TileSprites;
+
+    public World World;
+
+    private void Init()
     {
-        
+        World.InitTerrain();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Start()
     {
-        
+        Init();
     }
 }

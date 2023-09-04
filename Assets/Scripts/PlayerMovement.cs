@@ -4,15 +4,24 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public Player Player;
+
+    public float MoveSpeed;
+
     void Start()
     {
-        
+        Player = GetComponent<Player>();
+        MoveSpeed = 40f;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        var horizontal = Input.GetAxis("Horizontal");
+        var vertical = Input.GetAxis("Vertical");
+
+        Vector2 movement = new Vector2(horizontal, vertical);
+
+        Player.RigidBody.MovePosition(Player.RigidBody.position + movement * MoveSpeed * Time.deltaTime);
     }
 }
