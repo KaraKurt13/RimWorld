@@ -52,7 +52,6 @@ public class World : MonoBehaviour
         var prefab = Engine.Resources.StructurePrefabs.Structures[0]; //Get random prefab
         // Setting walls
         var wallTilemap = prefab.StructureTilemap.Walls;
-        var wallTiles = wallTilemap.GetTilesBlock(wallTilemap.cellBounds);
         wallTilemap.cellBounds.position.Set(0,0,0);
         foreach (var bound in wallTilemap.cellBounds.allPositionsWithin)
         {
@@ -68,7 +67,6 @@ public class World : MonoBehaviour
 
         // Setting floor
         var floorTilemap = prefab.StructureTilemap.Floor;
-        var floorTiles = floorTilemap.GetTilesBlock(floorTilemap.cellBounds);
         floorTilemap.cellBounds.position.Set(0, 0, 0);
         foreach(var bound in floorTilemap.cellBounds.allPositionsWithin)
         {
