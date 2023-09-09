@@ -23,6 +23,12 @@ public class World : MonoBehaviour
         return Tiles[x+_widthOffset,y+_heightOffset];
     }
 
+    public Tile GetTile(Vector2 position)
+    {
+        var tilePos = Ground.WorldToCell(position);
+        return Tiles[tilePos.x + _widthOffset, tilePos.y + _heightOffset];
+    }
+
     public void InitTerrain()
     {
         Tiles = new Tile[100, 100];
