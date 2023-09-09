@@ -11,7 +11,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         Player = GetComponent<Player>();
-        MoveSpeed = 40f;
+        MoveSpeed = 20f;
     }
 
     // Update is called once per frame

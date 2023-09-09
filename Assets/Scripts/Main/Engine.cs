@@ -6,6 +6,8 @@ public class Engine : MonoBehaviour
 {
     public TileSprites TileSprites;
 
+    public Resources Resources;
+
     public World World;
 
     private void Init()

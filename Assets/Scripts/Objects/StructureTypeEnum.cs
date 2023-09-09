@@ -2,8 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum TileTypeEnum 
+public enum StructureTypeEnum
 {
-    Empty,
-    Ground
+    Base,
 }

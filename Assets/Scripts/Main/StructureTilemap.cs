@@ -3,12 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-public class Tile
+public class StructureTilemap : MonoBehaviour
 {
-    public TileBase TileBase;
-
-    public TileTypeEnum Type;
-
-    public int X, Y;
-
+    public Tilemap Floor, Walls, Roof;
 }

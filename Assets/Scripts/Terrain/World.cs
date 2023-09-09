@@ -1,0 +1,90 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using System.Linq;
+
+public class World : MonoBehaviour
+{
+    public Engine Engine;
+
+    public Tile[,] Tiles;
+
+    public Tilemap Ground, Floor, Walls, Roof;
+
+    public Tilemap PrefabTilemap;
+
+    public List<Structure> Structures = new List<Structure>();
+
+    private int _widthOffset, _heightOffset;
+
+    public Tile GetTile(int x, int y)
+    {
+        return Tiles[x+_widthOffset,y+_heightOffset];
+    }
+
+    public void InitTerrain()
+    {
+        Tiles = new Tile[100, 100];
+        _widthOffset = 100 / 2;
+        _heightOffset = 100 / 2;
+        for(int i = 0; i < 100; i++)
+        {
+            for(int j = 0; j < 100; j++)
+            {
+                var tile = new Tile();
+                tile.GroundTile = Engine.TileSprites.GetRandom();
+                var x = i - _widthOffset;
+                var y = j - _heightOffset;
+                tile.X = x;
+                tile.Y = y;
+                tile.Type = TileTypeEnum.Dirt;
+                Tiles[i, j] = tile;
+                Ground.SetTile(new Vector3Int(x,y,0), tile.GroundTile);
+            }
+        }
+        CreateStructure();
+    }
+
+    public void CreateStructure()
+    {
+        var structure = new Structure();
+        var prefab = Engine.Resources.StructurePrefabs.Structures[0]; //Get random prefab
+        // Setting walls
+        var wallTilemap = prefab.StructureTilemap.Walls;
+        var wallTiles = wallTilemap.GetTilesBlock(wallTilemap.cellBounds);
+        wallTilemap.cellBounds.position.Set(0,0,0);
+        foreach (var bound in wallTilemap.cellBounds.allPositionsWithin)
+        {
+            if(wallTilemap.HasTile(bound)) 
+            {
+                var tile = GetTile(bound.x, bound.y);
+                var tileBase = wallTilemap.GetTile(bound);
+                tile.WallTile = tileBase;
+                Walls.SetTile(bound, tileBase);
+                structure.WallTiles.Add(tile);
+            }
+        }
+
+        // Setting floor
+        var floorTilemap = prefab.StructureTilemap.Floor;
+        var floorTiles = floorTilemap.GetTilesBlock(floorTilemap.cellBounds);
+        floorTilemap.cellBounds.position.Set(0, 0, 0);
+        foreach(var bound in floorTilemap.cellBounds.allPositionsWithin)
+        {
+            if(floorTilemap.HasTile(bound))
+            {
+                var tile = GetTile(bound.x, bound.y);
+                var tileBase = floorTilemap.GetTile(bound);
+                tile.FloorTile = tileBase;
+                Floor.SetTile(bound, tileBase);
+                structure.FloorTiles.Add(tile);
+
+            }
+        }
+
+        structure.Name = prefab.Name;
+        structure.Type = prefab.Type;
+        Structures.Add(structure);
+    }
+}
