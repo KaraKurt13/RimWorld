@@ -12,8 +12,16 @@ public class SelectionManager : MonoBehaviour
     private void Update()
     {
         if (EventSystem.current.IsPointerOverGameObject()) return;
-        var mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        SelectionInterface.DisplayTileInformation(Engine.World.GetTile(mousePosition));
-        
+
+        var mousePos = Input.mousePosition;
+        mousePos.z = 3; // ?????????? WHY?
+        var position = Camera.main.ScreenToWorldPoint(mousePos);
+        var tile = Engine.World.GetTile(position);
+        SelectionInterface.DisplayTileInformation(Engine.World.GetTile(tile.X,tile.Y));
+
+        if(Input.GetMouseButtonDown(0))
+        {
+            SelectionInterface.DisplayObjectInformation(tile);
+        }
     }
 }

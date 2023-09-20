@@ -39,14 +39,15 @@ public class World : MonoBehaviour
             for(int j = 0; j < 100; j++)
             {
                 var tile = new Tile();
-                tile.GroundTile = Engine.TileSprites.GetRandom();
+                var randomGround = Engine.TileSprites.GetRandom();
                 var x = i - _widthOffset;
                 var y = j - _heightOffset;
                 tile.X = x;
                 tile.Y = y;
-                tile.Type = TileTypeEnum.Dirt;
+                tile.GroundType = GrountTypeEnum.Dirt;
+                tile.Center = Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 Tiles[i, j] = tile;
-                Ground.SetTile(new Vector3Int(x,y,0), tile.GroundTile);
+                Ground.SetTile(new Vector3Int(x,y,0), randomGround);
             }
         }
         CreateStructure();
@@ -65,7 +66,7 @@ public class World : MonoBehaviour
             {
                 var tile = GetTile(bound.x, bound.y);
                 var tileBase = wallTilemap.GetTile(bound);
-                tile.WallTile = tileBase;
+                tile.WallType = WallTypeEnum.Metal;
                 Walls.SetTile(bound, tileBase);
                 structure.WallTiles.Add(tile);
             }
@@ -80,7 +81,7 @@ public class World : MonoBehaviour
             {
                 var tile = GetTile(bound.x, bound.y);
                 var tileBase = floorTilemap.GetTile(bound);
-                tile.FloorTile = tileBase;
+                tile.FloorType = FloorTypeEnum.Metal;
                 Floor.SetTile(bound, tileBase);
                 structure.FloorTiles.Add(tile);
 
