@@ -4,17 +4,14 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    public Engine Engine;
+
     public Transform Transform;
 
     public Rigidbody2D RigidBody;
 
-    void Start()
+    public void InteractWithObject(Building obj)
     {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Debug.Log(obj.name + " interaction");
     }
 }

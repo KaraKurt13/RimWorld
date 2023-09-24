@@ -7,4 +7,6 @@ public class Resources : MonoBehaviour
     public TileSprites TileSprites;
 
     public StructurePrefabs StructurePrefabs;
+
+    public BuildingPrefabs BuildingPrefabs;
 }

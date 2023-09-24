@@ -18,11 +18,22 @@ public class World : MonoBehaviour
 
     private int _widthOffset, _heightOffset;
 
+    /// <summary>
+    /// Returns tile of certain cell coordinates
+    /// </summary>
+    /// <param name="x">X cell cordinate</param>
+    /// <param name="y">Y cell coordinate</param>
+    /// <returns></returns>
     public Tile GetTile(int x, int y)
     {
         return Tiles[x+_widthOffset,y+_heightOffset];
     }
 
+    /// <summary>
+    /// Return tile of certain world position
+    /// </summary>
+    /// <param name="position">World position</param>
+    /// <returns></returns>
     public Tile GetTile(Vector2 position)
     {
         var tilePos = Ground.WorldToCell(position);

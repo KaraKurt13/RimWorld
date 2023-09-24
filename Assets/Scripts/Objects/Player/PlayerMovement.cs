@@ -14,7 +14,6 @@ public class PlayerMovement : MonoBehaviour
         MoveSpeed = 20f;
     }
 
-    // Update is called once per frame
     void Update()
     {
         var horizontal = Input.GetAxis("Horizontal");
