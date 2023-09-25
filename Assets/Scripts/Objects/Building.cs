@@ -7,4 +7,10 @@ public class Building : Object, ISelectable
     public BuildingType BuildingType;
 
     public bool IsSelected { get; set; }
+
+    public override string Name => BuildingType.Name;
+
+    public override int Width => BuildingType.Width;
+
+    public override int Height => BuildingType.Height;
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
+using System;
 
 public class World : MonoBehaviour
 {
@@ -77,9 +78,13 @@ public class World : MonoBehaviour
             {
                 var tile = GetTile(bound.x, bound.y);
                 var tileBase = wallTilemap.GetTile(bound);
-                tile.WallType = WallTypeEnum.Metal;
+                var wallEnum = (BuildingTypeEnum) Enum.Parse(typeof(BuildingTypeEnum), tileBase.name);
+                var wallObject = Instantiate(Engine.Resources.BuildingPrefabs.Wall, tile.Center, Quaternion.identity).GetComponent<Wall>();
+                wallObject.Center = tile.Center;
+                wallObject.BuildingType = Engine.BuildingTypes[wallEnum];
+                tile.Object = wallObject;
                 Walls.SetTile(bound, tileBase);
-                structure.WallTiles.Add(tile);
+                structure.ObjectTiles.Add(tile);
             }
         }
 

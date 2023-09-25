@@ -7,7 +7,7 @@ public class Structure
 {
     public string Name;
 
-    public List<Tile> WallTiles = new List<Tile>();
+    public List<Tile> ObjectTiles = new List<Tile>();
 
     public List<Tile> FloorTiles = new List<Tile>();
 

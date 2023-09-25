@@ -5,9 +5,9 @@ using UnityEngine.Tilemaps;
 
 public class Tile
 {
-    public WallTypeEnum WallType; //Change to wall object later
-
     public FloorTypeEnum FloorType;
+
+    public Object Object;
 
     public GrountTypeEnum GroundType;
 
@@ -19,7 +19,7 @@ public class Tile
 
     public bool HasBuilding() // Later add check for objects 
     {
-        if (WallType != WallTypeEnum.None)
+        if (Object != null)
         {
             return true;
         }

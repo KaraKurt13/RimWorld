@@ -6,4 +6,5 @@ public enum BuildingTypeEnum
 {
     None,
     Computer,
+    MetalWall,
 }

@@ -52,7 +52,13 @@ public class Engine : MonoBehaviour
         }
 
         buildingCenter = buildingCenter / tiles.Count;
-        var building = Instantiate(buildingType.Prefab, buildingCenter, Quaternion.identity).AddComponent<Building>();
+        var building = Instantiate(buildingType.Prefab, buildingCenter, Quaternion.identity).GetComponent<Building>();
         building.Engine = this;
+        building.BuildingType = buildingType;
+        building.Center = buildingCenter;
+        foreach(var tile in tiles)
+        {
+            tile.Object = building;
+        }
     }
 }

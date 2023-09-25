@@ -299,9 +299,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingLayerID: -506456669
+  m_SortingLayer: 3
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: cf4932f2fea582947aeefa13ebfa9065, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -777,7 +777,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 0000000093ed06487df2d43c
+  m_ApplyToSortingLayers: 0000000093ed06487df2d43ca315d0e1
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1095,6 +1095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Computer: {fileID: 4102363615233320998, guid: 5039a1b22109ec34fabad8c4e17f39b7, type: 3}
+  Wall: {fileID: 4229949253724537482, guid: df3b0ae17ac72c141a79089b9597b897, type: 3}
 --- !u!1 &1254478466
 GameObject:
   m_ObjectHideFlags: 0

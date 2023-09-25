@@ -15,7 +15,7 @@ public class SelectionInterface : MonoBehaviour
         if (tile.HasBuilding())
         {
             TileInformation.BuildingTileText.gameObject.SetActive(true);
-            TileInformation.BuildingTileText.text = tile.WallType.ToString() + " wall"; //Add check for object or wall later
+            TileInformation.BuildingTileText.text = tile.Object.Name;
         }
         else
         {
@@ -36,18 +36,20 @@ public class SelectionInterface : MonoBehaviour
 
     public void DisplayObjectInformation(Tile tile)
     {
-        if (tile.WallType == WallTypeEnum.None)
+        if (tile.Object == null)
         {
             SelectionBox.gameObject.SetActive(false);
             return;
         }
 
         SelectionBox.gameObject.SetActive(true);
-        SetSelectionBox(tile.Center);
+        SetSelectionBox(tile.Object.Center,tile.Object.Width,tile.Object.Height);
     }
 
-    private void SetSelectionBox(Vector2 center) //add object size
+    private void SetSelectionBox(Vector2 center,int width,int height)
     {
         SelectionBox.Transform.position = center;
+        var size = new Vector2(0.24f * width, 0.24f * height);
+        SelectionBox.SpriteRenderer.size = size;
     }
 }
