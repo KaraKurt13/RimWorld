@@ -5,5 +5,5 @@ using UnityEngine.Tilemaps;
 
 public class StructureTilemap : MonoBehaviour
 {
-    public Tilemap Floor, Walls, Roof;
+    public Tilemap Floor, Walls, Objects, Roof;
 }

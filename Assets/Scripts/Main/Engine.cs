@@ -17,7 +17,6 @@ public class Engine : MonoBehaviour
     private void Init()
     {
         World.InitTerrain();
-        CreateBuilding(1, 1, BuildingTypeEnum.Computer);
     }
 
     public void Start()

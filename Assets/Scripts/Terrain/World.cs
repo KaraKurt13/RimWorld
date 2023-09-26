@@ -65,7 +65,7 @@ public class World : MonoBehaviour
         CreateStructure();
     }
 
-    public void CreateStructure()
+    public void CreateStructure() //add Vector3 or tile position for creation
     {
         var structure = new Structure();
         var prefab = Engine.Resources.StructurePrefabs.Structures[0]; //Get random prefab
@@ -101,6 +101,19 @@ public class World : MonoBehaviour
                 Floor.SetTile(bound, tileBase);
                 structure.FloorTiles.Add(tile);
 
+            }
+        }
+
+        //Settings objects
+        var objectsTilemap = prefab.StructureTilemap.Objects;
+        objectsTilemap.cellBounds.position.Set(0, 0, 0);
+        foreach(var bound in objectsTilemap.cellBounds.allPositionsWithin)
+        {
+            if(objectsTilemap.HasTile(bound))
+            {
+                var tile = GetTile(bound.x, bound.y);
+                var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), objectsTilemap.GetTile(bound).name);
+                Engine.CreateBuilding(tile.X, tile.Y, objectType);
             }
         }
 
