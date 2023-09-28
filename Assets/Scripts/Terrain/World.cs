@@ -121,4 +121,9 @@ public class World : MonoBehaviour
         structure.Type = prefab.Type;
         Structures.Add(structure);
     }
+
+    public void UpdateTileTexture()
+    {
+
+    }
 }
