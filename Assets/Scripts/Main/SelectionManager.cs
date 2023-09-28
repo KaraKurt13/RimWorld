@@ -16,8 +16,8 @@ public class SelectionManager : MonoBehaviour
         var mousePos = Input.mousePosition;
         mousePos.z = 3; // ?????????? WHY?
         var position = Camera.main.ScreenToWorldPoint(mousePos);
-        var tile = Engine.World.GetTile(position);
-        SelectionInterface.DisplayTileInformation(Engine.World.GetTile(tile.X,tile.Y));
+        var tile = Engine.CurrentWorld.GetTile(position);
+        SelectionInterface.DisplayTileInformation(Engine.CurrentWorld.GetTile(tile.X,tile.Y));
 
         if(Input.GetMouseButtonDown(0))
         {

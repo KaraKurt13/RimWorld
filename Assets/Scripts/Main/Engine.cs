@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,18 +13,24 @@ public class Engine : MonoBehaviour
 
     public World World;
 
+    public Terrain Terrain;
+
+    public WorldTile CurrentWorld;
+
     public Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
     private void Init()
     {
-        World.InitTerrain();
+        World.Init();
+        CurrentWorld = new WorldTile();
+        CurrentWorld.Engine = this;
+        CurrentWorld.InitTerrain();
     }
 
     public void Start()
     {
         BuildingTypes = TypeDictionaryConstructor.GetBuildingTypes(this);
         Init();
-
     }
 
     public void CreateBuilding(int x, int y, BuildingTypeEnum type)
@@ -37,7 +44,7 @@ public class Engine : MonoBehaviour
         {
             for(int j = 0; j < sizeY; j++)
             {
-                var tile = World.GetTile(x + i, y + j);
+                var tile = CurrentWorld.GetTile(x + i, y + j);
                 tiles.Add(tile);
             }
         }
@@ -59,5 +66,62 @@ public class Engine : MonoBehaviour
         {
             tile.Object = building;
         }
+    }
+
+    public void CreateStructure() //add Vector3 or tile position for creation
+    {
+        var structure = new Structure();
+        var prefab = Resources.StructurePrefabs.Structures[0]; //Get random prefab
+        // Setting walls
+        var wallTilemap = prefab.StructureTilemap.Walls;
+        wallTilemap.cellBounds.position.Set(0, 0, 0);
+        foreach (var bound in wallTilemap.cellBounds.allPositionsWithin)
+        {
+            if (wallTilemap.HasTile(bound))
+            {
+                var tile = CurrentWorld.GetTile(bound.x, bound.y);
+                var tileBase = wallTilemap.GetTile(bound);
+                var wallEnum = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), tileBase.name);
+                var wallObject = Instantiate(Resources.BuildingPrefabs.Wall, tile.Center, Quaternion.identity).GetComponent<Wall>();
+                wallObject.Center = tile.Center;
+                wallObject.BuildingType = BuildingTypes[wallEnum];
+                tile.Object = wallObject;
+                Terrain.Walls.SetTile(bound, tileBase);
+                structure.ObjectTiles.Add(tile);
+            }
+        }
+
+        // Setting floor
+        var floorTilemap = prefab.StructureTilemap.Floor;
+        floorTilemap.cellBounds.position.Set(0, 0, 0);
+        foreach (var bound in floorTilemap.cellBounds.allPositionsWithin)
+        {
+            if (floorTilemap.HasTile(bound))
+            {
+                var tile = CurrentWorld.GetTile(bound.x, bound.y);
+                var tileBase = floorTilemap.GetTile(bound);
+                tile.FloorType = FloorTypeEnum.Metal;
+                Terrain.Floor.SetTile(bound, tileBase);
+                structure.FloorTiles.Add(tile);
+
+            }
+        }
+
+        //Settings objects
+        var objectsTilemap = prefab.StructureTilemap.Objects;
+        objectsTilemap.cellBounds.position.Set(0, 0, 0);
+        foreach (var bound in objectsTilemap.cellBounds.allPositionsWithin)
+        {
+            if (objectsTilemap.HasTile(bound))
+            {
+                var tile = CurrentWorld.GetTile(bound.x, bound.y);
+                var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), objectsTilemap.GetTile(bound).name);
+                CreateBuilding(tile.X, tile.Y, objectType);
+            }
+        }
+
+        structure.Name = prefab.Name;
+        structure.Type = prefab.Type;
+        CurrentWorld.Structures.Add(structure);
     }
 }
