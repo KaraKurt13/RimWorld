@@ -7,4 +7,6 @@ public enum BuildingTypeEnum
     None,
     Computer,
     MetalWall,
+
+    RockWall,
 }

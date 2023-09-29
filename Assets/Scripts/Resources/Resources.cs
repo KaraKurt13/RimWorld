@@ -9,4 +9,6 @@ public class Resources : MonoBehaviour
     public StructurePrefabs StructurePrefabs;
 
     public BuildingPrefabs BuildingPrefabs;
+
+    public BiomeResources BiomeResources;
 }

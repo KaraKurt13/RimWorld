@@ -2,14 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class World
+public static class World
 {
-    public Engine Engine;
+    public static Engine Engine;
 
-    public List<WorldTile> WorldTiles;
+    public static List<WorldTile> WorldTiles;
 
-    public void Init()
+    public static int Width, Height;
+
+    public static void Init(Engine engine)
     {
+        Engine = engine;
         // Init world
     }
 }

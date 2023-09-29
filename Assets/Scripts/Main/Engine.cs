@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class Engine : MonoBehaviour
 {
@@ -11,8 +12,6 @@ public class Engine : MonoBehaviour
 
     public Resources Resources;
 
-    public World World;
-
     public Terrain Terrain;
 
     public WorldTile CurrentWorld;
@@ -21,7 +20,7 @@ public class Engine : MonoBehaviour
 
     private void Init()
     {
-        World.Init();
+        World.Init(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
@@ -82,11 +81,7 @@ public class Engine : MonoBehaviour
                 var tile = CurrentWorld.GetTile(bound.x, bound.y);
                 var tileBase = wallTilemap.GetTile(bound);
                 var wallEnum = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), tileBase.name);
-                var wallObject = Instantiate(Resources.BuildingPrefabs.Wall, tile.Center, Quaternion.identity).GetComponent<Wall>();
-                wallObject.Center = tile.Center;
-                wallObject.BuildingType = BuildingTypes[wallEnum];
-                tile.Object = wallObject;
-                Terrain.Walls.SetTile(bound, tileBase);
+                var wallObject = CreateWall(tile, wallEnum, tileBase);
                 structure.ObjectTiles.Add(tile);
             }
         }
@@ -123,5 +118,15 @@ public class Engine : MonoBehaviour
         structure.Name = prefab.Name;
         structure.Type = prefab.Type;
         CurrentWorld.Structures.Add(structure);
+    }
+
+    public Object CreateWall(Tile tile,BuildingTypeEnum type,TileBase tileBase)
+    {
+        var wallObject = Instantiate(Resources.BuildingPrefabs.Wall, tile.Center, Quaternion.identity).GetComponent<Wall>();
+        wallObject.Center = tile.Center;
+        wallObject.BuildingType = BuildingTypes[type];
+        tile.Object = wallObject;
+        Terrain.Walls.SetTile(new Vector3Int(tile.X,tile.Y), tileBase);
+        return wallObject;
     }
 }
