@@ -67,15 +67,15 @@ public class WorldTile
         Engine.CreateStructure();
     }
 
-    private void GenerateLandscape()
+    private void GenerateLandscape() //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
     {
         var texture = new Texture2D(Width, Height);
         var stoneTilebase = Engine.Resources.BiomeResources.BasicStone;
         var offset = new Vector2();
         var scale = 30f;
-        var octaves = 4;
-        var persistence = 0.2f;
-        var lacunarity = 10f;
+        var octaves = 3;
+        var persistence = 0.05f;
+        var lacunarity = 8f;
         Engine.Terrain.lacunarity.text = "lacunarity = " + lacunarity;
         Engine.Terrain.persistence.text = "persistence = " + persistence;
         for(int x = 0; x < Width; x++)
@@ -91,7 +91,7 @@ public class WorldTile
 
                 for(int i = 0; i < octaves; i++)
                 {
-                    float perlinValue = Mathf.PerlinNoise(sampleX * frequency, sampleY * frequency);
+                    float perlinValue = Mathf.PerlinNoise((sampleX * frequency), (sampleY * frequency));
                     noiseValue += perlinValue * amplitude;
                     amplitude *= persistence;
                     frequency *= lacunarity;
@@ -99,7 +99,7 @@ public class WorldTile
                 Color color = new Color(noiseValue, noiseValue, noiseValue);
                 texture.SetPixel(x, y, color);
                 Debug.Log(noiseValue);
-                if (noiseValue > 0.7)
+                if (noiseValue > 0.65)
                 {
                     Engine.CreateWall(GetTile(x-_widthOffset,y-_heightOffset),BuildingTypeEnum.RockWall,Engine.Resources.BiomeResources.BasicStone);
                 }

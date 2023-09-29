@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 58da3bc46c41edf43ad4bcd85165d7e7
+guid: 59fdc7d8a0854b94fb84a4105c4eaca7
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -104,7 +104,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: RocksRuleset_0
+      name: RocksRulese_0
       rect:
         serializedVersion: 2
         x: 0
@@ -118,14 +118,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d6459b29123ac7f40a3080edcb3837f7
-      internalID: 1427491892
+      spriteID: 403a1a2cb6777d54a8d6b533a32acedc
+      internalID: 1914845887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RocksRuleset_1
+      name: RocksRulese_1
       rect:
         serializedVersion: 2
         x: 24
@@ -139,14 +139,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf4c2e17011bcd44ab850cacef6129de
-      internalID: 760841467
+      spriteID: 86a35f134e36d41409c89b5032f9260c
+      internalID: 959323423
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RocksRuleset_2
+      name: RocksRulese_2
       rect:
         serializedVersion: 2
         x: 48
@@ -160,14 +160,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ca65437e19a21fc4c9a6631ff7ecae97
-      internalID: 142195374
+      spriteID: 4fd6231abc555084cb1883034487c64b
+      internalID: -947278441
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RocksRuleset_3
+      name: RocksRulese_3
       rect:
         serializedVersion: 2
         x: 72
@@ -181,14 +181,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f895faabdfdf5874b9d54853736b5549
-      internalID: -851325650
+      spriteID: 493c51a508d6e8d44a4f81ec931af315
+      internalID: 2064505705
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RocksRuleset_4
+      name: RocksRulese_4
       rect:
         serializedVersion: 2
         x: 96
@@ -202,14 +202,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82c72def3eddc2943b66f2f7016ba45e
-      internalID: 1895359548
+      spriteID: 12ba19e24eb126344a20d7a105d03db1
+      internalID: 1599237389
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RocksRuleset_5
+      name: RocksRulese_5
       rect:
         serializedVersion: 2
         x: 120
@@ -223,8 +223,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dc7e75ba81b657e41a422bf5f2de39f0
-      internalID: 1719057987
+      spriteID: 4028ace204ab94841b9727daef33ae0d
+      internalID: -1650983889
       vertices: []
       indices: 
       edges: []
@@ -240,12 +240,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      RocksRuleset_4: 1895359548
-      RocksRuleset_1: 760841467
-      RocksRuleset_5: 1719057987
-      RocksRuleset_0: 1427491892
-      RocksRuleset_3: -851325650
-      RocksRuleset_2: 142195374
+      RocksRulese_3: 2064505705
+      RocksRulese_2: -947278441
+      RocksRulese_0: 1914845887
+      RocksRulese_4: 1599237389
+      RocksRulese_1: 959323423
+      RocksRulese_5: -1650983889
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
