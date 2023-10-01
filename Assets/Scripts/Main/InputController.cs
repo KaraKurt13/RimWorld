@@ -8,11 +8,38 @@ public class InputController : MonoBehaviour
 
     public Player Player;
 
+    public CameraController CameraController;
+
+    public PlayerMovement PlayerMovement;
+
     private Vector2 _lastDirection;
 
     private void Update()
     {
         _lastDirection = GetDirection();
+        var horizontal = Input.GetAxis("Horizontal");
+        var vertical = Input.GetAxis("Vertical");
+        var mouseScroll = Input.GetAxis("Mouse ScrollWheel");
+
+        if (horizontal != 0 || vertical != 0)
+        {
+            var movement = new Vector2(horizontal, vertical);
+
+            if(CameraController.IsCameraLocked)
+            {
+                PlayerMovement.MovePlayer(movement);
+            }
+            else
+            {
+                CameraController.MoveCamera(movement);
+            }
+        }
+
+        if(mouseScroll != 0)
+        {
+            CameraController.ScrollCamera(mouseScroll);
+        }
+
         if (Input.GetKeyDown(KeyCode.E))
         {
             var playerPos = Player.transform.position;
@@ -21,7 +48,11 @@ public class InputController : MonoBehaviour
             {
                 Player.InteractWithObject(hit.collider.GetComponent<Building>());
             }
+        }
 
+        if(Input.GetKeyDown(KeyCode.Z))
+        {
+            CameraController.ToggleCameraLock();
         }
     }
 

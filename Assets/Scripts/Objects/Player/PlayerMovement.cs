@@ -14,13 +14,8 @@ public class PlayerMovement : MonoBehaviour
         MoveSpeed = 20f;
     }
 
-    void Update()
+    public void MovePlayer(Vector2 direction)
     {
-        var horizontal = Input.GetAxis("Horizontal");
-        var vertical = Input.GetAxis("Vertical");
-
-        Vector2 movement = new Vector2(horizontal, vertical);
-
-        Player.RigidBody.MovePosition(Player.RigidBody.position + movement * MoveSpeed * Time.deltaTime);
+        Player.RigidBody.MovePosition(Player.RigidBody.position + direction * MoveSpeed * Time.deltaTime);
     }
 }

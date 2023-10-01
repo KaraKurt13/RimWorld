@@ -27,7 +27,10 @@ public class WorldTile
     /// <returns></returns>
     public Tile GetTile(int x, int y)
     {
-        return Tiles[x+_widthOffset,y+_heightOffset];
+        x = x + _widthOffset;
+        y = y + _heightOffset;
+        if (x >= Width || y >= Height) return null;
+        return Tiles[x,y];
     }
 
     /// <summary>
@@ -38,7 +41,10 @@ public class WorldTile
     public Tile GetTile(Vector2 position)
     {
         var tilePos = Engine.Terrain.Ground.WorldToCell(position);
-        return Tiles[tilePos.x + _widthOffset, tilePos.y + _heightOffset];
+        var x = tilePos.x + _widthOffset;
+        var y = tilePos.y + _heightOffset;
+        if (x >= Width || y >= Height) return null;
+        return Tiles[x, y];
     }
 
     public void InitTerrain()
@@ -98,7 +104,7 @@ public class WorldTile
                 }
                 Color color = new Color(noiseValue, noiseValue, noiseValue);
                 texture.SetPixel(x, y, color);
-                Debug.Log(noiseValue);
+
                 if (noiseValue > 0.65)
                 {
                     Engine.CreateWall(GetTile(x-_widthOffset,y-_heightOffset),BuildingTypeEnum.RockWall,Engine.Resources.BiomeResources.BasicStone);
@@ -108,10 +114,5 @@ public class WorldTile
         }
         texture.Apply();
         Engine.Terrain.noise.texture = texture;
-    }
-
-    private  void InitGround()
-    {
-
     }
 }
