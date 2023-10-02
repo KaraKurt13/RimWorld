@@ -17,7 +17,7 @@ public class WorldTile
 
     private int _widthOffset, _heightOffset;
 
-    private int Width= 250, Height = 250;
+    private int Width, Height;
 
     /// <summary>
     /// Returns tile of certain cell coordinates
@@ -29,7 +29,7 @@ public class WorldTile
     {
         x = x + _widthOffset;
         y = y + _heightOffset;
-        if (x >= Width || y >= Height) return null;
+        if (x >= Width || x <= -Width || y >= Height || y <= -Height) return null;
         return Tiles[x,y];
     }
 
@@ -43,12 +43,14 @@ public class WorldTile
         var tilePos = Engine.Terrain.Ground.WorldToCell(position);
         var x = tilePos.x + _widthOffset;
         var y = tilePos.y + _heightOffset;
-        if (x >= Width || y >= Height) return null;
+        if (x >= Width || x < 0 || y >= Height || y < 0) return null;
         return Tiles[x, y];
     }
 
     public void InitTerrain()
     {
+        Width = WorldSettings.MapWidth;
+        Height = WorldSettings.MapHeight;
         Tiles = new Tile[Width, Height];
         _widthOffset = Width / 2;
         _heightOffset = Height / 2;

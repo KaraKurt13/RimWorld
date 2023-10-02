@@ -169,6 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Camera: {fileID: 582749306}
   IsCameraLocked: 1
+  TileGrid: {fileID: 1293702625}
 --- !u!1 &263287628
 GameObject:
   m_ObjectHideFlags: 0
