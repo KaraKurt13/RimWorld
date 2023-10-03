@@ -20,16 +20,21 @@ public class Engine : MonoBehaviour
 
     private void Init()
     {
+        Resources.Init();
         World.Init(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
+        Player.Init();
     }
 
     public void Start()
     {
         BuildingTypes = TypeDictionaryConstructor.GetBuildingTypes(this);
         Init();
+        CreateDroppedItem(ItemTypeEnum.Stone, 5, CurrentWorld.Tiles[125, 125]);
+        CreateDroppedItem(ItemTypeEnum.Stone, 5, CurrentWorld.Tiles[125, 124]);
+
     }
 
     public void CreateBuilding(int x, int y, BuildingTypeEnum type)
@@ -128,5 +133,18 @@ public class Engine : MonoBehaviour
         tile.Object = wallObject;
         Terrain.Walls.SetTile(new Vector3Int(tile.X,tile.Y), tileBase);
         return wallObject;
+    }
+
+    public DroppedItem CreateDroppedItem(ItemTypeEnum item,int amount,Tile tile)
+    {
+        var droppedItem = Instantiate(Resources.DroppedItemPrefab, tile.Center, Quaternion.identity).GetComponent<DroppedItem>();
+        var itemType = Resources.ItemsPrefabs.Prefabs[item];
+        
+        droppedItem.Engine = this;
+        droppedItem.Type = item;
+        droppedItem.SpriteRenderer.sprite = itemType.Sprite;
+        droppedItem.Amount = amount;
+        // droppedItem.Name; ????
+        return droppedItem;       
     }
 }

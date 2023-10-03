@@ -13,4 +13,6 @@ public class Building : Object, ISelectable
     public override int Width => BuildingType.Width;
 
     public override int Height => BuildingType.Height;
+
+    public override ObjectTypeEnum ObjectType => ObjectTypeEnum.Building;
 }

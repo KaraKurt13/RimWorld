@@ -46,7 +46,7 @@ public class InputController : MonoBehaviour
             var hit = Physics2D.Raycast(playerPos, _lastDirection, 0.24f);
             if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
             {
-                Player.InteractWithObject(hit.collider.GetComponent<Building>());
+                Player.InteractWithObject(hit.collider.GetComponent<Object>());
             }
         }
 

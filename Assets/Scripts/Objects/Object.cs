@@ -10,7 +10,11 @@ public abstract class Object : MonoBehaviour
 
     public abstract string Name { get; }
 
+    public abstract ObjectTypeEnum ObjectType { get; }
+
     public abstract int Width { get; }
 
     public abstract int Height { get; }
+
+
 }

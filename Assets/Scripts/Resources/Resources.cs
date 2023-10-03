@@ -14,7 +14,10 @@ public class Resources : MonoBehaviour
 
     public ItemsPrefabs ItemsPrefabs;
 
-    private void Start()
+    public GameObject DroppedItemPrefab;
+
+
+    public void Init()
     {
         ItemsPrefabs = new ItemsPrefabs();
     }
