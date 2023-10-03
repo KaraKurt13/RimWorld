@@ -12,7 +12,11 @@ public class DroppedItem : Object, ISelectable
 
     public override int Height => 1;
 
-    public void PickUp()
+    public Item Item;
+
+    public int Amount;
+
+    public void PickUp(ItemsContainer container)
     {
 
     }

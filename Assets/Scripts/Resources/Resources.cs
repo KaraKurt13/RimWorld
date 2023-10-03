@@ -11,4 +11,11 @@ public class Resources : MonoBehaviour
     public BuildingPrefabs BuildingPrefabs;
 
     public BiomeResources BiomeResources;
+
+    public ItemsPrefabs ItemsPrefabs;
+
+    private void Start()
+    {
+        ItemsPrefabs = new ItemsPrefabs();
+    }
 }
