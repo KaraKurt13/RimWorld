@@ -10,8 +10,6 @@ public class InputController : MonoBehaviour
 
     public CameraController CameraController;
 
-    public PlayerMovement PlayerMovement;
-
     private Vector2 _lastDirection;
 
     private void Update()
@@ -21,38 +19,46 @@ public class InputController : MonoBehaviour
         var vertical = Input.GetAxis("Vertical");
         var mouseScroll = Input.GetAxis("Mouse ScrollWheel");
 
-        if (horizontal != 0 || vertical != 0)
+        if(Player.PlayerMovement.IsControllable)
         {
-            var movement = new Vector2(horizontal, vertical);
+            if (horizontal != 0 || vertical != 0)
+            {
+                var movement = new Vector2(horizontal, vertical);
 
-            if(CameraController.IsCameraLocked)
-            {
-                PlayerMovement.MovePlayer(movement);
+                if (CameraController.IsCameraLocked)
+                {
+                    Player.PlayerMovement.MovePlayer(movement);
+                }
+                else
+                {
+                    CameraController.MoveCamera(movement);
+                }
             }
-            else
+
+            if (mouseScroll != 0)
             {
-                CameraController.MoveCamera(movement);
+                CameraController.ScrollCamera(mouseScroll);
+            }
+
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                var playerPos = Player.transform.position;
+                var hit = Physics2D.Raycast(playerPos, _lastDirection, 0.24f);
+                if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
+                {
+                    Player.InteractWithObject(hit.collider.GetComponent<Object>());
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.Z))
+            {
+                CameraController.ToggleCameraLock();
             }
         }
 
-        if(mouseScroll != 0)
+        if(Input.GetKeyDown(KeyCode.I))
         {
-            CameraController.ScrollCamera(mouseScroll);
-        }
-
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            var playerPos = Player.transform.position;
-            var hit = Physics2D.Raycast(playerPos, _lastDirection, 0.24f);
-            if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
-            {
-                Player.InteractWithObject(hit.collider.GetComponent<Object>());
-            }
-        }
-
-        if(Input.GetKeyDown(KeyCode.Z))
-        {
-            CameraController.ToggleCameraLock();
+            Engine.InterfaceController.InventoryInterface.ToggleInventoryUI();
         }
     }
 

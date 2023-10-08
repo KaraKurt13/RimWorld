@@ -8,6 +8,8 @@ public class PlayerMovement : MonoBehaviour
 
     public float MoveSpeed;
 
+    public bool IsControllable;
+
     void Start()
     {
         Player = GetComponent<Player>();

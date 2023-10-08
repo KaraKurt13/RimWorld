@@ -8,8 +8,10 @@ public class InterfaceController : MonoBehaviour
 
     public SelectionInterface SelectionInterface;
 
-    private void Update()
+    public InventoryInterface InventoryInterface;
+
+    public void Init()
     {
-        
+        InventoryInterface.Init();
     }
 }

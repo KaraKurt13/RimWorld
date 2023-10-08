@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,8 @@ public class ItemsContainer
     public Dictionary<ItemTypeEnum, int> Container = new Dictionary<ItemTypeEnum, int>();
 
     public int Size;
+
+    public event Action StorageChanged;
 
     public ItemsContainer(int size)
     {
@@ -19,15 +22,18 @@ public class ItemsContainer
         {
             Container[item] += amount;
             Debug.Log(Container[item]);
+            StorageChanged?.Invoke();
             return;
         }
         Container.Add(item, amount);
+        StorageChanged?.Invoke();
     }
 
     public void Remove(ItemTypeEnum item, int amount)
     {
         Container[item] -= amount;
         if (Container[item] == 0) Container.Remove(item);
+        StorageChanged?.Invoke();
     }
 
     public bool ItemCanBeAdded(ItemTypeEnum item)
@@ -36,7 +42,6 @@ public class ItemsContainer
         {
             return true;
         }
-        Debug.Log(false);
         return false;
     }
 }

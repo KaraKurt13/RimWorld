@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,8 @@ public class Player : MonoBehaviour
     public Rigidbody2D RigidBody;
 
     public ItemsContainer Inventory;
+
+    public PlayerMovement PlayerMovement;
 
     public void Init()
     {
@@ -32,7 +35,6 @@ public class Player : MonoBehaviour
                 {
                     var droppedItem = obj.GetComponent<DroppedItem>();
                     droppedItem.PickUp(Inventory);
-                    Debug.Log(Inventory.Container.Count);
                     break;
                 }
 

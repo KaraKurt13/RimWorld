@@ -18,6 +18,8 @@ public class Engine : MonoBehaviour
 
     public Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
+    public InterfaceController InterfaceController;
+
     private void Init()
     {
         Resources.Init();
