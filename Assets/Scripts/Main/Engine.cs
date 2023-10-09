@@ -28,6 +28,7 @@ public class Engine : MonoBehaviour
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
         Player.Init();
+        InterfaceController.Init();
     }
 
     public void Start()
@@ -138,7 +139,16 @@ public class Engine : MonoBehaviour
     }
 
     public DroppedItem CreateDroppedItem(ItemTypeEnum item,int amount,Tile tile)
-    {
+    {   
+        if(tile.Object != null)
+        {
+            var obj = (DroppedItem)tile.Object;
+            if(obj.Type == item && Resources.ItemsPrefabs.Prefabs[item].IsStackable)
+            {
+                obj.Amount += amount;
+                return obj;
+            }
+        }
         var droppedItem = Instantiate(Resources.DroppedItemPrefab, tile.Center, Quaternion.identity).GetComponent<DroppedItem>();
         var itemType = Resources.ItemsPrefabs.Prefabs[item];
         
@@ -147,6 +157,7 @@ public class Engine : MonoBehaviour
         droppedItem.SpriteRenderer.sprite = itemType.Sprite;
         droppedItem.Amount = amount;
         // droppedItem.Name; ????
+        tile.Object = droppedItem;
         return droppedItem;       
     }
 }

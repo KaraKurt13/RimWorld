@@ -5,6 +5,8 @@ using UnityEngine.Tilemaps;
 
 public class Tile
 {
+    public WorldTile WorldTile;
+
     public FloorTypeEnum FloorType;
 
     public Object Object;
@@ -35,5 +37,21 @@ public class Tile
         }
 
         return false;
+    }
+
+    public IEnumerable<Tile> GetNeighbours()
+    {
+        int[] rowOffsets = { -1, 1, 0, 0, -1, -1, 1, 1 };
+        int[] colOffsets = { 0, 0, -1, 1, -1, 1, -1, 1 };
+        for (int i = 0; i < rowOffsets.Length; i++)
+        {
+            int newRow = X + rowOffsets[i];
+            int newCol = Y + colOffsets[i];
+            var neighbour = WorldTile.GetTile(newRow, newCol);
+            if (neighbour != null)
+            {
+                yield return neighbour; 
+            }
+        }
     }
 }

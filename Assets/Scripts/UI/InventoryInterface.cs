@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using System.Linq;
 
 public class InventoryInterface : MonoBehaviour
 {
@@ -17,14 +19,11 @@ public class InventoryInterface : MonoBehaviour
 
     public TextMeshProUGUI D_Name, D_ItemDescription;
 
+    public Button DropButton;
+
     private List<StorageSlot> PlayerSlots;
 
     private List<StorageSlot> StorageSlots;
-
-    private void Start()
-    {
-        Init();
-    }
 
     public void Init()
     {
@@ -34,6 +33,7 @@ public class InventoryInterface : MonoBehaviour
         for (int i = 0; i < slotsCount; i++)
         {
             var slot = Instantiate(SlotPrefab, SlotsContainer).GetComponent<StorageSlot>();
+            slot.ItemType = ItemTypeEnum.None;
             PlayerSlots.Add(slot);
         }
         ClearItemInfo();
@@ -60,8 +60,9 @@ public class InventoryInterface : MonoBehaviour
 
     private void DisplayItems()
     {
-        Debug.Log("Update~!");
-        var items = Engine.Player.Inventory.Container;
+        ClearItemSlots();
+        ClearItemInfo();
+        var items = Engine.Player.Inventory.Container.ToList();
         var itemsData = Engine.Resources.ItemsPrefabs.Prefabs;
         var index = 0;
         foreach(var item in items)
@@ -73,6 +74,7 @@ public class InventoryInterface : MonoBehaviour
             slot.Button.onClick.AddListener(() => { DisplayItemInfo(itemData); });
             slot.Amount.gameObject.SetActive(true);
             slot.Amount.text = item.Value.ToString();
+            index++;
         }
     }
 
@@ -80,16 +82,26 @@ public class InventoryInterface : MonoBehaviour
     {
         D_Name.text = item.Name;
         D_ItemDescription.text = item.Description;
+        DropButton.onClick.AddListener(() => { Engine.Player.DropItem(item.Type); });
+        DropButton.gameObject.SetActive(true);
     }
 
     private void ClearItemInfo()
     {
         D_Name.text = "";
         D_ItemDescription.text = "";
+        DropButton.onClick.RemoveAllListeners();
+        DropButton.gameObject.SetActive(false);
     }
 
     private void ClearItemSlots()
     {
-
+        foreach(var slot in PlayerSlots)
+        {
+            slot.Image.sprite = null;
+            slot.ItemType = ItemTypeEnum.None;
+            slot.Button.onClick.RemoveAllListeners();
+            slot.Amount.gameObject.SetActive(false);
+        }
     }
 }

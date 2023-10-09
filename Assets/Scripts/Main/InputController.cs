@@ -43,7 +43,7 @@ public class InputController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.E))
             {
                 var playerPos = Player.transform.position;
-                var hit = Physics2D.Raycast(playerPos, _lastDirection, 0.24f);
+                var hit = Physics2D.Raycast(playerPos, _lastDirection, Constants.TileSize);
                 if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
                 {
                     Player.InteractWithObject(hit.collider.GetComponent<Object>());

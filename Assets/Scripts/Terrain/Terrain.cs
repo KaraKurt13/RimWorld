@@ -11,5 +11,5 @@ public class Terrain : MonoBehaviour
 
     public RawImage noise; //temp
 
-    public TextMeshProUGUI persistence, lacunarity;
+    public TextMeshProUGUI persistence, lacunarity; // temp
 }

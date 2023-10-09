@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 public class SelectionInterface : MonoBehaviour
 {
@@ -49,7 +50,7 @@ public class SelectionInterface : MonoBehaviour
     private void SetSelectionBox(Vector2 center,int width,int height)
     {
         SelectionBox.Transform.position = center;
-        var size = new Vector2(0.24f * width, 0.24f * height);
+        var size = new Vector2(Constants.TileSize * width, Constants.TileSize * height);
         SelectionBox.SpriteRenderer.size = size;
     }
 }

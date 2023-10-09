@@ -5,17 +5,20 @@
    <Type>Stone</Type>
    <Description>Piece of rock.</Description>
    <SpritePath>Sprites/Items/Materials/Stone</SpritePath>
+   <IsStackable>1</IsStackable>
  </Item>
   <Item>
     <Name>Metal</Name>
     <Type>Metal</Type>
     <Description>Metal fragments.</Description>
     <SpritePath>Sprites/Items/Materials/Metal</SpritePath>
+    <IsStackable>1</IsStackable>
   </Item>
   <Item>
     <Name>Basic component</Name>
     <Type>BasicComponent</Type>
     <Description>Basic computer component. Can be used to craft primitive electronic devices.</Description>
     <SpritePath>Sprites/Items/Materials/BasicComponent</SpritePath>
+    <IsStackable>1</IsStackable>
   </Item>
 </Items>

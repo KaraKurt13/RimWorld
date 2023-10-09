@@ -8,10 +8,8 @@ public class SelectionBox : MonoBehaviour
 
     public SpriteRenderer SpriteRenderer;
 
-    private static float _defaultWidth = 0.24f, _defaultHeight = 0.24f;
-
     public void ResetSize()
     {
-        SpriteRenderer.size = new Vector2(_defaultWidth, _defaultHeight);
+        SpriteRenderer.size = new Vector2(Constants.TileSize, Constants.TileSize);
     }
 }

@@ -11,4 +11,6 @@ public class Item
     public string Description;
 
     public Sprite Sprite;
+
+    public bool IsStackable;
 }

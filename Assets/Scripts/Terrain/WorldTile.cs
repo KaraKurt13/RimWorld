@@ -29,7 +29,7 @@ public class WorldTile
     {
         x = x + _widthOffset;
         y = y + _heightOffset;
-        if (x >= Width || x <= -Width || y >= Height || y <= -Height) return null;
+        if (x >= Width || x < 0 || y >= Height || y < 0) return null;
         return Tiles[x,y];
     }
 
@@ -45,6 +45,11 @@ public class WorldTile
         var y = tilePos.y + _heightOffset;
         if (x >= Width || x < 0 || y >= Height || y < 0) return null;
         return Tiles[x, y];
+    }
+
+    public void GetTilesCircle(Tile tile, int radius)
+    {
+
     }
 
     public void InitTerrain()
@@ -66,6 +71,7 @@ public class WorldTile
                 tile.Y = y;
                 tile.GroundType = GrountTypeEnum.Dirt;
                 tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
+                tile.WorldTile = this;
                 Tiles[i, j] = tile;
                 Engine.Terrain.Ground.SetTile(new Vector3Int(x,y,0), randomGround);
             }

@@ -21,7 +21,6 @@ public class ItemsContainer
         if(Container.ContainsKey(item))
         {
             Container[item] += amount;
-            Debug.Log(Container[item]);
             StorageChanged?.Invoke();
             return;
         }
