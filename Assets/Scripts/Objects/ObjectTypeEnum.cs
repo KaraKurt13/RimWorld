@@ -5,7 +5,6 @@ using UnityEngine;
 public enum ObjectTypeEnum
 {
     None,
-    InteractibleDevice,
     Building,
     DroppedItem,
     GatheringObject,

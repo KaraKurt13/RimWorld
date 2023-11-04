@@ -42,6 +42,11 @@ public class Player : MonoBehaviour
         
     }
 
+    private void InteractWithBuilding(Building building)
+    {
+
+    }
+
     public void DropItem(ItemTypeEnum item)
     {
         var currentTile = Engine.CurrentWorld.GetTile(Transform.position);

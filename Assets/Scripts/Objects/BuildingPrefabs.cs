@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BuildingPrefabs : MonoBehaviour
 {
-    public GameObject Computer;
+    public GameObject Computer, Storage;
 
     public GameObject Wall;
 }

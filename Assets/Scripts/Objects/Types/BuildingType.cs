@@ -8,6 +8,8 @@ public abstract class BuildingType : IObjectType<BuildingTypeEnum>
 
     public abstract BuildingTypeEnum Type { get; }
 
+    public abstract BuildingInteractionTypeEnum InteractionType { get; }
+
     public abstract GameObject Prefab { get; }
 
     public abstract string Name { get; }

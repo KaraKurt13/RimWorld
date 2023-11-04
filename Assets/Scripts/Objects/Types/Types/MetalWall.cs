@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MetalWall : BuildingType
+public class MetalWall : DefaultBuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.MetalWall;
 

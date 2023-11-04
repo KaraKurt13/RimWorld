@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RockWall : BuildingType
+public class RockWall : DefaultBuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.RockWall;
 

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Computer : BuildingType
+public class Computer : DeviceBuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.Computer;
 
