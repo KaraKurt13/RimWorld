@@ -108,6 +108,7 @@ public class Player : MonoBehaviour
     {
         if (!container.ItemCanBeAdded(type))
         {
+            
             return;
         }
 

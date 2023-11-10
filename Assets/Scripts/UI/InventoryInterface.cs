@@ -94,7 +94,15 @@ public class InventoryInterface : MonoBehaviour
             slot.Image.sprite = itemData.Sprite;
             slot.ItemType = item.Key;
             slot.Button.onClick.RemoveAllListeners();
-            slot.Button.onClick.AddListener(() => { DisplayItemInfo(itemData); });
+            if (_currentContainer != null)
+            {
+                slot.Button.onClick.AddListener(() => { Engine.Player.PutItemToContainer(_currentContainer, slot.ItemType); });
+            }
+            else
+            {
+                slot.Button.onClick.AddListener(() => { DisplayItemInfo(itemData); });
+            }
+            
             slot.Amount.gameObject.SetActive(true);
             slot.Amount.text = item.Value.ToString();
             index++;
@@ -138,6 +146,7 @@ public class InventoryInterface : MonoBehaviour
 
     private void DisplayItemInfo(Item item)
     {
+        ClearItemInfo();
         D_Name.text = item.Name;
         D_ItemDescription.text = item.Description;
         DropButton.onClick.AddListener(() => { Engine.Player.DropItem(item.Type); });

@@ -35,8 +35,8 @@ public class Engine : MonoBehaviour
     {
         BuildingTypes = TypeDictionaryConstructor.GetBuildingTypes(this);
         Init();
-        CreateDroppedItem(ItemTypeEnum.Stone, 5, CurrentWorld.Tiles[125, 125]);
         CreateDroppedItem(ItemTypeEnum.Stone, 5, CurrentWorld.Tiles[125, 124]);
+        CreateDroppedItem(ItemTypeEnum.Metal, 5, CurrentWorld.Tiles[125, 125]);
 
     }
 
