@@ -69,6 +69,7 @@ public class Engine : MonoBehaviour
         building.Engine = this;
         building.BuildingType = buildingType;
         building.Center = buildingCenter;
+        building.Container = buildingType.CreateContainer();
         foreach(var tile in tiles)
         {
             tile.Object = building;

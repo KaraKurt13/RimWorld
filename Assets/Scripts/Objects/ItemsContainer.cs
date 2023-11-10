@@ -43,4 +43,16 @@ public class ItemsContainer
         }
         return false;
     }
+
+    public void TakeItemFromContainer(ItemsContainer playerInventory, ItemTypeEnum type)
+    {
+        if (!playerInventory.ItemCanBeAdded(type))
+        {
+            return;
+        }
+
+        var amount = Container[type];
+        playerInventory.Add(type, amount);
+        Remove(type, amount);
+    }
 }

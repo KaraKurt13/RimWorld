@@ -13,4 +13,9 @@ public class RockWall : DefaultBuildingType
     public override int Width => 1;
 
     public override int Height => 1;
+
+    public override ItemsContainer CreateContainer()
+    {
+        return null;
+    }
 }

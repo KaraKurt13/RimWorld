@@ -5,6 +5,7 @@ using UnityEngine;
 public enum BuildingInteractionTypeEnum
 {
     None,
-    Container,
+    ItemsContainer,
+    FluidContainer,
     Device,
 }

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using UnityEngine.Events;
 
 public class Player : MonoBehaviour
 {
@@ -16,9 +17,12 @@ public class Player : MonoBehaviour
 
     public PlayerMovement PlayerMovement;
 
+    public static UnityEvent<Building> ContainerOpened = new UnityEvent<Building>();
+
     public void Init()
     {
         Inventory = new ItemsContainer(18);
+        InventoryInterface.ItemPickedUp.AddListener(Inventory.Add);
     }
 
     public void InteractWithObject(Object obj)
@@ -28,7 +32,7 @@ public class Player : MonoBehaviour
             case ObjectTypeEnum.Building:
                 {
                     var building = obj.GetComponent<Building>();
-                    //if(building.BuildingType.)
+                    InteractWithBuilding(building);
                     break; 
                 }
 
@@ -44,6 +48,24 @@ public class Player : MonoBehaviour
 
     private void InteractWithBuilding(Building building)
     {
+        switch (building.BuildingType.InteractionType)
+        {
+            case BuildingInteractionTypeEnum.ItemsContainer:
+                {
+                    ContainerOpened?.Invoke(building);
+                    break;
+                }
+            case BuildingInteractionTypeEnum.FluidContainer:
+                {
+                    // Open fluid container
+                    break;
+                }
+            case BuildingInteractionTypeEnum.Device:
+                {
+                    // Open device interface
+                    break;
+                }
+        }
 
     }
 
@@ -80,5 +102,17 @@ public class Player : MonoBehaviour
         if (tile == null) return;
         Engine.CreateDroppedItem(item, itemAmount, tile);
         Inventory.Remove(item, itemAmount);
+    }
+
+    public void PutItemToContainer(ItemsContainer container, ItemTypeEnum type)
+    {
+        if (!container.ItemCanBeAdded(type))
+        {
+            return;
+        }
+
+        var amount = Inventory.Container[type];
+        container.Add(type, amount);
+        Inventory.Remove(type, amount);
     }
 }

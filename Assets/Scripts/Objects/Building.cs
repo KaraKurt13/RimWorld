@@ -8,6 +8,8 @@ public class Building : Object, ISelectable
 
     public bool IsSelected { get; set; }
 
+    public ItemsContainer Container;
+
     public override string Name => BuildingType.Name;
 
     public override int Width => BuildingType.Width;

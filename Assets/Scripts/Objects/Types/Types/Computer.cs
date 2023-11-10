@@ -13,4 +13,9 @@ public class Computer : DeviceBuildingType
     public override int Width => 2;
 
     public override int Height => 1;
+
+    public override ItemsContainer CreateContainer()
+    {
+        return null;
+    }
 }

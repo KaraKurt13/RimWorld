@@ -17,4 +17,6 @@ public abstract class BuildingType : IObjectType<BuildingTypeEnum>
     public abstract int Width { get; }
 
     public abstract int Height { get; }
+
+    public abstract ItemsContainer CreateContainer();
 }
