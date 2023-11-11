@@ -22,8 +22,6 @@ public class InventoryInterface : MonoBehaviour
 
     public Button DropButton;
 
-    public static UnityEvent<ItemTypeEnum, int> ItemPickedUp = new UnityEvent<ItemTypeEnum, int>();
-
     private ItemsContainer _currentContainer;
 
     private List<StorageSlot> _playerSlots = new List<StorageSlot>();
@@ -32,8 +30,8 @@ public class InventoryInterface : MonoBehaviour
 
     public void Init()
     {
-        Engine.Player.Inventory.StorageChanged += DisplayItems;
-        Player.ContainerOpened.AddListener(DisplayBuildingContainer);
+        EventManager.UIEvent.StorageChanged.AddListener(DisplayItems);
+        EventManager.UIEvent.ContainerOpened.AddListener(DisplayBuildingContainer);
         var slotsCount = Engine.Player.Inventory.Size;
         for (int i = 0; i < slotsCount; i++)
         {
@@ -75,7 +73,6 @@ public class InventoryInterface : MonoBehaviour
         DescriptionInterface.SetActive(false);
         ClearContainerSlots();
         _currentContainer = building.Container;
-        _currentContainer.StorageChanged += DisplayContainerItems;
         DisplayContainerItems();
     }
 
@@ -106,6 +103,11 @@ public class InventoryInterface : MonoBehaviour
             slot.Amount.gameObject.SetActive(true);
             slot.Amount.text = item.Value.ToString();
             index++;
+        }
+
+        if (_currentContainer != null)
+        {
+            DisplayContainerItems();
         }
     }
 

@@ -17,12 +17,10 @@ public class Player : MonoBehaviour
 
     public PlayerMovement PlayerMovement;
 
-    public static UnityEvent<Building> ContainerOpened = new UnityEvent<Building>();
-
     public void Init()
     {
         Inventory = new ItemsContainer(18);
-        InventoryInterface.ItemPickedUp.AddListener(Inventory.Add);
+        EventManager.InventoryEvent.ItemPickedUp?.AddListener(Inventory.Add);
     }
 
     public void InteractWithObject(Object obj)
@@ -52,7 +50,7 @@ public class Player : MonoBehaviour
         {
             case BuildingInteractionTypeEnum.ItemsContainer:
                 {
-                    ContainerOpened?.Invoke(building);
+                    EventManager.UIEvent.ContainerOpened?.Invoke(building);
                     break;
                 }
             case BuildingInteractionTypeEnum.FluidContainer:

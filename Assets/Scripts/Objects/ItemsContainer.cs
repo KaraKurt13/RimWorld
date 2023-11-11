@@ -9,8 +9,6 @@ public class ItemsContainer
 
     public int Size;
 
-    public event Action StorageChanged;
-
     public ItemsContainer(int size)
     {
         Size = size;
@@ -21,18 +19,18 @@ public class ItemsContainer
         if(Container.ContainsKey(item))
         {
             Container[item] += amount;
-            StorageChanged?.Invoke();
+            EventManager.UIEvent.StorageChanged?.Invoke();
             return;
         }
         Container.Add(item, amount);
-        StorageChanged?.Invoke();
+        EventManager.UIEvent.StorageChanged?.Invoke();
     }
 
     public void Remove(ItemTypeEnum item, int amount)
     {
         Container[item] -= amount;
         if (Container[item] == 0) Container.Remove(item);
-        StorageChanged?.Invoke();
+        EventManager.UIEvent.StorageChanged?.Invoke();
     }
 
     public bool ItemCanBeAdded(ItemTypeEnum item)
