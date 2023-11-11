@@ -17,10 +17,23 @@ public class Player : MonoBehaviour
 
     public PlayerMovement PlayerMovement;
 
+    private Tile _currentTile;
+
     public void Init()
     {
         Inventory = new ItemsContainer(18);
         EventManager.InventoryEvent.ItemPickedUp?.AddListener(Inventory.Add);
+    }
+
+    private void Update()
+    {
+        var currentPosition = Transform.position;
+        var newTile = Engine.CurrentWorld.GetTile(currentPosition);
+        if (newTile != _currentTile)
+        {
+            EventManager.PlayerEvent.PlayerTileChanged?.Invoke(newTile);
+            _currentTile = newTile;
+        }
     }
 
     public void InteractWithObject(Object obj)

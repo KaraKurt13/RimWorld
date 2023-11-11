@@ -52,6 +52,11 @@ public class WorldTile
 
     }
 
+    public void UpdateFog()
+    {
+
+    }
+
     public void InitTerrain()
     {
         Width = WorldSettings.MapWidth;

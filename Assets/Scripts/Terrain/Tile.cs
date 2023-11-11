@@ -54,4 +54,9 @@ public class Tile
             }
         }
     }
+
+    public void UpdateVision()
+    {
+
+    }
 }
