@@ -6,6 +6,8 @@ using System.Linq;
 
 public class TileSprites : MonoBehaviour
 {
+    public TileBase Fog;
+
     public List<TileBase> GroundTiles;
 
     public TileBase GetRandom()

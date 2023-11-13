@@ -11,8 +11,6 @@ public class WorldTile
 
     public Tile[,] Tiles;
 
-    public Tilemap PrefabTilemap;
-
     public List<Structure> Structures = new List<Structure>();
 
     private int _widthOffset, _heightOffset;
@@ -47,14 +45,82 @@ public class WorldTile
         return Tiles[x, y];
     }
 
-    public void GetTilesCircle(Tile tile, int radius)
+    public IEnumerable<Tile> GetTilesCircle(Tile centerTile, int radius)
     {
+        var x = radius;
+        var y = 0;
+        var radiusError = 1 - x;
+        var centerVector = new Vector2Int(centerTile.X, centerTile.Y);
+        var centerX = centerVector.x;
+        var centerY = centerVector.y;
+        while (x >= y)
+        {
+            var startX = -x + centerX;
+            var endX = x + centerX;
+          
+            foreach (var tile in DrawLine(startX, endX, y + centerY))
+            {
+                yield return tile;
+            }
 
+            if (y != 0)
+            {
+                foreach (var tile in DrawLine(startX, endX, -y + centerY))
+                {
+                    yield return tile;
+                }
+            }
+
+            y++;
+            if (radiusError < 0)
+            {
+                radiusError += 2 * y + 1;
+            }
+            else
+            {
+                if (x >= y)
+                {
+                    startX = -y + 1 + centerX;
+                    endX = y - 1 + centerX;
+                    foreach (var tile in DrawLine(startX, endX, x + centerY))
+                    {
+                        yield return tile;
+                    }
+
+                    foreach (var tile in DrawLine(startX, endX, -x + centerY))
+                    {
+                        yield return tile;
+                    }     
+                }
+                if (radiusError < 0)
+                {
+                    radiusError += 2 * y + 1;
+                }
+                else
+                {
+                    x--;
+                    radiusError += 2 * (y - x) + 1;
+                }
+            }
+        }
+    }
+
+    private IEnumerable<Tile> DrawLine(int x0, int x1, int y)
+    {
+        for (int i = x0; i <= x1; i++)
+        {
+            yield return GetTile(i, y);
+        }
     }
 
     public void UpdateFog()
     {
-
+        Debug.Log(GetTilesCircle(GetTile(0, 0), 6).Count());
+        foreach (var tile in GetTilesCircle(GetTile(0, 0), 6))
+        {
+            var fogTilebase = Engine.Resources.TileSprites.Fog;
+            Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), fogTilebase);
+        }
     }
 
     public void InitTerrain()
@@ -64,6 +130,7 @@ public class WorldTile
         Tiles = new Tile[Width, Height];
         _widthOffset = Width / 2;
         _heightOffset = Height / 2;
+        var groundTerrain = Engine.Terrain.Ground;
         for(int i = 0; i < Width; i++)
         {
             for(int j = 0; j < Height; j++)
@@ -78,11 +145,13 @@ public class WorldTile
                 tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 tile.WorldTile = this;
                 Tiles[i, j] = tile;
-                Engine.Terrain.Ground.SetTile(new Vector3Int(x,y,0), randomGround);
+                groundTerrain.SetTile(new Vector3Int(x,y,0), randomGround);
             }
         }
 
         GenerateLandscape();
+        //InitFog();
+        UpdateFog();
         Engine.CreateStructure();
     }
 
@@ -128,4 +197,22 @@ public class WorldTile
         texture.Apply();
         Engine.Terrain.noise.texture = texture;
     }
+
+    private void InitFog()
+    {
+        var fogTilemap = Engine.Terrain.Fog;
+        var fogTilebase = Engine.Resources.TileSprites.Fog;
+
+        for (int i = 0; i < Width; i++)
+        {
+            for (int j = 0; j < Height; j++)
+            {
+                var x = i - _widthOffset;
+                var y = j - _heightOffset;
+                var tilePos = new Vector3Int(x, y, 0);
+                fogTilemap.SetTile(tilePos, fogTilebase);
+            }
+        }
+    }
+
 }
