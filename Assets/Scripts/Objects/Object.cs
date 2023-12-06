@@ -8,6 +8,10 @@ public abstract class Object : MonoBehaviour
 
     public Vector2 Center;
 
+    public SpriteRenderer Renderer;
+
+    public List<Tile> Tiles = new List<Tile>();
+
     public abstract string Name { get; }
 
     public abstract ObjectTypeEnum ObjectType { get; }
@@ -16,5 +20,8 @@ public abstract class Object : MonoBehaviour
 
     public abstract int Height { get; }
 
-
+    private void Start()
+    {
+        Renderer = GetComponentInChildren<SpriteRenderer>();
+    }
 }

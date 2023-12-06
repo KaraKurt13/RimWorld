@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4229949253724537484}
   - component: {fileID: 4229949253724537485}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,3 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Engine: {fileID: 0}
+  Center: {x: 0, y: 0}
+  Renderer: {fileID: 0}

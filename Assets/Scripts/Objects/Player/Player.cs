@@ -17,7 +17,9 @@ public class Player : MonoBehaviour
 
     public PlayerMovement PlayerMovement;
 
-    private Tile _currentTile;
+    public int VisionRange = 13;
+
+    public Tile CurrentTile;
 
     public void Init()
     {
@@ -29,10 +31,11 @@ public class Player : MonoBehaviour
     {
         var currentPosition = Transform.position;
         var newTile = Engine.CurrentWorld.GetTile(currentPosition);
-        if (newTile != _currentTile)
+        if (newTile != CurrentTile)
         {
             EventManager.PlayerEvent.PlayerTileChanged?.Invoke(newTile);
-            _currentTile = newTile;
+            CurrentTile = newTile;
+            Engine.CurrentWorld.UpdatePlayerVision();
         }
     }
 

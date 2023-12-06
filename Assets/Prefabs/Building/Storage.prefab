@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7853323012271948395}
   - component: {fileID: 7853323012271948392}
   - component: {fileID: 7853323012271948388}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Storage
   m_TagString: InteractibleObject
   m_Icon: {fileID: 0}
@@ -153,3 +153,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Engine: {fileID: 0}
   Center: {x: 0, y: 0}
+  Renderer: {fileID: 0}

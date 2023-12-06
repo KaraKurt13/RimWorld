@@ -9,7 +9,7 @@ public class WorldTile
 {
     public Engine Engine;
 
-    public Tile[,] Tiles;
+    private Tile[,] Tiles;
 
     public List<Structure> Structures = new List<Structure>();
 
@@ -45,10 +45,25 @@ public class WorldTile
         return Tiles[x, y];
     }
 
-    public IEnumerable<Tile> GetTilesCircle(Tile centerTile, int radius)
+    public IEnumerable<Tile> GetAllTiles()
     {
-        var x = radius;
-        var y = 0;
+        for (int i = 0; i < Width; i++)
+        {
+            for (int j = 0; j < Height; j++)
+            {
+                yield return Tiles[i,j];
+            }
+        }
+    }
+
+    public IEnumerable<Tile> GetTilesCircle(Tile centerTile, int radius) // CHANGE LATER
+    {
+        for (int y = -radius; y <= radius; y++)
+            for (int x = -radius; x <= radius; x++)
+                if (x * x + y * y <= radius * radius)
+                    yield return GetTile(centerTile.X + x, centerTile.Y + y);
+        /*var x = radius;
+        var y = 0;   
         var radiusError = 1 - x;
         var centerVector = new Vector2Int(centerTile.X, centerTile.Y);
         var centerX = centerVector.x;
@@ -102,7 +117,7 @@ public class WorldTile
                     radiusError += 2 * (y - x) + 1;
                 }
             }
-        }
+        }*/
     }
 
     private IEnumerable<Tile> DrawLine(int x0, int x1, int y)
@@ -113,13 +128,45 @@ public class WorldTile
         }
     }
 
-    public void UpdateFog()
+    public void UpdatePlayerVision()
     {
-        Debug.Log(GetTilesCircle(GetTile(0, 0), 6).Count());
-        foreach (var tile in GetTilesCircle(GetTile(0, 0), 6))
+        var player = Engine.Player;
+        var visionRange = player.VisionRange;
+        var fogTilebase = Engine.Resources.TileSprites.Fog;
+
+        foreach (var tile in GetAllTiles().Where(x => x.Visibility == TileVisibility.Visible))
         {
-            var fogTilebase = Engine.Resources.TileSprites.Fog;
+            tile.Visibility = TileVisibility.Fog;
+            tile.UpdateVisibility();
             Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), fogTilebase);
+        }
+
+        var layer = LayerMask.GetMask("VisionBlock");
+        var currentTile = player.CurrentTile;
+        var pos = currentTile.Center;
+        foreach (var tile in GetTilesCircle(currentTile, visionRange))
+        {
+            var hit = Physics2D.Linecast(pos, tile.Center, layer);
+
+            if (hit.collider != null)
+            {
+                tile.Visibility = TileVisibility.Fog;
+                tile.UpdateVisibility();
+                Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), fogTilebase);
+
+                var hitTile = GetTile(Vector2.MoveTowards(hit.point,pos,-0.01f));
+                if (hitTile.Visibility != TileVisibility.Visible)
+                {
+                    hitTile.Visibility = TileVisibility.Visible;
+                    Engine.Terrain.Fog.SetTile(new Vector3Int(hitTile.X, hitTile.Y), null);
+                    hitTile.UpdateVisibility();
+                }
+                continue;
+            }
+
+            tile.Visibility = TileVisibility.Visible;
+            Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), null);
+            tile.UpdateVisibility();
         }
     }
 
@@ -150,8 +197,7 @@ public class WorldTile
         }
 
         GenerateLandscape();
-        //InitFog();
-        UpdateFog();
+        InitFog();
         Engine.CreateStructure();
     }
 
@@ -210,6 +256,7 @@ public class WorldTile
                 var x = i - _widthOffset;
                 var y = j - _heightOffset;
                 var tilePos = new Vector3Int(x, y, 0);
+                
                 fogTilemap.SetTile(tilePos, fogTilebase);
             }
         }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using System.Linq;
 
 public class Tile
 {
@@ -14,6 +15,8 @@ public class Tile
     public GrountTypeEnum GroundType;
 
     public RoofTypeEnum RoofType;
+
+    public TileVisibility Visibility;
 
     public int X, Y;
 
@@ -55,8 +58,35 @@ public class Tile
         }
     }
 
-    public void UpdateVision()
+    public void UpdateVisibility()
     {
+        switch (Visibility)
+        {
+            case TileVisibility.Visible:
+                {
+                    if (Object != null && Object.Renderer != null)
+                    {
+                        Object.Renderer.enabled = true;
+                    }
 
+                    break;
+                }
+            case TileVisibility.Fog:
+                {
+                    if (Object != null && Object.Renderer != null)
+                    {
+                        if (Object.Tiles.Any(t => t.Visibility == TileVisibility.Visible))
+                        {
+                            Object.Renderer.enabled = true;
+                            break;
+                        }
+
+                        Object.Renderer.enabled = false;
+                    }
+
+                    break;
+                }
+        }
+        
     }
 }
