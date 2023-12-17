@@ -588,6 +588,7 @@ MonoBehaviour:
   TileSprites: {fileID: 1136380509}
   StructurePrefabs: {fileID: 1136380511}
   BuildingPrefabs: {fileID: 1136380512}
+  GatheringObjectPrefabs: {fileID: 1136380514}
   BiomeResources: {fileID: 1136380513}
   DroppedItemPrefab: {fileID: 6084240266797635213, guid: 591ec0f80665ab44e901dafb138b980d, type: 3}
 --- !u!1 &438758047
@@ -2114,6 +2115,7 @@ GameObject:
   - component: {fileID: 1136380511}
   - component: {fileID: 1136380512}
   - component: {fileID: 1136380513}
+  - component: {fileID: 1136380514}
   m_Layer: 0
   m_Name: Resources
   m_TagString: Untagged
@@ -2194,6 +2196,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   BasicStone: {fileID: 11400000, guid: a5986d2dbd8158d47862fb9dde7b4c91, type: 2}
+--- !u!114 &1136380514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136380508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 707064b3bc3a7c647a0f32fc8208a71f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MetalGarbage: {fileID: 1327499159002870227, guid: 4bf455eb058da644abeb067c9a43d05f, type: 3}
 --- !u!1 &1254478466
 GameObject:
   m_ObjectHideFlags: 0

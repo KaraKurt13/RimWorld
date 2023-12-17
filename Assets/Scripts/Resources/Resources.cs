@@ -10,6 +10,8 @@ public class Resources : MonoBehaviour
 
     public BuildingPrefabs BuildingPrefabs;
 
+    public GatheringObjectPrefabs GatheringObjectPrefabs;
+
     public BiomeResources BiomeResources;
 
     public ItemsPrefabs ItemsPrefabs;
