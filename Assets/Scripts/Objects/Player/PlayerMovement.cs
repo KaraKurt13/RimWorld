@@ -13,7 +13,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         Player = GetComponent<Player>();
-        MoveSpeed = 2f;
+        MoveSpeed = 4f;
     }
 
     public void MovePlayer(Vector2 direction)

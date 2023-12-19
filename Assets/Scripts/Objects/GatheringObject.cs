@@ -4,13 +4,15 @@ using UnityEngine;
 
 public class GatheringObject : Object, ISelectable
 {
-    public override string Name => throw new System.NotImplementedException();
+    public override string Name => Type.Name;
 
-    public override int Width => throw new System.NotImplementedException();
+    public override int Width => Type.Width;
 
-    public override int Height => throw new System.NotImplementedException();
+    public override int Height => Type.Height;
 
     public override ObjectTypeEnum ObjectType => ObjectTypeEnum.GatheringObject;
 
-    public bool IsSelected { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
+    public GatheringObjectType Type;
+
+    public bool IsSelected { get; set; }
 }

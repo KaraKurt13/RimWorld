@@ -4,5 +4,5 @@ using UnityEngine;
 
 public class GatheringObjectPrefabs : MonoBehaviour
 {
-    public GameObject MetalGarbage;
+   public GameObject MetalGarbage;
 }

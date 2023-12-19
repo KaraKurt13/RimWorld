@@ -6,7 +6,7 @@ public abstract class GatheringObjectType : IObjectType<GatheringObjectTypeEnum>
 {
     public Engine Engine { get; set; }
 
-    public GatheringObjectTypeEnum Type { get; }
+    public abstract GatheringObjectTypeEnum Type { get; }
 
     public abstract GameObject Prefab { get; }
 

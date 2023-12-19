@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Biome Setup")]
 public class BiomeSetup : ScriptableObject
 {
-    public int CollectablesAmount;
+    public int GatheringsAmount;
 
     public int AverageTemperature;
 

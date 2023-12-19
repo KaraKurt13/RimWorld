@@ -18,6 +18,8 @@ public class Engine : MonoBehaviour
 
     public Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
+    public Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
+
     public InterfaceController InterfaceController;
 
     private void Init()
@@ -34,13 +36,11 @@ public class Engine : MonoBehaviour
     public void Start()
     {
         BuildingTypes = TypeDictionaryConstructor.GetBuildingTypes(this);
+        GatheringTypes = TypeDictionaryConstructor.GetGatheringTypes(this);
         Init();
-        CreateDroppedItem(ItemTypeEnum.Stone, 5, CurrentWorld.GetTile(0, 0));
-        CreateDroppedItem(ItemTypeEnum.Metal, 5, CurrentWorld.GetTile(0, 1));
-
     }
 
-    public void CreateBuilding(int x, int y, BuildingTypeEnum type)
+    public Building CreateBuilding(int x, int y, BuildingTypeEnum type)
     {
         var buildingType = BuildingTypes[type];
         var sizeX = buildingType.Width;
@@ -75,6 +75,7 @@ public class Engine : MonoBehaviour
             tile.Object = building;
             building.Tiles.Add(tile);
         }
+        return building;
     }
 
     public void CreateStructure() //add Vector3 or tile position for creation
@@ -130,7 +131,7 @@ public class Engine : MonoBehaviour
         CurrentWorld.Structures.Add(structure);
     }
 
-    public Object CreateWall(Tile tile,BuildingTypeEnum type,TileBase tileBase)
+    public Wall CreateWall(Tile tile,BuildingTypeEnum type,TileBase tileBase)
     {
         var wallObject = Instantiate(Resources.BuildingPrefabs.Wall, tile.Center, Quaternion.identity).GetComponent<Wall>();
         wallObject.Center = tile.Center;
@@ -161,5 +162,46 @@ public class Engine : MonoBehaviour
         // droppedItem.Name; ????
         tile.Object = droppedItem;
         return droppedItem;       
+    }
+
+    public GatheringObject CreateGatheringObject(GatheringObjectTypeEnum type, Tile center)
+    {
+        var gatherType = GatheringTypes[type];
+
+        var sizeX = gatherType.Width;
+        var sizeY = gatherType.Height;
+        var tiles = new List<Tile>();
+
+        var x = center.X;
+        var y = center.Y;
+        for (int i = 0; i < sizeX; i++)
+        {
+            for (int j = 0; j < sizeY; j++)
+            {
+                var tile = CurrentWorld.GetTile(x + i, y + j);
+                tiles.Add(tile);
+            }
+        }
+
+        var gatheringCenter = new Vector2();
+
+        foreach (var tile in tiles)
+        {
+            gatheringCenter.x += tile.Center.x;
+            gatheringCenter.y += tile.Center.y;
+        }
+
+        gatheringCenter = gatheringCenter / tiles.Count;
+
+        var gatheringObject = Instantiate(gatherType.Prefab, center.Center, Quaternion.identity).GetComponent<GatheringObject>();
+        gatheringObject.Engine = this;
+        gatheringObject.Type = gatherType;
+        gatheringObject.Center = gatheringCenter;
+        foreach (var tile in tiles)
+        {
+            tile.Object = gatheringObject;
+            gatheringObject.Tiles.Add(tile);
+        }
+        return gatheringObject;
     }
 }

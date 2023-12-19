@@ -22,5 +22,6 @@ public class Resources : MonoBehaviour
     public void Init()
     {
         ItemsPrefabs = new ItemsPrefabs();
+        BiomeResources.Init();
     }
 }

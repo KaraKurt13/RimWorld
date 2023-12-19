@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
-using System;
 
 public class WorldTile
 {
@@ -12,6 +11,10 @@ public class WorldTile
     private Tile[,] Tiles;
 
     public List<Structure> Structures = new List<Structure>();
+
+    public List<GatheringObject> GatheringObjects = new List<GatheringObject>();
+
+    public BiomeTypeEnum BiomeType;
 
     private int _widthOffset, _heightOffset;
 
@@ -183,7 +186,18 @@ public class WorldTile
 
     private void GenerateGatherings()
     {
-
+        var settings = Engine.Resources.BiomeResources.BiomeSetups[BiomeTypeEnum.BasicBiome];
+        var gatheringAmount = settings.GatheringsAmount;
+        var possibleTiles = GetAllTiles().Where(it => it.Object == null).ToList(); // add tile filter later
+        foreach (var gathering in settings.Gatherings)
+        {
+            for (int i = 0; i < gatheringAmount; i++)
+            {
+                var tile = possibleTiles[Random.Range(0, possibleTiles.Count())];
+                Engine.CreateGatheringObject(gathering, tile);
+            }
+        }
+        
     }
 
     private void InitFog()

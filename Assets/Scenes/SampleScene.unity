@@ -2196,6 +2196,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   BasicStone: {fileID: 11400000, guid: a5986d2dbd8158d47862fb9dde7b4c91, type: 2}
+  BasicBiome: {fileID: 11400000, guid: ff3b6260d9ec4874db9384afc989bb48, type: 2}
 --- !u!114 &1136380514
 MonoBehaviour:
   m_ObjectHideFlags: 0
