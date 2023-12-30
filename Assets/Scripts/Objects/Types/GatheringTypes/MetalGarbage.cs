@@ -16,6 +16,11 @@ public class MetalGarbage : GatheringObjectType
 
     public override GatheringObjectTypeEnum Type => GatheringObjectTypeEnum.MetalGarbage;
 
+    public MetalGarbage()
+    {
+        InitDrop();
+    }
+
     public override void InitDrop() // add to xml file later
     {
         Drop = new List<ItemDrop>();
@@ -31,7 +36,7 @@ public class MetalGarbage : GatheringObjectType
             Type = ItemTypeEnum.BasicComponent,
             MinAmount = 1,
             MaxAmount = 1,
-            DropChance = 0.25f,
+            DropChance = 0.5f,
         };
         Drop.Add(metalDrop);
         Drop.Add(compDrop);

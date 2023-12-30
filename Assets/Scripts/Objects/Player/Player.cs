@@ -17,9 +17,15 @@ public class Player : MonoBehaviour
 
     public PlayerMovement PlayerMovement;
 
+    public ActionTypeEnum CurrentAction = ActionTypeEnum.None;
+
     public int VisionRange = 13;
 
     public Tile CurrentTile;
+
+    public float _timeForActionFinish;
+
+    private Object _interactedObject;
 
     public void Init()
     {
@@ -29,6 +35,7 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(CurrentAction);
         var currentPosition = Transform.position;
         var newTile = Engine.CurrentWorld.GetTile(currentPosition);
         if (newTile != CurrentTile)
@@ -36,6 +43,18 @@ public class Player : MonoBehaviour
             EventManager.PlayerEvent.PlayerTileChanged?.Invoke(newTile);
             CurrentTile = newTile;
             Engine.CurrentWorld.UpdatePlayerVision();
+        }
+
+        if (CurrentAction != ActionTypeEnum.None)
+        {
+            if (RigidBody.velocity != Vector2.zero) // if player moved add later due to rigidbody velocity = 0
+            {      
+                StopAction();
+            }
+            else
+            {
+                Action();
+            }
         }
     }
 
@@ -56,8 +75,69 @@ public class Player : MonoBehaviour
                     droppedItem.PickUp(Inventory);
                     break;
                 }
+            case ObjectTypeEnum.GatheringObject:
+                {
+                    var gatheringObject = obj.GetComponent<GatheringObject>();
+                    StartGathering(gatheringObject);
+                    break;
+                }
         }
         
+    }
+
+    private void StartGathering(GatheringObject obj)
+    {
+        CurrentAction = ActionTypeEnum.Gathering;
+        _interactedObject = obj;
+        _timeForActionFinish = 2f;
+    }
+
+    private void StartMining()
+    {
+        CurrentAction = ActionTypeEnum.Mining;
+    }
+
+    private void StartConstructing()
+    {
+        CurrentAction = ActionTypeEnum.Construction;
+    }
+
+    private void StartDeconstructing()
+    {
+        CurrentAction = ActionTypeEnum.Deconstruction;
+    }
+
+    private void Action()
+    {
+        _timeForActionFinish -= Time.deltaTime;
+        
+        // Display progress on progress bar
+        
+        if (_timeForActionFinish <= 0)
+        {
+            CompleteAction();
+        }
+    }
+
+    private void CompleteAction()
+    {
+        switch (CurrentAction)
+        {
+            case ActionTypeEnum.Gathering:
+                {
+                    var gatheringObject = (GatheringObject)_interactedObject;
+                    gatheringObject.CompleteGathering();
+                    break;
+                }
+        }
+
+        CurrentAction = ActionTypeEnum.None;
+    }
+
+    private void StopAction()
+    {
+        CurrentAction = ActionTypeEnum.None;
+        _interactedObject = null;
     }
 
     private void InteractWithBuilding(Building building)
@@ -110,7 +190,6 @@ public class Player : MonoBehaviour
             Inventory.Remove(item, itemAmount);
             return;
         }
-
         
         var tile = currentTile.GetNeighbours().Where(x => x.Object == null).First();
         if (tile == null) return;

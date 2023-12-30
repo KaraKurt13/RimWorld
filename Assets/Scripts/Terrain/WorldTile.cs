@@ -85,7 +85,7 @@ public class WorldTile
         var pos = currentTile.Center;
         foreach (var tile in GetTilesCircle(currentTile, visionRange))
         {
-            var hit = Physics2D.Linecast(pos, tile.Center, layer);
+            var hit = Physics2D.Linecast(pos, tile.Center, layer); // ERROR: Linecast on null tiles 
 
             if (hit.collider != null)
             {

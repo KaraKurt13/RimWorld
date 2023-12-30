@@ -58,6 +58,40 @@ public class Tile
         }
     }
 
+    public Tile GetClosestEmptyTile()
+    {
+        var neighbours = GetNeighbours().Where(t => t.Object == null);
+        var tileFound = false;
+        var previousTiles = new List<Tile>();
+        var newTiles = new List<Tile>();
+        while (!tileFound)
+        {
+            if (neighbours.Count() == 0)
+            {
+                // check for any tile in radius
+            }
+
+            foreach (var tile in neighbours)
+            {
+                if (tile.Object == null)
+                {
+                    return tile;
+                }
+                previousTiles.Add(tile);
+            }
+
+            
+            foreach (var tile in neighbours)
+            {
+                newTiles.AddRange(tile.GetNeighbours().Except(neighbours));
+            }
+            neighbours = newTiles;
+            newTiles.Clear();
+        }
+
+        return null;
+    }
+
     public void UpdateVisibility()
     {
         switch (Visibility)
