@@ -12,6 +12,13 @@ public class InputController : MonoBehaviour
 
     private Vector2 _lastDirection;
 
+    private LayerMask _ignoreInteractionMask;
+
+    private void Start()
+    {
+        _ignoreInteractionMask = ~LayerMask.GetMask("Player");
+    }
+
     private void Update()
     {
         _lastDirection = GetDirection();
@@ -42,8 +49,11 @@ public class InputController : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.E))
             {
-                var playerPos = Player.transform.position;
-                var hit = Physics2D.Raycast(playerPos, _lastDirection, Constants.TileSize);
+                Vector2 playerPos = Player.transform.position;
+                var linecastEnd = playerPos + Constants.TileSize * _lastDirection;
+                Debug.DrawLine(playerPos, linecastEnd, Color.red, 5f);
+                var hit = Physics2D.Linecast(playerPos, linecastEnd, _ignoreInteractionMask);
+
                 if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
                 {
                     Player.InteractWithObject(hit.collider.GetComponent<Object>());
@@ -56,7 +66,7 @@ public class InputController : MonoBehaviour
             }
         }
 
-        if(Input.GetKeyDown(KeyCode.I))
+        if (Input.GetKeyDown(KeyCode.I))
         {
             Engine.InterfaceController.InventoryInterface.ToggleInventoryUI();
         }

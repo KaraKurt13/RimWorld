@@ -12,8 +12,8 @@ TagManager:
   - VisionBlock
   - Water
   - UI
-  - 
-  - 
+  - InteractableObject
+  - Player
   - 
   - 
   - 
