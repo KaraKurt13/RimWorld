@@ -2210,6 +2210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MetalGarbage: {fileID: 1327499159002870227, guid: 4bf455eb058da644abeb067c9a43d05f, type: 3}
+  BigMetalGarbage: {fileID: 1327499159002870227, guid: 0511945c32561384fbc1f014d873c8f4, type: 3}
 --- !u!1 &1254478466
 GameObject:
   m_ObjectHideFlags: 0

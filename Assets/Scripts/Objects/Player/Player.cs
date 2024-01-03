@@ -35,7 +35,6 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(CurrentAction);
         var currentPosition = Transform.position;
         var newTile = Engine.CurrentWorld.GetTile(currentPosition);
         if (newTile != CurrentTile)

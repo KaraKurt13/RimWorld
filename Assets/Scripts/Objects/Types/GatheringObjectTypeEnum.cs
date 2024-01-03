@@ -5,5 +5,6 @@ using UnityEngine;
 public enum GatheringObjectTypeEnum
 {
     None,
-    MetalGarbage
+    MetalGarbage,
+    BigMetalGarbage
 }

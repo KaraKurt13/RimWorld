@@ -20,6 +20,8 @@ public class WorldTile
 
     private int Width, Height;
 
+    private int _visionBlockLayer;
+
     /// <summary>
     /// Returns tile of certain cell coordinates
     /// </summary>
@@ -31,7 +33,7 @@ public class WorldTile
         x = x + _widthOffset;
         y = y + _heightOffset;
         if (x >= Width || x < 0 || y >= Height || y < 0) return null;
-        return Tiles[x,y];
+        return Tiles[x, y];
     }
 
     /// <summary>
@@ -54,7 +56,7 @@ public class WorldTile
         {
             for (int j = 0; j < Height; j++)
             {
-                yield return Tiles[i,j];
+                yield return Tiles[i, j];
             }
         }
     }
@@ -79,13 +81,13 @@ public class WorldTile
             tile.UpdateVisibility();
             Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), fogTilebase);
         }
-
-        var layer = LayerMask.GetMask("VisionBlock");
         var currentTile = player.CurrentTile;
         var pos = currentTile.Center;
-        foreach (var tile in GetTilesCircle(currentTile, visionRange))
+        var visionTiles = GetTilesCircle(currentTile, visionRange).Where(t => t != null);
+
+        foreach (var tile in visionTiles)
         {
-            var hit = Physics2D.Linecast(pos, tile.Center, layer); // ERROR: Linecast on null tiles 
+            var hit = Physics2D.Linecast(pos, tile.Center, _visionBlockLayer);
 
             if (hit.collider != null)
             {
@@ -93,7 +95,7 @@ public class WorldTile
                 tile.UpdateVisibility();
                 Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), fogTilebase);
 
-                var hitTile = GetTile(Vector2.MoveTowards(hit.point,pos,-0.01f));
+                var hitTile = GetTile(Vector2.MoveTowards(hit.point, pos, -0.01f));
                 if (hitTile.Visibility != TileVisibility.Visible)
                 {
                     hitTile.Visibility = TileVisibility.Visible;
@@ -116,10 +118,12 @@ public class WorldTile
         Tiles = new Tile[Width, Height];
         _widthOffset = Width / 2;
         _heightOffset = Height / 2;
+        _visionBlockLayer = LayerMask.GetMask("VisionBlock");
         var groundTerrain = Engine.Terrain.Ground;
-        for(int i = 0; i < Width; i++)
+
+        for (int i = 0; i < Width; i++)
         {
-            for(int j = 0; j < Height; j++)
+            for (int j = 0; j < Height; j++)
             {
                 var tile = new Tile();
                 var randomGround = Engine.TileSprites.GetRandom();
@@ -131,7 +135,7 @@ public class WorldTile
                 tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 tile.WorldTile = this;
                 Tiles[i, j] = tile;
-                groundTerrain.SetTile(new Vector3Int(x,y,0), randomGround);
+                groundTerrain.SetTile(new Vector3Int(x, y, 0), randomGround);
             }
         }
 
@@ -152,9 +156,9 @@ public class WorldTile
         var lacunarity = 8f;
         Engine.Terrain.lacunarity.text = "lacunarity = " + lacunarity;
         Engine.Terrain.persistence.text = "persistence = " + persistence;
-        for(int x = 0; x < Width; x++)
+        for (int x = 0; x < Width; x++)
         {
-            for(int y = 0; y < Height; y++)
+            for (int y = 0; y < Height; y++)
             {
                 var sampleX = (x + offset.x) / scale;
                 var sampleY = (y + offset.y) / scale;
@@ -163,7 +167,7 @@ public class WorldTile
                 var amplitude = 1f;
                 var frequency = 1f;
 
-                for(int i = 0; i < octaves; i++)
+                for (int i = 0; i < octaves; i++)
                 {
                     float perlinValue = Mathf.PerlinNoise((sampleX * frequency), (sampleY * frequency));
                     noiseValue += perlinValue * amplitude;
@@ -175,7 +179,7 @@ public class WorldTile
 
                 if (noiseValue > 0.65)
                 {
-                    Engine.CreateWall(GetTile(x-_widthOffset,y-_heightOffset),BuildingTypeEnum.RockWall,Engine.Resources.BiomeResources.BasicStone);
+                    Engine.CreateWall(GetTile(x - _widthOffset, y - _heightOffset), BuildingTypeEnum.RockWall, Engine.Resources.BiomeResources.BasicStone);
                 }
 
             }
@@ -188,34 +192,73 @@ public class WorldTile
     {
         var settings = Engine.Resources.BiomeResources.BiomeSetups[BiomeTypeEnum.BasicBiome];
         var gatheringAmount = settings.GatheringsAmount;
-        var possibleTiles = GetAllTiles().Where(it => it.Object == null).ToList(); // add tile filter later
+
         foreach (var gathering in settings.Gatherings)
         {
-            for (int i = 0; i < gatheringAmount; i++)
-            {
-                var tile = possibleTiles[Random.Range(0, possibleTiles.Count())];
-                Engine.CreateGatheringObject(gathering, tile);
-            }
+            GenerateGatheringCluster(); // add cluster info as object that will be contained in xml files of biome setups 
         }
-        
+
     }
 
-    private void InitFog()
+    private void GenerateGatheringCluster()
     {
-        var fogTilemap = Engine.Terrain.Fog;
-        var fogTilebase = Engine.Resources.TileSprites.Fog;
+        var tiles = GetAllTiles().Where(it => it.Object == null).ToList(); // add tile filter later
+        var possibleCenterTiles = tiles.Where(t => GetTilesCircle(t, 6).Count() > 40).ToList();
 
-        for (int i = 0; i < Width; i++)
-        {
-            for (int j = 0; j < Height; j++)
+        for (int i = 0; i < 10; i++)
+        {        
+            var clusterCenter = possibleCenterTiles[Random.Range(0, possibleCenterTiles.Count())]; 
+            var clusterTiles = GetTilesCircle(clusterCenter, 6).Where(t => t!=null && t.Object == null);
+
+            for (int j = 0; j < 5; j++)
             {
-                var x = i - _widthOffset;
-                var y = j - _heightOffset;
-                var tilePos = new Vector3Int(x, y, 0);
-                
-                fogTilemap.SetTile(tilePos, fogTilebase);
+                var type = (GatheringObjectTypeEnum)Random.Range(1, 3);
+                var gatheringObject = Engine.GatheringTypes[type];
+                var tilesToPlaceObject = clusterTiles.Where(t => CanPlaceObject(t, gatheringObject.Width, gatheringObject.Height)).ToList();
+                var tilesAmount = tilesToPlaceObject.Count;
+                if (tilesAmount == 0) continue;
+
+                var randomTile = tilesToPlaceObject[Random.Range(0, tilesAmount)];
+                Engine.CreateGatheringObject(type, randomTile);
             }
+            possibleCenterTiles.RemoveAll(t => clusterTiles.Contains(t));
+            if (possibleCenterTiles.Count == 0) break;
         }
     }
+
+        private bool CanPlaceObject(Tile tile, int width, int height)
+        {
+            var x = tile.X;
+            var y = tile.Y;
+            for (int i = 0; i < width; i++)
+            {
+                for (int j = 0; j < height; j++)
+                {
+                    var t = GetTile(x + i, y + j);
+                    if (t == null || t.Object != null) return false;
+                }
+            }
+
+            return true;
+        }
+
+        private void InitFog()
+        {
+            var fogTilemap = Engine.Terrain.Fog;
+            var fogTilebase = Engine.Resources.TileSprites.Fog;
+
+            for (int i = 0; i < Width; i++)
+            {
+                for (int j = 0; j < Height; j++)
+                {
+                    var x = i - _widthOffset;
+                    var y = j - _heightOffset;
+                    var tilePos = new Vector3Int(x, y, 0);
+
+                    fogTilemap.SetTile(tilePos, fogTilebase);
+                }
+            }
+        }
 
 }
+

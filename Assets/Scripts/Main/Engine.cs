@@ -187,13 +187,13 @@ public class Engine : MonoBehaviour
 
         foreach (var tile in tiles)
         {
-            gatheringCenter.x += tile.Center.x;
-            gatheringCenter.y += tile.Center.y;
+            gatheringCenter += tile.Center;
+            //gatheringCenter.x += tile.Center.x;
+            //gatheringCenter.y += tile.Center.y;
         }
-
         gatheringCenter = gatheringCenter / tiles.Count;
 
-        var gatheringObject = Instantiate(gatherType.Prefab, center.Center, Quaternion.identity).GetComponent<GatheringObject>();
+        var gatheringObject = Instantiate(gatherType.Prefab, gatheringCenter, Quaternion.identity).GetComponent<GatheringObject>();
         gatheringObject.Engine = this;
         gatheringObject.Type = gatherType;
         gatheringObject.Center = gatheringCenter;
