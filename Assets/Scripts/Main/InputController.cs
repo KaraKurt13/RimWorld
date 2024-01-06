@@ -14,6 +14,8 @@ public class InputController : MonoBehaviour
 
     private LayerMask _ignoreInteractionMask;
 
+    private Object _lastInteractableObject;
+
     private void Start()
     {
         _ignoreInteractionMask = ~LayerMask.GetMask("Player");
@@ -25,6 +27,7 @@ public class InputController : MonoBehaviour
         var horizontal = Input.GetAxis("Horizontal");
         var vertical = Input.GetAxis("Vertical");
         var mouseScroll = Input.GetAxis("Mouse ScrollWheel");
+
 
         if(Player.PlayerMovement.IsControllable)
         {
@@ -42,22 +45,11 @@ public class InputController : MonoBehaviour
                 }
             }
 
+            CheckForInteraction();
+
             if (mouseScroll != 0)
             {
                 CameraController.ScrollCamera(mouseScroll);
-            }
-
-            if (Input.GetKeyDown(KeyCode.E))
-            {
-                Vector2 playerPos = Player.transform.position;
-                var linecastEnd = playerPos + Constants.TileSize * _lastDirection;
-                Debug.DrawLine(playerPos, linecastEnd, Color.red, 5f);
-                var hit = Physics2D.Linecast(playerPos, linecastEnd, _ignoreInteractionMask);
-
-                if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
-                {
-                    Player.InteractWithObject(hit.collider.GetComponent<Object>());
-                }
             }
 
             if (Input.GetKeyDown(KeyCode.Z))
@@ -69,6 +61,40 @@ public class InputController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.I))
         {
             Engine.InterfaceController.InventoryInterface.ToggleInventoryUI();
+        }
+    }
+
+    private void CheckForInteraction()
+    {
+        Vector2 playerPos = Player.transform.position;
+        var linecastEnd = playerPos + Constants.TileSize * _lastDirection;
+        Debug.DrawLine(playerPos, linecastEnd, Color.red, 5f);
+        var hit = Physics2D.Linecast(playerPos, linecastEnd, _ignoreInteractionMask);
+
+        if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
+        {
+            var obj = hit.collider.GetComponent<Object>();
+            if (_lastInteractableObject != null && _lastInteractableObject != obj)
+            {
+                _lastInteractableObject.GetComponent<SpriteRenderer>().material.SetInt("_IsSelected", 0);
+            }
+
+            _lastInteractableObject = obj;
+
+            obj.GetComponent<SpriteRenderer>().material.SetInt("_IsSelected", 1);
+
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                Player.InteractWithObject(obj);
+            }         
+        }
+        else
+        {
+            if (_lastInteractableObject != null)
+            {
+                _lastInteractableObject.GetComponent<SpriteRenderer>().material.SetInt("_IsSelected", 0);
+                _lastInteractableObject = null;
+            }
         }
     }
 
