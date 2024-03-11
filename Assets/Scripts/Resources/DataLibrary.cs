@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Resources : MonoBehaviour
+public class DataLibrary : MonoBehaviour
 {
     public TileSprites TileSprites;
 
@@ -17,7 +17,6 @@ public class Resources : MonoBehaviour
     public ItemsPrefabs ItemsPrefabs;
 
     public GameObject DroppedItemPrefab;
-
 
     public void Init()
     {

@@ -12,7 +12,7 @@ public class WorldTile
 
     public List<Structure> Structures = new List<Structure>();
 
-    public List<GatheringObject> GatheringObjects = new List<GatheringObject>();
+    public List<GatheringObjectType> GatheringObjects = new List<GatheringObjectType>();
 
     public BiomeTypeEnum BiomeType;
 

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GatheringObjects xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <GathObject>
+    <Type>BigMetalGarbage</Type>
+    <Name>Big metal garbage</Name>
+    <Width>3</Width>
+    <Height>2</Height>
+    <Drop>
+      <ItemDrop>
+        <Type>Metal</Type>
+        <MinAmount>1</MinAmount>
+        <MaxAmount>3</MaxAmount>
+        <DropChance>1</DropChance>
+      </ItemDrop>
+      <ItemDrop>
+        <Type>BasicComponent</Type>
+        <MinAmount>1</MinAmount>
+        <MaxAmount>1</MaxAmount>
+        <DropChance>0.5</DropChance>
+      </ItemDrop>
+    </Drop>
+  </GathObject>
+  <GathObject>
+    <Type>MetalGarbage</Type>
+    <Name>Metal garbage</Name>
+    <Width>1</Width>
+    <Height>1</Height>
+    <Drop>
+      <ItemDrop>
+        <Type>Metal</Type>
+        <MinAmount>1</MinAmount>
+        <MaxAmount>3</MaxAmount>
+        <DropChance>1</DropChance>
+      </ItemDrop>
+      <ItemDrop>
+        <Type>BasicComponent</Type>
+        <MinAmount>1</MinAmount>
+        <MaxAmount>1</MaxAmount>
+        <DropChance>0.5</DropChance>
+      </ItemDrop>
+    </Drop>
+  </GathObject>
+</GatheringObjects>
+<!--
+  Gathering object template:
+<GatheringObject>
+    <Type></Type>
+    <Name></Name>
+    <Width></Width>
+    <Height></Height>
+    <Drop>
+      <ItemDrop>
+        <Type></Type>
+        <MinAmount></MinAmount>
+        <MaxAmount></MaxAmount>
+        <DropChance></DropChance>
+      </ItemDrop>
+    </Drop>
+  </GatheringObject>
+-->

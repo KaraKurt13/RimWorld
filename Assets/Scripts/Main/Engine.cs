@@ -10,7 +10,7 @@ public class Engine : MonoBehaviour
 
     public Player Player;
 
-    public Resources Resources;
+    public DataLibrary Resources;
 
     public Terrain Terrain;
 

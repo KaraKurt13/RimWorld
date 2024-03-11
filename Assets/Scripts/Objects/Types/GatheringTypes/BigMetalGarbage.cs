@@ -8,9 +8,9 @@ public class BigMetalGarbage : GatheringObjectType
 
     public override string Name => "Metal garbage";
 
-public override int Width => 3;
+    public override int Width => 3;
 
-public override int Height => 2;
+    public override int Height => 2;
 
 public override List<ItemDrop> Drop { get; set; }
 
