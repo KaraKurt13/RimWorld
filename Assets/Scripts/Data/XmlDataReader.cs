@@ -11,25 +11,25 @@ public static class XmlDataReader
 
     private static dynamic _currentData;
 
-    private static List<GathObject> _gath = new List<GathObject>();
-
-    public static void InitData()
+    public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> InitData()
     {
-        Dictionary<GatheringObjectTypeEnum, GathObject> gathObjects = new Dictionary<GatheringObjectTypeEnum, GathObject>();
+        var gathObjects = new Dictionary<GatheringObjectTypeEnum, GatheringObjectType>();
         XmlDocument xmlDoc = new XmlDocument();
         xmlDoc.Load(_objectsPath);
-        XmlNodeList gatheringObjects = xmlDoc.SelectNodes("GatheringObjects/GathObject");
-        XmlSerializer ser = new XmlSerializer(typeof(GathObject));
+        XmlNodeList gatheringObjects = xmlDoc.SelectNodes("GatheringObjects/GatheringObjectType");
+        XmlSerializer ser = new XmlSerializer(typeof(GatheringObjectType));
 
         foreach (XmlNode gatheringObject in gatheringObjects)
         {
             var reader = new XmlNodeReader(gatheringObject);
-            var obj = (GathObject)ser.Deserialize(reader);
-            _gath.Add(obj);
+            var obj = (GatheringObjectType)ser.Deserialize(reader);
+            var prefabPath = gatheringObject.SelectSingleNode("PrefabPath").InnerText;
+            var prefab = UnityEngine.Resources.Load<GameObject>(prefabPath);
+            obj.Prefab = prefab;
             gathObjects.Add(obj.Type, obj);
         }
-        Debug.Log(gathObjects.Count);
 
+        return gathObjects;
     }
 
     public static void InitItemsData(Dictionary<ItemTypeEnum, Item> dict)

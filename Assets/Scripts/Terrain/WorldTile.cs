@@ -213,7 +213,7 @@ public class WorldTile
             for (int j = 0; j < 5; j++)
             {
                 var type = (GatheringObjectTypeEnum)Random.Range(1, 3);
-                var gatheringObject = Engine.GatheringTypes[type];
+                var gatheringObject = Engine.DataLibrary.GatheringTypes[type];
                 var tilesToPlaceObject = clusterTiles.Where(t => CanPlaceObject(t, gatheringObject.Width, gatheringObject.Height)).ToList();
                 var tilesAmount = tilesToPlaceObject.Count;
                 if (tilesAmount == 0) continue;

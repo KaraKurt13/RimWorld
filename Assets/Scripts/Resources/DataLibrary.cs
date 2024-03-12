@@ -10,6 +10,8 @@ public class DataLibrary : MonoBehaviour
 
     public BuildingPrefabs BuildingPrefabs;
 
+    public Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
+
     public GatheringObjectPrefabs GatheringObjectPrefabs;
 
     public BiomeResources BiomeResources;
@@ -21,6 +23,7 @@ public class DataLibrary : MonoBehaviour
     public void Init()
     {
         ItemsPrefabs = new ItemsPrefabs();
+        GatheringTypes = XmlDataReader.InitData();
         BiomeResources.Init();
     }
 }

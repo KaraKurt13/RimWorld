@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GatheringObjects xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <GathObject>
+  <GatheringObjectType>
     <Type>BigMetalGarbage</Type>
     <Name>Big metal garbage</Name>
     <Width>3</Width>
@@ -19,8 +19,9 @@
         <DropChance>0.5</DropChance>
       </ItemDrop>
     </Drop>
-  </GathObject>
-  <GathObject>
+    <PrefabPath>Prefabs/GatheringObjects/BigMetalGarbage</PrefabPath>
+  </GatheringObjectType>
+  <GatheringObjectType>
     <Type>MetalGarbage</Type>
     <Name>Metal garbage</Name>
     <Width>1</Width>
@@ -39,7 +40,8 @@
         <DropChance>0.5</DropChance>
       </ItemDrop>
     </Drop>
-  </GathObject>
+    <PrefabPath>Prefabs/GatheringObjects/MetalGarbage</PrefabPath>
+  </GatheringObjectType>
 </GatheringObjects>
 <!--
   Gathering object template:
@@ -56,5 +58,6 @@
         <DropChance></DropChance>
       </ItemDrop>
     </Drop>
+    <PrefabPath></PrefabPath>
   </GatheringObject>
 -->

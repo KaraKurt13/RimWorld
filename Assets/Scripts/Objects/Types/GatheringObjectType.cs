@@ -1,23 +1,22 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 using UnityEngine;
 
-public abstract class GatheringObjectType : IObjectType<GatheringObjectTypeEnum>
+public class GatheringObjectType
 {
-    public Engine Engine { get; set; }
+    public GatheringObjectTypeEnum Type;
 
-    public abstract GatheringObjectTypeEnum Type { get; }
+    [XmlIgnore]
+    public GameObject Prefab;
 
-    public abstract GameObject Prefab { get; }
+    public string Name;
 
-    public abstract string Name { get; }
+    public int Width;
 
-    public abstract int Width { get; }
+    public int Height;
 
-    public abstract int Height { get; }
-
-    public abstract List<ItemDrop> Drop { get; set; }
-
-    public abstract void InitDrop();
+    public List<ItemDrop> Drop;
 }
 

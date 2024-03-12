@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1327499159002870230}
   - component: {fileID: 1327499159002870231}
   m_Layer: 0
-  m_Name: Big metal garbage
+  m_Name: BigMetalGarbage
   m_TagString: InteractibleObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

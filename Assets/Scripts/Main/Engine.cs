@@ -16,9 +16,9 @@ public class Engine : MonoBehaviour
 
     public WorldTile CurrentWorld;
 
-    public Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
+    public DataLibrary DataLibrary;
 
-    public Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
+    public Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
     public InterfaceController InterfaceController;
 
@@ -36,7 +36,6 @@ public class Engine : MonoBehaviour
     public void Start()
     {
         BuildingTypes = TypeDictionaryConstructor.GetBuildingTypes(this);
-        GatheringTypes = TypeDictionaryConstructor.GetGatheringTypes(this);
         Init();
     }
 
@@ -161,12 +160,12 @@ public class Engine : MonoBehaviour
         droppedItem.Amount = amount;
         // droppedItem.Name; ????
         tile.Object = droppedItem;
-        return droppedItem;       
+        return droppedItem;
     }
 
     public GatheringObject CreateGatheringObject(GatheringObjectTypeEnum type, Tile center)
     {
-        var gatherType = GatheringTypes[type];
+        var gatherType = DataLibrary.GatheringTypes[type];
 
         var sizeX = gatherType.Width;
         var sizeY = gatherType.Height;

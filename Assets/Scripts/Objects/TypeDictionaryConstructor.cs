@@ -12,11 +12,6 @@ public class TypeDictionaryConstructor
         return GetTypes<BuildingTypeEnum, BuildingType>(engine);
     }
 
-    public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GetGatheringTypes(Engine engine)
-    {
-        return GetTypes<GatheringObjectTypeEnum, GatheringObjectType>(engine);
-    }
-
     private static Dictionary<TEnum, TType> GetTypes<TEnum, TType>(Engine engine)
             where TEnum : struct
             where TType : IObjectType<TEnum>
