@@ -167,7 +167,7 @@ public class Player : MonoBehaviour
         var currentTile = Engine.CurrentWorld.GetTile(Transform.position);
         var itemAmount = Inventory.Container[item];
 
-        if(Engine.Resources.ItemsPrefabs.Prefabs[item].IsStackable) // Try to find another droppedItem of this type
+        if(Engine.DataLibrary.Items[item].IsStackable) // Try to find another droppedItem of this type
         {
             var filledTiles = currentTile.GetNeighbours().Where(x => x.Object != null && x.Object.ObjectType == ObjectTypeEnum.DroppedItem).ToList();
             if (currentTile.Object != null && currentTile.Object.ObjectType == ObjectTypeEnum.DroppedItem) filledTiles.Prepend(currentTile);

@@ -12,17 +12,15 @@ public class DataLibrary : MonoBehaviour
 
     public Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
 
-    public GatheringObjectPrefabs GatheringObjectPrefabs;
+    public Dictionary<ItemTypeEnum, Item> Items = new Dictionary<ItemTypeEnum, Item>();
 
     public BiomeResources BiomeResources;
-
-    public ItemsPrefabs ItemsPrefabs;
 
     public GameObject DroppedItemPrefab;
 
     public void Init()
     {
-        ItemsPrefabs = new ItemsPrefabs();
+        Items = XmlDataReader.InitItemsData();
         GatheringTypes = XmlDataReader.InitData();
         BiomeResources.Init();
     }

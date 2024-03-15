@@ -8,8 +8,6 @@ public static class XmlDataReader
 {
     private const string _dataPath = "Assets/Data/Data.xml";
 
-    private static dynamic _currentData;
-
     public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> InitData()
     {
         var gathObjects = new Dictionary<GatheringObjectTypeEnum, GatheringObjectType>();
@@ -31,8 +29,9 @@ public static class XmlDataReader
         return gathObjects;
     }
 
-    public static void InitItemsData(Dictionary<ItemTypeEnum, Item> dict)
+    public static Dictionary<ItemTypeEnum, Item> InitItemsData()
     {
+        var dict = new Dictionary<ItemTypeEnum, Item>();
         var xmlDoc = new XmlDocument();
         xmlDoc.Load(_dataPath);
         XmlNodeList itemsNodes = xmlDoc.SelectNodes("Data/Items/Item");
@@ -47,6 +46,7 @@ public static class XmlDataReader
             item.Sprite = sprite;
             dict.Add(item.Type, item);
         }
+        return dict;
     }
 
 }

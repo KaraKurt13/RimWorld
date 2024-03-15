@@ -81,13 +81,12 @@ public class InventoryInterface : MonoBehaviour
         ClearItemSlots();
         ClearItemInfo();
         var items = Engine.Player.Inventory.Container.ToList();
-        var itemsData = Engine.Resources.ItemsPrefabs.Prefabs;
         var index = 0;
         foreach(var item in items)
         {
             var slot = _playerSlots[index];
             if (slot.ItemType == item.Key) continue;
-            var itemData = itemsData[item.Key];
+            var itemData = Engine.DataLibrary.Items[item.Key];
             slot.Image.sprite = itemData.Sprite;
             slot.ItemType = item.Key;
             slot.Button.onClick.RemoveAllListeners();
@@ -125,7 +124,7 @@ public class InventoryInterface : MonoBehaviour
         var playerInv = player.Inventory;
         foreach (var item in _currentContainer.Container)
         {
-            var itemObject = Engine.Resources.ItemsPrefabs.Prefabs[item.Key];
+            var itemObject = Engine.DataLibrary.Items[item.Key];
             var slot = _containerSlots[index];
             slot.Amount.gameObject.SetActive(true);
             slot.Amount.text = item.Value.ToString();

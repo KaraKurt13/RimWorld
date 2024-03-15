@@ -145,14 +145,14 @@ public class Engine : MonoBehaviour
         if(tile.Object != null)
         {
             var obj = (DroppedItem)tile.Object;
-            if(obj.Type == item && Resources.ItemsPrefabs.Prefabs[item].IsStackable)
+            if(obj.Type == item && DataLibrary.Items[item].IsStackable)
             {
                 obj.Amount += amount;
                 return obj;
             }
         }
         var droppedItem = Instantiate(Resources.DroppedItemPrefab, tile.Center, Quaternion.identity).GetComponent<DroppedItem>();
-        var itemType = Resources.ItemsPrefabs.Prefabs[item];
+        var itemType = DataLibrary.Items[item];
         
         droppedItem.Engine = this;
         droppedItem.Type = item;
