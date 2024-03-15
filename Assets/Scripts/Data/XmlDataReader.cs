@@ -6,8 +6,7 @@ using UnityEngine;
 
 public static class XmlDataReader
 {
-    private const string _objectsPath = "Assets/Data/Data.xml";
-    private const string _itemsPath = "Assets/Data/Items.xml";
+    private const string _dataPath = "Assets/Data/Data.xml";
 
     private static dynamic _currentData;
 
@@ -15,8 +14,8 @@ public static class XmlDataReader
     {
         var gathObjects = new Dictionary<GatheringObjectTypeEnum, GatheringObjectType>();
         XmlDocument xmlDoc = new XmlDocument();
-        xmlDoc.Load(_objectsPath);
-        XmlNodeList gatheringObjects = xmlDoc.SelectNodes("GatheringObjects/GatheringObjectType");
+        xmlDoc.Load(_dataPath);
+        XmlNodeList gatheringObjects = xmlDoc.SelectNodes("Data/GatheringObjects/GatheringObjectType");
         XmlSerializer ser = new XmlSerializer(typeof(GatheringObjectType));
 
         foreach (XmlNode gatheringObject in gatheringObjects)
@@ -35,8 +34,8 @@ public static class XmlDataReader
     public static void InitItemsData(Dictionary<ItemTypeEnum, Item> dict)
     {
         var xmlDoc = new XmlDocument();
-        xmlDoc.Load(_itemsPath);
-        XmlNodeList itemsNodes = xmlDoc.SelectNodes("Items/Item");
+        xmlDoc.Load(_dataPath);
+        XmlNodeList itemsNodes = xmlDoc.SelectNodes("Data/Items/Item");
         XmlSerializer ser = new XmlSerializer(typeof(Item));
 
         foreach (XmlNode itemNode in itemsNodes)

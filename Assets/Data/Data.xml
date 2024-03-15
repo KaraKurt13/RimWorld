@@ -1,48 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<GatheringObjects xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <GatheringObjectType>
-    <Type>BigMetalGarbage</Type>
-    <Name>Big metal garbage</Name>
-    <Width>3</Width>
-    <Height>2</Height>
-    <Drop>
-      <ItemDrop>
-        <Type>Metal</Type>
-        <MinAmount>1</MinAmount>
-        <MaxAmount>3</MaxAmount>
-        <DropChance>1</DropChance>
-      </ItemDrop>
-      <ItemDrop>
-        <Type>BasicComponent</Type>
-        <MinAmount>1</MinAmount>
-        <MaxAmount>1</MaxAmount>
-        <DropChance>0.5</DropChance>
-      </ItemDrop>
-    </Drop>
-    <PrefabPath>Prefabs/GatheringObjects/BigMetalGarbage</PrefabPath>
-  </GatheringObjectType>
-  <GatheringObjectType>
-    <Type>MetalGarbage</Type>
-    <Name>Metal garbage</Name>
-    <Width>1</Width>
-    <Height>1</Height>
-    <Drop>
-      <ItemDrop>
-        <Type>Metal</Type>
-        <MinAmount>1</MinAmount>
-        <MaxAmount>3</MaxAmount>
-        <DropChance>1</DropChance>
-      </ItemDrop>
-      <ItemDrop>
-        <Type>BasicComponent</Type>
-        <MinAmount>1</MinAmount>
-        <MaxAmount>1</MaxAmount>
-        <DropChance>0.5</DropChance>
-      </ItemDrop>
-    </Drop>
-    <PrefabPath>Prefabs/GatheringObjects/MetalGarbage</PrefabPath>
-  </GatheringObjectType>
-</GatheringObjects>
+<Data xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <GatheringObjects>
+    <GatheringObjectType>
+      <Type>BigMetalGarbage</Type>
+      <Name>Big metal garbage</Name>
+      <Width>3</Width>
+      <Height>2</Height>
+      <Drop>
+        <ItemDrop>
+          <Type>Metal</Type>
+          <MinAmount>1</MinAmount>
+          <MaxAmount>3</MaxAmount>
+          <DropChance>1</DropChance>
+        </ItemDrop>
+        <ItemDrop>
+          <Type>BasicComponent</Type>
+          <MinAmount>1</MinAmount>
+          <MaxAmount>1</MaxAmount>
+          <DropChance>0.5</DropChance>
+        </ItemDrop>
+      </Drop>
+      <PrefabPath>Prefabs/GatheringObjects/BigMetalGarbage</PrefabPath>
+    </GatheringObjectType>
+    <GatheringObjectType>
+      <Type>MetalGarbage</Type>
+      <Name>Metal garbage</Name>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Drop>
+        <ItemDrop>
+          <Type>Metal</Type>
+          <MinAmount>1</MinAmount>
+          <MaxAmount>3</MaxAmount>
+          <DropChance>1</DropChance>
+        </ItemDrop>
+        <ItemDrop>
+          <Type>BasicComponent</Type>
+          <MinAmount>1</MinAmount>
+          <MaxAmount>1</MaxAmount>
+          <DropChance>0.5</DropChance>
+        </ItemDrop>
+      </Drop>
+      <PrefabPath>Prefabs/GatheringObjects/MetalGarbage</PrefabPath>
+    </GatheringObjectType>
+  </GatheringObjects>
+  <Items>
+    <Item>
+      <Name>Stone</Name>
+      <Type>Stone</Type>
+      <Description>Piece of rock.</Description>
+      <SpritePath>Sprites/Items/Materials/Stone</SpritePath>
+      <IsStackable>1</IsStackable>
+    </Item>
+    <Item>
+      <Name>Metal</Name>
+      <Type>Metal</Type>
+      <Description>Metal fragments.</Description>
+      <SpritePath>Sprites/Items/Materials/Metal</SpritePath>
+      <IsStackable>1</IsStackable>
+    </Item>
+    <Item>
+      <Name>Basic component</Name>
+      <Type>BasicComponent</Type>
+      <Description>Basic computer component. Can be used to craft primitive electronic devices.</Description>
+      <SpritePath>Sprites/Items/Materials/BasicComponent</SpritePath>
+      <IsStackable>1</IsStackable>
+    </Item>
+  </Items>
+</Data>
 <!--
   Gathering object template:
 <GatheringObject>
