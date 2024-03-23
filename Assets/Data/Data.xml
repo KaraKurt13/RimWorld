@@ -65,6 +65,18 @@
       <Description>Basic computer component. Can be used to craft primitive electronic devices.</Description>
       <SpritePath>Sprites/Items/Materials/BasicComponent</SpritePath>
       <IsStackable>1</IsStackable>
+      <CraftRecipe>
+        <Ingredients>
+          <CraftIngredient>
+            <Item>Metal</Item>
+            <Amount>2</Amount>
+          </CraftIngredient>
+          <CraftIngredient>
+            <Item>Stone</Item>
+            <Amount>1</Amount>
+          </CraftIngredient>
+        </Ingredients>
+      </CraftRecipe>
     </Item>
   </Items>
 </Data>

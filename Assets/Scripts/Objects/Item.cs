@@ -1,3 +1,4 @@
+using Assets.Scripts.Craft;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,4 +14,6 @@ public class Item
     public Sprite Sprite;
 
     public bool IsStackable;
+
+    public CraftRecipe CraftRecipe;
 }

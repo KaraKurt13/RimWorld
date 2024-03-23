@@ -7,7 +7,5 @@ namespace Assets.Scripts.Craft
     public class CraftRecipe
     {
         public List<CraftIngredient> Ingredients;
-
-        public ItemTypeEnum Result;
     }
 }
