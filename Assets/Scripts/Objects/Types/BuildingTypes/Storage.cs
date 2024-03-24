@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Storage : ItemsContainerBuildingType
+public class Storage : BuildingType, IItemsContainer
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.Storage;
 
@@ -14,12 +14,10 @@ public class Storage : ItemsContainerBuildingType
 
     public override int Height => 1;
 
-    public override int Size => 16;
+    public override BuildingInteractionTypeEnum InteractionType => BuildingInteractionTypeEnum.ItemsContainer;
 
-    public override ItemsContainer CreateContainer()
+    public ItemsContainer CreateItemsContainer()
     {
-        var container = new ItemsContainer(Size);
-        container.Add(ItemTypeEnum.Stone, 4);
-        return container;
+        return new ItemsContainer(16);
     }
 }

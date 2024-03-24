@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Computer : DeviceBuildingType
+public class Computer : BuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.Computer;
 
@@ -14,8 +14,5 @@ public class Computer : DeviceBuildingType
 
     public override int Height => 1;
 
-    public override ItemsContainer CreateContainer()
-    {
-        return null;
-    }
+    public override BuildingInteractionTypeEnum InteractionType => BuildingInteractionTypeEnum.Device;
 }

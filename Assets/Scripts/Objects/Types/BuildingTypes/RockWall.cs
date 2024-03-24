@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RockWall : DefaultBuildingType
+public class RockWall : BuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.RockWall;
 
@@ -14,8 +14,5 @@ public class RockWall : DefaultBuildingType
 
     public override int Height => 1;
 
-    public override ItemsContainer CreateContainer()
-    {
-        return null;
-    }
+    public override BuildingInteractionTypeEnum InteractionType => BuildingInteractionTypeEnum.None;
 }

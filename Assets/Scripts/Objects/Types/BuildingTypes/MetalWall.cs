@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MetalWall : DefaultBuildingType
+public class MetalWall : BuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.MetalWall;
 
@@ -14,8 +14,5 @@ public class MetalWall : DefaultBuildingType
 
     public override int Height => 1;
 
-    public override ItemsContainer CreateContainer()
-    {
-        return null;
-    }
+    public override BuildingInteractionTypeEnum InteractionType => BuildingInteractionTypeEnum.None;
 }
