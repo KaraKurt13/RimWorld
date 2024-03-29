@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
+using Assets.Scripts.Terrain;
 
 public class Tile
 {
@@ -12,7 +13,7 @@ public class Tile
 
     public Object Object;
 
-    public GrountTypeEnum GroundType;
+    public GroundTypeEnum GroundType;
 
     public RoofTypeEnum RoofType;
 

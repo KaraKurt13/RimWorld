@@ -551,7 +551,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f20dc62d049907d49b2add3ba7990fe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TileSprites: {fileID: 1136380509}
   Player: {fileID: 1747130549}
   Resources: {fileID: 406199824}
   Terrain: {fileID: 617223207}
@@ -586,10 +585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20f94a5fedac58c4e8e3ace63983f588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TileSprites: {fileID: 1136380509}
   StructurePrefabs: {fileID: 1136380511}
   BuildingPrefabs: {fileID: 1136380512}
-  GatheringObjectPrefabs: {fileID: 1136380514}
   BiomeResources: {fileID: 1136380513}
   DroppedItemPrefab: {fileID: 6084240266797635213, guid: 591ec0f80665ab44e901dafb138b980d, type: 3}
 --- !u!1 &438758047
@@ -2083,7 +2080,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1136380510}
-  - component: {fileID: 1136380509}
   - component: {fileID: 1136380511}
   - component: {fileID: 1136380512}
   - component: {fileID: 1136380513}
@@ -2095,22 +2091,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1136380509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136380508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ecb2d0f4baf3a3249a49788c0925f4a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Fog: {fileID: 11400000, guid: cedacd7336ed50b44b4d8e4528ea2954, type: 2}
-  GroundTiles:
-  - {fileID: 11400000, guid: 4b28eb2e284c2574c8254dac966e2b7b, type: 2}
-  - {fileID: 11400000, guid: d1cc5d8ca3c9ab54e80a7b9e649b344c, type: 2}
 --- !u!4 &1136380510
 Transform:
   m_ObjectHideFlags: 0

@@ -16,8 +16,8 @@ namespace Assets.Scripts.Terrain
 
         public List<GatheringClustersGroupSetup> GatheringClustersGroupSetups;
 
-        public BiomeTerrainType TerrainType;
+        public TerrainTypeEnum TerrainType;
 
-        public TerrainGroundType MainGround, SecondaryGround;
+        public GroundTypeEnum MainGround, SecondaryGround;
     }
 }

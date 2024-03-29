@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Terrain
 {
-    public enum BiomeTerrainType
+    public enum TerrainTypeEnum
     {
         Plain,
         Hills,

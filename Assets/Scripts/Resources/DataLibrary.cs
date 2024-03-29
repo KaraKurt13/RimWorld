@@ -23,9 +23,15 @@ public class DataLibrary : MonoBehaviour
 
     public void Init()
     {
+        TileSprites = new TileSprites();
         Items = XmlDataReader.InitItemsData();
         GatheringTypes = XmlDataReader.InitData();
         Biomes = XmlDataReader.InitBiomesData();
         BiomeResources.Init();
+    }
+
+    private void InitSprites()
+    {
+
     }
 }

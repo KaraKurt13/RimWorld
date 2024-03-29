@@ -6,8 +6,6 @@ using UnityEngine.Tilemaps;
 
 public class Engine : MonoBehaviour
 {
-    public TileSprites TileSprites;
-
     public Player Player;
 
     public DataLibrary Resources;
@@ -28,7 +26,7 @@ public class Engine : MonoBehaviour
         World.Init(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
-        CurrentWorld.InitTerrain();
+        CurrentWorld.InitTerrain(BiomeTypeEnum.RedWasteland, Assets.Scripts.Terrain.TerrainTypeEnum.Plain);
         Player.Init();
         InterfaceController.Init();
     }

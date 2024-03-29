@@ -115,7 +115,7 @@ public class WorldTile
         }
     }
 
-    public void InitTerrain()
+    public void InitTerrain(BiomeTypeEnum biomeType, TerrainTypeEnum terrainType)
     {
         Width = WorldSettings.MapWidth;
         Height = WorldSettings.MapHeight;
@@ -125,21 +125,23 @@ public class WorldTile
         _visionBlockLayer = LayerMask.GetMask("VisionBlock");
         var groundTerrain = Engine.Terrain.Ground;
 
+        var biomeSettings = Engine.DataLibrary.Biomes[biomeType];
+
         for (int i = 0; i < Width; i++)
         {
             for (int j = 0; j < Height; j++)
             {
                 var tile = new Tile();
-                var randomGround = Engine.TileSprites.GetRandom();
+                var primaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.MainGround);
                 var x = i - _widthOffset;
                 var y = j - _heightOffset;
                 tile.X = x;
                 tile.Y = y;
-                tile.GroundType = GrountTypeEnum.Dirt;
+                tile.GroundType = GroundTypeEnum.RedSand;
                 tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 tile.WorldTile = this;
                 Tiles[i, j] = tile;
-                groundTerrain.SetTile(new Vector3Int(x, y, 0), randomGround);
+                groundTerrain.SetTile(new Vector3Int(x, y, 0), primaryGround);
             }
         }
 
