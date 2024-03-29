@@ -79,8 +79,37 @@
       </CraftRecipe>
     </Item>
   </Items>
+
+  <Biomes>
+    <Biome>
+      <Name>Red wasteland </Name>
+      <Description>Red wasteland descr</Description>
+      <Type>RedWasteland</Type>
+      <AverageTemperature>20</AverageTemperature>
+      <GatheringClustersGroupSetups>
+        <GatheringClustersGroupSetup>
+          <ClustersMinAmount>6</ClustersMinAmount>
+          <ClustersMaxAmount>9</ClustersMaxAmount>
+          <ClusterSetup>
+            <GenerationType>Randomized</GenerationType>
+            <GatheringTypes>
+              <GatheringObjectTypeEnum>MetalGarbage</GatheringObjectTypeEnum>
+              <GatheringObjectTypeEnum>BigMetalGarbage</GatheringObjectTypeEnum>
+            </GatheringTypes>
+            <GatheringAmounts>
+              <int>6</int>
+              <int>3</int>
+            </GatheringAmounts>
+          </ClusterSetup>
+        </GatheringClustersGroupSetup>
+      </GatheringClustersGroupSetups>
+      <MainGround>RedSand</MainGround>
+      <SecondaryGround>OrangeSand</SecondaryGround>
+    </Biome>
+  </Biomes>
 </Data>
 <!--
+
   Gathering object template:
 <GatheringObject>
     <Type></Type>
@@ -97,4 +126,45 @@
     </Drop>
     <PrefabPath></PrefabPath>
   </GatheringObject>
+  
+  Item template:
+  <Item>
+      <Name></Name>
+      <Type></Type>
+      <Description></Description>
+      <SpritePath>Sprites/Items/Materials/* </SpritePath>
+      <IsStackable>0/1</IsStackable>
+      <CraftRecipe>
+        <Ingredients>
+          <CraftIngredient>
+            <Item></Item>
+            <Amount></Amount>
+          </CraftIngredient>
+        </Ingredients>
+      </CraftRecipe>
+    </Item>
+    
+    <Biome>
+      <Name> * </Name>
+      <Description>*</Description>
+      <Type>*</Type>
+      <AverageTemperature>*</AverageTemperature>
+      <GatheringClustersGroupSetups>
+        <GatheringClustersGroupSetup>
+          <ClustersMinAmount>*</ClustersMinAmount>
+          <ClustersMaxAmount>*</ClustersMaxAmount>
+          <ClusterSetup>
+            <GenerationType>*</GenerationType>
+            <GatheringTypes>
+              <GatheringObjectTypeEnum>*</GatheringObjectTypeEnum>
+            </GatheringTypes>
+            <GatheringAmounts>
+              <Amount>*</Amount>
+            </GatheringAmounts>
+          </ClusterSetup>
+        </GatheringClustersGroupSetup>
+      </GatheringClustersGroupSetups>
+      <MainGround>*</MainGround>
+      <SecondaryGround>*</SecondaryGround>
+    </Biome>
 -->

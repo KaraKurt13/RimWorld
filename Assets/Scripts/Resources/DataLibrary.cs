@@ -1,3 +1,4 @@
+using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +15,8 @@ public class DataLibrary : MonoBehaviour
 
     public Dictionary<ItemTypeEnum, Item> Items = new Dictionary<ItemTypeEnum, Item>();
 
+    public Dictionary<BiomeTypeEnum, Biome> Biomes = new Dictionary<BiomeTypeEnum, Biome>();
+
     public BiomeResources BiomeResources;
 
     public GameObject DroppedItemPrefab;
@@ -22,6 +25,7 @@ public class DataLibrary : MonoBehaviour
     {
         Items = XmlDataReader.InitItemsData();
         GatheringTypes = XmlDataReader.InitData();
+        Biomes = XmlDataReader.InitBiomesData();
         BiomeResources.Init();
     }
 }

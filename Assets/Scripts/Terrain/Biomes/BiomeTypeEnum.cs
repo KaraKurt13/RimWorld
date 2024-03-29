@@ -4,6 +4,6 @@ using UnityEngine;
 
 public enum BiomeTypeEnum
 {
-    None,
-    BasicBiome,
+    RedWasteland,
+    RockyWasteland,
 }

@@ -9,10 +9,10 @@ public class BiomeResources : MonoBehaviour
 
     public BiomeSetup BasicBiome; // temp
 
-    public Dictionary<BiomeTypeEnum, BiomeSetup> BiomeSetups = new Dictionary<BiomeTypeEnum, BiomeSetup>();
+    //public Dictionary<BiomeTypeEnum, BiomeSetup> BiomeSetups = new Dictionary<BiomeTypeEnum, BiomeSetup>();
 
     public void Init() // put all info to XML later
     {
-        BiomeSetups.Add(BiomeTypeEnum.BasicBiome, BasicBiome);
+        //BiomeSetups.Add(BiomeTypeEnum.BasicBiome, BasicBiome);
     }
 }

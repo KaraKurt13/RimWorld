@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
+using Assets.Scripts.Terrain;
+using System;
+using Random = UnityEngine.Random;
+using Unity.VisualScripting;
 
 public class WorldTile
 {
@@ -190,75 +194,98 @@ public class WorldTile
 
     private void GenerateGatherings()
     {
-        var settings = Engine.Resources.BiomeResources.BiomeSetups[BiomeTypeEnum.BasicBiome];
-        var gatheringAmount = settings.GatheringsAmount;
-
-        foreach (var gathering in settings.Gatherings)
+        var biome = Engine.DataLibrary.Biomes[BiomeTypeEnum.RedWasteland];
+        var clustersSetups = biome.GatheringClustersGroupSetups;
+        var tiles = GetAllTiles().Where(it => it.Object == null).ToList();
+        foreach (var clusterSetup in clustersSetups)
         {
-            GenerateGatheringCluster(); // add cluster info as object that will be contained in xml files of biome setups 
-        }
+            var clustersAmount = Random.Range(clusterSetup.ClustersMinAmount, clusterSetup.ClustersMaxAmount);
 
+            GenerateGatheringClusterGroup(clusterSetup, clustersAmount, tiles);
+        }
+        Debug.Log("Gatherings generated");
+        /*foreach (var gatheringSetup in settings.GatheringSetups)
+        {
+            GenerateGatheringObjects(gatheringSetup);
+        }
+        */
     }
 
-    private void GenerateGatheringCluster()
+    private void GenerateGatheringClusterGroup(GatheringClustersGroupSetup setup, int clustersAmount, List<Tile> tiles)
     {
-        var tiles = GetAllTiles().Where(it => it.Object == null).ToList(); // add tile filter later
-        var possibleCenterTiles = tiles.Where(t => GetTilesCircle(t, 6).Count() > 40).ToList();
+        var possibleCenterTiles = tiles.Where(t => GetTilesCircle(t, 6).Count() > 40).ToList(); // Add some kind of calculation of required tiles
 
-        for (int i = 0; i < 10; i++)
-        {        
-            var clusterCenter = possibleCenterTiles[Random.Range(0, possibleCenterTiles.Count())]; 
-            var clusterTiles = GetTilesCircle(clusterCenter, 6).Where(t => t!=null && t.Object == null);
+        for (int i = 0; i <= clustersAmount; i++)
+        {
+            var clusterCenter = possibleCenterTiles[Random.Range(0, possibleCenterTiles.Count())];
+            possibleCenterTiles.Remove(clusterCenter);
+            var clusterTiles = GenerateGatheringCluster(setup.ClusterSetup, tiles, clusterCenter);
 
-            for (int j = 0; j < 5; j++)
+            possibleCenterTiles.RemoveAll(t => clusterTiles.Contains(t));
+            if (possibleCenterTiles.Count == 0) break;
+            Debug.Log("Cluster group generated");
+        }
+    }
+
+    private List<Tile> GenerateGatheringCluster(GatheringClusterSetup setup, List<Tile> tiles, Tile centerTile)
+    {
+        var generationType = setup.GenerationType; // Later add different generation depending on type
+        var clusterTiles = GetTilesCircle(centerTile, 6).Where(t => t != null && t.Object == null);
+
+        foreach (var gathering in setup.GetGatherings())
+        {
+            var type = gathering.Key;
+            var amount = gathering.Value;
+            var gatheringObject = Engine.DataLibrary.GatheringTypes[type];
+
+            for (int i = 0; i <  amount; i++)
             {
-                var type = (GatheringObjectTypeEnum)Random.Range(1, 3);
-                var gatheringObject = Engine.DataLibrary.GatheringTypes[type];
                 var tilesToPlaceObject = clusterTiles.Where(t => CanPlaceObject(t, gatheringObject.Width, gatheringObject.Height)).ToList();
                 var tilesAmount = tilesToPlaceObject.Count;
+
                 if (tilesAmount == 0) continue;
 
                 var randomTile = tilesToPlaceObject[Random.Range(0, tilesAmount)];
                 Engine.CreateGatheringObject(type, randomTile);
             }
-            possibleCenterTiles.RemoveAll(t => clusterTiles.Contains(t));
-            if (possibleCenterTiles.Count == 0) break;
         }
+        Debug.Log("Cluster generated");
+        return clusterTiles.ToList();
     }
 
-        private bool CanPlaceObject(Tile tile, int width, int height)
+    private bool CanPlaceObject(Tile tile, int width, int height)
+    {
+        var x = tile.X;
+        var y = tile.Y;
+        for (int i = 0; i < width; i++)
         {
-            var x = tile.X;
-            var y = tile.Y;
-            for (int i = 0; i < width; i++)
+            for (int j = 0; j < height; j++)
             {
-                for (int j = 0; j < height; j++)
-                {
-                    var t = GetTile(x + i, y + j);
-                    if (t == null || t.Object != null) return false;
-                }
-            }
-
-            return true;
-        }
-
-        private void InitFog()
-        {
-            var fogTilemap = Engine.Terrain.Fog;
-            var fogTilebase = Engine.Resources.TileSprites.Fog;
-
-            for (int i = 0; i < Width; i++)
-            {
-                for (int j = 0; j < Height; j++)
-                {
-                    var x = i - _widthOffset;
-                    var y = j - _heightOffset;
-                    var tilePos = new Vector3Int(x, y, 0);
-
-                    fogTilemap.SetTile(tilePos, fogTilebase);
-                }
+                var t = GetTile(x + i, y + j);
+                if (t == null || t.Object != null) return false;
             }
         }
+
+        return true;
+    }
+
+    private void InitFog()
+    {
+        var fogTilemap = Engine.Terrain.Fog;
+        var fogTilebase = Engine.Resources.TileSprites.Fog;
+
+        for (int i = 0; i < Width; i++)
+        {
+            for (int j = 0; j < Height; j++)
+            {
+                var x = i - _widthOffset;
+                var y = j - _heightOffset;
+                var tilePos = new Vector3Int(x, y, 0);
+
+                fogTilemap.SetTile(tilePos, fogTilebase);
+            }
+        }
+    }
 
 }
 

@@ -1,4 +1,5 @@
- using System.Collections;
+using Assets.Scripts.Terrain;
+using System.Collections;
 using System.Collections.Generic;
 using System.Xml;
 using System.Xml.Serialization;
@@ -49,4 +50,20 @@ public static class XmlDataReader
         return dict;
     }
 
+    public static Dictionary<BiomeTypeEnum, Biome> InitBiomesData()
+    {
+        var dict = new Dictionary<BiomeTypeEnum, Biome>();
+        var xmlDoc = new XmlDocument();
+        xmlDoc.Load(_dataPath);
+        XmlNodeList biomeNodes = xmlDoc.SelectNodes("Data/Biomes/Biome");
+        XmlSerializer ser = new XmlSerializer(typeof(Biome));
+
+        foreach (XmlNode biomeNode in biomeNodes)
+        {
+            var reader = new XmlNodeReader(biomeNode);
+            var biome = (Biome)ser.Deserialize(reader);
+            dict.Add(biome.Type, biome);
+        }
+        return dict;
+    }
 }
