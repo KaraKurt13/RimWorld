@@ -127,21 +127,34 @@ public class WorldTile
 
         var biomeSettings = Engine.DataLibrary.Biomes[biomeType];
 
+        var groundMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height);
+        var primaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.PrimaryGround);
+        var secondaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.SecondaryGround);
+
         for (int i = 0; i < Width; i++)
         {
             for (int j = 0; j < Height; j++)
             {
                 var tile = new Tile();
-                var primaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.MainGround);
+                
                 var x = i - _widthOffset;
                 var y = j - _heightOffset;
                 tile.X = x;
                 tile.Y = y;
-                tile.GroundType = GroundTypeEnum.RedSand;
                 tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 tile.WorldTile = this;
                 Tiles[i, j] = tile;
-                groundTerrain.SetTile(new Vector3Int(x, y, 0), primaryGround);
+                if (groundMatrix[i,j] < 0.5)
+                {
+                    groundTerrain.SetTile(new Vector3Int(x, y, 0), primaryGround);
+                    tile.GroundType = biomeSettings.PrimaryGround;
+                }
+                else
+                {
+                    groundTerrain.SetTile(new Vector3Int(x, y, 0), secondaryGround);
+                    tile.GroundType = biomeSettings.SecondaryGround;
+                }
+                
             }
         }
 
@@ -153,45 +166,17 @@ public class WorldTile
 
     private void GenerateLandscape() //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
     {
-        var texture = new Texture2D(Width, Height);
-        var stoneTilebase = Engine.Resources.BiomeResources.BasicStone;
-        var offset = new Vector2();
-        var scale = 30f;
-        var octaves = 3;
-        var persistence = 0.05f;
-        var lacunarity = 8f;
-        Engine.Terrain.lacunarity.text = "lacunarity = " + lacunarity;
-        Engine.Terrain.persistence.text = "persistence = " + persistence;
+        var noiseMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height);
         for (int x = 0; x < Width; x++)
         {
             for (int y = 0; y < Height; y++)
             {
-                var sampleX = (x + offset.x) / scale;
-                var sampleY = (y + offset.y) / scale;
-
-                var noiseValue = 0f;
-                var amplitude = 1f;
-                var frequency = 1f;
-
-                for (int i = 0; i < octaves; i++)
-                {
-                    float perlinValue = Mathf.PerlinNoise((sampleX * frequency), (sampleY * frequency));
-                    noiseValue += perlinValue * amplitude;
-                    amplitude *= persistence;
-                    frequency *= lacunarity;
-                }
-                Color color = new Color(noiseValue, noiseValue, noiseValue);
-                texture.SetPixel(x, y, color);
-
-                if (noiseValue > 0.65)
+                if (noiseMatrix[x,y] > 0.65f)
                 {
                     Engine.CreateWall(GetTile(x - _widthOffset, y - _heightOffset), BuildingTypeEnum.RockWall, Engine.Resources.BiomeResources.BasicStone);
                 }
-
             }
         }
-        texture.Apply();
-        Engine.Terrain.noise.texture = texture;
     }
 
     private void GenerateGatherings()

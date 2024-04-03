@@ -18,6 +18,6 @@ namespace Assets.Scripts.Terrain
 
         public TerrainTypeEnum TerrainType;
 
-        public GroundTypeEnum MainGround, SecondaryGround;
+        public GroundTypeEnum PrimaryGround, SecondaryGround;
     }
 }

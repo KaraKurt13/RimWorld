@@ -103,8 +103,8 @@
           </ClusterSetup>
         </GatheringClustersGroupSetup>
       </GatheringClustersGroupSetups>
-      <MainGround>RedSand</MainGround>
-      <SecondaryGround>OrangeSand</SecondaryGround>
+      <PrimaryGround>OrangeSand</PrimaryGround>
+      <SecondaryGround>RedSand</SecondaryGround>
     </Biome>
   </Biomes>
 </Data>
@@ -164,7 +164,7 @@
           </ClusterSetup>
         </GatheringClustersGroupSetup>
       </GatheringClustersGroupSetups>
-      <MainGround>*</MainGround>
+      <PrimaryGround>*</PrimaryGround>
       <SecondaryGround>*</SecondaryGround>
     </Biome>
 -->

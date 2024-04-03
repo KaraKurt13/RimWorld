@@ -29,9 +29,4 @@ public class DataLibrary : MonoBehaviour
         Biomes = XmlDataReader.InitBiomesData();
         BiomeResources.Init();
     }
-
-    private void InitSprites()
-    {
-
-    }
 }
