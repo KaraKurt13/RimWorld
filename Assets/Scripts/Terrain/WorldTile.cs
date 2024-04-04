@@ -115,7 +115,7 @@ public class WorldTile
         }
     }
 
-    public void InitTerrain(BiomeTypeEnum biomeType, TerrainTypeEnum terrainType)
+    public void InitTerrain(BiomeTypeEnum biomeType, TerrainTypeEnum terrainType, float seed)
     {
         Width = WorldSettings.MapWidth;
         Height = WorldSettings.MapHeight;
@@ -127,7 +127,7 @@ public class WorldTile
 
         var biomeSettings = Engine.DataLibrary.Biomes[biomeType];
 
-        var groundMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height);
+        var groundMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height, 30f, 3, seed);
         var primaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.PrimaryGround);
         var secondaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.SecondaryGround);
 
@@ -158,15 +158,15 @@ public class WorldTile
             }
         }
 
-        GenerateLandscape();
+        GenerateLandscape(seed);
         GenerateGatherings();
         InitFog();
         Engine.CreateStructure();
     }
 
-    private void GenerateLandscape() //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
+    private void GenerateLandscape(float seed) //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
     {
-        var noiseMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height);
+        var noiseMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height, 30f, 3, seed); // TODO: Generate due to TerrainType of MapTileInfo
         for (int x = 0; x < Width; x++)
         {
             for (int y = 0; y < Height; y++)

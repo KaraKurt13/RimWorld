@@ -26,7 +26,7 @@ public class Engine : MonoBehaviour
         World.Init(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
-        CurrentWorld.InitTerrain(BiomeTypeEnum.RedWasteland, Assets.Scripts.Terrain.TerrainTypeEnum.Plain);
+        CurrentWorld.InitTerrain(BiomeTypeEnum.RockyWasteland, Assets.Scripts.Terrain.TerrainTypeEnum.Plain, UnityEngine.Random.Range(0,1000f));
         Player.Init();
         InterfaceController.Init();
     }

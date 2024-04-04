@@ -8,5 +8,9 @@ namespace Assets.Scripts.Terrain
     {
         RedSand,
         OrangeSand,
+        IcyGround,
+        DeepIcyGround,
+        RockyGround,
+        HardRockyGround,
     }
 }

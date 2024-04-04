@@ -106,6 +106,58 @@
       <PrimaryGround>OrangeSand</PrimaryGround>
       <SecondaryGround>RedSand</SecondaryGround>
     </Biome>
+
+    <Biome>
+      <Name>Icy Wasteland</Name>
+      <Description>Icy Wasteland descr</Description>
+      <Type>IcyWasteland</Type>
+      <AverageTemperature>-20</AverageTemperature>
+      <GatheringClustersGroupSetups>
+        <GatheringClustersGroupSetup>
+          <ClustersMinAmount>3</ClustersMinAmount>
+          <ClustersMaxAmount>6</ClustersMaxAmount>
+          <ClusterSetup>
+            <GenerationType>Randomized</GenerationType>
+            <GatheringTypes>
+              <GatheringObjectTypeEnum>MetalGarbage</GatheringObjectTypeEnum>
+              <GatheringObjectTypeEnum>BigMetalGarbage</GatheringObjectTypeEnum>
+            </GatheringTypes>
+            <GatheringAmounts>
+              <int>3</int>
+              <int>1</int>
+            </GatheringAmounts>
+          </ClusterSetup>
+        </GatheringClustersGroupSetup>
+      </GatheringClustersGroupSetups>
+      <PrimaryGround>IcyGround</PrimaryGround>
+      <SecondaryGround>DeepIcyGround</SecondaryGround>
+    </Biome>
+
+    <Biome>
+      <Name>Rocky Wasteland</Name>
+      <Description>Rocky Wasteland descr</Description>
+      <Type>RockyWasteland</Type>
+      <AverageTemperature>10</AverageTemperature>
+      <GatheringClustersGroupSetups>
+        <GatheringClustersGroupSetup>
+          <ClustersMinAmount>2</ClustersMinAmount>
+          <ClustersMaxAmount>4</ClustersMaxAmount>
+          <ClusterSetup>
+            <GenerationType>Randomized</GenerationType>
+            <GatheringTypes>
+              <GatheringObjectTypeEnum>MetalGarbage</GatheringObjectTypeEnum>
+              <GatheringObjectTypeEnum>BigMetalGarbage</GatheringObjectTypeEnum>
+            </GatheringTypes>
+            <GatheringAmounts>
+              <int>2</int>
+              <int>1</int>
+            </GatheringAmounts>
+          </ClusterSetup>
+        </GatheringClustersGroupSetup>
+      </GatheringClustersGroupSetups>
+      <PrimaryGround>RockyGround</PrimaryGround>
+      <SecondaryGround>HardRockyGround</SecondaryGround>
+    </Biome>
   </Biomes>
 </Data>
 <!--

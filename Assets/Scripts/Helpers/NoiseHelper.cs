@@ -4,13 +4,11 @@ using UnityEngine;
 
 public static class NoiseHelper
 {
-    public static float[,] GeneratePerlinNoise(int width, int height) // add noise settings to TerrainSettings
+    public static float[,] GeneratePerlinNoise(int width, int height, float scale, float octaves, float seed) // add noise settings to TerrainSettings
     {
         var noiseMatrix = new float[width, height];
         var texture = new Texture2D(width, height);
-        var offset = new Vector2();
-        var scale = 30f;
-        var octaves = 3;
+        //var offset = new Vector2();
         var persistence = 0.05f;
         var lacunarity = 8f;
         //Engine.Terrain.lacunarity.text = "lacunarity = " + lacunarity;
@@ -19,8 +17,8 @@ public static class NoiseHelper
         {
             for (int y = 0; y < height; y++)
             {
-                var sampleX = (x + offset.x) / scale;
-                var sampleY = (y + offset.y) / scale;
+                var sampleX = (x + seed) / scale;
+                var sampleY = (y + seed) / scale;
 
                 var noiseValue = 0f;
                 var amplitude = 1f;
@@ -46,6 +44,21 @@ public static class NoiseHelper
         texture.Apply();
         return noiseMatrix;
         //Engine.Terrain.noise.texture = texture;
+    }
+
+    public static float[,] GenerateBiomeNoise(int width, int height, float seed)
+    {
+        var map = GeneratePerlinNoise(width, height, 10, 6, seed);
+        for (int i = 0; i <= height; i++)
+        {
+            for (int j = 0; j < width; j++)
+            {
+                map[i,j] = 1f * map[1 * i, 1 * j]
+                +0.5f * map[2 * i, 2 * j]
+                +0.25f * map[4 * i, 4 * j];
+            }
+        }
+        return map;
     }
 
 }
