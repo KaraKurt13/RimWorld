@@ -125,11 +125,11 @@ public class WorldTile
         _visionBlockLayer = LayerMask.GetMask("VisionBlock");
         var groundTerrain = Engine.Terrain.Ground;
 
-        var biomeSettings = Engine.DataLibrary.Biomes[biomeType];
+        var biomeSettings = DataLibrary.Biomes[biomeType];
 
         var groundMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height, 30f, 3, seed);
-        var primaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.PrimaryGround);
-        var secondaryGround = Engine.DataLibrary.TileSprites.GetGroundTile(biomeSettings.SecondaryGround);
+        var primaryGround = DataLibrary.TileSprites.GetGroundTile(biomeSettings.PrimaryGround);
+        var secondaryGround = DataLibrary.TileSprites.GetGroundTile(biomeSettings.SecondaryGround);
 
         for (int i = 0; i < Width; i++)
         {

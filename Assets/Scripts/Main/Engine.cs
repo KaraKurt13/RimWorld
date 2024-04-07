@@ -9,13 +9,9 @@ public class Engine : MonoBehaviour
 {
     public Player Player;
 
-    public DataLibrary Resources;
-
     public Terrain Terrain;
 
     public WorldTile CurrentWorld;
-
-    public DataLibrary DataLibrary;
 
     public Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
@@ -23,7 +19,7 @@ public class Engine : MonoBehaviour
 
     private void Init()
     {
-        Resources.Init();
+        DataLibrary.Init();
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain(BiomeTypeEnum.RockyWasteland, Assets.Scripts.Terrain.TerrainTypeEnum.Plain, UnityEngine.Random.Range(0,1000f));

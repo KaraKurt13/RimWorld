@@ -3,25 +3,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DataLibrary : MonoBehaviour
+public static class DataLibrary
 {
-    public TileSprites TileSprites;
+    public static TileSprites TileSprites;
 
-    public StructurePrefabs StructurePrefabs;
+    public static StructurePrefabs StructurePrefabs;
 
-    public BuildingPrefabs BuildingPrefabs;
+    public static BuildingPrefabs BuildingPrefabs;
 
-    public Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
+    public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
 
-    public Dictionary<ItemTypeEnum, Item> Items = new Dictionary<ItemTypeEnum, Item>();
+    public static Dictionary<ItemTypeEnum, Item> Items = new Dictionary<ItemTypeEnum, Item>();
 
-    public Dictionary<BiomeTypeEnum, Biome> Biomes = new Dictionary<BiomeTypeEnum, Biome>();
+    public static Dictionary<BiomeTypeEnum, Biome> Biomes = new Dictionary<BiomeTypeEnum, Biome>();
 
-    public BiomeResources BiomeResources;
+    public static BiomeResources BiomeResources;
 
-    public GameObject DroppedItemPrefab;
+    public static GameObject DroppedItemPrefab;
 
-    public void Init()
+    public static void Init()
     {
         TileSprites = new TileSprites();
         Items = XmlDataReader.InitItemsData();
