@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class ItemsContainer
 {
-    public Dictionary<ItemTypeEnum, int> Container = new Dictionary<ItemTypeEnum, int>();
+    public Dictionary<ItemTypeEnum, int> Container = new();
 
     public int Size;
 
