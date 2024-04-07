@@ -191,11 +191,6 @@ public class WorldTile
             GenerateGatheringClusterGroup(clusterSetup, clustersAmount, tiles);
         }
         Debug.Log("Gatherings generated");
-        /*foreach (var gatheringSetup in settings.GatheringSetups)
-        {
-            GenerateGatheringObjects(gatheringSetup);
-        }
-        */
     }
 
     private void GenerateGatheringClusterGroup(GatheringClustersGroupSetup setup, int clustersAmount, List<Tile> tiles)

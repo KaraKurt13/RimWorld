@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -23,7 +24,6 @@ public class Engine : MonoBehaviour
     private void Init()
     {
         Resources.Init();
-        World.Init(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain(BiomeTypeEnum.RockyWasteland, Assets.Scripts.Terrain.TerrainTypeEnum.Plain, UnityEngine.Random.Range(0,1000f));
@@ -35,6 +35,35 @@ public class Engine : MonoBehaviour
     {
         BuildingTypes = TypeDictionaryConstructor.GetBuildingTypes(this);
         Init();
+    }
+
+    private void InitWorldTile()
+    {
+        var worldTile = GameManager.CurrentWorldTile;
+        var groundTerrain = Terrain.Ground;
+        foreach (var tile in worldTile.GetAllTiles())
+        {
+           var groundType = DataLibrary.TileSprites.GetGroundTile(tile.GroundType);
+           groundTerrain.SetTile(new Vector3Int(tile.X, tile.Y, 0), groundType);
+           var obj = tile.Object;
+           if (obj != null)
+           {
+                switch (obj.ObjectType)
+                {
+                    case ObjectTypeEnum.Building:
+                        CreateBuilding(tile.X, tile.Y, (Building)obj.buildinmg)
+                        break;
+                    case ObjectTypeEnum.DroppedItem:
+                        break;
+                    case ObjectTypeEnum.GatheringObject:
+                        break;
+                    case ObjectTypeEnum.Wall:
+                        break;
+                    case ObjectTypeEnum.Trader:
+                        break;
+                }
+           }
+        }
     }
 
     public Building CreateBuilding(int x, int y, BuildingTypeEnum type)

@@ -12,35 +12,25 @@ public class MapUIGenerator : MonoBehaviour
 
     public Transform TilesContainer;
 
-    private MapTileInfo[,] map;
-    private int width = 50;
-    private int height = 50;
-
     [SerializeField]
     private TextMeshProUGUI _biome, _terrain, _coordinates;
+    [SerializeField]
+    private Button _startButton;
 
     private void Start()
     {
-        map = new MapTileInfo[width, height];
-        GenerateMap();
+        GameManager.GenerateNewWorld(); // Later move to another gamestart script
         GenerateUI();
-    }
-
-    void GenerateMap()
-    {
-        // At first generate biomes, then add perlin noise above to create relief map
-        GenerateBiomes();
-        GenerateTerrain();
     }
 
     void GenerateUI()
     {
-        for (int i = 0; i < width; i++)
+        for (int i = 0; i < World.Width; i++)
         {
-            for (int j = 0; j< height; j++)
+            for (int j = 0; j< World.Height; j++)
             {
                 var tile = Instantiate(TilePrefab, TilesContainer);
-                switch (map[i, j].BiomeType)
+                switch (World.MapTiles[i, j].BiomeType)
                 {
                     case BiomeTypeEnum.RedWasteland:
                         {
@@ -60,7 +50,7 @@ public class MapUIGenerator : MonoBehaviour
                 }
                 var x = i;
                 var y = j;
-                tile.GetComponent<Button>().onClick.AddListener(() => { Debug.Log(x + "   " + y); DisplayTileInfo(map[x, y]); });  
+                tile.GetComponent<Button>().onClick.AddListener(() => { Debug.Log(x + "   " + y); DisplayTileInfo(World.MapTiles[x, y]); });  
             }
         }
     }
@@ -70,63 +60,7 @@ public class MapUIGenerator : MonoBehaviour
         _biome.text = info.BiomeType.ToString();
         _terrain.text = info.TerrainType.ToString();
         _coordinates.text = info.X.ToString() + " | " + info.Y.ToString();
-    }
-
-    void GenerateBiomes()
-    {
-        var gen = NoiseHelper.GeneratePerlinNoise(width, height, 15f, 5, Random.Range(0,1000f)); //change to another noise generator
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                var tileInfo = map[i, j] = new MapTileInfo();
-                tileInfo.X = i; 
-                tileInfo.Y = j;
-                var value = gen[i, j];
-                if (value >= 0 && value <= 0.33)
-                {
-                    tileInfo.BiomeType = BiomeTypeEnum.RedWasteland;
-                }
-                else
-                {
-                    if (value >= 0.34 && value <= 0.67)
-                    {
-                        tileInfo.BiomeType = BiomeTypeEnum.IcyWasteland;
-                    }
-                    else
-                    {
-                        tileInfo.BiomeType = BiomeTypeEnum.RockyWasteland;
-                    }
-                }
-            }
-        }
-
-    }
-
-    void GenerateTerrain()
-    {
-        var gen = NoiseHelper.GeneratePerlinNoise(width, height, 10f, 10, Random.Range(0, 1000f));
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                var value = gen[i, j];
-                if (value >= 0 && value <= 0.33)
-                {
-                    map[i, j].TerrainType = TerrainTypeEnum.Plain;
-                }
-                else
-                {
-                    if (value >= 0.34 && value <= 0.67)
-                    {
-                        map[i, j].TerrainType = TerrainTypeEnum.Hills;
-                    }
-                    else
-                    {
-                        map[i, j].TerrainType = TerrainTypeEnum.Mountains;
-                    }
-                }
-            }
-        }
+        _startButton.onClick.RemoveAllListeners();
+        _startButton.onClick.AddListener(() => GameManager.GenerateNewWorldTile(info.X,info.Y));
     }
 }

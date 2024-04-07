@@ -1219,6 +1219,7 @@ MonoBehaviour:
   _biome: {fileID: 2078380872}
   _terrain: {fileID: 2055982308}
   _coordinates: {fileID: 187784031}
+  _startButton: {fileID: 1090424854}
 --- !u!1 &2078380869
 GameObject:
   m_ObjectHideFlags: 0

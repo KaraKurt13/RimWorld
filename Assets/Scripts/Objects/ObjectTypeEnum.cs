@@ -8,5 +8,6 @@ public enum ObjectTypeEnum
     Building,
     DroppedItem,
     GatheringObject,
+    Wall,
     Trader,
 }

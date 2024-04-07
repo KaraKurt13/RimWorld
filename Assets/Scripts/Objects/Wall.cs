@@ -4,5 +4,5 @@ using UnityEngine;
 
 public class Wall : Building
 {
-    
+    public override ObjectTypeEnum ObjectType => ObjectTypeEnum.Wall;
 }

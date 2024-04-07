@@ -4,15 +4,9 @@ using UnityEngine;
 
 public static class World
 {
-    public static Engine Engine;
+    public static MapTileInfo[,] MapTiles;
 
-    public static List<WorldTile> WorldTiles;
+    public static List<WorldTile> GeneratedTiles = new List<WorldTile>();
 
     public static int Width, Height;
-
-    public static void Init(Engine engine)
-    {
-        Engine = engine;
-        // Init world
-    }
 }
