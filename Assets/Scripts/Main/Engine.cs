@@ -19,10 +19,10 @@ public class Engine : MonoBehaviour
 
     private void Init()
     {
-        DataLibrary.Init();
+        //DataLibrary.Init();
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
-        CurrentWorld.InitTerrain(BiomeTypeEnum.RockyWasteland, Assets.Scripts.Terrain.TerrainTypeEnum.Plain, UnityEngine.Random.Range(0,1000f));
+        CurrentWorld.InitTerrain();
         Player.Init();
         InterfaceController.Init();
     }
@@ -47,7 +47,7 @@ public class Engine : MonoBehaviour
                 switch (obj.ObjectType)
                 {
                     case ObjectTypeEnum.Building:
-                        CreateBuilding(tile.X, tile.Y, (Building)obj.buildinmg)
+                        //CreateBuilding(tile.X, tile.Y, (Building)obj.buildinmg)
                         break;
                     case ObjectTypeEnum.DroppedItem:
                         break;
@@ -106,8 +106,9 @@ public class Engine : MonoBehaviour
 
     public void CreateStructure() //add Vector3 or tile position for creation
     {
+        /*
         var structure = new Structure();
-        var prefab = Resources.StructurePrefabs.Structures[0]; //Get random prefab
+        //var prefab = DataLibrary.StructurePrefabs.Structures[0]; //Get random prefab
         // Setting walls
         var wallTilemap = prefab.StructureTilemap.Walls;
         wallTilemap.cellBounds.position.Set(0, 0, 0);
@@ -154,12 +155,13 @@ public class Engine : MonoBehaviour
 
         structure.Name = prefab.Name;
         structure.Type = prefab.Type;
-        CurrentWorld.Structures.Add(structure);
+        CurrentWorld.Structures.Add(structure);*/
     }
-
-    public Wall CreateWall(Tile tile,BuildingTypeEnum type,TileBase tileBase)
+    
+    public Wall CreateWall(Tile tile, BuildingTypeEnum type)
     {
-        var wallObject = Instantiate(Resources.BuildingPrefabs.Wall, tile.Center, Quaternion.identity).GetComponent<Wall>();
+        var wallObject = Instantiate(DataLibrary.BuildingPrefabs[BuildingTypeEnum.RockWall], tile.Center, Quaternion.identity).GetComponent<Wall>();
+        var tileBase = DataLibrary.WallTileBases[type];
         wallObject.Center = tile.Center;
         wallObject.BuildingType = BuildingTypes[type];
         tile.Object = wallObject;
@@ -178,7 +180,7 @@ public class Engine : MonoBehaviour
                 return obj;
             }
         }
-        var droppedItem = Instantiate(Resources.DroppedItemPrefab, tile.Center, Quaternion.identity).GetComponent<DroppedItem>();
+        var droppedItem = Instantiate(DataLibrary.DroppedItemPrefab, tile.Center, Quaternion.identity).GetComponent<DroppedItem>();
         var itemType = DataLibrary.Items[item];
         
         droppedItem.Engine = this;

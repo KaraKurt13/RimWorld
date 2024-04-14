@@ -41,7 +41,7 @@ public class Player : MonoBehaviour
         {
             EventManager.PlayerEvent.PlayerTileChanged?.Invoke(newTile);
             CurrentTile = newTile;
-            Engine.CurrentWorld.UpdatePlayerVision();
+            //Engine.CurrentWorld.UpdatePlayerVision();
         }
 
         if (CurrentAction != ActionTypeEnum.None)
@@ -167,7 +167,7 @@ public class Player : MonoBehaviour
         var currentTile = Engine.CurrentWorld.GetTile(Transform.position);
         var itemAmount = Inventory.Container[item];
 
-        if(Engine.DataLibrary.Items[item].IsStackable) // Try to find another droppedItem of this type
+        if(DataLibrary.Items[item].IsStackable) // Try to find another droppedItem of this type
         {
             var filledTiles = currentTile.GetNeighbours().Where(x => x.Object != null && x.Object.ObjectType == ObjectTypeEnum.DroppedItem).ToList();
             if (currentTile.Object != null && currentTile.Object.ObjectType == ObjectTypeEnum.DroppedItem) filledTiles.Prepend(currentTile);

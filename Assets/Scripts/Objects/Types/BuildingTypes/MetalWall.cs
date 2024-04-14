@@ -6,7 +6,7 @@ public class MetalWall : BuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.MetalWall;
 
-    public override GameObject Prefab => Engine.Resources.BuildingPrefabs.Wall;
+    public override GameObject Prefab => DataLibrary.BuildingPrefabs[Type];
 
     public override string Name => "Metal Wall";
 

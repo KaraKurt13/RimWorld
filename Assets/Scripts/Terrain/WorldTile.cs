@@ -7,6 +7,7 @@ using Assets.Scripts.Terrain;
 using System;
 using Random = UnityEngine.Random;
 using Unity.VisualScripting;
+using Assets.Scripts.Main.SaveData;
 
 public class WorldTile
 {
@@ -77,7 +78,7 @@ public class WorldTile
     {
         var player = Engine.Player;
         var visionRange = player.VisionRange;
-        var fogTilebase = Engine.Resources.TileSprites.Fog;
+        var fogTilebase = DataLibrary.TileSprites.Fog;
 
         foreach (var tile in GetAllTiles().Where(x => x.Visibility == TileVisibility.Visible))
         {
@@ -115,7 +116,7 @@ public class WorldTile
         }
     }
 
-    public void InitTerrain(BiomeTypeEnum biomeType, TerrainTypeEnum terrainType, float seed)
+    public void InitTerrain()
     {
         Width = WorldSettings.MapWidth;
         Height = WorldSettings.MapHeight;
@@ -123,116 +124,58 @@ public class WorldTile
         _widthOffset = Width / 2;
         _heightOffset = Height / 2;
         _visionBlockLayer = LayerMask.GetMask("VisionBlock");
+        var worldTileData = GameManager.CurrentWorldTile;
+
+        PlaceGroundTiles(worldTileData);
+        PlaceBuildings(worldTileData);
+        PlaceGatherings(worldTileData);
+    }
+
+    private void PlaceGroundTiles(WorldTileSaveData data)
+    {
         var groundTerrain = Engine.Terrain.Ground;
-
-        var biomeSettings = DataLibrary.Biomes[biomeType];
-
-        var groundMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height, 30f, 3, seed);
-        var primaryGround = DataLibrary.TileSprites.GetGroundTile(biomeSettings.PrimaryGround);
-        var secondaryGround = DataLibrary.TileSprites.GetGroundTile(biomeSettings.SecondaryGround);
-
-        for (int i = 0; i < Width; i++)
+        for (int i = 0; i < Width; i++) 
         {
-            for (int j = 0; j < Height; j++)
+            for (int j = 0; j < Height; j++) 
             {
                 var tile = new Tile();
-                
+                var tileData = data.Tiles[i, j];
+
                 var x = i - _widthOffset;
                 var y = j - _heightOffset;
+
                 tile.X = x;
                 tile.Y = y;
                 tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 tile.WorldTile = this;
                 Tiles[i, j] = tile;
-                if (groundMatrix[i,j] < 0.5)
-                {
-                    groundTerrain.SetTile(new Vector3Int(x, y, 0), primaryGround);
-                    tile.GroundType = biomeSettings.PrimaryGround;
-                }
-                else
-                {
-                    groundTerrain.SetTile(new Vector3Int(x, y, 0), secondaryGround);
-                    tile.GroundType = biomeSettings.SecondaryGround;
-                }
-                
+                groundTerrain.SetTile(new Vector3Int(x, y, 0), DataLibrary.TileSprites.GroundTiles[tileData.GroundType]);
             }
         }
-
-        GenerateLandscape(seed);
-        GenerateGatherings();
-        InitFog();
-        Engine.CreateStructure();
     }
 
-    private void GenerateLandscape(float seed) //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
+    private void PlaceGatherings(WorldTileSaveData data)
     {
-        var noiseMatrix = NoiseHelper.GeneratePerlinNoise(Width, Height, 30f, 3, seed); // TODO: Generate due to TerrainType of MapTileInfo
-        for (int x = 0; x < Width; x++)
+        var gatheringData = data.GatheringObjects;
+
+        foreach (var gathering in gatheringData)
         {
-            for (int y = 0; y < Height; y++)
+            var tile = GetTile(gathering.InitTile.X - _widthOffset, gathering.InitTile.Y - _heightOffset);
+            Engine.CreateGatheringObject(gathering.Type, tile);
+        }
+    }
+
+    private void PlaceBuildings(WorldTileSaveData data)
+    {
+        foreach (var building in data.Buildings)
+        {
+            if (building.ObjectType == ObjectTypeEnum.Wall)
             {
-                if (noiseMatrix[x,y] > 0.65f)
-                {
-                    Engine.CreateWall(GetTile(x - _widthOffset, y - _heightOffset), BuildingTypeEnum.RockWall, Engine.Resources.BiomeResources.BasicStone);
-                }
+                var tileInfo = building.InitTile;
+                var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+                Engine.CreateWall(tile, building.Type);
             }
         }
-    }
-
-    private void GenerateGatherings()
-    {
-        var biome = Engine.DataLibrary.Biomes[BiomeTypeEnum.RedWasteland];
-        var clustersSetups = biome.GatheringClustersGroupSetups;
-        var tiles = GetAllTiles().Where(it => it.Object == null).ToList();
-        foreach (var clusterSetup in clustersSetups)
-        {
-            var clustersAmount = Random.Range(clusterSetup.ClustersMinAmount, clusterSetup.ClustersMaxAmount);
-
-            GenerateGatheringClusterGroup(clusterSetup, clustersAmount, tiles);
-        }
-        Debug.Log("Gatherings generated");
-    }
-
-    private void GenerateGatheringClusterGroup(GatheringClustersGroupSetup setup, int clustersAmount, List<Tile> tiles)
-    {
-        var possibleCenterTiles = tiles.Where(t => GetTilesCircle(t, 6).Count() > 40).ToList(); // Add some kind of calculation of required tiles
-
-        for (int i = 0; i <= clustersAmount; i++)
-        {
-            var clusterCenter = possibleCenterTiles[Random.Range(0, possibleCenterTiles.Count())];
-            possibleCenterTiles.Remove(clusterCenter);
-            var clusterTiles = GenerateGatheringCluster(setup.ClusterSetup, tiles, clusterCenter);
-
-            possibleCenterTiles.RemoveAll(t => clusterTiles.Contains(t));
-            if (possibleCenterTiles.Count == 0) break;
-            Debug.Log("Cluster group generated");
-        }
-    }
-
-    private List<Tile> GenerateGatheringCluster(GatheringClusterSetup setup, List<Tile> tiles, Tile centerTile)
-    {
-        var generationType = setup.GenerationType; // Later add different generation depending on type
-        var clusterTiles = GetTilesCircle(centerTile, 6).Where(t => t != null && t.Object == null);
-
-        foreach (var gathering in setup.GetGatherings())
-        {
-            var type = gathering.Key;
-            var amount = gathering.Value;
-            var gatheringObject = Engine.DataLibrary.GatheringTypes[type];
-
-            for (int i = 0; i <  amount; i++)
-            {
-                var tilesToPlaceObject = clusterTiles.Where(t => CanPlaceObject(t, gatheringObject.Width, gatheringObject.Height)).ToList();
-                var tilesAmount = tilesToPlaceObject.Count;
-
-                if (tilesAmount == 0) continue;
-
-                var randomTile = tilesToPlaceObject[Random.Range(0, tilesAmount)];
-                Engine.CreateGatheringObject(type, randomTile);
-            }
-        }
-        Debug.Log("Cluster generated");
-        return clusterTiles.ToList();
     }
 
     private bool CanPlaceObject(Tile tile, int width, int height)
@@ -254,7 +197,7 @@ public class WorldTile
     private void InitFog()
     {
         var fogTilemap = Engine.Terrain.Fog;
-        var fogTilebase = Engine.Resources.TileSprites.Fog;
+        var fogTilebase = DataLibrary.TileSprites.Fog;
 
         for (int i = 0; i < Width; i++)
         {

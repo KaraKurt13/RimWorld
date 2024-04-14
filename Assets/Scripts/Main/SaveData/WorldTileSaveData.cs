@@ -1,3 +1,4 @@
+using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +16,14 @@ namespace Assets.Scripts.Main.SaveData
         public List<BuildingSaveData> Buildings = new();
 
         public List<DroppedItemSaveData> DroppedItems = new();
+
+        public List<ObjectSaveData> Objects = new();
+
+        public BiomeTypeEnum BiomeType;
+
+        public TerrainTypeEnum TerrainType;
+
+        public float Seed;
 
         public bool CanPlaceObject(TileSaveData tile, int width, int height)
         {
@@ -53,9 +62,7 @@ namespace Assets.Scripts.Main.SaveData
 
         public TileSaveData GetTile(int x, int y)
         {
-            //x = x + _widthOffset;
-            //y = y + _heightOffset;
-            //if (x >= Width || x < 0 || y >= Height || y < 0) return null;
+            if (x >= WorldSettings.MapWidth || x < 0 || y >= WorldSettings.MapHeight || y < 0) return null;
             return Tiles[x, y];
         }
     }

@@ -1,15 +1,21 @@
 using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public static class DataLibrary
 {
     public static TileSprites TileSprites;
 
-    public static StructurePrefabs StructurePrefabs;
+    public static TileBase BasicStone;
 
-    public static BuildingPrefabs BuildingPrefabs;
+    public static List<StructureTilemap> StructurePrefabs = new();
+
+    public static Dictionary<BuildingTypeEnum, GameObject> BuildingPrefabs;
+
+    public static Dictionary<BuildingTypeEnum, TileBase> WallTileBases;
 
     public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
 
@@ -17,16 +23,44 @@ public static class DataLibrary
 
     public static Dictionary<BiomeTypeEnum, Biome> Biomes = new Dictionary<BiomeTypeEnum, Biome>();
 
-    public static BiomeResources BiomeResources;
-
     public static GameObject DroppedItemPrefab;
 
     public static void Init()
     {
+        DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
+        BasicStone = Resources.Load<RuleTile>("TileBases/Walls/RockWall");
         TileSprites = new TileSprites();
         Items = XmlDataReader.InitItemsData();
         GatheringTypes = XmlDataReader.InitData();
         Biomes = XmlDataReader.InitBiomesData();
-        BiomeResources.Init();
+        LoadBuildingPrefabs();
+        LoadStructurePrefabs();
+        LoadWallPrefabs();
+        //BiomeResources.Init();
+    }
+
+    private static void LoadBuildingPrefabs()
+    {
+        BuildingPrefabs = new();
+        foreach (BuildingTypeEnum type in System.Enum.GetValues(typeof(BuildingTypeEnum)))
+        {
+            var buildingPrefab = Resources.Load<GameObject>("Prefabs/Building/" + type.ToString());
+            if (buildingPrefab == null) continue;
+            BuildingPrefabs.Add(type, buildingPrefab);
+        }
+    }
+
+    private static void LoadStructurePrefabs()
+    {
+        var prefab = Resources.Load<GameObject>("Prefabs/StructureTilemap");
+        Debug.Log(prefab);
+        StructurePrefabs.Add(prefab.GetComponent<StructureTilemap>());
+    }
+
+    private static void LoadWallPrefabs()
+    {
+        WallTileBases = new();
+        WallTileBases.Add(BuildingTypeEnum.RockWall, Resources.Load<TileBase>("TileBases/Walls/RockWall"));
+        WallTileBases.Add(BuildingTypeEnum.MetalWall, Resources.Load<TileBase>("TileBases/Walls/MetalWall"));
     }
 }

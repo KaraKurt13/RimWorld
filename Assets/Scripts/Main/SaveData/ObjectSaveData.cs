@@ -6,7 +6,9 @@ namespace Assets.Scripts.Main.SaveData
 {
     public abstract class ObjectSaveData
     {
-        public List<TileSaveData> Tiles = new();
+        public TileSaveData InitTile;
+
+        public List<TileSaveData> Tiles;
 
         public abstract ObjectTypeEnum ObjectType { get; }
     }

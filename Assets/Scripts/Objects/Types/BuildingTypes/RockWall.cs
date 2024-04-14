@@ -6,7 +6,7 @@ public class RockWall : BuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.RockWall;
 
-    public override GameObject Prefab => Engine.Resources.BuildingPrefabs.Wall;
+    public override GameObject Prefab => DataLibrary.BuildingPrefabs[Type];
 
     public override string Name => "Rock Wall";
 

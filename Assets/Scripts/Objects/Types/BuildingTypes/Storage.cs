@@ -6,7 +6,7 @@ public class Storage : BuildingType, IItemsContainer
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.Storage;
 
-    public override GameObject Prefab => Engine.Resources.BuildingPrefabs.Storage;
+    public override GameObject Prefab => DataLibrary.BuildingPrefabs[Type];
 
     public override string Name => "Storage";
 

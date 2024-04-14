@@ -23,11 +23,6 @@ public class TileSprites
         }
     }
 
-    /*public TileBase GetRandom()
-    {
-        return GroundTiles[Random.Range(0, GroundTiles.Count)];
-    }*/
-
     public TileBase GetGroundTile(GroundTypeEnum type)
     {
         return GroundTiles[type];

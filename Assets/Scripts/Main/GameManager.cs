@@ -1,10 +1,12 @@
+using Assets.Scripts.Main.SaveData;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public static class GameManager
 {
-    public static WorldTile CurrentWorldTile;
+    public static WorldTileSaveData CurrentWorldTile;
 
     public static void GenerateNewWorldTile(int x, int y)
     {
@@ -13,7 +15,7 @@ public static class GameManager
             World.GeneratedTiles.Add(CurrentWorldTile);
         }
         CurrentWorldTile = WorldGenerator.GenerateWorldTile(x,y);
-        Debug.Log("Load new map tile!");
+        SceneManager.LoadScene("Game");
     }
 
     public static void LoadExistingMapTile()

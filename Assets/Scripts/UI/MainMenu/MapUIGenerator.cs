@@ -50,7 +50,7 @@ public class MapUIGenerator : MonoBehaviour
                 }
                 var x = i;
                 var y = j;
-                tile.GetComponent<Button>().onClick.AddListener(() => { Debug.Log(x + "   " + y); DisplayTileInfo(World.MapTiles[x, y]); });  
+                tile.GetComponent<Button>().onClick.AddListener(() => { DisplayTileInfo(World.MapTiles[x, y]); });  
             }
         }
     }

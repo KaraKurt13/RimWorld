@@ -6,7 +6,7 @@ public class Computer : BuildingType
 {
     public override BuildingTypeEnum Type => BuildingTypeEnum.Computer;
 
-    public override GameObject Prefab => Engine.Resources.BuildingPrefabs.Computer;
+    public override GameObject Prefab => DataLibrary.BuildingPrefabs[Type];
 
     public override string Name => "Computer";
 

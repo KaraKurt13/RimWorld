@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4229949253724537484}
   - component: {fileID: 4229949253724537485}
   m_Layer: 3
-  m_Name: Wall
+  m_Name: RockWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
