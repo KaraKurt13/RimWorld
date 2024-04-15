@@ -60,16 +60,13 @@ public class Engine : MonoBehaviour
         building.Engine = this;
         building.BuildingType = buildingType;
         building.Center = buildingCenter;
-        if (building.BuildingType is IItemsContainer) // TODO: Add unique settings for building depending on type
-        {
-            building.Container = (building.BuildingType as IItemsContainer).CreateItemsContainer();
 
-        }
         foreach(var tile in tiles)
         {
             tile.Object = building;
             building.Tiles.Add(tile);
         }
+
         return building;
     }
 

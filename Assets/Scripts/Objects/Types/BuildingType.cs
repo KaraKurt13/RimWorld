@@ -1,20 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 using UnityEngine;
 
-public abstract class BuildingType : IObjectType<BuildingTypeEnum>
+public class BuildingType
 {
-    public Engine Engine { get; set; }
+    [XmlIgnore]
+    public GameObject Prefab;
 
-    public abstract BuildingTypeEnum Type { get; }
+    public string Name;
 
-    public abstract BuildingInteractionTypeEnum InteractionType { get; }
+    public string Description;
 
-    public abstract GameObject Prefab { get; }
+    public BuildingTypeEnum Type;
 
-    public abstract string Name { get; }
+    public BuildingInteractionTypeEnum InteractionType;
 
-    public abstract int Width { get; }
+    public PropertyType Property;
 
-    public abstract int Height { get; }
+    public int Width;
+
+    public int Height;
 }

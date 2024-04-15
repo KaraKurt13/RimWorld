@@ -30,6 +30,25 @@ public static class XmlDataReader
         return gathObjects;
     }
 
+    public static Dictionary<BuildingTypeEnum, BuildingType> InitBuildingTypes()
+    {
+        var buildingTypes = new Dictionary<BuildingTypeEnum, BuildingType>();
+        XmlDocument xmlDoc = new XmlDocument();
+        xmlDoc.Load(_dataPath);
+        XmlNodeList buildings = xmlDoc.SelectNodes("Data/Buildings/BuildingType");
+        XmlSerializer ser = new XmlSerializer(typeof(BuildingType));
+
+        foreach (XmlNode buildingType in buildings)
+        {
+            var reader = new XmlNodeReader(buildingType);
+            var building = (BuildingType)ser.Deserialize(reader);
+            building.Prefab = Resources.Load<GameObject>("Prefabs/Building/" + building.Name);
+            buildingTypes.Add(building.Type, building);
+        }
+
+        return buildingTypes;
+    }
+
     public static Dictionary<ItemTypeEnum, Item> InitItemsData()
     {
         var dict = new Dictionary<ItemTypeEnum, Item>();

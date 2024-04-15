@@ -17,4 +17,10 @@ public class Building : Object, ISelectable
     public override int Height => BuildingType.Height;
 
     public override ObjectTypeEnum ObjectType => ObjectTypeEnum.Building;
+
+    private void Start()
+    {
+        BuildingType.Property?.InitProperty(this);
+    }
 }
+

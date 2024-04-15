@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Data xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  
+  <!--GATHETING OBJECTS-->
   <GatheringObjects>
     <GatheringObjectType>
       <Type>BigMetalGarbage</Type>
@@ -44,6 +46,8 @@
       <PrefabPath>Prefabs/GatheringObjects/MetalGarbage</PrefabPath>
     </GatheringObjectType>
   </GatheringObjects>
+
+  <!--ITEMS-->
   <Items>
     <Item>
       <Name>Stone</Name>
@@ -80,6 +84,7 @@
     </Item>
   </Items>
 
+  <!--BIOMES-->
   <Biomes>
     <Biome>
       <Name>Red wasteland </Name>
@@ -159,6 +164,48 @@
       <SecondaryGround>HardRockyGround</SecondaryGround>
     </Biome>
   </Biomes>
+
+  <!--BUILDINGS-->
+  <Buildings>
+    <BuildingType>
+      <Name>Storage</Name>
+      <Description>Storage containing items.</Description>
+      <Type>Storage</Type>
+      <InteractionType>ItemsContainer</InteractionType>
+      <Property xsi:type="ItemsContainerProperty">
+        <Size>16</Size>
+      </Property>
+      <Width>1</Width>
+      <Height>1</Height>
+    </BuildingType>
+
+    <BuildingType>
+      <Name>Computer</Name>
+      <Description>Machine.</Description>
+      <Type>Computer</Type>
+      <InteractionType>Device</InteractionType>
+      <Width>2</Width>
+      <Height>1</Height>
+    </BuildingType>
+
+    <BuildingType>
+      <Name>Metal Wall</Name>
+      <Description>Enduring metal wall.</Description>
+      <Type>MetalWall</Type>
+      <InteractionType>None</InteractionType>
+      <Width>1</Width>
+      <Height>1</Height>
+    </BuildingType>
+
+    <BuildingType>
+      <Name>Rock wall</Name>
+      <Description>Rock wall decsription.</Description>
+      <Type>RockWall</Type>
+      <InteractionType>None</InteractionType>
+      <Width>1</Width>
+      <Height>1</Height>
+    </BuildingType>
+  </Buildings>
 </Data>
 <!--
 
@@ -196,6 +243,7 @@
       </CraftRecipe>
     </Item>
     
+    Biome template:
     <Biome>
       <Name> * </Name>
       <Description>*</Description>
@@ -219,4 +267,17 @@
       <PrimaryGround>*</PrimaryGround>
       <SecondaryGround>*</SecondaryGround>
     </Biome>
+    
+    Building template:
+    <Building>
+      <Name></Name>
+      <Type></Type>
+      <InteractionType></InteractionType>
+      <Property class ="">
+        
+      </Property>
+      <Width></Width>
+      <Height></Height>
+    </Building>
+    
 -->

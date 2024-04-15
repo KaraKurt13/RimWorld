@@ -35,6 +35,7 @@ public static class DataLibrary
         TileSprites = new TileSprites();
         Items = XmlDataReader.InitItemsData();
         GatheringTypes = XmlDataReader.InitData();
+        BuildingTypes = XmlDataReader.InitBuildingTypes();
         Biomes = XmlDataReader.InitBiomesData();
         LoadBuildingPrefabs();
         LoadStructurePrefabs();
@@ -45,7 +46,7 @@ public static class DataLibrary
     private static void LoadBuildingPrefabs()
     {
         BuildingPrefabs = new();
-        BuildingTypes = new();
+        //BuildingTypes = new();
 
         foreach (BuildingTypeEnum type in System.Enum.GetValues(typeof(BuildingTypeEnum)))
         {
@@ -53,8 +54,8 @@ public static class DataLibrary
             if (buildingPrefab == null) continue;
             BuildingPrefabs.Add(type, buildingPrefab);
 
-            var buildingType = Type.GetType(type.ToString());
-            BuildingTypes.Add(type, (BuildingType)Activator.CreateInstance(buildingType));
+            //var buildingType = Type.GetType(type.ToString());
+            //BuildingTypes.Add(type, (BuildingType)Activator.CreateInstance(buildingType));
         }
 
     }

@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface IDevice
+public enum PropertyTypeEnum
 {
-
+    None,
+    ItemsContainer,
+    Device,
 }
