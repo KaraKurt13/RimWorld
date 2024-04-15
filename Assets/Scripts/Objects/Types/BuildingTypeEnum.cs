@@ -8,4 +8,5 @@ public enum BuildingTypeEnum
     Storage,
     MetalWall,
     RockWall,
+    MetalDoor,
 }
