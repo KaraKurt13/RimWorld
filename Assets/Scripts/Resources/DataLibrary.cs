@@ -28,9 +28,12 @@ public static class DataLibrary
 
     public static GameObject DroppedItemPrefab;
 
+    public static GameObject WallPrefab;
+
     public static void Init()
     {
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
+        WallPrefab = Resources.Load<GameObject>("Prefabs/Building/Wall");
         BasicStone = Resources.Load<RuleTile>("TileBases/Walls/RockWall");
         TileSprites = new TileSprites();
         Items = XmlDataReader.InitItemsData();

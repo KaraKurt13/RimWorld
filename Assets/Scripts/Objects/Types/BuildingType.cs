@@ -18,6 +18,8 @@ public class BuildingType
 
     public PropertyType Property;
 
+    public float Durability;
+
     public int Width;
 
     public int Height;

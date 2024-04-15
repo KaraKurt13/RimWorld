@@ -219,7 +219,6 @@ public static class WorldGenerator
                 var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), objectsTilemap.GetTile(bound).name);
                 var objectData = DataLibrary.BuildingTypes[objectType];
                 var obj = new BuildingSaveData();
-                Debug.Log(objectType);
                 obj.Type = objectType;
                 obj.InitTile = tile;
                 var tiles = new List<TileSaveData>();

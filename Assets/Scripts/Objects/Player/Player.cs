@@ -41,7 +41,7 @@ public class Player : MonoBehaviour
         {
             EventManager.PlayerEvent.PlayerTileChanged?.Invoke(newTile);
             CurrentTile = newTile;
-            //Engine.CurrentWorld.UpdatePlayerVision();
+            Engine.CurrentWorld.UpdatePlayerVision();
         }
 
         if (CurrentAction != ActionTypeEnum.None)
@@ -81,7 +81,6 @@ public class Player : MonoBehaviour
                     break;
                 }
         }
-        
     }
 
     private void StartGathering(GatheringObject obj)
@@ -156,6 +155,12 @@ public class Player : MonoBehaviour
             case BuildingInteractionTypeEnum.Device:
                 {
                     // Open device interface
+                    break;
+                }
+            case BuildingInteractionTypeEnum.Door:
+                {
+                    building.GetComponent<Door>().ToggleDoor();
+                    Engine.CurrentWorld.UpdatePlayerVision();
                     break;
                 }
         }
