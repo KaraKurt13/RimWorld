@@ -127,13 +127,13 @@ public class WorldTile
         var worldTileData = GameManager.CurrentWorldTile;
 
         PlaceGroundTiles(worldTileData);
-        PlaceBuildings(worldTileData);
-        PlaceGatherings(worldTileData);
+        PlaceObjects(worldTileData);
     }
 
     private void PlaceGroundTiles(WorldTileSaveData data)
     {
         var groundTerrain = Engine.Terrain.Ground;
+        var floorTerrain = Engine.Terrain.Floor;
         for (int i = 0; i < Width; i++) 
         {
             for (int j = 0; j < Height; j++) 
@@ -150,32 +150,66 @@ public class WorldTile
                 tile.WorldTile = this;
                 Tiles[i, j] = tile;
                 groundTerrain.SetTile(new Vector3Int(x, y, 0), DataLibrary.TileSprites.GroundTiles[tileData.GroundType]);
+
+                if (tileData.FloorType != FloorTypeEnum.None)
+                {
+                    var floorType = DataLibrary.TileSprites.FloorTiles[tileData.FloorType];
+                    floorTerrain.SetTile(new Vector3Int(tile.X, tile.Y, 0), floorType);
+                }
             }
         }
     }
 
-    private void PlaceGatherings(WorldTileSaveData data)
+    private void PlaceObjects(WorldTileSaveData data)
     {
-        var gatheringData = data.GatheringObjects;
-
-        foreach (var gathering in gatheringData)
+        foreach (var objData in data.Objects)
         {
-            var tile = GetTile(gathering.InitTile.X - _widthOffset, gathering.InitTile.Y - _heightOffset);
-            Engine.CreateGatheringObject(gathering.Type, tile);
-        }
-    }
-
-    private void PlaceBuildings(WorldTileSaveData data)
-    {
-        foreach (var building in data.Buildings)
-        {
-            if (building.ObjectType == ObjectTypeEnum.Wall)
+            switch (objData.ObjectType)
             {
-                var tileInfo = building.InitTile;
-                var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
-                Engine.CreateWall(tile, building.Type);
+                case ObjectTypeEnum.Building:
+                    PlaceBuilding((BuildingSaveData)objData);
+                    break;
+                case ObjectTypeEnum.DroppedItem:
+                    PlaceDroppedItem((DroppedItemSaveData)objData);
+                    break;
+                case ObjectTypeEnum.GatheringObject:
+                    PlaceGathering((GatheringObjectSaveData)objData);
+                    break;
+                case ObjectTypeEnum.Wall:
+                    PlaceWall((WallSaveData)objData);
+                    break;
+                case ObjectTypeEnum.Trader:
+                    break;
             }
         }
+    }
+
+    private void PlaceGathering(GatheringObjectSaveData data)
+    {
+        var tileInfo = data.InitTile;
+        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        Engine.CreateGatheringObject(data.Type, tile);
+    }
+
+    private void PlaceBuilding(BuildingSaveData data)
+    {
+        var tileInfo = data.InitTile;
+        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        Engine.CreateBuilding(data.Type, tile);
+    }
+
+    private void PlaceWall(WallSaveData data)
+    {
+        var tileInfo = data.InitTile;
+        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        Engine.CreateWall(tile, data.Type);
+    }
+
+    private void PlaceDroppedItem(DroppedItemSaveData data)
+    {
+        var tileInfo = data.InitTile;
+        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        Engine.CreateDroppedItem(data.Type, data.Amount, tile);
     }
 
     private bool CanPlaceObject(Tile tile, int width, int height)

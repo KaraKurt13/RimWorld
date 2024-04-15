@@ -13,13 +13,10 @@ public class Engine : MonoBehaviour
 
     public WorldTile CurrentWorld;
 
-    public Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
-
     public InterfaceController InterfaceController;
 
     private void Init()
     {
-        //DataLibrary.Init();
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
@@ -29,52 +26,24 @@ public class Engine : MonoBehaviour
 
     public void Start()
     {
-        BuildingTypes = TypeDictionaryConstructor.GetBuildingTypes(this);
         Init();
     }
 
-    private void InitWorldTile()
+    public Building CreateBuilding(BuildingTypeEnum type, Tile initTile)
     {
-        var worldTile = GameManager.CurrentWorldTile;
-        var groundTerrain = Terrain.Ground;
-        foreach (var tile in worldTile.GetAllTiles())
-        {
-           var groundType = DataLibrary.TileSprites.GetGroundTile(tile.GroundType);
-           groundTerrain.SetTile(new Vector3Int(tile.X, tile.Y, 0), groundType);
-           var obj = tile.Object;
-           if (obj != null)
-           {
-                switch (obj.ObjectType)
-                {
-                    case ObjectTypeEnum.Building:
-                        //CreateBuilding(tile.X, tile.Y, (Building)obj.buildinmg)
-                        break;
-                    case ObjectTypeEnum.DroppedItem:
-                        break;
-                    case ObjectTypeEnum.GatheringObject:
-                        break;
-                    case ObjectTypeEnum.Wall:
-                        break;
-                    case ObjectTypeEnum.Trader:
-                        break;
-                }
-           }
-        }
-    }
-
-    public Building CreateBuilding(int x, int y, BuildingTypeEnum type)
-    {
-        var buildingType = BuildingTypes[type];
+        var buildingType = DataLibrary.BuildingTypes[type];
         var sizeX = buildingType.Width;
         var sizeY = buildingType.Height;
         var tiles = new List<Tile>();
+        var x = initTile.X;
+        var y = initTile.Y;
 
         for(int i = 0; i < sizeX; i++)
         {
             for(int j = 0; j < sizeY; j++)
             {
-                var tile = CurrentWorld.GetTile(x + i, y + j);
-                tiles.Add(tile);
+                var nextTile = CurrentWorld.GetTile(x + i, y + j);
+                tiles.Add(nextTile);
             }
         }
 
@@ -163,7 +132,7 @@ public class Engine : MonoBehaviour
         var wallObject = Instantiate(DataLibrary.BuildingPrefabs[BuildingTypeEnum.RockWall], tile.Center, Quaternion.identity).GetComponent<Wall>();
         var tileBase = DataLibrary.WallTileBases[type];
         wallObject.Center = tile.Center;
-        wallObject.BuildingType = BuildingTypes[type];
+        wallObject.BuildingType = DataLibrary.BuildingTypes[type];
         tile.Object = wallObject;
         Terrain.Walls.SetTile(new Vector3Int(tile.X,tile.Y), tileBase);
         return wallObject;

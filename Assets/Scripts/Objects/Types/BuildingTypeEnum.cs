@@ -4,7 +4,6 @@ using UnityEngine;
 
 public enum BuildingTypeEnum
 {
-    None,
     Computer,
     Storage,
     MetalWall,

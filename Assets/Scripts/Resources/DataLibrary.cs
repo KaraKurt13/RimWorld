@@ -1,4 +1,5 @@
 using Assets.Scripts.Terrain;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -18,6 +19,8 @@ public static class DataLibrary
     public static Dictionary<BuildingTypeEnum, TileBase> WallTileBases;
 
     public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
+
+    public static Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
     public static Dictionary<ItemTypeEnum, Item> Items = new Dictionary<ItemTypeEnum, Item>();
 
@@ -42,12 +45,18 @@ public static class DataLibrary
     private static void LoadBuildingPrefabs()
     {
         BuildingPrefabs = new();
+        BuildingTypes = new();
+
         foreach (BuildingTypeEnum type in System.Enum.GetValues(typeof(BuildingTypeEnum)))
         {
             var buildingPrefab = Resources.Load<GameObject>("Prefabs/Building/" + type.ToString());
             if (buildingPrefab == null) continue;
             BuildingPrefabs.Add(type, buildingPrefab);
+
+            var buildingType = Type.GetType(type.ToString());
+            BuildingTypes.Add(type, (BuildingType)Activator.CreateInstance(buildingType));
         }
+
     }
 
     private static void LoadStructurePrefabs()

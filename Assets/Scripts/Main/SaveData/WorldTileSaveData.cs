@@ -11,12 +11,6 @@ namespace Assets.Scripts.Main.SaveData
 
         public List<StructureSaveData> Structures = new();
 
-        public List<GatheringObjectSaveData> GatheringObjects = new();
-
-        public List<BuildingSaveData> Buildings = new();
-
-        public List<DroppedItemSaveData> DroppedItems = new();
-
         public List<ObjectSaveData> Objects = new();
 
         public BiomeTypeEnum BiomeType;

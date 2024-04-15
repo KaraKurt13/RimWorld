@@ -73,9 +73,13 @@ public static class WorldGenerator
                     var wall = new WallSaveData();
                     var tile = worldTile.GetTile(x, y);
                     wall.InitTile = tile;
+                    wall.Tiles = new()
+                    {
+                        tile
+                    };
                     tile.Object = wall;
                     wall.Type = BuildingTypeEnum.RockWall;
-                    worldTile.Buildings.Add(wall);
+                    worldTile.Objects.Add(wall);
                 }
             }
         }
@@ -154,10 +158,11 @@ public static class WorldGenerator
                     Debug.Log("ERROR. gatherings cannot be placed!");
                 }
                 tile.Object = gathering;
-                tiles.Add(tile); // maybe remove
+                tiles.Add(tile);
             }
         }
-        worldTile.GatheringObjects.Add(gathering);
+        gathering.Tiles = tiles;
+        worldTile.Objects.Add(gathering);
 
     }
 
@@ -172,8 +177,7 @@ public static class WorldGenerator
         foreach (var tile in worldTile.GetTilesCircle(tileCenter,8))
         {
             if (tile == null || tile.Object == null) continue;
-            Debug.Log("Clearing tile");
-            tile.Object = null;
+            ClearTile(tile, worldTile);
         }
         foreach (var bound in wallTilemap.cellBounds.allPositionsWithin)
         {
@@ -187,48 +191,72 @@ public static class WorldGenerator
                 wall.InitTile = tile;
                 tile.Object = wall;
                 
-                worldTile.Buildings.Add(wall);
+                worldTile.Objects.Add(wall);
                 structure.Tiles.Add(tile); // ??
             }
         }
-        /*
-        // Setting floor
-        var floorTilemap = prefab.StructureTilemap.Floor;
+
+        var floorTilemap = prefab.Floor;
         floorTilemap.cellBounds.position.Set(0, 0, 0);
         foreach (var bound in floorTilemap.cellBounds.allPositionsWithin)
         {
             if (floorTilemap.HasTile(bound))
             {
-                var tile = CurrentWorld.GetTile(bound.x, bound.y);
+                var tile = worldTile.GetTile(tileCenter.X + bound.x, tileCenter.Y + bound.y);
                 var tileBase = floorTilemap.GetTile(bound);
-                tile.FloorType = FloorTypeEnum.Metal;
-                Terrain.Floor.SetTile(bound, tileBase);
-                structure.FloorTiles.Add(tile);
-
+                var floorEnum = (FloorTypeEnum)Enum.Parse(typeof(FloorTypeEnum), tileBase.name);
+                tile.FloorType = floorEnum;
             }
         }
 
-        //Settings objects
-        var objectsTilemap = prefab.StructureTilemap.Objects;
+        var objectsTilemap = prefab.Objects;
         objectsTilemap.cellBounds.position.Set(0, 0, 0);
         foreach (var bound in objectsTilemap.cellBounds.allPositionsWithin)
         {
             if (objectsTilemap.HasTile(bound))
             {
-                var tile = CurrentWorld.GetTile(bound.x, bound.y);
+                var tile = worldTile.GetTile(tileCenter.X + bound.x, tileCenter.Y + bound.y);
                 var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), objectsTilemap.GetTile(bound).name);
-                CreateBuilding(tile.X, tile.Y, objectType);
+                var objectData = DataLibrary.BuildingTypes[objectType];
+                var obj = new BuildingSaveData();
+                Debug.Log(objectType);
+                obj.Type = objectType;
+                obj.InitTile = tile;
+                var tiles = new List<TileSaveData>();
+
+                for (int i = 0; i < objectData.Width; i++)
+                {
+                    for (int j = 0; j < objectData.Height; j++)
+                    {
+                        var t = worldTile.GetTile(obj.InitTile.X + i, obj.InitTile.Y + j);
+                        if (t.Object != null)
+                        {
+                            Debug.Log("ERROR. gatherings cannot be placed!");
+                        }
+                        tile.Object = obj;
+                        tiles.Add(tile);
+                    }
+                }
+                worldTile.Objects.Add(obj);
+                obj.Tiles = tiles;
             }
         }
 
-        structure.Name = prefab.Name;
-        structure.Type = prefab.Type;
-        CurrentWorld.Structures.Add(structure);*/
+        //structure.Name = prefab.Name;
+        //structure.Type = prefab.Type;
+        //CurrentWorld.Structures.Add(structure);*/
     }
 
-    private static void ClearTile(TileSaveData tile)
+    private static void ClearTile(TileSaveData tile, WorldTileSaveData worldData)
     {
-        var objType = tile.Object.ObjectType;
+        var obj = tile.Object;
+        var tiles = obj.Tiles;
+        worldData.Objects.Remove(obj);
+        
+        foreach (var t in tiles)
+        {
+            t.Object = null;
+        }
     }
 
     public static void GenerateWorld()
