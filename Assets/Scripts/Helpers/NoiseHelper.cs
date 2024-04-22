@@ -1,16 +1,20 @@
+using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class NoiseHelper
 {
-    public static float[,] GeneratePerlinNoise(int width, int height, float scale, float octaves, float seed) // add noise settings to TerrainSettings
+    public static float[,] GeneratePerlinNoise(int width, int height, TerrainTypeEnum terrainType, float seed) // add noise settings to TerrainSettings
     {
         var noiseMatrix = new float[width, height];
         var texture = new Texture2D(width, height);
+        var terrainSettings = DataLibrary.TerrainTypeSettings[terrainType];
         //var offset = new Vector2();
-        var persistence = 0.05f;
-        var lacunarity = 8f;
+        var persistence = terrainSettings.Persistence;
+        var lacunarity = terrainSettings.Lacunarity;
+        var scale = terrainSettings.Scale;
+        var octaves = terrainSettings.Octaves;
         //Engine.Terrain.lacunarity.text = "lacunarity = " + lacunarity;
         //Engine.Terrain.persistence.text = "persistence = " + persistence;
         for (int x = 0; x < width; x++)
@@ -34,11 +38,6 @@ public static class NoiseHelper
                 Color color = new Color(noiseValue, noiseValue, noiseValue);
                 texture.SetPixel(x, y, color);
                 noiseMatrix[x,y] = noiseValue;
-                if (noiseValue > 0.65)
-                {
-                    //Engine.CreateWall(GetTile(x - _widthOffset, y - _heightOffset), BuildingTypeEnum.RockWall, Engine.Resources.BiomeResources.BasicStone);
-                }
-
             }
         }
         texture.Apply();
@@ -46,9 +45,9 @@ public static class NoiseHelper
         //Engine.Terrain.noise.texture = texture;
     }
 
-    public static float[,] GenerateBiomeNoise(int width, int height, float seed)
+    public static float[,] GenerateBiomeNoise(int width, int height, TerrainTypeEnum terrainType, float seed)
     {
-        var map = GeneratePerlinNoise(width, height, 10, 6, seed);
+        var map = GeneratePerlinNoise(width, height, terrainType, seed);
         for (int i = 0; i <= height; i++)
         {
             for (int j = 0; j < width; j++)

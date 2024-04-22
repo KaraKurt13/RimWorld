@@ -19,6 +19,7 @@ public class MapUIGenerator : MonoBehaviour
 
     private void Start()
     {
+        DataLibrary.Init();
         GameManager.GenerateNewWorld(); // Later move to another gamestart script
         GenerateUI();
     }

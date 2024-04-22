@@ -11,7 +11,6 @@ public static class WorldGenerator
 {
     public static WorldTileSaveData GenerateWorldTile(int x, int y)
     {
-        DataLibrary.Init();
         var tileInfo = World.MapTiles[x, y];
         var worldTile = new WorldTileSaveData();
         InitTerrain(worldTile, tileInfo.BiomeType, tileInfo.TerrainType, Random.Range(0, 1000f));
@@ -29,7 +28,7 @@ public static class WorldGenerator
 
         var biomeSettings = DataLibrary.Biomes[biomeType];
 
-        var groundMatrix = NoiseHelper.GeneratePerlinNoise(width, height, 30f, 3, seed);
+        var groundMatrix = NoiseHelper.GeneratePerlinNoise(width, height, worldTile.TerrainType, seed);
 
         for (int i = 0; i < width; i++)
         {
@@ -63,12 +62,13 @@ public static class WorldGenerator
     {
         var width = WorldSettings.MapWidth;
         var height = WorldSettings.MapHeight;
-        var noiseMatrix = NoiseHelper.GeneratePerlinNoise(width, height, 30f, 3, seed); // TODO: Generate due to TerrainType of MapTileInfo
+        var noiseMatrix = NoiseHelper.GeneratePerlinNoise(width, height, worldTile.TerrainType, seed); // TODO: Generate due to TerrainType of MapTileInfo
+        var minValue = DataLibrary.TerrainTypeSettings[worldTile.TerrainType].MinWallSetValue;
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
             {
-                if (noiseMatrix[x, y] > 0.65f)
+                if (noiseMatrix[x, y] > minValue)
                 {
                     var wall = new WallSaveData();
                     var tile = worldTile.GetTile(x, y);
@@ -272,7 +272,7 @@ public static class WorldGenerator
     {
         var width = WorldSettings.WorldWidth;
         var height = WorldSettings.WorldHeigh;
-        var gen = NoiseHelper.GeneratePerlinNoise(width, height, 15f, 5, Random.Range(0, 1000f)); //change to another noise generator
+        var gen = NoiseHelper.GeneratePerlinNoise(width, height, TerrainTypeEnum.Plain, Random.Range(0, 1000f)); //change to another noise generator
         for (int i = 0; i < width; i++)
         {
             for (int j = 0; j < height; j++)
@@ -305,7 +305,7 @@ public static class WorldGenerator
     {
         var width = WorldSettings.WorldWidth;
         var height = WorldSettings.WorldHeigh;
-        var gen = NoiseHelper.GeneratePerlinNoise(width, height, 10f, 10, Random.Range(0, 1000f));
+        var gen = NoiseHelper.GeneratePerlinNoise(width, height, TerrainTypeEnum.Plain, Random.Range(0, 1000f));
         for (int i = 0; i < width; i++)
         {
             for (int j = 0; j < height; j++)

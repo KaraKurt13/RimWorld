@@ -22,9 +22,11 @@ public static class DataLibrary
 
     public static Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
-    public static Dictionary<ItemTypeEnum, Item> Items = new Dictionary<ItemTypeEnum, Item>();
+    public static Dictionary<ItemTypeEnum, Item> Items = new();
 
-    public static Dictionary<BiomeTypeEnum, Biome> Biomes = new Dictionary<BiomeTypeEnum, Biome>();
+    public static Dictionary<BiomeTypeEnum, Biome> Biomes = new();
+
+    public static Dictionary<TerrainTypeEnum, TerrainTypeSettings> TerrainTypeSettings = new();
 
     public static GameObject DroppedItemPrefab;
 
@@ -43,6 +45,7 @@ public static class DataLibrary
         LoadBuildingPrefabs();
         LoadStructurePrefabs();
         LoadWallPrefabs();
+        InitTerrainTypeSettings();
         //BiomeResources.Init();
     }
 
@@ -75,5 +78,35 @@ public static class DataLibrary
         WallTileBases = new();
         WallTileBases.Add(BuildingTypeEnum.RockWall, Resources.Load<TileBase>("TileBases/Walls/RockWall"));
         WallTileBases.Add(BuildingTypeEnum.MetalWall, Resources.Load<TileBase>("TileBases/Walls/MetalWall"));
+    }
+
+    private static void InitTerrainTypeSettings()
+    {
+        TerrainTypeSettings.Add(TerrainTypeEnum.Plain, new TerrainTypeSettings()
+        {
+            Persistence = 0.05f,
+            Lacunarity = 8f,
+            Scale = 30,
+            Octaves = 3,
+            MinWallSetValue = 0.70f
+        });
+
+        TerrainTypeSettings.Add(TerrainTypeEnum.Hills, new TerrainTypeSettings()
+        {
+            Persistence = 0.05f,
+            Lacunarity = 8f,
+            Scale = 30,
+            Octaves = 3,
+            MinWallSetValue = 0.68f
+        });
+
+        TerrainTypeSettings.Add(TerrainTypeEnum.Mountains, new TerrainTypeSettings()
+        {
+            Persistence = 0.05f,
+            Lacunarity = 8f,
+            Scale = 30,
+            Octaves = 3,
+            MinWallSetValue = 0.65f
+        });
     }
 }
