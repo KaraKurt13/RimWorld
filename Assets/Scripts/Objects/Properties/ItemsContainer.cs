@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ItemsContainer
+public class ItemsContainer : Property
 {
     public Dictionary<ItemTypeEnum, int> Container = new();
 
     public int Size;
+
+    public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
 
     public ItemsContainer(int size)
     {

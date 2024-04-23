@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Xml.Serialization;
 using UnityEngine;
 
-public class ItemsContainerProperty : PropertyType
+public class ItemsContainerPropertyType : PropertyType
 {
     public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
 
@@ -11,6 +11,7 @@ public class ItemsContainerProperty : PropertyType
 
     public override void InitProperty(Building building)
     {
-        building.Container = new ItemsContainer(Size);
+        var container = new ItemsContainer(Size);
+        building.Properties.Add(Type, container);
     }
 }

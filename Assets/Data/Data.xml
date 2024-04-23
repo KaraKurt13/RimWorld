@@ -172,11 +172,21 @@
       <Description>Storage containing items.</Description>
       <Type>Storage</Type>
       <InteractionType>ItemsContainer</InteractionType>
-      <Property xsi:type="ItemsContainerProperty">
+      <Property xsi:type="ItemsContainerPropertyType">
         <Size>16</Size>
       </Property>
       <Width>1</Width>
       <Height>1</Height>
+      <Durability>100</Durability>
+    </BuildingType>
+
+    <BuildingType>
+      <Name>Radar</Name>
+      <Description>Radar desc.</Description>
+      <Type>Radar</Type>
+      <InteractionType>Device</InteractionType>
+      <Width>1</Width>
+      <Height>2</Height>
       <Durability>100</Durability>
     </BuildingType>
 

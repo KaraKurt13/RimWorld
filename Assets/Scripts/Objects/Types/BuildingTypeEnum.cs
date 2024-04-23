@@ -9,4 +9,5 @@ public enum BuildingTypeEnum
     MetalWall,
     RockWall,
     MetalDoor,
+    Radar,
 }

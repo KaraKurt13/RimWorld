@@ -8,7 +8,7 @@ public class Building : Object, ISelectable
 
     public bool IsSelected { get; set; }
 
-    public ItemsContainer Container;
+    public Dictionary<PropertyTypeEnum, Property> Properties { get; set; } = new();
 
     public override string Name => BuildingType.Name;
 

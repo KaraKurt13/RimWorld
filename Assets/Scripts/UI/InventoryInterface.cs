@@ -72,7 +72,7 @@ public class InventoryInterface : MonoBehaviour
         ContainerInterface.SetActive(true);
         DescriptionInterface.SetActive(false);
         ClearContainerSlots();
-        _currentContainer = building.Container;
+        _currentContainer = building.Properties[PropertyTypeEnum.ItemsContainer] as ItemsContainer;
         DisplayContainerItems();
     }
 
