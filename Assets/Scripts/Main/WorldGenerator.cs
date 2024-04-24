@@ -174,7 +174,8 @@ public static class WorldGenerator
         var wallTilemap = prefab.Walls;
         wallTilemap.cellBounds.position.Set(0, 0, 0);
         var tileCenter = worldTile.GetTile(125, 125);
-        foreach (var tile in worldTile.GetTilesCircle(tileCenter,8))
+        var clearRadius = wallTilemap.cellBounds.yMax >= wallTilemap.cellBounds.xMax ? wallTilemap.cellBounds.yMax : wallTilemap.cellBounds.xMax;
+        foreach (var tile in worldTile.GetTilesCircle(tileCenter, clearRadius))
         {
             if (tile == null || tile.Object == null) continue;
             ClearTile(tile, worldTile);

@@ -191,13 +191,53 @@
     </BuildingType>
 
     <BuildingType>
-      <Name>Computer</Name>
+      <Name>Main Terminal</Name>
       <Description>Machine.</Description>
-      <Type>Computer</Type>
+      <Type>MainTerminal</Type>
       <InteractionType>Device</InteractionType>
       <Width>2</Width>
       <Height>1</Height>
       <Durability>150</Durability>
+    </BuildingType>
+
+    <BuildingType>
+      <Name>Oxygen Generator</Name>
+      <Description>O2.</Description>
+      <Type>OxygenGenerator</Type>
+      <InteractionType>Device</InteractionType>
+      <Width>2</Width>
+      <Height>2</Height>
+      <Durability>300</Durability>
+    </BuildingType>
+
+    <BuildingType>
+      <Name>Weather control</Name>
+      <Description>Weather.</Description>
+      <Type>WeatherControl</Type>
+      <InteractionType>Device</InteractionType>
+      <Width>1</Width>
+      <Height>2</Height>
+      <Durability>150</Durability>
+    </BuildingType>
+    
+    <BuildingType>
+      <Name>Chair</Name>
+      <Description>Chair desc.</Description>
+      <Type>Chair</Type>
+      <InteractionType>None</InteractionType>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>50</Durability>
+    </BuildingType>
+
+    <BuildingType>
+      <Name>Table</Name>
+      <Description>Table desc.</Description>
+      <Type>Table</Type>
+      <InteractionType>None</InteractionType>
+      <Width>2</Width>
+      <Height>1</Height>
+      <Durability>70</Durability>
     </BuildingType>
 
     <BuildingType>

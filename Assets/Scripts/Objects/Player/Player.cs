@@ -155,6 +155,8 @@ public class Player : MonoBehaviour
             case BuildingInteractionTypeEnum.Device:
                 {
                     // Open device interface
+                    // Call UI controller method to open device depending on its type
+                    Engine.InterfaceController.DisplayDeviceInterface(building);
                     break;
                 }
             case BuildingInteractionTypeEnum.Door:

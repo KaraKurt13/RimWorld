@@ -4,10 +4,14 @@ using UnityEngine;
 
 public enum BuildingTypeEnum
 {
-    Computer,
+    MainTerminal,
     Storage,
     MetalWall,
     RockWall,
     MetalDoor,
     Radar,
+    WeatherControl,
+    Chair,
+    Table,
+    OxygenGenerator
 }

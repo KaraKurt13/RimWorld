@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: Computer
+  m_Name: Chair
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 21300000, guid: 8998e1d935eaacf4ab4a6505c4352192, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 34b8b12b7c9db1b418a88fd321ff45c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

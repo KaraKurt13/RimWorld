@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4102363615233320999}
   - component: {fileID: 4102363615233321003}
   m_Layer: 0
-  m_Name: Computer
+  m_Name: Table
   m_TagString: InteractibleObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayerID: 1208413587
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 8998e1d935eaacf4ab4a6505c4352192, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 471182a310573dd449b595ce47a26ce7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
