@@ -8,5 +8,6 @@ public enum BuildingInteractionTypeEnum
     ItemsContainer,
     FluidContainer,
     Device,
+    CraftingStation,
     Door,
 }

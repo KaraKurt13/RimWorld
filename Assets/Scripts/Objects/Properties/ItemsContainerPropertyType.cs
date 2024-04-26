@@ -3,15 +3,18 @@ using System.Collections.Generic;
 using System.Xml.Serialization;
 using UnityEngine;
 
-public class ItemsContainerPropertyType : PropertyType
+namespace Assets.Scripts.Objects.Properties
 {
-    public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
-
-    public int Size;
-
-    public override void InitProperty(Building building)
+    public class ItemsContainerPropertyType : PropertyType
     {
-        var container = new ItemsContainer(Size);
-        building.Properties.Add(Type, container);
+        public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
+
+        public int Size;
+
+        public override void InitProperty(Building building)
+        {
+            var container = new ItemsContainer(Size);
+            building.Properties.Add(Type, container);
+        }
     }
 }

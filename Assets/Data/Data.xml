@@ -181,6 +181,21 @@
     </BuildingType>
 
     <BuildingType>
+      <Name>Crafting Station</Name>
+      <Description>Crafting items.</Description>
+      <Type>CraftingStation</Type>
+      <InteractionType>CraftingStation</InteractionType>
+      <Property xsi:type="CraftingStationPropertyType">
+        <CraftableItems>
+          <ItemTypeEnum>BasicComponent</ItemTypeEnum>
+        </CraftableItems>
+      </Property>
+      <Width>2</Width>
+      <Height>1</Height>
+      <Durability>100</Durability>
+    </BuildingType>
+
+    <BuildingType>
       <Name>Radar</Name>
       <Description>Radar desc.</Description>
       <Type>Radar</Type>

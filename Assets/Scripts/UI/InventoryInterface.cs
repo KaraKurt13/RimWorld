@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
 using UnityEngine.Events;
+using Assets.Scripts.Objects.Properties;
 
 public class InventoryInterface : MonoBehaviour
 {

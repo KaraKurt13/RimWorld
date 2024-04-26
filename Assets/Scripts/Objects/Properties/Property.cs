@@ -2,7 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class Property
+namespace Assets.Scripts.Objects.Properties
 {
-    public abstract PropertyTypeEnum Type { get; }
+    public abstract class Property
+    {
+        public abstract PropertyTypeEnum Type { get; }
+    }
 }

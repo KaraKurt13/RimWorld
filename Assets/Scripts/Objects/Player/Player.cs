@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using UnityEngine.Events;
+using Assets.Scripts.Objects.Properties;
 
 public class Player : MonoBehaviour
 {
@@ -157,6 +158,11 @@ public class Player : MonoBehaviour
                     // Open device interface
                     // Call UI controller method to open device depending on its type
                     Engine.InterfaceController.DisplayDeviceInterface(building);
+                    break;
+                }
+            case BuildingInteractionTypeEnum.CraftingStation:
+                {
+                    Engine.InterfaceController.DisplayCraftingStation(building);
                     break;
                 }
             case BuildingInteractionTypeEnum.Door:

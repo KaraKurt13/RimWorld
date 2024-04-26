@@ -2,9 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum PropertyTypeEnum
+namespace Assets.Scripts.Objects.Properties
 {
-    None,
-    ItemsContainer,
-    Device,
+    public enum PropertyTypeEnum
+    {
+        None,
+        ItemsContainer,
+        Device,
+        CraftingStation,
+    }
 }

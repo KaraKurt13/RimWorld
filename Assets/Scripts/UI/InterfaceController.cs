@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,8 @@ public class InterfaceController : MonoBehaviour
     public InventoryInterface InventoryInterface;
 
     public Transform DeviceInterfacesContainer;
+
+    public UI_CraftingStation UI_CraftingStation;
 
     public void Init()
     {
@@ -56,5 +59,11 @@ public class InterfaceController : MonoBehaviour
     private void DisplayOxygenGenerator()
     {
 
+    }
+
+    public void DisplayCraftingStation(Building building)
+    {
+        var craftingStation = (CraftingStation)building.Properties[PropertyTypeEnum.CraftingStation];
+        UI_CraftingStation.DisplayCraftableStationInterface(craftingStation);
     }
 }

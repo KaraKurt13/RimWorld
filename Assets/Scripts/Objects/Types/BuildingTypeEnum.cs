@@ -13,5 +13,6 @@ public enum BuildingTypeEnum
     WeatherControl,
     Chair,
     Table,
-    OxygenGenerator
+    OxygenGenerator,
+    CraftingStation
 }
