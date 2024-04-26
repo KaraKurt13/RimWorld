@@ -1,3 +1,4 @@
+using Assets.Scripts.Craft;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -10,5 +11,5 @@ public class UI_CraftIngridient : MonoBehaviour
 
     public TextMeshProUGUI Amount;
 
-    public ItemTypeEnum ItemType;
+    public CraftIngredient CraftIngredient;
 }

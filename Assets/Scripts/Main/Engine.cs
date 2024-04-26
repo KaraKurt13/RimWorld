@@ -69,60 +69,6 @@ public class Engine : MonoBehaviour
 
         return building;
     }
-
-    public void CreateStructure() //add Vector3 or tile position for creation
-    {
-        /*
-        var structure = new Structure();
-        //var prefab = DataLibrary.StructurePrefabs.Structures[0]; //Get random prefab
-        // Setting walls
-        var wallTilemap = prefab.StructureTilemap.Walls;
-        wallTilemap.cellBounds.position.Set(0, 0, 0);
-        foreach (var bound in wallTilemap.cellBounds.allPositionsWithin)
-        {
-            if (wallTilemap.HasTile(bound))
-            {
-                var tile = CurrentWorld.GetTile(bound.x, bound.y);
-                var tileBase = wallTilemap.GetTile(bound);
-                var wallEnum = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), tileBase.name);
-                var wallObject = CreateWall(tile, wallEnum, tileBase);
-                structure.ObjectTiles.Add(tile);
-            }
-        }
-
-        // Setting floor
-        var floorTilemap = prefab.StructureTilemap.Floor;
-        floorTilemap.cellBounds.position.Set(0, 0, 0);
-        foreach (var bound in floorTilemap.cellBounds.allPositionsWithin)
-        {
-            if (floorTilemap.HasTile(bound))
-            {
-                var tile = CurrentWorld.GetTile(bound.x, bound.y);
-                var tileBase = floorTilemap.GetTile(bound);
-                tile.FloorType = FloorTypeEnum.Metal;
-                Terrain.Floor.SetTile(bound, tileBase);
-                structure.FloorTiles.Add(tile);
-
-            }
-        }
-
-        //Settings objects
-        var objectsTilemap = prefab.StructureTilemap.Objects;
-        objectsTilemap.cellBounds.position.Set(0, 0, 0);
-        foreach (var bound in objectsTilemap.cellBounds.allPositionsWithin)
-        {
-            if (objectsTilemap.HasTile(bound))
-            {
-                var tile = CurrentWorld.GetTile(bound.x, bound.y);
-                var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), objectsTilemap.GetTile(bound).name);
-                CreateBuilding(tile.X, tile.Y, objectType);
-            }
-        }
-
-        structure.Name = prefab.Name;
-        structure.Type = prefab.Type;
-        CurrentWorld.Structures.Add(structure);*/
-    }
     
     public Wall CreateWall(Tile tile, BuildingTypeEnum type)
     {

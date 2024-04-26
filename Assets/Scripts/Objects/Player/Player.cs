@@ -18,6 +18,8 @@ public class Player : MonoBehaviour
 
     public PlayerMovement PlayerMovement;
 
+    public CraftingSystem CraftingSystem;
+
     public ActionTypeEnum CurrentAction = ActionTypeEnum.None;
 
     public int VisionRange = 13;
@@ -31,6 +33,7 @@ public class Player : MonoBehaviour
     public void Init()
     {
         Inventory = new ItemsContainer(18);
+        CraftingSystem = new CraftingSystem(Engine, this);
         EventManager.InventoryEvent.ItemPickedUp?.AddListener(Inventory.Add);
     }
 
@@ -79,6 +82,41 @@ public class Player : MonoBehaviour
                 {
                     var gatheringObject = obj.GetComponent<GatheringObject>();
                     StartGathering(gatheringObject);
+                    break;
+                }
+        }
+    }
+
+    private void InteractWithBuilding(Building building)
+    {
+        switch (building.BuildingType.InteractionType)
+        {
+            case BuildingInteractionTypeEnum.ItemsContainer:
+                {
+                    EventManager.UIEvent.ContainerOpened?.Invoke(building);
+                    break;
+                }
+            case BuildingInteractionTypeEnum.FluidContainer:
+                {
+                    // Open fluid container
+                    break;
+                }
+            case BuildingInteractionTypeEnum.Device:
+                {
+                    // Open device interface
+                    // Call UI controller method to open device depending on its type
+                    Engine.InterfaceController.DisplayDeviceInterface(building);
+                    break;
+                }
+            case BuildingInteractionTypeEnum.CraftingStation:
+                {
+                    Engine.InterfaceController.DisplayCraftingStation(building);
+                    break;
+                }
+            case BuildingInteractionTypeEnum.Door:
+                {
+                    building.GetComponent<Door>().ToggleDoor();
+                    Engine.CurrentWorld.UpdatePlayerVision();
                     break;
                 }
         }
@@ -139,42 +177,6 @@ public class Player : MonoBehaviour
         _interactedObject = null;
     }
 
-    private void InteractWithBuilding(Building building)
-    {
-        switch (building.BuildingType.InteractionType)
-        {
-            case BuildingInteractionTypeEnum.ItemsContainer:
-                {
-                    EventManager.UIEvent.ContainerOpened?.Invoke(building);
-                    break;
-                }
-            case BuildingInteractionTypeEnum.FluidContainer:
-                {
-                    // Open fluid container
-                    break;
-                }
-            case BuildingInteractionTypeEnum.Device:
-                {
-                    // Open device interface
-                    // Call UI controller method to open device depending on its type
-                    Engine.InterfaceController.DisplayDeviceInterface(building);
-                    break;
-                }
-            case BuildingInteractionTypeEnum.CraftingStation:
-                {
-                    Engine.InterfaceController.DisplayCraftingStation(building);
-                    break;
-                }
-            case BuildingInteractionTypeEnum.Door:
-                {
-                    building.GetComponent<Door>().ToggleDoor();
-                    Engine.CurrentWorld.UpdatePlayerVision();
-                    break;
-                }
-        }
-
-    }
-
     public void DropItem(ItemTypeEnum item)
     {
         var currentTile = Engine.CurrentWorld.GetTile(Transform.position);
@@ -213,7 +215,6 @@ public class Player : MonoBehaviour
     {
         if (!container.ItemCanBeAdded(type))
         {
-            
             return;
         }
 

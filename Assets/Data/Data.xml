@@ -80,6 +80,10 @@
             <Amount>1</Amount>
           </CraftIngredient>
         </Ingredients>
+        <Result>
+          <Item>BasicComponent</Item>
+          <Amount>2</Amount>
+        </Result>
       </CraftRecipe>
     </Item>
   </Items>
