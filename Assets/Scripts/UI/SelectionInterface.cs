@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using UnityEngine.Experimental.AI;
 
 public class SelectionInterface : MonoBehaviour
 {
@@ -44,13 +45,31 @@ public class SelectionInterface : MonoBehaviour
         }
 
         SelectionBox.gameObject.SetActive(true);
-        SetSelectionBox(tile.Object.Center,tile.Object.Width,tile.Object.Height);
+        SetSelectionBox(tile.Object.Center,tile.Object.Width,tile.Object.Height, tile.Object.Orientation);
     }
 
-    private void SetSelectionBox(Vector2 center,int width,int height)
+    private void SetSelectionBox(Vector2 center,int width,int height, ObjectOrientationEnum orientation)
     {
         SelectionBox.Transform.position = center;
         var size = new Vector2(Constants.TileSize * width, Constants.TileSize * height);
         SelectionBox.SpriteRenderer.size = size;
+
+        float rotation = 0;
+        switch (orientation)
+        {
+            case ObjectOrientationEnum.E:
+                rotation = 0;
+                break;
+            case ObjectOrientationEnum.N:
+                rotation = 90f;
+                break;
+            case ObjectOrientationEnum.W:
+                rotation = 180f;
+                break;
+            case ObjectOrientationEnum.S:
+                rotation = 270f;
+                break;
+        }
+        SelectionBox.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
     }
 }

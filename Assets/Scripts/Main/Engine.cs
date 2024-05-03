@@ -85,6 +85,7 @@ public class Engine : MonoBehaviour
         building.Engine = this;
         building.BuildingType = buildingType;
         building.Center = buildingCenter;
+        building.Orientation = orientation;
         if (building.BuildingType.InteractionType != BuildingInteractionTypeEnum.None) building.Collider.gameObject.tag = "InteractibleObject";
         float rotation = 0;
 
