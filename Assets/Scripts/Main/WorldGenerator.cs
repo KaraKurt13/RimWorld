@@ -217,18 +217,41 @@ public static class WorldGenerator
             if (objectsTilemap.HasTile(bound))
             {
                 var tile = worldTile.GetTile(tileCenter.X + bound.x, tileCenter.Y + bound.y);
-                var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), objectsTilemap.GetTile(bound).name);
+
+                var objFullName = objectsTilemap.GetTile(bound).name;
+                var parts = objFullName.Split("_");
+                var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), parts[0]);
+                var objectOrientation = parts.Count() == 2 ?  // Temp, remove after adding multiple orientations to all objects
+                    (ObjectOrientationEnum)Enum.Parse(typeof(ObjectOrientationEnum), parts[1]) : ObjectOrientationEnum.E;
+
                 var objectData = DataLibrary.BuildingTypes[objectType];
                 var obj = new BuildingSaveData();
                 obj.Type = objectType;
                 obj.InitTile = tile;
+                obj.Orientation = objectOrientation;
                 var tiles = new List<TileSaveData>();
 
                 for (int i = 0; i < objectData.Width; i++)
                 {
                     for (int j = 0; j < objectData.Height; j++)
                     {
-                        var t = worldTile.GetTile(obj.InitTile.X + i, obj.InitTile.Y + j);
+                        TileSaveData t = null;
+                        switch (objectOrientation)
+                        {
+                            case ObjectOrientationEnum.E:
+                                t = worldTile.GetTile(obj.InitTile.X + j, obj.InitTile.Y - i);
+                                break;
+                            case ObjectOrientationEnum.N:
+                                t = worldTile.GetTile(obj.InitTile.X + i, obj.InitTile.Y + j);
+                                break;
+                            case ObjectOrientationEnum.W:
+                                t = worldTile.GetTile(obj.InitTile.X - j, obj.InitTile.Y + i);
+                                break;
+                            case ObjectOrientationEnum.S:
+                                t = worldTile.GetTile(obj.InitTile.X - i, obj.InitTile.Y - j);
+                                break;
+                        }
+
                         if (t.Object != null)
                         {
                             Debug.Log("ERROR. gatherings cannot be placed!");

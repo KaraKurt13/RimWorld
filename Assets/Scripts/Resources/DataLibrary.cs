@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.U2D;
 
 public static class DataLibrary
 {
@@ -13,6 +14,10 @@ public static class DataLibrary
     public static TileBase BasicStone;
 
     public static List<StructureTilemap> StructurePrefabs = new();
+
+    public static SpriteAtlas BuildingSprites;
+
+    public static GameObject BasicBuildingPrefab;
 
     public static Dictionary<BuildingTypeEnum, GameObject> BuildingPrefabs;
 
@@ -35,8 +40,10 @@ public static class DataLibrary
     public static void Init()
     {
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
+        BasicBuildingPrefab = Resources.Load<GameObject>("Prefabs/Building");
         WallPrefab = Resources.Load<GameObject>("Prefabs/Building/Wall");
         BasicStone = Resources.Load<RuleTile>("TileBases/Walls/RockWall");
+        BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         TileSprites = new TileSprites();
         Items = XmlDataReader.InitItemsData();
         GatheringTypes = XmlDataReader.InitData();

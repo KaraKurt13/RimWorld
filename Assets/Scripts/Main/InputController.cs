@@ -73,15 +73,15 @@ public class InputController : MonoBehaviour
 
         if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
         {
-            var obj = hit.collider.GetComponent<Object>();
+            var obj = hit.collider.GetComponentInParent<Object>();
             if (_lastInteractableObject != null && _lastInteractableObject != obj)
             {
-                _lastInteractableObject.GetComponent<SpriteRenderer>().material.SetInt("_IsSelected", 0);
+                _lastInteractableObject.Renderer.material.SetInt("_IsSelected", 0);
             }
 
             _lastInteractableObject = obj;
 
-            obj.GetComponent<SpriteRenderer>().material.SetInt("_IsSelected", 1);
+            obj.Renderer.material.SetInt("_IsSelected", 1);
 
             if (Input.GetKeyDown(KeyCode.E))
             {
@@ -92,7 +92,7 @@ public class InputController : MonoBehaviour
         {
             if (_lastInteractableObject != null)
             {
-                _lastInteractableObject.GetComponent<SpriteRenderer>().material.SetInt("_IsSelected", 0);
+                _lastInteractableObject.Renderer.material.SetInt("_IsSelected", 0);
                 _lastInteractableObject = null;
             }
         }

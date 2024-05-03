@@ -10,6 +10,8 @@ public abstract class Object : MonoBehaviour
 
     public SpriteRenderer Renderer;
 
+    public ObjectOrientationEnum Orientation;
+
     public List<Tile> Tiles = new List<Tile>();
 
     public abstract string Name { get; }

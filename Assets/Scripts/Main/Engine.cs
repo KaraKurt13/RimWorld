@@ -29,20 +29,36 @@ public class Engine : MonoBehaviour
         Init();
     }
 
-    public Building CreateBuilding(BuildingTypeEnum type, Tile initTile)
+    public Building CreateBuilding(BuildingTypeEnum type, ObjectOrientationEnum orientation, Tile initTile)
     {
         var buildingType = DataLibrary.BuildingTypes[type];
-        var sizeX = buildingType.Width;
-        var sizeY = buildingType.Height;
+        var width = buildingType.Width;
+        var height = buildingType.Height;
         var tiles = new List<Tile>();
         var x = initTile.X;
         var y = initTile.Y;
 
-        for(int i = 0; i < sizeX; i++)
+        for (int i = 0; i < width; i++)
         {
-            for(int j = 0; j < sizeY; j++)
+            for (int j = 0; j < height; j++)
             {
-                var nextTile = CurrentWorld.GetTile(x + i, y + j);
+                Tile nextTile = null;
+                switch (orientation)
+                {
+                    case ObjectOrientationEnum.E:
+                        nextTile = CurrentWorld.GetTile(x + i, y + j);
+                        break;
+                    case ObjectOrientationEnum.N:
+                        nextTile = CurrentWorld.GetTile(x - j, y + i);
+                        break;
+                    case ObjectOrientationEnum.W:
+                        nextTile = CurrentWorld.GetTile(x - i, y - j);
+                        break;
+                    case ObjectOrientationEnum.S:
+                        nextTile = CurrentWorld.GetTile(x + j, y - i);
+                        break;
+                }
+
                 tiles.Add(nextTile);
             }
         }
@@ -56,10 +72,39 @@ public class Engine : MonoBehaviour
         }
 
         buildingCenter = buildingCenter / tiles.Count;
-        var building = Instantiate(buildingType.Prefab, buildingCenter, Quaternion.identity).GetComponent<Building>();
+        var building = Instantiate(DataLibrary.BasicBuildingPrefab, buildingCenter, Quaternion.identity).GetComponent<Building>();
+        if (buildingType.Type == BuildingTypeEnum.MainTerminal) building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString());
+        else // temp
+        {
+            building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString());
+        }
+
+        var colliderSize = new Vector3(buildingType.Width * Constants.TileSize, buildingType.Height * Constants.TileSize);
+        building.Collider.size = colliderSize;
+        building.TriggerCollider.size = colliderSize;
         building.Engine = this;
         building.BuildingType = buildingType;
         building.Center = buildingCenter;
+        if (building.BuildingType.InteractionType != BuildingInteractionTypeEnum.None) building.Collider.gameObject.tag = "InteractibleObject";
+        float rotation = 0;
+
+        switch (orientation)
+        {
+            case ObjectOrientationEnum.E:
+                rotation = 0;
+                break;
+            case ObjectOrientationEnum.N:
+                rotation = 90f;
+                break;
+            case ObjectOrientationEnum.W:
+                rotation = 180f;
+                break;
+            case ObjectOrientationEnum.S:
+                rotation = 270f;
+                break;
+        }
+
+        building.Collider.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
 
         foreach(var tile in tiles)
         {
