@@ -9,5 +9,6 @@ public enum ObjectTypeEnum
     DroppedItem,
     GatheringObject,
     Wall,
+    Door,
     Trader,
 }

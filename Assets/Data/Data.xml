@@ -284,6 +284,8 @@
       <Description>Metal door decsription.</Description>
       <Type>MetalDoor</Type>
       <InteractionType>Door</InteractionType>
+      <Property xsi:type="DoorPropertyType">
+      </Property>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>400</Durability>

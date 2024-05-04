@@ -10,5 +10,6 @@ namespace Assets.Scripts.Objects.Properties
         ItemsContainer,
         Device,
         CraftingStation,
+        Door,
     }
 }

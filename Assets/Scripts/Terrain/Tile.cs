@@ -11,9 +11,9 @@ public class Tile
 
     public Chunk Chunk;
 
-    public FloorTypeEnum FloorType;
-
     public Object Object;
+
+    public FloorTypeEnum FloorType;
 
     public GroundTypeEnum GroundType;
 

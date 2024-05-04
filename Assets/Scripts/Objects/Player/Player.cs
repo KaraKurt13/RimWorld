@@ -115,7 +115,8 @@ public class Player : MonoBehaviour
                 }
             case BuildingInteractionTypeEnum.Door:
                 {
-                    building.GetComponent<Door>().ToggleDoor();
+                    var prop = (Door)building.Properties[PropertyTypeEnum.Door]; // temp, TODO: later add check for different doors
+                    prop.ToggleDoor();
                     Engine.CurrentWorld.UpdatePlayerVision();
                     break;
                 }
