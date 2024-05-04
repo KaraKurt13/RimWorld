@@ -72,7 +72,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: bbf6d76d41e88bc4695ec74ee68084c1, type: 3}
   m_PackedSpriteNamesToIndex:
   - OxygenGenerator
-  - MetalDoor_closed
+  - MetalDoor_Closed
   - Table
   - WeatherControl
   - MainTerminal_W

@@ -8,12 +8,15 @@ using System;
 using Random = UnityEngine.Random;
 using Unity.VisualScripting;
 using Assets.Scripts.Main.SaveData;
+using UnityEngine.Video;
 
 public class WorldTile
 {
     public Engine Engine;
 
     private Tile[,] Tiles;
+
+    public List<Chunk> Chunks = new();
 
     public List<Structure> Structures = new List<Structure>();
 
@@ -128,6 +131,7 @@ public class WorldTile
 
         PlaceGroundTiles(worldTileData);
         PlaceObjects(worldTileData);
+        InitChunks();
     }
 
     private void PlaceGroundTiles(WorldTileSaveData data)
@@ -244,6 +248,39 @@ public class WorldTile
                 fogTilemap.SetTile(tilePos, fogTilebase);
             }
         }
+    }
+
+    private void InitChunks()
+    {
+        var chunkSize = 8;
+        var xChunks = Mathf.CeilToInt((float)Width / chunkSize);
+        var yChunks = Mathf.CeilToInt((float)Height / chunkSize);
+        for (int i = 0; i < xChunks; i++)
+        {
+            for (var j = 0; j < yChunks; j++)
+            {
+                var start = new Vector2Int(i * chunkSize, j * chunkSize);
+                var end = new Vector2Int(Mathf.Min(start.x + chunkSize, Width), Mathf.Min(start.y + chunkSize, Height));
+                Chunks.Add(CreateChunk(start, end));
+            }
+        }
+    }
+
+    private Chunk CreateChunk(Vector2Int start, Vector2Int end)
+    {
+        var chunk = new Chunk();
+        chunk.Width = end.x - start.x;
+        chunk.Height = end.y - start.y;
+        for (int i = start.x; i < end.x; i++)
+        {
+            for (int j = start.y; j < end.y; j++)
+            {
+                var tile = Tiles[i, j];
+                tile.Chunk = chunk;
+                chunk.Tiles.Add(tile);
+            }
+        }
+        return chunk;
     }
 
 }

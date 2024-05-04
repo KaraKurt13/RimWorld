@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -15,6 +16,8 @@ public class Engine : MonoBehaviour
 
     public InterfaceController InterfaceController;
 
+    public GameObject ChunkSelectionBox; //Temp
+
     private void Init()
     {
         CurrentWorld = new WorldTile();
@@ -27,6 +30,30 @@ public class Engine : MonoBehaviour
     public void Start()
     {
         Init();
+    }
+
+    private void Update()
+    {
+        var mousePos = Input.mousePosition;
+        mousePos.z = Camera.main.transform.position.z * -1;
+        var position = Camera.main.ScreenToWorldPoint(mousePos);
+        var tile = CurrentWorld.GetTile(position);
+
+        var chunk = tile.Chunk;
+
+        var buildingCenter = new Vector2();
+
+        foreach (var t in chunk.Tiles)
+        {
+            buildingCenter.x += t.Center.x;
+            buildingCenter.y += t.Center.y;
+        }
+
+        buildingCenter = buildingCenter / chunk.Tiles.Count;
+
+        ChunkSelectionBox.transform.position = buildingCenter;
+        var size = new Vector2(Constants.TileSize * chunk.Width, Constants.TileSize * chunk.Height);
+        ChunkSelectionBox.GetComponent<SpriteRenderer>().size = size;
     }
 
     public Building CreateBuilding(BuildingTypeEnum type, ObjectOrientationEnum orientation, Tile initTile)

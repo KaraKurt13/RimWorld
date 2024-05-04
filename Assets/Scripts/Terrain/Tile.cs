@@ -9,6 +9,8 @@ public class Tile
 {
     public WorldTile WorldTile;
 
+    public Chunk Chunk;
+
     public FloorTypeEnum FloorType;
 
     public Object Object;
