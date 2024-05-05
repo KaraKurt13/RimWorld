@@ -26,7 +26,7 @@ namespace Assets.Scripts.Objects.Properties
                     {
                         _renderer.sprite = _closed;
                         _collider.enabled = true;
-                        _renderer.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
+                        _collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
                         break;
                     }
 
@@ -34,17 +34,18 @@ namespace Assets.Scripts.Objects.Properties
                     {
                         _renderer.sprite = _opened;
                         _collider.enabled = false;
-                        _renderer.gameObject.layer = LayerMask.NameToLayer("Default");
+                        _collider.gameObject.layer = LayerMask.NameToLayer("Default");
                         break;
                     }
             }
-            Debug.Log(IsLocked + "   " + _renderer.gameObject.layer);
         }
 
-        public Door(SpriteRenderer renderer, Sprite openedSprite, Sprite closedSprite)
+        public Door(SpriteRenderer renderer, Sprite openedSprite, Sprite closedSprite, BoxCollider2D collider)
         {
             _opened = openedSprite;
             _closed = closedSprite;
+            _renderer = renderer;
+            _collider = collider;
         }
     }
 }

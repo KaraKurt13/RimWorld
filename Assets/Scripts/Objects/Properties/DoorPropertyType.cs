@@ -12,9 +12,10 @@ namespace Assets.Scripts.Objects.Properties
         {
             var buildingType = building.BuildingType.Type;
             var buildingOrientation = building.Orientation;
-            var openedSprite = DataLibrary.BuildingSprites.GetSprite(buildingType.ToString() + "_" + buildingOrientation.ToString() + "_Opened");
-            var closedSprite = DataLibrary.BuildingSprites.GetSprite(buildingType.ToString() + "_" + buildingOrientation.ToString() + "_Closed");
-            var defaultDoor = new Door(building.Renderer, openedSprite, closedSprite);
+            var openedSprite = building.AltStateSprites["Opened"];
+            var closedSprite = building.AltStateSprites["Closed"];
+            var defaultDoor = new Door(building.Renderer, openedSprite, closedSprite, building.Collider);
+            building.Properties.Add(PropertyTypeEnum.Door, defaultDoor);
         }
     }
 }

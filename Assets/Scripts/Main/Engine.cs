@@ -101,11 +101,27 @@ public class Engine : MonoBehaviour
 
         buildingCenter = buildingCenter / tiles.Count;
         var building = Instantiate(DataLibrary.BasicBuildingPrefab, buildingCenter, Quaternion.identity).GetComponent<Building>();
-
-        if (buildingType.Type == BuildingTypeEnum.MainTerminal) building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString());
-        else // temp
+        if (buildingType.IsVisionObstacle) building.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
+        foreach (var altState in buildingType.AltStateNames)
         {
-            building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString());
+            var sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString() + "_" + altState);
+            building.AltStateSprites.Add(altState, sprite);
+        }
+
+        if (buildingType.AltStateNames.Count != 0)
+        {
+            building.Renderer.sprite = building.AltStateSprites.Values.First();
+        }
+        else
+        {
+            if (buildingType.Type == BuildingTypeEnum.MainTerminal || buildingType.Type == BuildingTypeEnum.MetalDoor)
+            {
+                building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString());
+            }
+            else // temp
+            {
+                building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString());
+            }
         }
 
         var colliderSize = new Vector3(buildingType.Width * Constants.TileSize, buildingType.Height * Constants.TileSize);

@@ -13,9 +13,13 @@ public class BuildingType
 
     public string Description;
 
+    public bool IsVisionObstacle = false;
+
     public BuildingTypeEnum Type;
 
     public BuildingInteractionTypeEnum InteractionType;
+
+    public List<string> AltStateNames;
 
     public PropertyType Property;
 

@@ -286,6 +286,11 @@
       <InteractionType>Door</InteractionType>
       <Property xsi:type="DoorPropertyType">
       </Property>
+      <AltStateNames>
+        <string>Closed</string>
+        <string>Opened</string>
+      </AltStateNames>
+      <IsVisionObstacle>true</IsVisionObstacle>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>400</Durability>

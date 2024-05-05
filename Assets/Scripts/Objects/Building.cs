@@ -11,6 +11,8 @@ public class Building : Object, ISelectable
 
     public Dictionary<PropertyTypeEnum, Property> Properties { get; set; } = new();
 
+    public Dictionary<string, Sprite> AltStateSprites = new();
+
     public BoxCollider2D Collider, TriggerCollider;
 
     public override string Name => BuildingType.Name;
