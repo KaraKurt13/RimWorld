@@ -160,7 +160,6 @@ public class WorldTile
             while (queue.Count() > 0)
             {
                 Chunk currentChunk = queue.Dequeue();
-
                 if (currentChunk.IsBoundaryChunk)
                 {
                     isRoom = false;
@@ -177,14 +176,54 @@ public class WorldTile
 
             if (isRoom)
             {
-                Debug.Log(undefinedChunks.Count);
                 foreach (var chunk in undefinedChunks)
                 {
                     chunksWithBuildings.Add(chunk);
                 }
             }
             undefinedChunks.Clear();
-            Debug.Log(isRoom);
+        }
+
+        var uncheckedTiles = chunksWithBuildings.SelectMany(c => c.Tiles).Except(wallTiles).ToList();
+        var undefineTiles = new HashSet<Tile>();
+        List<Room> rooms = new();
+
+        while (uncheckedTiles.Count() > 0)
+        {
+            var tileToCheck = uncheckedTiles.First();
+            var queue = new Queue<Tile>();
+            queue.Enqueue(tileToCheck);
+
+            // Cicle for random chunk, that must be checked for being connected with
+            bool isRoom = true;
+            while (queue.Count() > 0)
+            {
+                Tile currentTile = queue.Dequeue();
+                var neighbours = currentTile.GetNeighbours();
+                if (neighbours.Any(n => !chunksWithBuildings.Contains(n.Chunk)))
+                {
+                    isRoom = false;
+                }
+                undefineTiles.Add(currentTile);
+                uncheckedTiles.Remove(currentTile);
+
+                foreach (var neighbour in neighbours.Where(n => uncheckedTiles.Contains(n) && !queue.Contains(n)))
+                {
+                    queue.Enqueue(neighbour);
+                }
+            }
+
+            if (isRoom)
+            {
+                var room = new Room();
+                foreach (var tile in undefineTiles)
+                {
+                    room.Tiles.Add(tile);
+                    tile.RelatedRoom = room;
+                }
+                rooms.Add(room);
+            }
+            undefineTiles.Clear();
         }
     }
 

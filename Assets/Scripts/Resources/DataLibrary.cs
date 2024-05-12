@@ -76,7 +76,7 @@ public static class DataLibrary
     private static void LoadStructurePrefabs()
     {
         var prefab = Resources.Load<GameObject>("Prefabs/StructureTilemap");
-        StructurePrefabs.Add(prefab.GetComponent<StructureTilemap>());
+        StructurePrefabs.Add(prefab.GetComponent<StructureTilemap>() );
     }
 
     private static void LoadWallPrefabs()

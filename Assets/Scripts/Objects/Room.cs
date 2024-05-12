@@ -4,5 +4,5 @@ using UnityEngine;
 
 public class Room : MonoBehaviour
 {
-
+    public List<Tile> Tiles = new();
 }

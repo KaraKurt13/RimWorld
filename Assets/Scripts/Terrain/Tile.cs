@@ -13,7 +13,7 @@ public class Tile
 
     public Object Object;
 
-    public bool IsRoom;
+    public Room RelatedRoom;
 
     public FloorTypeEnum FloorType;
 
