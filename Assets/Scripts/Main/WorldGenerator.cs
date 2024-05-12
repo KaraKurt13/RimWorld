@@ -219,7 +219,6 @@ public static class WorldGenerator
                 var tile = worldTile.GetTile(tileCenter.X + bound.x, tileCenter.Y + bound.y);
 
                 var objFullName = objectsTilemap.GetTile(bound).name;
-                Debug.Log(objFullName);
                 var parts = objFullName.Split("_");
                 var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), parts[0]);
                 var objectOrientation = parts.Count() >= 2 ?  // Temp, remove after adding multiple orientations to all objects

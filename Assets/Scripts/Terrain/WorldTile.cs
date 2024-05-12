@@ -16,7 +16,11 @@ public class WorldTile
 
     private Tile[,] Tiles;
 
+    private Chunk[,] ChunksArray;
+
     public List<Chunk> Chunks = new();
+
+    public int ChunkXAmount, ChunkYAmount;
 
     public List<Structure> Structures = new List<Structure>();
 
@@ -132,6 +136,56 @@ public class WorldTile
         PlaceGroundTiles(worldTileData);
         PlaceObjects(worldTileData);
         InitChunks();
+        InitRooms();
+    }
+
+    public void InitRooms()
+    {
+        var wallTiles = GetAllTiles().Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary).ToList();
+        if (wallTiles.Count() == 0) return;
+
+        var chunksWithBuildings = wallTiles.Select(t => t.Chunk).Distinct().ToList();
+        var uncheckedChunks = new HashSet<Chunk>(Chunks.Except(chunksWithBuildings));
+        var undefinedChunks = new HashSet<Chunk>();
+        
+        // Cicle for every non-building chunk
+        while (uncheckedChunks.Count() > 0)
+        {
+            var chunkToCheck = uncheckedChunks.First();
+            var queue = new Queue<Chunk>();
+            queue.Enqueue(chunkToCheck);
+
+            // Cicle for random chunk, that must be checked for being connected with
+            bool isRoom = true;
+            while (queue.Count() > 0)
+            {
+                Chunk currentChunk = queue.Dequeue();
+
+                if (currentChunk.IsBoundaryChunk)
+                {
+                    isRoom = false;
+                }
+                undefinedChunks.Add(currentChunk);
+                uncheckedChunks.Remove(currentChunk);
+
+                var neighbours = GetChunkNeighbours(currentChunk).Where(c => !undefinedChunks.Contains(c) && !chunksWithBuildings.Contains(c) && !queue.Contains(c));
+                foreach (var neighbour in neighbours)
+                {
+                    queue.Enqueue(neighbour);
+                }
+            }
+
+            if (isRoom)
+            {
+                Debug.Log(undefinedChunks.Count);
+                foreach (var chunk in undefinedChunks)
+                {
+                    chunksWithBuildings.Add(chunk);
+                }
+            }
+            undefinedChunks.Clear();
+            Debug.Log(isRoom);
+        }
     }
 
     private void PlaceGroundTiles(WorldTileSaveData data)
@@ -252,16 +306,41 @@ public class WorldTile
 
     private void InitChunks()
     {
-        var chunkSize = 8;
-        var xChunks = Mathf.CeilToInt((float)Width / chunkSize);
-        var yChunks = Mathf.CeilToInt((float)Height / chunkSize);
-        for (int i = 0; i < xChunks; i++)
+        var chunkSize = 2;
+        ChunkXAmount = Mathf.CeilToInt((float)Width / chunkSize);
+        ChunkYAmount = Mathf.CeilToInt((float)Height / chunkSize);
+        ChunksArray = new Chunk[ChunkXAmount, ChunkYAmount];
+        for (int i = 0; i < ChunkXAmount; i++)
         {
-            for (var j = 0; j < yChunks; j++)
+            for (var j = 0; j < ChunkYAmount; j++)
             {
                 var start = new Vector2Int(i * chunkSize, j * chunkSize);
                 var end = new Vector2Int(Mathf.Min(start.x + chunkSize, Width), Mathf.Min(start.y + chunkSize, Height));
-                Chunks.Add(CreateChunk(start, end));
+                var chunk = CreateChunk(start, end);
+                chunk.X = i; 
+                chunk.Y = j;
+                if (i == 0 || i == ChunkXAmount - 1 || j == 0 || j == ChunkYAmount - 1) chunk.IsBoundaryChunk = true;
+                else chunk.IsBoundaryChunk = false;
+                Chunks.Add(chunk);
+                ChunksArray[i, j] = chunk;
+            }
+        }
+    }
+
+    private IEnumerable<Chunk> GetChunkNeighbours(Chunk chunk)
+    {
+        int[] rowOffsets = { -1, 1, 0, 0, -1, -1, 1, 1 };
+        int[] colOffsets = { 0, 0, -1, 1, -1, 1, -1, 1 };
+        for (int i = 0; i < rowOffsets.Length; i++)
+        {
+            int newRow = chunk.X + rowOffsets[i];
+            int newCol = chunk.Y + colOffsets[i];
+
+            if (newRow >= ChunkYAmount || newRow < 0 || newCol >= ChunkXAmount || newCol < 0) continue;
+            var neighbour = ChunksArray[newRow, newCol];
+            if (neighbour != null)
+            {
+                yield return neighbour;
             }
         }
     }

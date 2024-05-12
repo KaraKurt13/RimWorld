@@ -15,6 +15,8 @@ public class BuildingType
 
     public bool IsVisionObstacle = false;
 
+    public bool IsRoomBoundary;
+
     public BuildingTypeEnum Type;
 
     public BuildingInteractionTypeEnum InteractionType;

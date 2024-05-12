@@ -263,6 +263,7 @@
       <Name>Metal Wall</Name>
       <Description>Enduring metal wall.</Description>
       <Type>MetalWall</Type>
+      <IsRoomBoundary>true</IsRoomBoundary>
       <InteractionType>None</InteractionType>
       <Width>1</Width>
       <Height>1</Height>
@@ -283,6 +284,7 @@
       <Name>Metal door</Name>
       <Description>Metal door decsription.</Description>
       <Type>MetalDoor</Type>
+      <IsRoomBoundary>true</IsRoomBoundary>
       <InteractionType>Door</InteractionType>
       <Property xsi:type="DoorPropertyType">
       </Property>

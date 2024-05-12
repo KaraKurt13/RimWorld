@@ -13,6 +13,8 @@ public class Tile
 
     public Object Object;
 
+    public bool IsRoom;
+
     public FloorTypeEnum FloorType;
 
     public GroundTypeEnum GroundType;
@@ -25,7 +27,7 @@ public class Tile
 
     public Vector2 Center;
 
-    public bool HasBuilding() // Later add check for objects 
+    public bool HasObject() // Later add check for objects 
     {
         if (Object != null)
         {

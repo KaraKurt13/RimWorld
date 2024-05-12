@@ -1107,6 +1107,7 @@ GameObject:
   m_Component:
   - component: {fileID: 406199823}
   - component: {fileID: 406199822}
+  - component: {fileID: 406199824}
   m_Layer: 0
   m_Name: Engine
   m_TagString: Untagged
@@ -1129,7 +1130,6 @@ MonoBehaviour:
   Player: {fileID: 1747130549}
   Terrain: {fileID: 617223207}
   InterfaceController: {fileID: 2029991741}
-  ChunkSelectionBox: {fileID: 635928630}
 --- !u!4 &406199823
 Transform:
   m_ObjectHideFlags: 0
@@ -1147,6 +1147,21 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &406199824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406199821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d40949c9f3ec054b8426432da2a5f01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 406199822}
+  _chunkDisplay: 0
+  ChunkSelectionBox: {fileID: 635928630}
 --- !u!1 &438758047
 GameObject:
   m_ObjectHideFlags: 0
@@ -1931,28 +1946,13 @@ GameObject:
   m_Component:
   - component: {fileID: 635928633}
   - component: {fileID: 635928632}
-  - component: {fileID: 635928631}
   m_Layer: 0
   m_Name: ChunkSelection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &635928631
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 635928630}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f00f19c2261c3441812b1b56744c6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Transform: {fileID: 635928633}
-  SpriteRenderer: {fileID: 635928632}
+  m_IsActive: 0
 --- !u!212 &635928632
 SpriteRenderer:
   m_ObjectHideFlags: 0

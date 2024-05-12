@@ -17,8 +17,6 @@ public class Engine : MonoBehaviour
 
     public InterfaceController InterfaceController;
 
-    public GameObject ChunkSelectionBox; //Temp
-
     private void Init()
     {
         CurrentWorld = new WorldTile();
@@ -31,30 +29,6 @@ public class Engine : MonoBehaviour
     public void Start()
     {
         Init();
-    }
-
-    private void Update()
-    {
-        var mousePos = Input.mousePosition;
-        mousePos.z = Camera.main.transform.position.z * -1;
-        var position = Camera.main.ScreenToWorldPoint(mousePos);
-        var tile = CurrentWorld.GetTile(position);
-
-        var chunk = tile.Chunk;
-
-        var buildingCenter = new Vector2();
-
-        foreach (var t in chunk.Tiles)
-        {
-            buildingCenter.x += t.Center.x;
-            buildingCenter.y += t.Center.y;
-        }
-
-        buildingCenter = buildingCenter / chunk.Tiles.Count;
-
-        ChunkSelectionBox.transform.position = buildingCenter;
-        var size = new Vector2(Constants.TileSize * chunk.Width, Constants.TileSize * chunk.Height);
-        ChunkSelectionBox.GetComponent<SpriteRenderer>().size = size;
     }
 
     public Building CreateBuilding(BuildingTypeEnum type, ObjectOrientationEnum orientation, Tile initTile)
@@ -102,6 +76,7 @@ public class Engine : MonoBehaviour
         buildingCenter = buildingCenter / tiles.Count;
         var building = Instantiate(DataLibrary.BasicBuildingPrefab, buildingCenter, Quaternion.identity).GetComponent<Building>();
         if (buildingType.IsVisionObstacle) building.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
+
         foreach (var altState in buildingType.AltStateNames)
         {
             var sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString() + "_" + altState);

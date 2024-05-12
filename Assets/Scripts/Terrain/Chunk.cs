@@ -8,6 +8,10 @@ namespace Assets.Scripts.Terrain
     {
         public List<Tile> Tiles = new();
 
+        public int X, Y;
+
         public int Width, Height;
+
+        public bool IsBoundaryChunk;
     }
 }

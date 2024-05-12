@@ -14,7 +14,7 @@ public class SelectionInterface : MonoBehaviour
 
     public void DisplayTileInformation(Tile tile)
     {
-        if (tile.HasBuilding())
+        if (tile.HasObject())
         {
             TileInformation.BuildingTileText.gameObject.SetActive(true);
             TileInformation.BuildingTileText.text = tile.Object.Name;
