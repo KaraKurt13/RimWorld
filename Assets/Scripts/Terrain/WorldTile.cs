@@ -185,7 +185,7 @@ public class WorldTile
         }
 
         var uncheckedTiles = chunksWithBuildings.SelectMany(c => c.Tiles).Except(wallTiles).ToList();
-        var undefineTiles = new HashSet<Tile>();
+        var undefinedTiles = new HashSet<Tile>();
         List<Room> rooms = new();
 
         while (uncheckedTiles.Count() > 0)
@@ -204,7 +204,7 @@ public class WorldTile
                 {
                     isRoom = false;
                 }
-                undefineTiles.Add(currentTile);
+                undefinedTiles.Add(currentTile);
                 uncheckedTiles.Remove(currentTile);
 
                 foreach (var neighbour in neighbours.Where(n => uncheckedTiles.Contains(n) && !queue.Contains(n)))
@@ -215,16 +215,38 @@ public class WorldTile
 
             if (isRoom)
             {
-                var room = new Room();
-                foreach (var tile in undefineTiles)
-                {
-                    room.Tiles.Add(tile);
-                    tile.RelatedRoom = room;
-                }
+                var roomBoundaries = undefinedTiles.SelectMany(t => t.GetNeighbours()
+                .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
+                    .Distinct()
+                    .ToList();
+                var room = CreateRoom(undefinedTiles.ToList(), roomBoundaries);
                 rooms.Add(room);
             }
-            undefineTiles.Clear();
+            undefinedTiles.Clear();
         }
+    }
+
+    public Room CreateRoom(List<Tile> roomTiles, List<Tile> roomBoundaries)
+    {
+        var room = new Room();
+        room.Tiles = roomTiles;
+        room.Boundaries = roomBoundaries;
+        room.Chunks = roomTiles.Select(t => t.Chunk)
+            .Union(roomBoundaries.Select(t => t.Chunk))
+            .Distinct()
+            .ToList();
+        Debug.Log(room);
+        foreach (var tile in room.Tiles)
+        {
+            tile.RelatedRoom = room;
+        }
+
+        foreach (var tile in room.Boundaries)
+        {
+            tile.RelatedRoom = room;
+        }
+        //Debug.Log("Room = Tiles: " + room.Tiles.Count + " = Boundaries: " + room.Boundaries.Count + " = Chunks: " + room.Chunks.Count);
+        return room;
     }
 
     private void PlaceGroundTiles(WorldTileSaveData data)
