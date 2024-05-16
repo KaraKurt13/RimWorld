@@ -238,15 +238,20 @@ public class WorldTile
         Debug.Log(room);
         foreach (var tile in room.Tiles)
         {
-            tile.RelatedRoom = room;
+            tile.RelatedRooms.Add(room);
         }
 
         foreach (var tile in room.Boundaries)
         {
-            tile.RelatedRoom = room;
+            tile.RelatedRooms.Add(room);
         }
         //Debug.Log("Room = Tiles: " + room.Tiles.Count + " = Boundaries: " + room.Boundaries.Count + " = Chunks: " + room.Chunks.Count);
         return room;
+    }
+
+    public void DestroyWallObject(Tile tile)
+    {
+        Engine.Terrain.Walls.SetTile(new Vector3Int(tile.X, tile.Y, 0), null);
     }
 
     private void PlaceGroundTiles(WorldTileSaveData data)

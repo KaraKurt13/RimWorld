@@ -13,7 +13,7 @@ public class Tile
 
     public Object Object;
 
-    public Room RelatedRoom;
+    public List<Room> RelatedRooms = new();
 
     public FloorTypeEnum FloorType;
 

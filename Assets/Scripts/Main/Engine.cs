@@ -140,8 +140,10 @@ public class Engine : MonoBehaviour
     {
         var wallObject = Instantiate(DataLibrary.WallPrefab, tile.Center, Quaternion.identity).GetComponent<Wall>();
         var tileBase = DataLibrary.WallTileBases[type];
+        wallObject.Engine = this;
         wallObject.Center = tile.Center;
         wallObject.BuildingType = DataLibrary.BuildingTypes[type];
+        wallObject.Tiles.Add(tile);
         tile.Object = wallObject;
         Terrain.Walls.SetTile(new Vector3Int(tile.X,tile.Y), tileBase);
         return wallObject;
@@ -165,6 +167,7 @@ public class Engine : MonoBehaviour
         droppedItem.Type = item;
         droppedItem.SpriteRenderer.sprite = itemType.Sprite;
         droppedItem.Amount = amount;
+        droppedItem.Tiles.Add(tile);
         // droppedItem.Name; ????
         tile.Object = droppedItem;
         return droppedItem;

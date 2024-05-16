@@ -8,7 +8,7 @@ public class DebugUI : MonoBehaviour
 {
     public Engine Engine;
 
-    public bool _chunkDisplay = false, _roomDisplay = false;
+    public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false;
 
     public GameObject ChunkSelectionBox;
 
@@ -28,6 +28,11 @@ public class DebugUI : MonoBehaviour
             _roomDisplay = !_roomDisplay;
         }
 
+        if (Input.GetKeyDown(KeyCode.V))
+        {
+            _objectDestruction = !_objectDestruction;
+        }
+
         var mousePos = Input.mousePosition;
         mousePos.z = Camera.main.transform.position.z * -1;
         var position = Camera.main.ScreenToWorldPoint(mousePos);
@@ -40,6 +45,14 @@ public class DebugUI : MonoBehaviour
 
         if (_roomDisplay) DisplayRoom(tile);
         else ClearRoomSelection();
+
+        if (_objectDestruction)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                DestroyObject(tile.Object);
+            }
+        }
         
     }
 
@@ -65,19 +78,22 @@ public class DebugUI : MonoBehaviour
     private void DisplayRoom(Tile tile)
     {
         ClearRoomSelection();
-        var room = tile.RelatedRoom;
-        if (room == null) return;
+        var rooms = tile.RelatedRooms;
+        if (rooms.Count == 0) return;
 
-        foreach (var roomTile in room.Tiles)
+        foreach (var room in rooms)
         {
-            var pos = roomTile.Center;
-            Instantiate(RoomTileSelectionPrefab, pos, Quaternion.identity, RoomSelection);
-        }
+            foreach (var roomTile in room.Tiles)
+            {
+                var pos = roomTile.Center;
+                Instantiate(RoomTileSelectionPrefab, pos, Quaternion.identity, RoomSelection);
+            }
 
-        foreach (var boundaryTile in room.Boundaries)
-        {
-            var pos = boundaryTile.Center;
-            Instantiate(RoomWallSelectionPrefab, pos, Quaternion.identity, RoomSelection);
+            foreach (var boundaryTile in room.Boundaries)
+            {
+                var pos = boundaryTile.Center;
+                Instantiate(RoomWallSelectionPrefab, pos, Quaternion.identity, RoomSelection);
+            }
         }
     }
 
@@ -87,5 +103,11 @@ public class DebugUI : MonoBehaviour
         {
             Destroy(tile.gameObject);
         }
+    }
+
+    private void DestroyObject(Object obj)
+    {
+        if (obj == null) return;
+        obj.Destroy();
     }
 }

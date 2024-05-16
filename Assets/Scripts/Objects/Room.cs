@@ -13,7 +13,12 @@ namespace Assets.Scripts.Terrain
 
         public List<Chunk> Chunks = new();
 
-        public void UpdateRoom()
+        public void UpdateRoomDueToTileChange(Tile tile)
+        {
+
+        }
+
+        public void Destroy()
         {
 
         }

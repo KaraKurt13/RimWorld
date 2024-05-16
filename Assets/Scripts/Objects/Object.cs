@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public abstract class Object : MonoBehaviour
@@ -25,5 +26,20 @@ public abstract class Object : MonoBehaviour
     private void Start()
     {
         Renderer = GetComponentInChildren<SpriteRenderer>();
+    }
+
+    public void Destroy()
+    {
+        Debug.Log(Tiles.Count);
+        foreach (var tile in Tiles)
+        {
+            tile.Object = null;
+            if (ObjectType == ObjectTypeEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
+            foreach (var room in tile.RelatedRooms)
+            {
+                room.UpdateRoomDueToTileChange(tile);
+            }
+        }
+        Destroy(this.gameObject);
     }
 }
