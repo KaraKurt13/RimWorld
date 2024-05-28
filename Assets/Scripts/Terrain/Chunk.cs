@@ -12,6 +12,6 @@ namespace Assets.Scripts.Terrain
 
         public int Width, Height;
 
-        public bool IsBoundaryChunk;
+        public bool IsBoundary;
     }
 }

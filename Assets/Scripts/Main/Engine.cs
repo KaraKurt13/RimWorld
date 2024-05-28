@@ -138,6 +138,7 @@ public class Engine : MonoBehaviour
     
     public Wall CreateWall(Tile tile, BuildingTypeEnum type)
     {
+        if (tile.Object != null) return null;
         var wallObject = Instantiate(DataLibrary.WallPrefab, tile.Center, Quaternion.identity).GetComponent<Wall>();
         var tileBase = DataLibrary.WallTileBases[type];
         wallObject.Engine = this;

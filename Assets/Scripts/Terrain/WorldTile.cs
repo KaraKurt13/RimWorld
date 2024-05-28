@@ -160,7 +160,7 @@ public class WorldTile
             while (queue.Count() > 0)
             {
                 Chunk currentChunk = queue.Dequeue();
-                if (currentChunk.IsBoundaryChunk)
+                if (currentChunk.IsBoundary)
                 {
                     isRoom = false;
                 }
@@ -229,6 +229,7 @@ public class WorldTile
     public Room CreateRoom(List<Tile> roomTiles, List<Tile> roomBoundaries)
     {
         var room = new Room();
+        room.Engine = Engine;
         room.Tiles = roomTiles;
         room.Boundaries = roomBoundaries;
         room.Chunks = roomTiles.Select(t => t.Chunk)
@@ -249,6 +250,21 @@ public class WorldTile
         return room;
     }
 
+    public Room MergeTilesIntoRoom(List<Tile> tiles)
+    {
+        var boundaries = tiles.SelectMany(t => t.GetNeighbours()).
+            Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary)
+            .Distinct()
+            .ToList();
+        var rooms = tiles.SelectMany(t => t.RelatedRooms).Distinct().ToList();
+        foreach (var room in rooms)
+        {
+            room.Destroy();
+        }
+        var newRoom = CreateRoom(tiles, boundaries);
+        return newRoom;
+    }
+
     public void DestroyWallObject(Tile tile)
     {
         Engine.Terrain.Walls.SetTile(new Vector3Int(tile.X, tile.Y, 0), null);
@@ -267,6 +283,8 @@ public class WorldTile
 
                 var x = i - _widthOffset;
                 var y = j - _heightOffset;
+
+
 
                 tile.X = x;
                 tile.Y = y;
@@ -385,8 +403,8 @@ public class WorldTile
                 var chunk = CreateChunk(start, end);
                 chunk.X = i; 
                 chunk.Y = j;
-                if (i == 0 || i == ChunkXAmount - 1 || j == 0 || j == ChunkYAmount - 1) chunk.IsBoundaryChunk = true;
-                else chunk.IsBoundaryChunk = false;
+                if (i == 0 || i == ChunkXAmount - 1 || j == 0 || j == ChunkYAmount - 1) chunk.IsBoundary = true;
+                else chunk.IsBoundary = false;
                 Chunks.Add(chunk);
                 ChunksArray[i, j] = chunk;
             }

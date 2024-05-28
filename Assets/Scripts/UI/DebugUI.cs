@@ -8,7 +8,7 @@ public class DebugUI : MonoBehaviour
 {
     public Engine Engine;
 
-    public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false;
+    public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false, _building = false;
 
     public GameObject ChunkSelectionBox;
 
@@ -33,6 +33,11 @@ public class DebugUI : MonoBehaviour
             _objectDestruction = !_objectDestruction;
         }
 
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            _building = !_building;
+        }
+
         var mousePos = Input.mousePosition;
         mousePos.z = Camera.main.transform.position.z * -1;
         var position = Camera.main.ScreenToWorldPoint(mousePos);
@@ -46,14 +51,11 @@ public class DebugUI : MonoBehaviour
         if (_roomDisplay) DisplayRoom(tile);
         else ClearRoomSelection();
 
-        if (_objectDestruction)
-        {
-            if (Input.GetMouseButtonDown(0))
-            {
-                DestroyObject(tile.Object);
-            }
-        }
-        
+        if (_building && Input.GetMouseButtonDown(0))
+            BuildWall(tile);
+
+        if (_objectDestruction && Input.GetMouseButtonDown(0))
+            DestroyObject(tile.Object);
     }
 
     private void DisplayChunk(Tile tile)
@@ -109,5 +111,10 @@ public class DebugUI : MonoBehaviour
     {
         if (obj == null) return;
         obj.Destroy();
+    }
+
+    private void BuildWall(Tile tile)
+    {
+        Engine.CreateWall(tile, BuildingTypeEnum.MetalWall);
     }
 }

@@ -35,9 +35,10 @@ public abstract class Object : MonoBehaviour
         {
             tile.Object = null;
             if (ObjectType == ObjectTypeEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
-            foreach (var room in tile.RelatedRooms)
+            var rooms = tile.RelatedRooms.ToList();
+            foreach (var room in rooms)
             {
-                room.UpdateRoomDueToTileChange(tile);
+                room.UpdateDueToTileChange(tile);
             }
         }
         Destroy(this.gameObject);

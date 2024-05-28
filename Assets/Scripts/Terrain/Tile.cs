@@ -15,6 +15,8 @@ public class Tile
 
     public List<Room> RelatedRooms = new();
 
+    public bool IsBoundary = false;
+
     public FloorTypeEnum FloorType;
 
     public GroundTypeEnum GroundType;
