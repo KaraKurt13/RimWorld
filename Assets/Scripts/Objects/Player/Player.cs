@@ -185,7 +185,7 @@ public class Player : MonoBehaviour
 
         if(DataLibrary.Items[item].IsStackable) // Try to find another droppedItem of this type
         {
-            var filledTiles = currentTile.GetNeighbours().Where(x => x.Object != null && x.Object.ObjectType == ObjectTypeEnum.DroppedItem).ToList();
+            var filledTiles = currentTile.GetAllNeighbours().Where(x => x.Object != null && x.Object.ObjectType == ObjectTypeEnum.DroppedItem).ToList();
             if (currentTile.Object != null && currentTile.Object.ObjectType == ObjectTypeEnum.DroppedItem) filledTiles.Prepend(currentTile);
             foreach (var fTile in filledTiles)
             {
@@ -206,7 +206,7 @@ public class Player : MonoBehaviour
             return;
         }
         
-        var tile = currentTile.GetNeighbours().Where(x => x.Object == null).First();
+        var tile = currentTile.GetAllNeighbours().Where(x => x.Object == null).First();
         if (tile == null) return;
         Engine.CreateDroppedItem(item, itemAmount, tile);
         Inventory.Remove(item, itemAmount);

@@ -49,7 +49,7 @@ public class Tile
         return false;
     }
 
-    public IEnumerable<Tile> GetNeighbours()
+    public IEnumerable<Tile> GetAllNeighbours()
     {
         int[] rowOffsets = { -1, 1, 0, 0, -1, -1, 1, 1 };
         int[] colOffsets = { 0, 0, -1, 1, -1, 1, -1, 1 };
@@ -65,9 +65,25 @@ public class Tile
         }
     }
 
+    public IEnumerable<Tile> GetOrthogonalNeighbours()
+    {
+        int[] rowOffsets = { -1, 1, 0, 0 };
+        int[] colOffsets = { 0, 0, -1, 1 };
+        for (int i = 0; i < rowOffsets.Length; i++)
+        {
+            int newRow = X + rowOffsets[i];
+            int newCol = Y + colOffsets[i];
+            var neighbour = WorldTile.GetTile(newRow, newCol);
+            if (neighbour != null)
+            {
+                yield return neighbour;
+            }
+        }
+    }
+
     public Tile GetClosestEmptyTile()
     {
-        var neighbours = GetNeighbours().Where(t => t.Object == null);
+        var neighbours = GetAllNeighbours().Where(t => t.Object == null);
         var tileFound = false;
         var previousTiles = new List<Tile>();
         var newTiles = new List<Tile>();
@@ -90,7 +106,7 @@ public class Tile
             
             foreach (var tile in neighbours)
             {
-                newTiles.AddRange(tile.GetNeighbours().Except(neighbours));
+                newTiles.AddRange(tile.GetAllNeighbours().Except(neighbours));
             }
             neighbours = newTiles;
             newTiles.Clear();

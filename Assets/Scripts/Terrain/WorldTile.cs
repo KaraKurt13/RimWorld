@@ -199,7 +199,7 @@ public class WorldTile
             while (queue.Count() > 0)
             {
                 Tile currentTile = queue.Dequeue();
-                var neighbours = currentTile.GetNeighbours();
+                var neighbours = currentTile.GetAllNeighbours();
                 if (neighbours.Any(n => !chunksWithBuildings.Contains(n.Chunk)))
                 {
                     isRoom = false;
@@ -215,7 +215,7 @@ public class WorldTile
 
             if (isRoom)
             {
-                var roomBoundaries = undefinedTiles.SelectMany(t => t.GetNeighbours()
+                var roomBoundaries = undefinedTiles.SelectMany(t => t.GetAllNeighbours()
                 .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
                     .Distinct()
                     .ToList();
@@ -252,7 +252,7 @@ public class WorldTile
 
     public Room MergeTilesIntoRoom(List<Tile> tiles)
     {
-        var boundaries = tiles.SelectMany(t => t.GetNeighbours()).
+        var boundaries = tiles.SelectMany(t => t.GetAllNeighbours()).
             Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary)
             .Distinct()
             .ToList();

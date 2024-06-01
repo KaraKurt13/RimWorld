@@ -26,13 +26,11 @@ namespace Assets.Scripts.Terrain
                 var queue = new Queue<Tile>();
                 queue.Enqueue(tileToCheck);
 
-                // Cicle for random chunk, that must be checked for being connected with
                 while (queue.Count() > 0)
                 {
-                    Debug.Log("!");
                     Tile currentTile = queue.Dequeue();
                     undefinedTiles.Add(currentTile);
-                    var neighbours = currentTile.GetNeighbours()
+                    var neighbours = currentTile.GetAllNeighbours()
                         .Where(t => (t.Object == null || (t.Object is Building building && !building.BuildingType.IsRoomBoundary)) 
                         && !undefinedTiles.Contains(t) && !queue.Contains(t));
                     if (neighbours.Any(t => t.IsBoundary || t.RelatedRooms.Count == 0))
@@ -47,10 +45,15 @@ namespace Assets.Scripts.Terrain
                     }
                 }
                 Engine.CurrentWorld.MergeTilesIntoRoom(undefinedTiles.ToList());
+                return;
             }
-
-            // If wall removed
-
+            else
+            {
+                if (tile.Object is Building building && building.BuildingType.IsRoomBoundary)
+                {
+                    if ()
+                }
+            }
         }
 
         public void Destroy()
@@ -64,6 +67,11 @@ namespace Assets.Scripts.Terrain
             {
                 tile.RelatedRooms.Remove(this);
             }
+        }
+
+        public void GetConnectedWalls(Tile tile)
+        {
+
         }
     }
 }
