@@ -51,7 +51,7 @@ namespace Assets.Scripts.Terrain
             {
                 if (tile.Object is Building building && building.BuildingType.IsRoomBoundary)
                 {
-                    if ()
+                    Debug.Log(TilemapHelper.GetConnectedWalls(tile).Count());
                 }
             }
         }
@@ -69,9 +69,9 @@ namespace Assets.Scripts.Terrain
             }
         }
 
-        public void GetConnectedWalls(Tile tile)
+        private bool RoomStillExists()
         {
-
+            
         }
     }
 }

@@ -116,5 +116,12 @@ public class DebugUI : MonoBehaviour
     private void BuildWall(Tile tile)
     {
         Engine.CreateWall(tile, BuildingTypeEnum.MetalWall);
+        if (tile.RelatedRooms.Count != 0)
+        {
+            foreach (var room in tile.RelatedRooms)
+            {
+                room.UpdateDueToTileChange(tile);
+            }
+        }
     }
 }
