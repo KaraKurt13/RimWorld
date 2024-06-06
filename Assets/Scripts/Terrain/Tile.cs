@@ -146,4 +146,24 @@ public class Tile
         }
         
     }
+
+    public void UpdateTileDueToObject()
+    {
+        if (Object == null)
+        {
+            if (RelatedRooms.Count != 0)
+            {
+                foreach (var room in RelatedRooms)
+                {
+                    room.CheckIfRoomStillExists();
+                }
+            }
+        }
+
+        if (Object is Building building && building.BuildingType.IsRoomBoundary)
+        {
+            var walls = TilemapHelper.GetConnectedWalls(this);
+            TilemapHelper.CreateRoomIfPossible(walls);
+        }
+    }
 }

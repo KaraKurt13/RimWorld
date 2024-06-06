@@ -19,6 +19,7 @@ public class Engine : MonoBehaviour
 
     private void Init()
     {
+        TilemapHelper.Engine = this;
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
@@ -130,6 +131,7 @@ public class Engine : MonoBehaviour
         foreach(var tile in tiles)
         {
             tile.Object = building;
+            tile.UpdateTileDueToObject();
             building.Tiles.Add(tile);
         }
 
@@ -147,6 +149,7 @@ public class Engine : MonoBehaviour
         wallObject.BuildingType = DataLibrary.BuildingTypes[type];
         wallObject.Tiles.Add(tile);
         tile.Object = wallObject;
+        tile.UpdateTileDueToObject();
         Terrain.Walls.SetTile(new Vector3Int(tile.X,tile.Y), tileBase);
         return wallObject;
     }

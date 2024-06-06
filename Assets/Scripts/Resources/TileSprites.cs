@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
 using Assets.Scripts.Terrain;
-using UnityEngine.WSA;
 
 public class TileSprites
 {

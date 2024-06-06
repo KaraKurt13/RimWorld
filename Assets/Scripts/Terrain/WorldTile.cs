@@ -236,7 +236,6 @@ public class WorldTile
             .Union(roomBoundaries.Select(t => t.Chunk))
             .Distinct()
             .ToList();
-        Debug.Log(room);
         foreach (var tile in room.Tiles)
         {
             tile.RelatedRooms.Add(room);
@@ -411,7 +410,7 @@ public class WorldTile
         }
     }
 
-    private IEnumerable<Chunk> GetChunkNeighbours(Chunk chunk)
+    public IEnumerable<Chunk> GetChunkNeighbours(Chunk chunk)
     {
         int[] rowOffsets = { -1, 1, 0, 0, -1, -1, 1, 1 };
         int[] colOffsets = { 0, 0, -1, 1, -1, 1, -1, 1 };
