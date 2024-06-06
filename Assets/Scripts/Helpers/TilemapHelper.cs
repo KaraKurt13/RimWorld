@@ -57,13 +57,14 @@ public static class TilemapHelper
         while (uncheckedChunks.Count() > 0)
         {
             var chunkToCheck = uncheckedChunks.First();
-            var queue = new Queue<Chunk>();
-            queue.Enqueue(chunkToCheck);
+            var queue = new HashSet<Chunk>();
+            queue.Add(chunkToCheck);
 
             var isEnclosed = true;
             while (queue.Count() > 0)
             {
-                Chunk currentChunk = queue.Dequeue();
+                Chunk currentChunk = queue.First();
+                queue.Remove(currentChunk);
                 if (currentChunk.IsBoundary)
                 {
                     isEnclosed = false;
@@ -77,7 +78,7 @@ public static class TilemapHelper
                     && !queue.Contains(c));
                 foreach (var neighbour in neighbours)
                 {
-                    queue.Enqueue(neighbour);
+                    queue.Add(neighbour);
                 }
             }
 
