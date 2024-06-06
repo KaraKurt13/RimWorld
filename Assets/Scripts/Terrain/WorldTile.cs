@@ -134,8 +134,8 @@ public class WorldTile
         var worldTileData = GameManager.CurrentWorldTile;
 
         PlaceGroundTiles(worldTileData);
-        PlaceObjects(worldTileData);
         InitChunks();
+        PlaceObjects(worldTileData);
         InitRooms();
     }
 
@@ -219,35 +219,14 @@ public class WorldTile
                 .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
                     .Distinct()
                     .ToList();
-                var room = CreateRoom(undefinedTiles.ToList(), roomBoundaries);
+                var room = TilemapHelper.CreateRoom(undefinedTiles.ToList(), roomBoundaries);
                 rooms.Add(room);
             }
             undefinedTiles.Clear();
         }
     }
 
-    public Room CreateRoom(List<Tile> roomTiles, List<Tile> roomBoundaries)
-    {
-        var room = new Room();
-        room.Engine = Engine;
-        room.Tiles = roomTiles;
-        room.Boundaries = roomBoundaries;
-        room.Chunks = roomTiles.Select(t => t.Chunk)
-            .Union(roomBoundaries.Select(t => t.Chunk))
-            .Distinct()
-            .ToList();
-        foreach (var tile in room.Tiles)
-        {
-            tile.RelatedRooms.Add(room);
-        }
-
-        foreach (var tile in room.Boundaries)
-        {
-            tile.RelatedRooms.Add(room);
-        }
-        //Debug.Log("Room = Tiles: " + room.Tiles.Count + " = Boundaries: " + room.Boundaries.Count + " = Chunks: " + room.Chunks.Count);
-        return room;
-    }
+    
 
     public Room MergeTilesIntoRoom(List<Tile> tiles)
     {
@@ -260,7 +239,7 @@ public class WorldTile
         {
             room.Destroy();
         }
-        var newRoom = CreateRoom(tiles, boundaries);
+        var newRoom = TilemapHelper.CreateRoom(tiles, boundaries);
         return newRoom;
     }
 

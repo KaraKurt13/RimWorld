@@ -8,11 +8,6 @@ public static class TilemapHelper
 {
     public static Engine Engine;
 
-    public static IEnumerable<Chunk> GetRoomChunks()
-    {
-        yield return null;
-    }
-
     public static IEnumerable<Tile> GetConnectedWalls(Tile tile)
     {
         var queue = new Queue<Tile>();
@@ -42,8 +37,50 @@ public static class TilemapHelper
     {
         if (wallTiles.Count() < 8) return null;
 
-        var possibleRoomChunks = GetSurroundedChunks(wallTiles.Select(t => t.Chunk).Distinct());
-        Debug.Log(GetSurroundedChunks(possibleRoomChunks).Count());
+        var possibleRoomChunks = GetSurroundedChunks(wallTiles.Select(t => t.Chunk).Distinct()).ToHashSet();
+
+        var uncheckedTiles = possibleRoomChunks.SelectMany(c => c.Tiles).Except(wallTiles).ToHashSet();
+        var undefinedTiles = new HashSet<Tile>();
+        List<Room> rooms = new();
+
+        while (uncheckedTiles.Count() > 0)
+        {
+            var tileToCheck = uncheckedTiles.First();
+            var queue = new HashSet<Tile>();
+            queue.Add(tileToCheck);
+
+            // Cicle for random chunk, that must be checked for being connected with
+            bool isRoom = true;
+            while (queue.Count() > 0)
+            {
+                Tile currentTile = queue.First();
+                queue.Remove(currentTile);
+                var neighbours = currentTile.GetAllNeighbours();
+                if (neighbours.Any(n => !possibleRoomChunks.Contains(n.Chunk)))
+                {
+                    isRoom = false;
+                }
+                undefinedTiles.Add(currentTile);
+                uncheckedTiles.Remove(currentTile);
+
+                foreach (var neighbour in neighbours.Where(n => uncheckedTiles.Contains(n) && !queue.Contains(n)))
+                {
+                    queue.Add(neighbour);
+                }
+            }
+
+            if (isRoom)
+            {
+                var roomBoundaries = undefinedTiles.SelectMany(t => t.GetAllNeighbours()
+                .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
+                    .Distinct()
+                    .ToList();
+                var room = CreateRoom(undefinedTiles.ToList(), roomBoundaries);
+                rooms.Add(room);
+            }
+            undefinedTiles.Clear();
+        }
+
         return null;
 
     }
@@ -96,8 +133,26 @@ public static class TilemapHelper
         return totalChunks;
     }
 
-    public static IEnumerable<Tile> GetRoomTilesIfPossible(Tile tile)
+    public static  Room CreateRoom(List<Tile> roomTiles, List<Tile> roomBoundaries)
     {
-        yield return null;
+        var room = new Room();
+        room.Engine = Engine;
+        room.Tiles = roomTiles;
+        room.Boundaries = roomBoundaries;
+        room.Chunks = roomTiles.Select(t => t.Chunk)
+            .Union(roomBoundaries.Select(t => t.Chunk))
+            .Distinct()
+            .ToList();
+        foreach (var tile in room.Tiles)
+        {
+            tile.RelatedRooms.Add(room);
+        }
+
+        foreach (var tile in room.Boundaries)
+        {
+            tile.RelatedRooms.Add(room);
+        }
+
+        return room;
     }
 }

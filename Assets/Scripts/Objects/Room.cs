@@ -80,5 +80,10 @@ namespace Assets.Scripts.Terrain
             if (Tiles.Count == 0) return false;
             return true;
         }
+
+        public void UpdateRoomBoundaries()
+        {
+
+        }
     }
 }
