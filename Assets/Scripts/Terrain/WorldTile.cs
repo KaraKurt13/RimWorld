@@ -219,7 +219,7 @@ public class WorldTile
                 .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
                     .Distinct()
                     .ToList();
-                var room = TilemapHelper.CreateRoom(undefinedTiles.ToList(), roomBoundaries);
+                var room = TilemapHelper.CreateRoom(undefinedTiles.Union(roomBoundaries).ToList());
                 rooms.Add(room);
             }
             undefinedTiles.Clear();
@@ -239,7 +239,7 @@ public class WorldTile
         {
             room.Destroy();
         }
-        var newRoom = TilemapHelper.CreateRoom(tiles, boundaries);
+        var newRoom = TilemapHelper.CreateRoom(tiles.Union(boundaries).ToList());
         return newRoom;
     }
 

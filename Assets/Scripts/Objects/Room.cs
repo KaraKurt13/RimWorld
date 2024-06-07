@@ -12,8 +12,6 @@ namespace Assets.Scripts.Terrain
 
         public List<Tile> Tiles = new();
 
-        public List<Tile> Boundaries = new();
-
         public List<Chunk> Chunks = new();
 
         public void UpdateDueToTileChange(Tile tile)
@@ -63,11 +61,13 @@ namespace Assets.Scripts.Terrain
             {
                 tile.RelatedRooms.Remove(this);
             }
+        }
 
-            foreach (var tile in Boundaries)
-            {
-                tile.RelatedRooms.Remove(this);
-            }
+        public IEnumerable<Tile> GetBoundaryTiles()
+        {
+            return Tiles.Where(t => t.Object != null 
+            && t.Object is Building building 
+            && building.BuildingType.IsRoomBoundary);
         }
 
         public void CheckIfRoomStillExists()
@@ -81,7 +81,7 @@ namespace Assets.Scripts.Terrain
             return true;
         }
 
-        public void UpdateRoomBoundaries()
+        public void UpdateRoom()
         {
 
         }

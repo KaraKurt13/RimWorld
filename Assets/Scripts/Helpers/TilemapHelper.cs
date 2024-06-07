@@ -8,6 +8,11 @@ public static class TilemapHelper
 {
     public static Engine Engine;
 
+    public static IEnumerable<Chunk> GetRoomChunks()
+    {
+        yield return null;
+    }
+
     public static IEnumerable<Tile> GetConnectedWalls(Tile tile)
     {
         var queue = new Queue<Tile>();
@@ -75,7 +80,7 @@ public static class TilemapHelper
                 .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
                     .Distinct()
                     .ToList();
-                var room = CreateRoom(undefinedTiles.ToList(), roomBoundaries);
+                var room = CreateRoom(undefinedTiles.Union(roomBoundaries).ToList());
                 rooms.Add(room);
             }
             undefinedTiles.Clear();
@@ -133,14 +138,12 @@ public static class TilemapHelper
         return totalChunks;
     }
 
-    public static  Room CreateRoom(List<Tile> roomTiles, List<Tile> roomBoundaries)
+    public static  Room CreateRoom(List<Tile> roomTiles)
     {
         var room = new Room();
         room.Engine = Engine;
         room.Tiles = roomTiles;
-        room.Boundaries = roomBoundaries;
         room.Chunks = roomTiles.Select(t => t.Chunk)
-            .Union(roomBoundaries.Select(t => t.Chunk))
             .Distinct()
             .ToList();
         foreach (var tile in room.Tiles)
@@ -148,11 +151,7 @@ public static class TilemapHelper
             tile.RelatedRooms.Add(room);
         }
 
-        foreach (var tile in room.Boundaries)
-        {
-            tile.RelatedRooms.Add(room);
-        }
-
         return room;
     }
+
 }

@@ -75,6 +75,7 @@ public class DebugUI : MonoBehaviour
 
     private void DisplayRoom(Tile tile)
     {
+        Debug.Log(tile.RelatedRooms.Count);
         ClearRoomSelection();
         var rooms = tile.RelatedRooms;
         if (rooms.Count == 0) return;
@@ -87,7 +88,7 @@ public class DebugUI : MonoBehaviour
                 Instantiate(RoomTileSelectionPrefab, pos, Quaternion.identity, RoomSelection);
             }
 
-            foreach (var boundaryTile in room.Boundaries)
+            foreach (var boundaryTile in room.GetBoundaryTiles())
             {
                 var pos = boundaryTile.Center;
                 Instantiate(RoomWallSelectionPrefab, pos, Quaternion.identity, RoomSelection);

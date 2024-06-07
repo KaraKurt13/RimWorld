@@ -162,7 +162,24 @@ public class Tile
 
         if (Object is Building building && building.BuildingType.IsRoomBoundary)
         {
+            if (RelatedRooms.Count != 0)
+            {
+                foreach (var room in RelatedRooms)
+                {
+                    room.UpdateRoom();
+                }
+                return;
+            }
+
             var walls = TilemapHelper.GetConnectedWalls(this);
+            var rooms = walls.SelectMany(w => RelatedRooms).Distinct();
+            if (rooms.Count() != 0)
+            {
+                foreach (var room in rooms)
+                {
+                    room.UpdateDueToTileChange(this);
+                }    
+            }
             TilemapHelper.CreateRoomIfPossible(walls);
         }
     }
