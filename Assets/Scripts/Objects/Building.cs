@@ -27,5 +27,16 @@ public class Building : Object, ISelectable
     {
         BuildingType.Property?.InitProperty(this);
     }
+
+    public override void Destroy()
+    {
+        foreach (var tile in Tiles)
+        {
+            tile.Object = null;
+            if (ObjectType == ObjectTypeEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
+            if (BuildingType.IsRoomBoundary) tile.UpdateTileDueToObject();
+        }
+        Destroy(this.gameObject);
+    }
 }
 

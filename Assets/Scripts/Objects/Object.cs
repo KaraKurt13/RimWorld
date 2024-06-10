@@ -28,18 +28,11 @@ public abstract class Object : MonoBehaviour
         Renderer = GetComponentInChildren<SpriteRenderer>();
     }
 
-    public void Destroy()
+    public virtual void Destroy()
     {
-        Debug.Log(Tiles.Count);
         foreach (var tile in Tiles)
         {
             tile.Object = null;
-            if (ObjectType == ObjectTypeEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
-            var rooms = tile.RelatedRooms.ToList();
-            foreach (var room in rooms)
-            {
-                room.UpdateDueToTileChange(tile);
-            }
         }
         Destroy(this.gameObject);
     }

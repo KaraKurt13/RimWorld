@@ -22,14 +22,12 @@ public static class TilemapHelper
         {
             var tileToCheck = queue.Dequeue();
             var neighbours = tileToCheck.GetOrthogonalNeighbours()
-                .Where(t => t.Object != null 
-                && t.Object is Building building 
-                && building.BuildingType.IsRoomBoundary
+                .Where(t => t.HasRoomBoundaryObject()
                 && !checkedTiles.Contains(t)
                 && !queue.Contains(t));
 
             checkedTiles.Add(tileToCheck);
-            yield return tileToCheck;
+            if (tileToCheck.HasRoomBoundaryObject()) yield return tileToCheck;
 
             foreach (var neighbour in neighbours)
             {
@@ -51,17 +49,15 @@ public static class TilemapHelper
         while (uncheckedTiles.Count() > 0)
         {
             var tileToCheck = uncheckedTiles.First();
-            var queue = new HashSet<Tile>();
-            queue.Add(tileToCheck);
-
-            // Cicle for random chunk, that must be checked for being connected with
+            var queue = new HashSet<Tile>() { tileToCheck };
             bool isRoom = true;
+
             while (queue.Count() > 0)
             {
                 Tile currentTile = queue.First();
                 queue.Remove(currentTile);
                 var neighbours = currentTile.GetAllNeighbours();
-                if (neighbours.Any(n => !possibleRoomChunks.Contains(n.Chunk)))
+                if (currentTile.RelatedRoom != null || neighbours.Any(n => !possibleRoomChunks.Contains(n.Chunk)))
                 {
                     isRoom = false;
                 }
@@ -76,18 +72,13 @@ public static class TilemapHelper
 
             if (isRoom)
             {
-                var roomBoundaries = undefinedTiles.SelectMany(t => t.GetAllNeighbours()
-                .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
-                    .Distinct()
-                    .ToList();
-                var room = CreateRoom(undefinedTiles.Union(roomBoundaries).ToList());
+                var room = CreateRoom(undefinedTiles.ToList());
                 rooms.Add(room);
             }
             undefinedTiles.Clear();
         }
 
         return null;
-
     }
 
     public static IEnumerable<Chunk> GetSurroundedChunks(IEnumerable<Chunk> boundaryChunks)
@@ -138,20 +129,59 @@ public static class TilemapHelper
         return totalChunks;
     }
 
+    public static IEnumerable<Tile> GetEnclosedTiles(Tile tile)
+    {
+        var queue = new HashSet<Tile>() { tile };
+        var checkedTiles = new HashSet<Tile>();
+        while (queue.Count > 0)
+        {
+            var enclosedTile = queue.First();
+            queue.Remove(enclosedTile);
+            checkedTiles.Add(enclosedTile);
+
+            yield return enclosedTile;
+
+            var neighbors = enclosedTile.GetAllNeighbours().Where(t => !t.HasRoomBoundaryObject()
+            && !checkedTiles.Contains(t)
+            && !queue.Contains(t));
+            foreach (var neighbor in neighbors)
+            {
+                queue.Add(neighbor);
+            }
+        }
+    }
+
     public static  Room CreateRoom(List<Tile> roomTiles)
     {
         var room = new Room();
+        var walls = roomTiles.SelectMany(t => t.GetAllNeighbours().Where(n => n.HasRoomBoundaryObject())).Distinct();
         room.Engine = Engine;
         room.Tiles = roomTiles;
-        room.Chunks = roomTiles.Select(t => t.Chunk)
+        room.Chunks = roomTiles.Union(walls).Select(t => t.Chunk)
             .Distinct()
             .ToList();
         foreach (var tile in room.Tiles)
         {
-            tile.RelatedRooms.Add(room);
+            if (tile.RelatedRoom != null)
+            {
+                tile.RelatedRoom.Tiles.Remove(tile);
+            }
+            tile.RelatedRoom = room;
         }
 
         return room;
+    }
+
+    public static Room MergeRooms(IEnumerable<Room> rooms)
+    {
+        var tiles = rooms.SelectMany(r => r.Tiles).Distinct().ToList();
+       
+        foreach (var room in rooms)
+        {
+            room.Destroy();
+        }
+        var newRoom = CreateRoom(tiles);
+        return newRoom;
     }
 
 }

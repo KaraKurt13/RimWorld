@@ -136,111 +136,6 @@ public class WorldTile
         PlaceGroundTiles(worldTileData);
         InitChunks();
         PlaceObjects(worldTileData);
-        InitRooms();
-    }
-
-    public void InitRooms()
-    {
-        var wallTiles = GetAllTiles().Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary).ToList();
-        if (wallTiles.Count() == 0) return;
-
-        var chunksWithBuildings = wallTiles.Select(t => t.Chunk).Distinct().ToList();
-        var uncheckedChunks = new HashSet<Chunk>(Chunks.Except(chunksWithBuildings));
-        var undefinedChunks = new HashSet<Chunk>();
-        
-        // Cicle for every non-building chunk
-        while (uncheckedChunks.Count() > 0)
-        {
-            var chunkToCheck = uncheckedChunks.First();
-            var queue = new Queue<Chunk>();
-            queue.Enqueue(chunkToCheck);
-
-            // Cicle for random chunk, that must be checked for being connected with
-            bool isRoom = true;
-            while (queue.Count() > 0)
-            {
-                Chunk currentChunk = queue.Dequeue();
-                if (currentChunk.IsBoundary)
-                {
-                    isRoom = false;
-                }
-                undefinedChunks.Add(currentChunk);
-                uncheckedChunks.Remove(currentChunk);
-
-                var neighbours = GetChunkNeighbours(currentChunk).Where(c => !undefinedChunks.Contains(c) && !chunksWithBuildings.Contains(c) && !queue.Contains(c));
-                foreach (var neighbour in neighbours)
-                {
-                    queue.Enqueue(neighbour);
-                }
-            }
-
-            if (isRoom)
-            {
-                foreach (var chunk in undefinedChunks)
-                {
-                    chunksWithBuildings.Add(chunk);
-                }
-            }
-            undefinedChunks.Clear();
-        }
-
-        var uncheckedTiles = chunksWithBuildings.SelectMany(c => c.Tiles).Except(wallTiles).ToList();
-        var undefinedTiles = new HashSet<Tile>();
-        List<Room> rooms = new();
-
-        while (uncheckedTiles.Count() > 0)
-        {
-            var tileToCheck = uncheckedTiles.First();
-            var queue = new Queue<Tile>();
-            queue.Enqueue(tileToCheck);
-
-            // Cicle for random chunk, that must be checked for being connected with
-            bool isRoom = true;
-            while (queue.Count() > 0)
-            {
-                Tile currentTile = queue.Dequeue();
-                var neighbours = currentTile.GetAllNeighbours();
-                if (neighbours.Any(n => !chunksWithBuildings.Contains(n.Chunk)))
-                {
-                    isRoom = false;
-                }
-                undefinedTiles.Add(currentTile);
-                uncheckedTiles.Remove(currentTile);
-
-                foreach (var neighbour in neighbours.Where(n => uncheckedTiles.Contains(n) && !queue.Contains(n)))
-                {
-                    queue.Enqueue(neighbour);
-                }
-            }
-
-            if (isRoom)
-            {
-                var roomBoundaries = undefinedTiles.SelectMany(t => t.GetAllNeighbours()
-                .Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary))
-                    .Distinct()
-                    .ToList();
-                var room = TilemapHelper.CreateRoom(undefinedTiles.Union(roomBoundaries).ToList());
-                rooms.Add(room);
-            }
-            undefinedTiles.Clear();
-        }
-    }
-
-    
-
-    public Room MergeTilesIntoRoom(List<Tile> tiles)
-    {
-        var boundaries = tiles.SelectMany(t => t.GetAllNeighbours()).
-            Where(o => o.Object is Building building && building.BuildingType.IsRoomBoundary)
-            .Distinct()
-            .ToList();
-        var rooms = tiles.SelectMany(t => t.RelatedRooms).Distinct().ToList();
-        foreach (var room in rooms)
-        {
-            room.Destroy();
-        }
-        var newRoom = TilemapHelper.CreateRoom(tiles.Union(boundaries).ToList());
-        return newRoom;
     }
 
     public void DestroyWallObject(Tile tile)
@@ -368,7 +263,7 @@ public class WorldTile
 
     private void InitChunks()
     {
-        var chunkSize = 2;
+        var chunkSize = 6;
         ChunkXAmount = Mathf.CeilToInt((float)Width / chunkSize);
         ChunkYAmount = Mathf.CeilToInt((float)Height / chunkSize);
         ChunksArray = new Chunk[ChunkXAmount, ChunkYAmount];

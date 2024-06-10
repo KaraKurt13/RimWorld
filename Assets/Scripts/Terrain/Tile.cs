@@ -13,7 +13,7 @@ public class Tile
 
     public Object Object;
 
-    public List<Room> RelatedRooms = new();
+    public Room RelatedRoom;
 
     public bool IsBoundary = false;
 
@@ -149,38 +149,40 @@ public class Tile
 
     public void UpdateTileDueToObject()
     {
-        if (Object == null)
+        var relatedRooms = GetRelatedRooms();
+        if (relatedRooms.Count() != 0)
         {
-            if (RelatedRooms.Count != 0)
+            foreach (var room in relatedRooms)
             {
-                foreach (var room in RelatedRooms)
-                {
-                    room.CheckIfRoomStillExists();
-                }
+                room.UpdateDueToTileChange(this);
             }
+            return;
         }
 
-        if (Object is Building building && building.BuildingType.IsRoomBoundary)
+        if (GetAllNeighbours().Any(n => n.HasRoomBoundaryObject()))
         {
-            if (RelatedRooms.Count != 0)
-            {
-                foreach (var room in RelatedRooms)
-                {
-                    room.UpdateRoom();
-                }
-                return;
-            }
-
             var walls = TilemapHelper.GetConnectedWalls(this);
-            var rooms = walls.SelectMany(w => RelatedRooms).Distinct();
-            if (rooms.Count() != 0)
-            {
-                foreach (var room in rooms)
-                {
-                    room.UpdateDueToTileChange(this);
-                }    
-            }
             TilemapHelper.CreateRoomIfPossible(walls);
         }
+    }
+
+    public bool HasRoomBoundaryObject()
+    {
+        if (Object != null && Object is Building building && building.BuildingType.IsRoomBoundary) return true;
+        return false;
+    }
+
+    public IEnumerable<Room> GetRelatedRooms()
+    {
+        var rooms = GetAllNeighbours().Where(n => n.RelatedRoom != null).Select(n => n.RelatedRoom).ToList();
+        if (RelatedRoom != null) rooms.Add(RelatedRoom);
+        return rooms.Distinct();
+    }
+
+    public IEnumerable<Room> GetOrthogonalRelatedRooms()
+    {
+        var rooms = GetOrthogonalNeighbours().Where(n => n.RelatedRoom != null).Select(n => n.RelatedRoom).ToList();
+        if (RelatedRoom != null) rooms.Add(RelatedRoom);
+        return rooms.Distinct();
     }
 }

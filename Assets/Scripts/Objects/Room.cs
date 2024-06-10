@@ -16,42 +16,74 @@ namespace Assets.Scripts.Terrain
 
         public void UpdateDueToTileChange(Tile tile)
         {
-            // If wall placed
             if (tile.Object == null)
             {
-                var undefinedTiles = new HashSet<Tile>();
-                var tileToCheck = tile;
-                var queue = new Queue<Tile>();
-                queue.Enqueue(tileToCheck);
-
-                while (queue.Count() > 0)
-                {
-                    Tile currentTile = queue.Dequeue();
-                    undefinedTiles.Add(currentTile);
-                    var neighbours = currentTile.GetAllNeighbours()
-                        .Where(t => (t.Object == null || (t.Object is Building building && !building.BuildingType.IsRoomBoundary)) 
-                        && !undefinedTiles.Contains(t) && !queue.Contains(t));
-                    if (neighbours.Any(t => t.IsBoundary || t.RelatedRooms.Count == 0))
-                    {
-                        Destroy();
-                        return;
-                    }
-
-                    foreach (var neighbour in neighbours)
-                    {
-                        queue.Enqueue(neighbour);
-                    }
-                }
-                Engine.CurrentWorld.MergeTilesIntoRoom(undefinedTiles.ToList());
+                UpdateRoomDueToWallDestruction(tile);
                 return;
             }
             else
             {
-                if (tile.Object is Building building && building.BuildingType.IsRoomBoundary)
+                if (tile.HasRoomBoundaryObject())
                 {
-                    Debug.Log(TilemapHelper.GetConnectedWalls(tile).Count());
-                    
+                    UpdateRoomDueToWallConstruction(tile);
                 }
+                return;
+            }
+        }
+
+        private void UpdateRoomDueToWallDestruction(Tile tile)
+        {
+            var orthogonalNeighbours = tile.GetOrthogonalNeighbours();
+            if (orthogonalNeighbours.Any(t => t.RelatedRoom == this))
+            {
+                Tiles.Add(tile);
+                tile.RelatedRoom = this;
+            }
+
+            var rooms = tile.GetOrthogonalRelatedRooms();
+            if (rooms.Count() > 1)
+            {
+                TilemapHelper.MergeRooms(rooms);
+                return;
+            }
+
+            if (!RoomStillExists()) 
+            { 
+                Destroy();
+                return;
+            }
+
+        }
+
+        private void UpdateRoomDueToWallConstruction(Tile tile)
+        {
+            if (Tiles.Contains(tile))
+            {
+                Tiles.Remove(tile);
+                tile.RelatedRoom = null;
+            }
+            if (!RoomStillExists())
+            {
+                Destroy();
+                return;
+            }
+
+            var unchekedTiles = GetSpaceTiles().ToList();
+            var roomIsDivided = false;
+
+            while (unchekedTiles.Count() != 0)
+            {
+                var roomTiles = TilemapHelper.GetEnclosedTiles(unchekedTiles.First()).ToList();
+                unchekedTiles = unchekedTiles.Except(roomTiles).ToList();
+
+                if (unchekedTiles.Count != 0) roomIsDivided = true;
+                if (roomIsDivided) TilemapHelper.CreateRoom(roomTiles);
+            }
+
+            if (roomIsDivided)
+            {
+                Debug.Log("Room is divided");
+                Destroy();
             }
         }
 
@@ -59,31 +91,31 @@ namespace Assets.Scripts.Terrain
         {
             foreach (var tile in Tiles)
             {
-                tile.RelatedRooms.Remove(this);
+                tile.RelatedRoom = null;
             }
+            Tiles.Clear();
         }
 
         public IEnumerable<Tile> GetBoundaryTiles()
         {
-            return Tiles.Where(t => t.Object != null 
-            && t.Object is Building building 
-            && building.BuildingType.IsRoomBoundary);
+            return Tiles.SelectMany(t => t.GetAllNeighbours()
+                .Where(o => !Tiles.Contains(o)))
+                .Distinct()
+                .ToList();
         }
 
-        public void CheckIfRoomStillExists()
+        public IEnumerable<Tile> GetSpaceTiles()
         {
-            if (!RoomStillExists()) Destroy();
+            return Tiles;
         }
 
         private bool RoomStillExists()
         {
-            if (Tiles.Count == 0) return false;
+            if (GetSpaceTiles().Count() == 0) return false;
+
+            if (GetBoundaryTiles().Any(t => !t.HasRoomBoundaryObject())) return false;
+
             return true;
-        }
-
-        public void UpdateRoom()
-        {
-
         }
     }
 }

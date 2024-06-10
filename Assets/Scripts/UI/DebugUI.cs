@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class DebugUI : MonoBehaviour
@@ -75,14 +76,13 @@ public class DebugUI : MonoBehaviour
 
     private void DisplayRoom(Tile tile)
     {
-        Debug.Log(tile.RelatedRooms.Count);
         ClearRoomSelection();
-        var rooms = tile.RelatedRooms;
-        if (rooms.Count == 0) return;
+        var rooms = tile.GetRelatedRooms();
+        if (rooms.Count() == 0) return;
 
         foreach (var room in rooms)
         {
-            foreach (var roomTile in room.Tiles)
+            foreach (var roomTile in room.GetSpaceTiles())
             {
                 var pos = roomTile.Center;
                 Instantiate(RoomTileSelectionPrefab, pos, Quaternion.identity, RoomSelection);
@@ -113,12 +113,6 @@ public class DebugUI : MonoBehaviour
     private void BuildWall(Tile tile)
     {
         Engine.CreateWall(tile, BuildingTypeEnum.MetalWall);
-        if (tile.RelatedRooms.Count != 0)
-        {
-            foreach (var room in tile.RelatedRooms)
-            {
-                room.UpdateDueToTileChange(tile);
-            }
-        }
+        tile.UpdateTileDueToObject();
     }
 }
