@@ -173,6 +173,11 @@ public class WorldTile
                 }
             }
         }
+
+        foreach (var tile in Tiles)
+        {
+            tile.InitNeighbours();
+        }
     }
 
     private void PlaceObjects(WorldTileSaveData data)

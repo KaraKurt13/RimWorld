@@ -1,3 +1,6 @@
+using Assets.Scripts.Main;
+using Assets.Scripts.Objects.Properties;
+using Assets.Scripts.Terrain;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,11 +18,16 @@ public class Engine : MonoBehaviour
 
     public WorldTile CurrentWorld;
 
+    public OxygenSystem OxygenSystem;
+
+    public List<Room> Rooms = new();
+
     public InterfaceController InterfaceController;
 
     private void Init()
     {
         TilemapHelper.Engine = this;
+        OxygenSystem = new(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
@@ -30,6 +38,11 @@ public class Engine : MonoBehaviour
     public void Start()
     {
         Init();
+    }
+
+    private void Update()
+    {
+        OxygenSystem.Tick();
     }
 
     public Building CreateBuilding(BuildingTypeEnum type, ObjectOrientationEnum orientation, Tile initTile)
@@ -133,6 +146,12 @@ public class Engine : MonoBehaviour
             tile.Object = building;
             tile.UpdateTileDueToObject();
             building.Tiles.Add(tile);
+        }
+
+        building.InitProperties();
+        if (building.Properties.Any(t => t.Key == PropertyTypeEnum.OxygenProducer))
+        {
+            OxygenSystem.OxygenProducers.Add(building);
         }
 
         return building;

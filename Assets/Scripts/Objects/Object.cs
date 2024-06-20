@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,8 @@ public abstract class Object : MonoBehaviour
     public SpriteRenderer Renderer;
 
     public ObjectOrientationEnum Orientation;
+
+    public Dictionary<PropertyTypeEnum, Property> Properties { get; set; } = new();
 
     public List<Tile> Tiles = new List<Tile>();
 

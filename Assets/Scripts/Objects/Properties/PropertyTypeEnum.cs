@@ -11,5 +11,6 @@ namespace Assets.Scripts.Objects.Properties
         Device,
         CraftingStation,
         Door,
+        OxygenProducer,
     }
 }

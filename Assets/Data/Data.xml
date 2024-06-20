@@ -224,6 +224,9 @@
       <Description>O2.</Description>
       <Type>OxygenGenerator</Type>
       <InteractionType>Device</InteractionType>
+      <Property xsi:type="OxygenProducerPropertyType">
+        <ProduceValue>0.2</ProduceValue>
+      </Property>
       <Width>2</Width>
       <Height>2</Height>
       <Durability>300</Durability>

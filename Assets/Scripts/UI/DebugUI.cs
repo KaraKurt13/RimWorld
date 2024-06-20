@@ -1,17 +1,20 @@
 using System.Linq;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using static UnityEditor.PlayerSettings;
 
 public class DebugUI : MonoBehaviour
 {
     public Engine Engine;
 
-    public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false, _building = false;
+    public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false, _building = false, _oxygen = false;
 
     public GameObject ChunkSelectionBox;
 
-    public Transform RoomSelection;
+    public Transform RoomSelection, OxygenTiles;
 
-    public GameObject RoomWallSelectionPrefab, RoomTileSelectionPrefab;
+    public GameObject RoomWallSelectionPrefab, RoomTileSelectionPrefab, OxygenPrefab;
 
     private void Update()
     {
@@ -35,6 +38,11 @@ public class DebugUI : MonoBehaviour
             _building = !_building;
         }
 
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            _oxygen = !_oxygen;
+        }
+
         var mousePos = Input.mousePosition;
         mousePos.z = Camera.main.transform.position.z * -1;
         var position = Camera.main.ScreenToWorldPoint(mousePos);
@@ -53,6 +61,9 @@ public class DebugUI : MonoBehaviour
 
         if (_objectDestruction && Input.GetMouseButtonDown(0))
             DestroyObject(tile.Object);
+
+        if (_oxygen) DisplayOxygen(tile);
+        else ClearOxygen();
     }
 
     private void DisplayChunk(Tile tile)
@@ -114,5 +125,29 @@ public class DebugUI : MonoBehaviour
     {
         Engine.CreateWall(tile, BuildingTypeEnum.MetalWall);
         tile.UpdateTileDueToObject();
+    }
+
+    private void DisplayOxygen(Tile tile)
+    {
+        ClearOxygen();
+        if (tile.RelatedRoom == null) return;
+        var tiles = tile.RelatedRoom.GetSpaceTiles().Union(tile.RelatedRoom.GetBoundaryTiles().Where(t => t.IsOxygenProductive()));
+        Debug.Log(tiles.Count());
+        foreach (var t in tiles)
+        {
+            var pos = t.Center;
+            var img = Instantiate(OxygenPrefab, pos, Quaternion.identity, OxygenTiles).GetComponent<SpriteRenderer>();
+            var color = img.color;
+            color.a = t.OxygenValue;
+            img.color = color;
+        }
+    }
+
+    private void ClearOxygen()
+    {
+        foreach (Transform ox in OxygenTiles)
+        {
+            Destroy(ox.gameObject);
+        }
     }
 }

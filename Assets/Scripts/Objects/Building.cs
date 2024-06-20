@@ -9,8 +9,6 @@ public class Building : Object, ISelectable
 
     public bool IsSelected { get; set; }
 
-    public Dictionary<PropertyTypeEnum, Property> Properties { get; set; } = new();
-
     public Dictionary<string, Sprite> AltStateSprites = new();
 
     public BoxCollider2D Collider, TriggerCollider;
@@ -23,7 +21,7 @@ public class Building : Object, ISelectable
 
     public override ObjectTypeEnum ObjectType => ObjectTypeEnum.Building;
 
-    private void Start()
+    public void InitProperties()
     {
         BuildingType.Property?.InitProperty(this);
     }

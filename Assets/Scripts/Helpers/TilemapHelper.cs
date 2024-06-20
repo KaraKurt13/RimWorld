@@ -169,6 +169,7 @@ public static class TilemapHelper
             tile.RelatedRoom = room;
         }
 
+        Engine.Rooms.Add(room);
         return room;
     }
 

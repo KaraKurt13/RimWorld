@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
 using Assets.Scripts.Terrain;
+using static UnityEngine.RuleTile.TilingRuleOutput;
+using Assets.Scripts.Objects.Properties;
 
 public class Tile
 {
@@ -14,6 +16,12 @@ public class Tile
     public Object Object;
 
     public Room RelatedRoom;
+
+    public float OxygenValue = 0;
+
+    public List<Tile> Neighbours;
+
+    public List<Tile> OrthogonalNeighbours;
 
     public bool IsBoundary = false;
 
@@ -49,8 +57,9 @@ public class Tile
         return false;
     }
 
-    public IEnumerable<Tile> GetAllNeighbours()
+    public void InitNeighbours()
     {
+        Neighbours = new();
         int[] rowOffsets = { -1, 1, 0, 0, -1, -1, 1, 1 };
         int[] colOffsets = { 0, 0, -1, 1, -1, 1, -1, 1 };
         for (int i = 0; i < rowOffsets.Length; i++)
@@ -60,25 +69,33 @@ public class Tile
             var neighbour = WorldTile.GetTile(newRow, newCol);
             if (neighbour != null)
             {
-                yield return neighbour; 
+                Neighbours.Add(neighbour);
+            }
+        }
+
+        OrthogonalNeighbours = new();
+        int[] rowOffsetsOrt = { -1, 1, 0, 0 };
+        int[] colOffsetsOrt = { 0, 0, -1, 1 };
+        for (int i = 0; i < rowOffsetsOrt.Length; i++)
+        {
+            int newRow = X + rowOffsetsOrt[i];
+            int newCol = Y + colOffsetsOrt[i];
+            var neighbour = WorldTile.GetTile(newRow, newCol);
+            if (neighbour != null)
+            {
+                OrthogonalNeighbours.Add(neighbour);
             }
         }
     }
 
+    public IEnumerable<Tile> GetAllNeighbours()
+    {
+        return Neighbours;
+    }
+
     public IEnumerable<Tile> GetOrthogonalNeighbours()
     {
-        int[] rowOffsets = { -1, 1, 0, 0 };
-        int[] colOffsets = { 0, 0, -1, 1 };
-        for (int i = 0; i < rowOffsets.Length; i++)
-        {
-            int newRow = X + rowOffsets[i];
-            int newCol = Y + colOffsets[i];
-            var neighbour = WorldTile.GetTile(newRow, newCol);
-            if (neighbour != null)
-            {
-                yield return neighbour;
-            }
-        }
+        return OrthogonalNeighbours;
     }
 
     public Tile GetClosestEmptyTile()
@@ -185,4 +202,72 @@ public class Tile
         if (RelatedRoom != null) rooms.Add(RelatedRoom);
         return rooms.Distinct();
     }
+
+    #region Oxygen
+    public void IncreaseOxygen(float value)
+    {
+        var increasedOxygen = OxygenValue + value;
+        if (increasedOxygen > 1)
+        {
+            OxygenValue = 1;
+            var diff = increasedOxygen - 1;
+            var tiles = GetOxygenConductiveTiles().Where(t => t.OxygenValue < OxygenValue);
+            var increaseValue = diff / tiles.Count();
+            
+            foreach (var tile in tiles)
+            {
+                tile.IncreaseOxygen(increaseValue);
+            }
+            return;
+        }
+        OxygenValue = Mathf.Clamp(OxygenValue + value, 0, 1);
+    }
+
+    public void DecreaseOxygen(float value)
+    {
+        OxygenValue = Mathf.Clamp(OxygenValue - value, 0, 1);
+    }
+
+    public void OxygenTick()
+    {
+        if (OxygenValue == 0) return;
+        var tiles = GetOxygenConductiveTiles().Where(t => t.OxygenValue < OxygenValue && t.OxygenValue != 1);
+        if (tiles.Count() == 0) return;
+        float totalDifference = 0;
+        foreach (var neighbor in tiles)
+        {
+            if (neighbor.OxygenValue < OxygenValue && neighbor.OxygenValue != 1)
+            {
+                totalDifference += (OxygenValue - neighbor.OxygenValue);
+            }
+        }
+
+        var distributionValue = OxygenValue / (tiles.Count() + 1);
+
+        foreach (var tile in tiles)
+        {
+            tile.IncreaseOxygen(distributionValue);
+            DecreaseOxygen(distributionValue);
+        }
+        
+    }
+
+    public bool IsOxygenProductive()
+    {
+        if (Object != null && Object.Properties.ContainsKey(PropertyTypeEnum.Door))
+        {
+            var prop = Object.Properties[PropertyTypeEnum.Door] as Door;
+            if (!prop.IsLocked) return true;
+        }
+        return !HasRoomBoundaryObject();
+    }
+
+    private IEnumerable<Tile> GetOxygenConductiveTiles()
+    {
+        foreach (var neighbour in GetAllNeighbours())
+        {
+            if (neighbour.IsOxygenProductive()) yield return neighbour;
+        }
+    }
+    #endregion Oxygen
 }

@@ -21,13 +21,10 @@ namespace Assets.Scripts.Terrain
                 UpdateRoomDueToWallDestruction(tile);
                 return;
             }
-            else
+
+            if (tile.HasRoomBoundaryObject())
             {
-                if (tile.HasRoomBoundaryObject())
-                {
-                    UpdateRoomDueToWallConstruction(tile);
-                }
-                return;
+                UpdateRoomDueToWallConstruction(tile);
             }
         }
 
@@ -89,11 +86,19 @@ namespace Assets.Scripts.Terrain
 
         public void Destroy()
         {
+            foreach (var tile in GetBoundaryTiles().Where(t => t.IsOxygenProductive() && t.GetOrthogonalNeighbours().All(t => t.RelatedRoom == null)))
+            {
+                tile.OxygenValue = 0;
+            }
+
             foreach (var tile in Tiles)
             {
+                tile.OxygenValue = 0; // later add degradation method to slowly decrease oxygen value
                 tile.RelatedRoom = null;
             }
+            
             Tiles.Clear();
+            Engine.Rooms.Remove(this);
         }
 
         public IEnumerable<Tile> GetBoundaryTiles()

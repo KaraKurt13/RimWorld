@@ -24,6 +24,8 @@ public class Player : MonoBehaviour
 
     public int VisionRange = 13;
 
+    public float OxygenValue = 10, MaxOxygenValue = 10;
+
     public Tile CurrentTile;
 
     public float _timeForActionFinish;
@@ -58,6 +60,34 @@ public class Player : MonoBehaviour
             {
                 Action();
             }
+        }
+    }
+
+    public void OxygenTick()
+    {
+        OxygenValue = Mathf.Clamp(OxygenValue - 0.25f, 0, 10);
+        var tileOxygen = CurrentTile.OxygenValue;
+
+        float oxygenToGet = 0;
+        if (CurrentTile.OxygenValue > 0) // Later add property of oxygen taking, it will increase with modules updates
+        {
+            if (tileOxygen > 0.5)
+            {
+                oxygenToGet = 10 - OxygenValue > 0.5f ? 0.5f : 10 - OxygenValue;
+            }
+            else
+            {
+                oxygenToGet = 10 - OxygenValue > CurrentTile.OxygenValue ? CurrentTile.OxygenValue : 10 - OxygenValue;
+            }
+
+            OxygenValue += oxygenToGet;
+            CurrentTile.DecreaseOxygen(oxygenToGet);
+        }
+        Debug.Log(OxygenValue + " ___ " + CurrentTile.OxygenValue);
+
+        if (OxygenValue < 0)
+        { 
+            // Dosomething
         }
     }
 
