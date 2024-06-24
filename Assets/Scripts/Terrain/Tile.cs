@@ -230,6 +230,8 @@ public class Tile
 
     public void OxygenTick()
     {
+        DecreaseOxygen(GetOxygenPenalties());
+
         if (OxygenValue == 0) return;
         var tiles = GetOxygenConductiveTiles().Where(t => t.OxygenValue < OxygenValue && t.OxygenValue != 1);
         if (tiles.Count() == 0) return;
@@ -240,6 +242,7 @@ public class Tile
             {
                 totalDifference += (OxygenValue - neighbor.OxygenValue);
             }
+            totalDifference += (OxygenValue - neighbor.OxygenValue);
         }
 
         var distributionValue = OxygenValue / (tiles.Count() + 1);
@@ -257,7 +260,7 @@ public class Tile
         if (Object != null && Object.Properties.ContainsKey(PropertyTypeEnum.Door))
         {
             var prop = Object.Properties[PropertyTypeEnum.Door] as Door;
-            if (!prop.IsLocked) return true;
+            if (prop.IsOxygenConductive) return true;
         }
         return !HasRoomBoundaryObject();
     }
@@ -268,6 +271,18 @@ public class Tile
         {
             if (neighbour.IsOxygenProductive()) yield return neighbour;
         }
+    }
+
+    private float GetOxygenPenalties()
+    {
+        float total = 0;
+        if (Object != null && Object.Properties.ContainsKey(PropertyTypeEnum.Door) && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
+        {
+            var prop = Object.Properties[PropertyTypeEnum.Door] as Door;
+            total += prop.IsLocked ? 0.2f : 0.8f;
+        }
+
+        return total;
     }
     #endregion Oxygen
 }

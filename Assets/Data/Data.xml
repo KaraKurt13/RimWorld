@@ -290,6 +290,7 @@
       <IsRoomBoundary>true</IsRoomBoundary>
       <InteractionType>Door</InteractionType>
       <Property xsi:type="DoorPropertyType">
+        <IsOxygenConductive>true</IsOxygenConductive>
       </Property>
       <AltStateNames>
         <string>Closed</string>

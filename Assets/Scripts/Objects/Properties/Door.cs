@@ -10,6 +10,8 @@ namespace Assets.Scripts.Objects.Properties
 
         public bool IsLocked = true;
 
+        public bool IsOxygenConductive;
+
         private Sprite _opened, _closed; // Maybe later just replace with toggling animation
 
         private SpriteRenderer _renderer;

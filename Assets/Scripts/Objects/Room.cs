@@ -79,7 +79,6 @@ namespace Assets.Scripts.Terrain
 
             if (roomIsDivided)
             {
-                Debug.Log("Room is divided");
                 Destroy();
             }
         }
