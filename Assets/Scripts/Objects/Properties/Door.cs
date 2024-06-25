@@ -10,7 +10,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public bool IsLocked = true;
 
-        public bool IsOxygenConductive;
+        public bool IsOxygenConductive; // Later add condition value for different doors
 
         private Sprite _opened, _closed; // Maybe later just replace with toggling animation
 
