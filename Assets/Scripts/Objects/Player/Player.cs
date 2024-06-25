@@ -52,15 +52,15 @@ public class Player : MonoBehaviour
 
         if (CurrentAction != ActionTypeEnum.None)
         {
-            if (RigidBody.velocity != Vector2.zero) // if player moved add later due to rigidbody velocity = 0
-            {      
-                StopAction();
-            }
-            else
-            {
-                Action();
-            }
+            Action();
         }
+    }
+
+    public void CancelAction()
+    {
+        CurrentAction = ActionTypeEnum.None;
+        _interactedObject = null;
+        Debug.Log("Canceled");
     }
 
     public void OxygenTick()
@@ -83,7 +83,6 @@ public class Player : MonoBehaviour
             OxygenValue += oxygenToGet;
             CurrentTile.DecreaseOxygen(oxygenToGet);
         }
-        Debug.Log(OxygenValue + " ___ " + CurrentTile.OxygenValue);
 
         if (OxygenValue < 0)
         { 
@@ -178,7 +177,8 @@ public class Player : MonoBehaviour
     private void Action()
     {
         _timeForActionFinish -= Time.deltaTime;
-        
+
+        Debug.Log(_timeForActionFinish);
         // Display progress on progress bar
         
         if (_timeForActionFinish <= 0)
@@ -200,12 +200,6 @@ public class Player : MonoBehaviour
         }
 
         CurrentAction = ActionTypeEnum.None;
-    }
-
-    private void StopAction()
-    {
-        CurrentAction = ActionTypeEnum.None;
-        _interactedObject = null;
     }
 
     public void DropItem(ItemTypeEnum item)

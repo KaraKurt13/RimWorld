@@ -97,8 +97,8 @@
       <AverageTemperature>20</AverageTemperature>
       <GatheringClustersGroupSetups>
         <GatheringClustersGroupSetup>
-          <ClustersMinAmount>6</ClustersMinAmount>
-          <ClustersMaxAmount>9</ClustersMaxAmount>
+          <ClustersMinAmount>20</ClustersMinAmount>
+          <ClustersMaxAmount>25</ClustersMaxAmount>
           <ClusterSetup>
             <GenerationType>Randomized</GenerationType>
             <GatheringTypes>
@@ -123,8 +123,8 @@
       <AverageTemperature>-20</AverageTemperature>
       <GatheringClustersGroupSetups>
         <GatheringClustersGroupSetup>
-          <ClustersMinAmount>3</ClustersMinAmount>
-          <ClustersMaxAmount>6</ClustersMaxAmount>
+          <ClustersMinAmount>20</ClustersMinAmount>
+          <ClustersMaxAmount>25</ClustersMaxAmount>
           <ClusterSetup>
             <GenerationType>Randomized</GenerationType>
             <GatheringTypes>
@@ -149,8 +149,8 @@
       <AverageTemperature>10</AverageTemperature>
       <GatheringClustersGroupSetups>
         <GatheringClustersGroupSetup>
-          <ClustersMinAmount>2</ClustersMinAmount>
-          <ClustersMaxAmount>4</ClustersMaxAmount>
+          <ClustersMinAmount>22</ClustersMinAmount>
+          <ClustersMaxAmount>26</ClustersMaxAmount>
           <ClusterSetup>
             <GenerationType>Randomized</GenerationType>
             <GatheringTypes>

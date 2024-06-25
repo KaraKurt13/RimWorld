@@ -19,5 +19,6 @@ public class PlayerMovement : MonoBehaviour
     public void MovePlayer(Vector2 direction)
     {
         Player.RigidBody.MovePosition(Player.RigidBody.position + direction * MoveSpeed * Time.deltaTime);
+        Player.CancelAction();
     }
 }
