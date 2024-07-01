@@ -5,6 +5,7 @@ using UnityEngine;
 using System.Linq;
 using UnityEngine.Events;
 using Assets.Scripts.Objects.Properties;
+using Assets.Scripts.Main;
 
 public class Player : MonoBehaviour
 {
@@ -31,6 +32,8 @@ public class Player : MonoBehaviour
     public float _timeForActionFinish;
 
     private Object _interactedObject;
+
+    private OrderObject _interactedOrder;
 
     public void Init()
     {
@@ -60,6 +63,7 @@ public class Player : MonoBehaviour
     {
         CurrentAction = ActionTypeEnum.None;
         _interactedObject = null;
+        _interactedOrder = null;
         Debug.Log("Canceled");
     }
 
@@ -116,6 +120,11 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void InteractWithOrder(OrderObject order)
+    {
+        Debug.Log("Interaction with " + order.OrderType.ToString());
+    }
+
     private void InteractWithBuilding(Building building)
     {
         switch (building.BuildingType.InteractionType)
@@ -157,21 +166,6 @@ public class Player : MonoBehaviour
         CurrentAction = ActionTypeEnum.Gathering;
         _interactedObject = obj;
         _timeForActionFinish = 2f;
-    }
-
-    private void StartMining()
-    {
-        CurrentAction = ActionTypeEnum.Mining;
-    }
-
-    private void StartConstructing()
-    {
-        CurrentAction = ActionTypeEnum.Construction;
-    }
-
-    private void StartDeconstructing()
-    {
-        CurrentAction = ActionTypeEnum.Deconstruction;
     }
 
     private void Action()

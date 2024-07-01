@@ -1,5 +1,7 @@
+using Assets.Scripts.Main;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class InputController : MonoBehaviour
@@ -69,11 +71,29 @@ public class InputController : MonoBehaviour
         Vector2 playerPos = Player.transform.position;
         var linecastEnd = playerPos + Constants.TileSize * _lastDirection;
         Debug.DrawLine(playerPos, linecastEnd, Color.red, 5f);
-        var hit = Physics2D.Linecast(playerPos, linecastEnd, _ignoreInteractionMask);
+        var hits = Physics2D.LinecastAll(playerPos, linecastEnd, _ignoreInteractionMask);
 
-        if (hit.collider != null && hit.collider.tag.Equals("InteractibleObject"))
+        if (hits.Length != 0 && hits.Any(t => t.collider.tag.Equals("InteractibleObject")))
         {
-            var obj = hit.collider.GetComponentInParent<Object>();
+            if (hits.Any(t => t.collider.GetComponent<OrderObject>() != null))
+            {
+                Debug.Log("Order!");
+                var order = hits.First(h => h.collider.GetComponent<OrderObject>() != null).collider.GetComponent<OrderObject>();
+                if (_lastInteractableObject != null)
+                {
+                    _lastInteractableObject.Renderer.material.SetInt("_IsSelected", 0);
+                    _lastInteractableObject = null;
+                }
+
+                if (Input.GetKeyDown(KeyCode.E))
+                {
+                    Player.InteractWithOrder(order);
+                }
+
+                return;
+            }
+
+            var obj = hits.First().collider.GetComponentInParent<Object>();
             if (_lastInteractableObject != null && _lastInteractableObject != obj)
             {
                 _lastInteractableObject.Renderer.material.SetInt("_IsSelected", 0);

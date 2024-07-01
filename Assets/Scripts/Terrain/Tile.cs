@@ -6,6 +6,7 @@ using System.Linq;
 using Assets.Scripts.Terrain;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 using Assets.Scripts.Objects.Properties;
+using Assets.Scripts.Main;
 
 public class Tile
 {
@@ -14,6 +15,8 @@ public class Tile
     public Chunk Chunk;
 
     public Object Object;
+
+    public OrderObject RelatedOrder;
 
     public Room RelatedRoom;
 

@@ -12,5 +12,6 @@ namespace Assets.Scripts.Objects.Properties
         CraftingStation,
         Door,
         OxygenProducer,
+        MineableResource
     }
 }

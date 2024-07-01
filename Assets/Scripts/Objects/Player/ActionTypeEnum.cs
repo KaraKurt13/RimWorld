@@ -6,7 +6,5 @@ public enum ActionTypeEnum
 {
     None,
     Gathering,
-    Mining,
-    Construction,
-    Deconstruction,
+    Order,
 }
