@@ -15,8 +15,6 @@ namespace Assets.Scripts.Main
 
         public GameObject OrderTilePrefab;
 
-        public List<OrderObject> Orders = new();
-
         private void Update()
         {
             if (EventSystem.current.IsPointerOverGameObject()) return;
@@ -78,9 +76,8 @@ namespace Assets.Scripts.Main
         {
             if (tile.RelatedOrder != null || tile.Object == null || tile.Object.ObjectType != ObjectTypeEnum.Wall) return;
             var order = Instantiate(OrderTilePrefab, tile.Center, Quaternion.identity).GetComponent<OrderObject>();
-            order.CreateOrder(SelectionMode.Mining);
+            order.CreateOrder(SelectionMode.Mining, tile);
             tile.RelatedOrder = order;
-            Orders.Add(order);
         }
 
         private void CreateDestructionOrder(Tile tile)
@@ -89,10 +86,11 @@ namespace Assets.Scripts.Main
             var building = tile.Object;
             var order = Instantiate(OrderTilePrefab, building.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.OrderBorders.size = new Vector3(0.24f * building.Width, 0.24f * building.Height);
-            order.CreateOrder(SelectionMode.Destruction);
+            order.CreateOrder(SelectionMode.Destruction, tile);
 
             var size = new Vector2(Constants.TileSize * building.Width, Constants.TileSize * building.Height);
             order.OrderBorders.size = size;
+            order.Collider.size = size;
 
             float rotation = 0;
             switch (building.Orientation)
@@ -112,7 +110,6 @@ namespace Assets.Scripts.Main
             }
             order.OrderBorders.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
             tile.RelatedOrder = order;
-            Orders.Add(order);
         }
     }
 }

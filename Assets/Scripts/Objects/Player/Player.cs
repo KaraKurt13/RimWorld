@@ -64,7 +64,6 @@ public class Player : MonoBehaviour
         CurrentAction = ActionTypeEnum.None;
         _interactedObject = null;
         _interactedOrder = null;
-        Debug.Log("Canceled");
     }
 
     public void OxygenTick()
@@ -122,7 +121,10 @@ public class Player : MonoBehaviour
 
     public void InteractWithOrder(OrderObject order)
     {
-        Debug.Log("Interaction with " + order.OrderType.ToString());
+        CurrentAction = ActionTypeEnum.Order;
+        _interactedObject = null;
+        _interactedOrder = order;
+        _timeForActionFinish = 2f;
     }
 
     private void InteractWithBuilding(Building building)
@@ -189,6 +191,13 @@ public class Player : MonoBehaviour
                 {
                     var gatheringObject = (GatheringObject)_interactedObject;
                     gatheringObject.CompleteGathering();
+                    _interactedObject = null;
+                    break;
+                }
+            case ActionTypeEnum.Order:
+                {
+                    _interactedOrder.CompleteOrder();
+                    _interactedOrder = null;
                     break;
                 }
         }

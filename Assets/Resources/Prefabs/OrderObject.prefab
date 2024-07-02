@@ -153,6 +153,7 @@ MonoBehaviour:
   Object: {fileID: 0}
   OrderIcon: {fileID: 1609203755002993457}
   OrderBorders: {fileID: 1609203756721521086}
+  Collider: {fileID: 6978082298799359644}
   _miningSprite: {fileID: 21300000, guid: 18ffa81228bf2194ba3b7d9845d7636a, type: 3}
   _destructionSprite: {fileID: 21300000, guid: fbd12bc5767c47a478794b824a9aefb3, type: 3}
 --- !u!1 &1609203756721521080
@@ -165,6 +166,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1609203756721521081}
   - component: {fileID: 1609203756721521086}
+  - component: {fileID: 6978082298799359644}
   m_Layer: 0
   m_Name: Border
   m_TagString: Untagged
@@ -244,3 +246,29 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!61 &6978082298799359644
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1609203756721521080}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0.06, y: 0.06, z: 0.06, w: 0.06}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.24, y: 0.24}
+    newSize: {x: 0.24, y: 0.24}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 1
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.24, y: 0.24}
+  m_EdgeRadius: 0

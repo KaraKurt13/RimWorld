@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Assets.Scripts.Main
@@ -10,12 +11,16 @@ namespace Assets.Scripts.Main
 
         public Object Object;
 
+        public Tile Tile;
+
         public SpriteRenderer OrderIcon, OrderBorders;
+
+        public BoxCollider2D Collider;
 
         [SerializeField]
         private Sprite _miningSprite, _destructionSprite;
 
-        public void CreateOrder(SelectionMode mode)
+        public void CreateOrder(SelectionMode mode, Tile tile)
         {
             switch(mode)
             {
@@ -30,6 +35,9 @@ namespace Assets.Scripts.Main
                         break;
                     }
             }
+            OrderType = mode;
+            Tile = tile;
+            Object = tile.Object;
         }
 
         private void CreateMiningOrder()
@@ -48,13 +56,22 @@ namespace Assets.Scripts.Main
             {
                 case SelectionMode.Mining:
                     {
+                        Object.Destroy();
                         break;
                     }
                     case SelectionMode.Destruction:
                     {
+                        Object.Destroy();
                         break;
                     }
             }
+
+            Destroy();
+        }
+
+        public void Destroy()
+        {
+            Destroy(this.gameObject);
         }
     }
 }
