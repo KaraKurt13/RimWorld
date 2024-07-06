@@ -1,4 +1,5 @@
 using Assets.Scripts.Main;
+using Assets.Scripts.Objects;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,7 @@ public class InputController : MonoBehaviour
 
     private LayerMask _ignoreInteractionMask;
 
-    private Object _lastInteractableObject;
+    private Thing _lastInteractableObject;
 
     private void Start()
     {
@@ -93,7 +94,7 @@ public class InputController : MonoBehaviour
                 return;
             }
 
-            var obj = hits.First().collider.GetComponentInParent<Object>();
+            var obj = hits.First().collider.GetComponentInParent<Thing>();
             if (_lastInteractableObject != null && _lastInteractableObject != obj)
             {
                 _lastInteractableObject.Renderer.material.SetInt("_IsSelected", 0);

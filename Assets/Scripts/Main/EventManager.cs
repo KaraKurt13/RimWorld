@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,7 +13,7 @@ public static class EventManager
 
     public static class UIEvent
     {
-        public static UnityEvent<Building> ContainerOpened = new UnityEvent<Building>();
+        public static UnityEvent<Thing> ContainerOpened = new UnityEvent<Thing>();
 
         public static UnityEvent StorageChanged = new UnityEvent();
     }

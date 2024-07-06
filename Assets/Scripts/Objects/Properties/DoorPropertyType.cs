@@ -10,9 +10,9 @@ namespace Assets.Scripts.Objects.Properties
 
         public bool IsOxygenConductive { get; set; }
 
-        public override void InitProperty(Building building)
+        public override void InitProperty(Thing building)
         {
-            var buildingType = building.BuildingType.Type;
+            var buildingType = building.Type;
             var buildingOrientation = building.Orientation;
             var openedSprite = building.AltStateSprites["Opened"];
             var closedSprite = building.AltStateSprites["Closed"];

@@ -10,8 +10,10 @@ namespace Assets.Scripts.Objects.Properties
         ItemsContainer,
         Device,
         CraftingStation,
+        Wall,
         Door,
         OxygenProducer,
-        MineableResource
+        MineableResource,
+        GatherableResource,
     }
 }

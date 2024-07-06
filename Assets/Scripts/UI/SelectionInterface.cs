@@ -17,7 +17,7 @@ public class SelectionInterface : MonoBehaviour
         if (tile.HasObject())
         {
             TileInformation.BuildingTileText.gameObject.SetActive(true);
-            TileInformation.BuildingTileText.text = tile.Object.Name;
+            TileInformation.BuildingTileText.text = tile.Thing.Name;
         }
         else
         {
@@ -38,17 +38,17 @@ public class SelectionInterface : MonoBehaviour
 
     public void DisplayObjectInformation(Tile tile)
     {
-        if (tile.Object == null)
+        if (tile.Thing == null)
         {
             SelectionBox.gameObject.SetActive(false);
             return;
         }
 
         SelectionBox.gameObject.SetActive(true);
-        SetSelectionBox(tile.Object.Center,tile.Object.Width,tile.Object.Height, tile.Object.Orientation);
+        SetSelectionBox(tile.Thing.Center,tile.Thing.Width,tile.Thing.Height, tile.Thing.Orientation);
     }
 
-    private void SetSelectionBox(Vector2 center,int width,int height, ObjectOrientationEnum orientation)
+    private void SetSelectionBox(Vector2 center,int width,int height, ThingOrientation orientation)
     {
         SelectionBox.Transform.position = center;
         var size = new Vector2(Constants.TileSize * width, Constants.TileSize * height);
@@ -57,16 +57,16 @@ public class SelectionInterface : MonoBehaviour
         float rotation = 0;
         switch (orientation)
         {
-            case ObjectOrientationEnum.E:
+            case ThingOrientation.E:
                 rotation = 0;
                 break;
-            case ObjectOrientationEnum.N:
+            case ThingOrientation.N:
                 rotation = 90f;
                 break;
-            case ObjectOrientationEnum.W:
+            case ThingOrientation.W:
                 rotation = 180f;
                 break;
-            case ObjectOrientationEnum.S:
+            case ThingOrientation.S:
                 rotation = 270f;
                 break;
         }

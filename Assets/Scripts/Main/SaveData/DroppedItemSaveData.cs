@@ -6,7 +6,7 @@ namespace Assets.Scripts.Main.SaveData
 {
     public class DroppedItemSaveData : ObjectSaveData
     {
-        public override ObjectTypeEnum ObjectType => ObjectTypeEnum.DroppedItem;
+        public override ThingCategoryEnum ObjectCategory => ThingCategoryEnum.DroppedItem;
 
         public ItemTypeEnum Type;
 

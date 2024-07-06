@@ -1,22 +1,13 @@
+using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class DroppedItem : Object, ISelectable
+public class DroppedItem : Thing, ISelectable
 {
-    public bool IsSelected { get; set; }
-
-    public override string Name { get; }
-
-    public override int Width => 1;
-
-    public override int Height => 1;
-
-    public override ObjectTypeEnum ObjectType => ObjectTypeEnum.DroppedItem;
-
-    public ItemTypeEnum Type;
+    public ItemTypeEnum ItemType;
 
     public int Amount;
 
@@ -24,8 +15,8 @@ public class DroppedItem : Object, ISelectable
 
     public void PickUp(ItemsContainer container)
     {
-        if (!container.ItemCanBeAdded(Type)) return;
-        container.Add(Type, Amount);
+        if (!container.ItemCanBeAdded(ItemType)) return;
+        container.Add(ItemType, Amount);
         Destroy(gameObject);
     }
 }

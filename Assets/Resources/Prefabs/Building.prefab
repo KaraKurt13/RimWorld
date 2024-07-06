@@ -94,8 +94,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4900269470674214305}
-  - component: {fileID: 4900269470674214300}
   - component: {fileID: 4900269470674214301}
+  - component: {fileID: 7194584901303034483}
   m_Layer: 0
   m_Name: Building
   m_TagString: Untagged
@@ -119,24 +119,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4900269470674214300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4900269470674214298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d62199eadaa77c4b8e88f87d0d94fbd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Engine: {fileID: 0}
-  Center: {x: 0, y: 0}
-  Renderer: {fileID: 4900269470674214301}
-  Orientation: 0
-  Collider: {fileID: 8948560099622794514}
-  TriggerCollider: {fileID: 4900269468871479029}
 --- !u!212 &4900269470674214301
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -189,3 +171,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7194584901303034483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4900269470674214298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d584d0109bf8eb241917b313ab95b622, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 0}
+  Center: {x: 0, y: 0}
+  Renderer: {fileID: 4900269470674214301}
+  Collider: {fileID: 8948560099622794514}
+  TriggerCollider: {fileID: 8948560099622794514}
+  Orientation: 0

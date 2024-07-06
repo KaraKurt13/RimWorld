@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ namespace Assets.Scripts.Main
 
         public OrderMode OrderType;
 
-        public Object Object;
+        public Thing Object;
 
         public Tile Tile;
 
@@ -42,7 +43,7 @@ namespace Assets.Scripts.Main
             Engine = engine;
             OrderType = mode;
             Tile = tile;
-            Object = tile.Object;
+            Object = tile.Thing;
         }
 
         private void CreateMiningOrder()
@@ -69,7 +70,7 @@ namespace Assets.Scripts.Main
                             {
                                 var amount = Random.Range(item.MinAmount, item.MaxAmount + 1);
                                 var tile = Object.Tiles.First();
-                                if (tile.Object != null)
+                                if (tile.Thing != null)
                                 {
                                     var newDropTile = tile.GetClosestEmptyTile();
                                     Engine.CreateDroppedItem(item.Type, amount, newDropTile);

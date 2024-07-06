@@ -6,6 +6,7 @@ using System.Linq;
 using UnityEngine.Events;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Main;
+using Assets.Scripts.Objects;
 
 public class Player : MonoBehaviour
 {
@@ -31,7 +32,7 @@ public class Player : MonoBehaviour
 
     public float _timeForActionFinish;
 
-    private Object _interactedObject;
+    private Thing _interactedObject;
 
     private OrderObject _interactedOrder;
 
@@ -93,26 +94,26 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void InteractWithObject(Object obj)
+    public void InteractWithObject(Thing obj)
     {
-        switch (obj.ObjectType)
+        switch (obj.ThingCategory)
         {
-            case ObjectTypeEnum.Building:
+            case ThingCategoryEnum.Building:
                 {
-                    var building = obj.GetComponent<Building>();
+                    var building = obj.GetComponent<Thing>();
                     InteractWithBuilding(building);
                     break; 
                 }
 
-            case ObjectTypeEnum.DroppedItem:
+            case ThingCategoryEnum.DroppedItem:
                 {
                     var droppedItem = obj.GetComponent<DroppedItem>();
                     droppedItem.PickUp(Inventory);
                     break;
                 }
-            case ObjectTypeEnum.GatheringObject:
+            case ThingCategoryEnum.GatheringObject:
                 {
-                    var gatheringObject = obj.GetComponent<GatheringObject>();
+                    var gatheringObject = obj.GetComponent<Thing>();
                     StartGathering(gatheringObject);
                     break;
                 }
@@ -127,9 +128,9 @@ public class Player : MonoBehaviour
         _timeForActionFinish = 2f;
     }
 
-    private void InteractWithBuilding(Building building)
+    private void InteractWithBuilding(Thing building)
     {
-        switch (building.BuildingType.InteractionType)
+        switch (building.Type.InteractionType)
         {
             case BuildingInteractionTypeEnum.ItemsContainer:
                 {
@@ -163,7 +164,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void StartGathering(GatheringObject obj)
+    private void StartGathering(Thing obj)
     {
         CurrentAction = ActionTypeEnum.Gathering;
         _interactedObject = obj;
@@ -189,8 +190,8 @@ public class Player : MonoBehaviour
         {
             case ActionTypeEnum.Gathering:
                 {
-                    var gatheringObject = (GatheringObject)_interactedObject;
-                    gatheringObject.CompleteGathering();
+                    var gatheringObject = (Thing)_interactedObject;
+                    //gatheringObject.CompleteGathering();
                     _interactedObject = null;
                     break;
                 }
@@ -212,12 +213,12 @@ public class Player : MonoBehaviour
 
         if(DataLibrary.Items[item].IsStackable) // Try to find another droppedItem of this type
         {
-            var filledTiles = currentTile.GetAllNeighbours().Where(x => x.Object != null && x.Object.ObjectType == ObjectTypeEnum.DroppedItem).ToList();
-            if (currentTile.Object != null && currentTile.Object.ObjectType == ObjectTypeEnum.DroppedItem) filledTiles.Prepend(currentTile);
+            var filledTiles = currentTile.GetAllNeighbours().Where(x => x.Thing != null && x.Thing.ThingCategory == ThingCategoryEnum.DroppedItem).ToList();
+            if (currentTile.Thing != null && currentTile.Thing.ThingCategory == ThingCategoryEnum.DroppedItem) filledTiles.Prepend(currentTile);
             foreach (var fTile in filledTiles)
             {
-                var droppedItem = fTile.Object as DroppedItem;
-                if (droppedItem.Type == item)
+                var droppedItem = fTile.Thing as DroppedItem;
+                if (droppedItem.ItemType == item)
                 {
                     Engine.CreateDroppedItem(item, itemAmount, fTile);
                     Inventory.Remove(item, itemAmount);
@@ -226,14 +227,14 @@ public class Player : MonoBehaviour
             }
         }
        
-        if (currentTile.Object == null)
+        if (currentTile.Thing == null)
         {
             Engine.CreateDroppedItem(item, itemAmount, currentTile);
             Inventory.Remove(item, itemAmount);
             return;
         }
         
-        var tile = currentTile.GetAllNeighbours().Where(x => x.Object == null).First();
+        var tile = currentTile.GetAllNeighbours().Where(x => x.Thing == null).First();
         if (tile == null) return;
         Engine.CreateDroppedItem(item, itemAmount, tile);
         Inventory.Remove(item, itemAmount);

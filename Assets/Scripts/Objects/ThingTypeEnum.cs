@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum BuildingTypeEnum
+public enum ThingTypeEnum
 {
     MainTerminal,
     Storage,
@@ -14,5 +14,7 @@ public enum BuildingTypeEnum
     Chair,
     Table,
     OxygenGenerator,
-    CraftingStation
+    CraftingStation,
+    BigMetalGarbage,
+    MetalGarbage
 }

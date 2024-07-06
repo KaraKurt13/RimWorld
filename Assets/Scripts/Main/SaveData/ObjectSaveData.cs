@@ -10,9 +10,9 @@ namespace Assets.Scripts.Main.SaveData
 
         public List<TileSaveData> Tiles;
 
-        public ObjectOrientationEnum Orientation;
+        public ThingOrientation Orientation;
 
-        public abstract ObjectTypeEnum ObjectType { get; }
+        public abstract ThingCategoryEnum ObjectCategory { get; }
     }
 }
 

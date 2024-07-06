@@ -9,6 +9,8 @@ using Random = UnityEngine.Random;
 using Unity.VisualScripting;
 using Assets.Scripts.Main.SaveData;
 using UnityEngine.Video;
+using Assets.Scripts.Objects;
+using UnityEditor.Experimental.GraphView;
 
 public class WorldTile
 {
@@ -24,7 +26,7 @@ public class WorldTile
 
     public List<Structure> Structures = new List<Structure>();
 
-    public List<GatheringObjectType> GatheringObjects = new List<GatheringObjectType>();
+    public List<Thing> Things = new List<Thing>();
 
     public BiomeTypeEnum BiomeType;
 
@@ -184,21 +186,21 @@ public class WorldTile
     {
         foreach (var objData in data.Objects)
         {
-            switch (objData.ObjectType)
+            switch (objData.ObjectCategory)
             {
-                case ObjectTypeEnum.Building:
+                case ThingCategoryEnum.Building:
                     PlaceBuilding((BuildingSaveData)objData);
                     break;
-                case ObjectTypeEnum.DroppedItem:
+                case ThingCategoryEnum.DroppedItem:
                     PlaceDroppedItem((DroppedItemSaveData)objData);
                     break;
-                case ObjectTypeEnum.GatheringObject:
+                case ThingCategoryEnum.GatheringObject:
                     PlaceGathering((GatheringObjectSaveData)objData);
                     break;
-                case ObjectTypeEnum.Wall:
+                case ThingCategoryEnum.Wall:
                     PlaceWall((WallSaveData)objData);
                     break;
-                case ObjectTypeEnum.Trader:
+                case ThingCategoryEnum.Trader:
                     break;
             }
         }
@@ -208,7 +210,7 @@ public class WorldTile
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
-        Engine.CreateGatheringObject(data.Type, tile);
+        Engine.CreateThing(data.Type, ThingOrientation.E, tile);
     }
 
     private void PlaceBuilding(BuildingSaveData data)
@@ -222,7 +224,7 @@ public class WorldTile
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
-        Engine.CreateWall(tile, data.Type);
+        Engine.CreateWall(tile,data.Type);
     }
 
     private void PlaceDroppedItem(DroppedItemSaveData data)
@@ -241,7 +243,7 @@ public class WorldTile
             for (int j = 0; j < height; j++)
             {
                 var t = GetTile(x + i, y + j);
-                if (t == null || t.Object != null) return false;
+                if (t == null || t.Thing != null) return false;
             }
         }
 

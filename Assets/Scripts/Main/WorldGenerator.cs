@@ -78,7 +78,7 @@ public static class WorldGenerator
                         tile
                     };
                     tile.Object = wall;
-                    wall.Type = BuildingTypeEnum.RockWall;
+                    wall.Type = ThingTypeEnum.RockWall;
                     worldTile.Objects.Add(wall);
                 }
             }
@@ -122,7 +122,7 @@ public static class WorldGenerator
         {
             var type = gathering.Key;
             var amount = gathering.Value;
-            var gatheringObject = DataLibrary.GatheringTypes[type];
+            var gatheringObject = DataLibrary.ObjectTypes[type];
 
             for (int i = 0; i < amount; i++)
             {
@@ -139,7 +139,7 @@ public static class WorldGenerator
         return clusterTiles.ToList();
     }
 
-    private static void PlaceGatheringObject(int width, int height, GatheringObjectTypeEnum type, TileSaveData center, WorldTileSaveData worldTile)
+    private static void PlaceGatheringObject(int width, int height, ThingTypeEnum type, TileSaveData center, WorldTileSaveData worldTile)
     {
         var tiles = new List<TileSaveData>();
 
@@ -186,7 +186,7 @@ public static class WorldGenerator
             {
                 var tile = worldTile.GetTile(tileCenter.X + bound.x, tileCenter.Y + bound.y);
                 var tileBase = wallTilemap.GetTile(bound);
-                var wallEnum = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), tileBase.name);
+                var wallEnum = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), tileBase.name);
                 var wall = new WallSaveData();
                 wall.Type = wallEnum;
                 wall.InitTile = tile;
@@ -220,11 +220,11 @@ public static class WorldGenerator
 
                 var objFullName = objectsTilemap.GetTile(bound).name;
                 var parts = objFullName.Split("_");
-                var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), parts[0]);
+                var objectType = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), parts[0]);
                 var objectOrientation = parts.Count() >= 2 ?  // Temp, remove after adding multiple orientations to all objects
-                    (ObjectOrientationEnum)Enum.Parse(typeof(ObjectOrientationEnum), parts[1]) : ObjectOrientationEnum.E;
+                    (ThingOrientation)Enum.Parse(typeof(ThingOrientation), parts[1]) : ThingOrientation.E;
 
-                var objectData = DataLibrary.BuildingTypes[objectType];
+                var objectData = DataLibrary.ObjectTypes[objectType];
                 var obj = new BuildingSaveData();
                 obj.Type = objectType;
                 obj.InitTile = tile;
@@ -238,16 +238,16 @@ public static class WorldGenerator
                         TileSaveData t = null;
                         switch (objectOrientation)
                         {
-                            case ObjectOrientationEnum.E:
+                            case ThingOrientation.E:
                                 t = worldTile.GetTile(obj.InitTile.X + j, obj.InitTile.Y - i);
                                 break;
-                            case ObjectOrientationEnum.N:
+                            case ThingOrientation.N:
                                 t = worldTile.GetTile(obj.InitTile.X + i, obj.InitTile.Y + j);
                                 break;
-                            case ObjectOrientationEnum.W:
+                            case ThingOrientation.W:
                                 t = worldTile.GetTile(obj.InitTile.X - j, obj.InitTile.Y + i);
                                 break;
-                            case ObjectOrientationEnum.S:
+                            case ThingOrientation.S:
                                 t = worldTile.GetTile(obj.InitTile.X - i, obj.InitTile.Y - j);
                                 break;
                         }

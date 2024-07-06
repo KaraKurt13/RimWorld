@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using Assets.Scripts.Terrain;
 using System;
 using System.Collections;
@@ -19,13 +20,11 @@ public static class DataLibrary
 
     public static GameObject BasicBuildingPrefab;
 
-    public static Dictionary<BuildingTypeEnum, GameObject> BuildingPrefabs;
+    public static Dictionary<ThingTypeEnum, ThingType> ObjectTypes;
 
-    public static Dictionary<BuildingTypeEnum, TileBase> WallTileBases;
+    public static Dictionary<ThingTypeEnum, GameObject> ObjectsPrefabs;
 
-    public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> GatheringTypes;
-
-    public static Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
+    public static Dictionary<ThingTypeEnum, TileBase> WallTileBases;
 
     public static Dictionary<ItemTypeEnum, Item> Items = new();
 
@@ -41,34 +40,29 @@ public static class DataLibrary
     {
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
         BasicBuildingPrefab = Resources.Load<GameObject>("Prefabs/Building");
-        WallPrefab = Resources.Load<GameObject>("Prefabs/Building/Wall");
+        WallPrefab = Resources.Load<GameObject>("Prefabs/Things/Wall");
         BasicStone = Resources.Load<RuleTile>("TileBases/Walls/RockWall");
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         TileSprites = new TileSprites();
+        ObjectTypes = XmlDataReader.InitObjectsData();
+        Debug.Log(ObjectTypes.Count);
         Items = XmlDataReader.InitItemsData();
-        GatheringTypes = XmlDataReader.InitData();
-        BuildingTypes = XmlDataReader.InitBuildingTypes();
         Biomes = XmlDataReader.InitBiomesData();
-        LoadBuildingPrefabs();
+        LoadObjectsPrefabs();
         LoadStructurePrefabs();
         LoadWallPrefabs();
         InitTerrainTypeSettings();
-        //BiomeResources.Init();
     }
 
-    private static void LoadBuildingPrefabs()
+    private static void LoadObjectsPrefabs()
     {
-        BuildingPrefabs = new();
-        //BuildingTypes = new();
+        ObjectsPrefabs = new();
 
-        foreach (BuildingTypeEnum type in System.Enum.GetValues(typeof(BuildingTypeEnum)))
+        foreach (ThingTypeEnum type in System.Enum.GetValues(typeof(ThingTypeEnum)))
         {
-            var buildingPrefab = Resources.Load<GameObject>("Prefabs/Building/" + type.ToString());
-            if (buildingPrefab == null) continue;
-            BuildingPrefabs.Add(type, buildingPrefab);
-
-            //var buildingType = Type.GetType(type.ToString());
-            //BuildingTypes.Add(type, (BuildingType)Activator.CreateInstance(buildingType));
+            var objectPrefab = Resources.Load<GameObject>("Prefabs/Building/" + type.ToString());
+            if (objectPrefab == null) continue;
+            ObjectsPrefabs.Add(type, objectPrefab);
         }
 
     }
@@ -82,8 +76,8 @@ public static class DataLibrary
     private static void LoadWallPrefabs()
     {
         WallTileBases = new();
-        WallTileBases.Add(BuildingTypeEnum.RockWall, Resources.Load<TileBase>("TileBases/Walls/RockWall"));
-        WallTileBases.Add(BuildingTypeEnum.MetalWall, Resources.Load<TileBase>("TileBases/Walls/MetalWall"));
+        WallTileBases.Add(ThingTypeEnum.RockWall, Resources.Load<TileBase>("TileBases/Walls/RockWall"));
+        WallTileBases.Add(ThingTypeEnum.MetalWall, Resources.Load<TileBase>("TileBases/Walls/MetalWall"));
     }
 
     private static void InitTerrainTypeSettings()

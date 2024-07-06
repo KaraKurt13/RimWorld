@@ -75,7 +75,7 @@ namespace Assets.Scripts.Main
 
         private void CreateMiningOrder(Tile tile)
         {
-            if (tile.RelatedOrder != null || tile.Object == null || !tile.Object.Properties.ContainsKey(PropertyTypeEnum.MineableResource)) return;
+            if (tile.RelatedOrder != null || tile.Thing == null || !tile.Thing.Properties.ContainsKey(PropertyTypeEnum.MineableResource)) return;
             var order = Instantiate(OrderTilePrefab, tile.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.CreateOrder(OrderMode.Mining, tile, Engine);
             tile.RelatedOrder = order;
@@ -83,8 +83,8 @@ namespace Assets.Scripts.Main
 
         private void CreateDestructionOrder(Tile tile)
         {
-            if (tile.RelatedOrder != null || tile.Object == null || tile.Object.ObjectType != ObjectTypeEnum.Building) return;
-            var building = tile.Object;
+            if (tile.RelatedOrder != null || tile.Thing == null || tile.Thing.ThingCategory != ThingCategoryEnum.Building) return;
+            var building = tile.Thing;
             var order = Instantiate(OrderTilePrefab, building.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.OrderBorders.size = new Vector3(0.24f * building.Width, 0.24f * building.Height);
             order.CreateOrder(OrderMode.Destruction, tile, Engine);
@@ -96,16 +96,16 @@ namespace Assets.Scripts.Main
             float rotation = 0;
             switch (building.Orientation)
             {
-                case ObjectOrientationEnum.E:
+                case ThingOrientation.E:
                     rotation = 0;
                     break;
-                case ObjectOrientationEnum.N:
+                case ThingOrientation.N:
                     rotation = 90f;
                     break;
-                case ObjectOrientationEnum.W:
+                case ThingOrientation.W:
                     rotation = 180f;
                     break;
-                case ObjectOrientationEnum.S:
+                case ThingOrientation.S:
                     rotation = 270f;
                     break;
             }

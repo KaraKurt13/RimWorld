@@ -12,8 +12,7 @@ GameObject:
   - component: {fileID: 7853323012271948394}
   - component: {fileID: 7853323012271948395}
   - component: {fileID: 7853323012271948392}
-  - component: {fileID: 7853323012271948388}
-  - component: {fileID: -1285673123741150844}
+  - component: {fileID: 4851947060207867340}
   m_Layer: 3
   m_Name: Metal Door
   m_TagString: InteractibleObject
@@ -140,7 +139,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.24, y: 0.20038292}
   m_EdgeRadius: 0
---- !u!114 &7853323012271948388
+--- !u!114 &4851947060207867340
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149,26 +148,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 7853323012271948393}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d62199eadaa77c4b8e88f87d0d94fbd, type: 3}
+  m_Script: {fileID: 11500000, guid: d584d0109bf8eb241917b313ab95b622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Engine: {fileID: 0}
   Center: {x: 0, y: 0}
-  Renderer: {fileID: 0}
---- !u!114 &-1285673123741150844
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7853323012271948393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db533048d85606b409f7a588b2612a4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsLocked: 0
-  _closed: {fileID: 21300000, guid: d76d66d29489e0a4e977400c39e02dac, type: 3}
-  _opened: {fileID: 21300000, guid: 8cdbf10aa95d5ae418201f7aa182b046, type: 3}
-  _renderer: {fileID: 7853323012271948394}
-  _collider: {fileID: 7853323012271948395}
+  Renderer: {fileID: 7853323012271948394}
+  Collider: {fileID: 7853323012271948395}
+  TriggerCollider: {fileID: 7853323012271948392}
+  Orientation: 0

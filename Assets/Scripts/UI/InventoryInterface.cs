@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using System.Linq;
 using UnityEngine.Events;
 using Assets.Scripts.Objects.Properties;
+using Assets.Scripts.Objects;
 
 public class InventoryInterface : MonoBehaviour
 {
@@ -67,7 +68,7 @@ public class InventoryInterface : MonoBehaviour
         }
     }
 
-    public void DisplayBuildingContainer(Building building)
+    public void DisplayBuildingContainer(Thing building)
     {
         ToggleInventoryUI();
         ContainerInterface.SetActive(true);

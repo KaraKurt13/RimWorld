@@ -11,10 +11,10 @@ namespace Assets.Scripts.Objects.Properties
 
         public int Size;
 
-        public override void InitProperty(Building building)
+        public override void InitProperty(Thing thing)
         {
             var container = new ItemsContainer(Size);
-            building.Properties.Add(Type, container);
+            thing.Properties.Add(Type, container);
         }
     }
 }

@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,7 +10,7 @@ public static class XmlDataReader
 {
     private const string _dataPath = "Assets/Data/Data.xml";
 
-    public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> InitData()
+    /*public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> InitData()
     {
         var gathObjects = new Dictionary<GatheringObjectTypeEnum, GatheringObjectType>();
         XmlDocument xmlDoc = new XmlDocument();
@@ -28,11 +29,30 @@ public static class XmlDataReader
         }
 
         return gathObjects;
+    }*/
+
+    public static Dictionary<ThingTypeEnum, ThingType> InitObjectsData()
+    {
+        var objectTypes = new Dictionary<ThingTypeEnum, ThingType>();
+        XmlDocument xmlDoc = new XmlDocument();
+        xmlDoc.Load(_dataPath);
+        XmlNodeList objects = xmlDoc.SelectNodes("Data/Things/ThingType");
+        XmlSerializer ser = new XmlSerializer(typeof(ThingType));
+
+        foreach (XmlNode objectType in objects)
+        {
+            var reader = new XmlNodeReader(objectType);
+            var obj = (ThingType)ser.Deserialize(reader);
+            obj.Prefab = Resources.Load<GameObject>("Prefabs/Things/" + obj.Name);
+            objectTypes.Add(obj.Type, obj);
+        }
+
+        return objectTypes;
     }
 
-    public static Dictionary<BuildingTypeEnum, BuildingType> InitBuildingTypes()
+    /*public static Dictionary<ThingTypeEnum, BuildingType> InitBuildingTypes()
     {
-        var buildingTypes = new Dictionary<BuildingTypeEnum, BuildingType>();
+        var buildingTypes = new Dictionary<ThingTypeEnum, BuildingType>();
         XmlDocument xmlDoc = new XmlDocument();
         xmlDoc.Load(_dataPath);
         XmlNodeList buildings = xmlDoc.SelectNodes("Data/Buildings/BuildingType");
@@ -47,7 +67,7 @@ public static class XmlDataReader
         }
 
         return buildingTypes;
-    }
+    }*/
 
     public static Dictionary<ItemTypeEnum, Item> InitItemsData()
     {

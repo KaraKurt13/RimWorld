@@ -2,9 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum GatheringObjectTypeEnum
+public enum ThingOrientation
 {
-    None,
-    MetalGarbage,
-    BigMetalGarbage
+    E,
+    N,
+    W,
+    S
 }

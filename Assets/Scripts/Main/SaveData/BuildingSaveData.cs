@@ -6,9 +6,9 @@ namespace Assets.Scripts.Main.SaveData
 {
     public class BuildingSaveData : ObjectSaveData
     {
-        public override ObjectTypeEnum ObjectType => ObjectTypeEnum.Building;
+        public override ThingCategoryEnum ObjectCategory => ThingCategoryEnum.Building;
 
-        public BuildingTypeEnum Type;
+        public ThingTypeEnum Type;
 
         public ItemsContainerSaveData ItemsContainerData;
     }

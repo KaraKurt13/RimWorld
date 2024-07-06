@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,21 +21,21 @@ public class InterfaceController : MonoBehaviour
         InventoryInterface.Init();
     }
 
-    public void DisplayDeviceInterface(Building building)
+    public void DisplayDeviceInterface(Thing building)
     {
-        var type = building.BuildingType.Type;
-        switch (type)
+        var type = building.Type;
+        switch (type.Type)
         {
-            case BuildingTypeEnum.MainTerminal:
+            case ThingTypeEnum.MainTerminal:
                 DisplayMainTerminal();
                 break;
-            case BuildingTypeEnum.Radar:
+            case ThingTypeEnum.Radar:
                 DisplayRadar();
                 break;
-            case BuildingTypeEnum.WeatherControl:
+            case ThingTypeEnum.WeatherControl:
                 DisplayWeatherControl();
                 break;
-            case BuildingTypeEnum.OxygenGenerator:
+            case ThingTypeEnum.OxygenGenerator:
                 DisplayOxygenGenerator();
                 break;
         }
@@ -61,7 +62,7 @@ public class InterfaceController : MonoBehaviour
 
     }
 
-    public void DisplayCraftingStation(Building building)
+    public void DisplayCraftingStation(Thing building)
     {
         var craftingStation = (CraftingStation)building.Properties[PropertyTypeEnum.CraftingStation];
         UI_CraftingStation.DisplayCraftableStationInterface(craftingStation);

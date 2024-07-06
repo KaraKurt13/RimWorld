@@ -10,10 +10,11 @@ namespace Assets.Scripts.Objects.Properties
     [XmlInclude(typeof(DoorPropertyType))]
     [XmlInclude(typeof(OxygenProducerPropertyType))]
     [XmlInclude(typeof(MineableResourcePropertyType))]
+    [XmlInclude(typeof(GatherableResourcePropertyType))]
     public abstract class PropertyType
     {
         public abstract PropertyTypeEnum Type { get; }
 
-        public abstract void InitProperty(Building building);
+        public abstract void InitProperty(Thing thing);
     }
 }

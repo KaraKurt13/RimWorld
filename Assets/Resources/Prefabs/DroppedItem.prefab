@@ -100,8 +100,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Engine: {fileID: 0}
   Center: {x: 0, y: 0}
-  Renderer: {fileID: 0}
-  Type: 0
+  Renderer: {fileID: 6084240266797635215}
+  Collider: {fileID: 0}
+  TriggerCollider: {fileID: 5513929563385424673}
+  Orientation: 0
+  ItemType: 0
   Amount: 0
   SpriteRenderer: {fileID: 6084240266797635215}
 --- !u!61 &5513929563385424673

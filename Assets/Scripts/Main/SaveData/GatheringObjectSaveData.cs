@@ -6,8 +6,8 @@ namespace Assets.Scripts.Main.SaveData
 {
     public class GatheringObjectSaveData : ObjectSaveData
     {
-        public override ObjectTypeEnum ObjectType => ObjectTypeEnum.GatheringObject;
+        public override ThingCategoryEnum ObjectCategory => ThingCategoryEnum.GatheringObject;
 
-        public GatheringObjectTypeEnum Type;
+        public ThingTypeEnum Type;
     }
 }

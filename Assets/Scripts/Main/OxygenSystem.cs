@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,7 +11,7 @@ namespace Assets.Scripts.Main
     {
         public Engine Engine;
 
-        public List<Building> OxygenProducers = new();
+        public List<Thing> OxygenProducers = new();
 
         private float _timeTillTick;
 

@@ -7,6 +7,7 @@ using Assets.Scripts.Terrain;
 using static UnityEngine.RuleTile.TilingRuleOutput;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Main;
+using Assets.Scripts.Objects;
 
 public class Tile
 {
@@ -14,7 +15,7 @@ public class Tile
 
     public Chunk Chunk;
 
-    public Object Object;
+    public Thing Thing;
 
     public OrderObject RelatedOrder;
 
@@ -42,7 +43,7 @@ public class Tile
 
     public bool HasObject() // Later add check for objects 
     {
-        if (Object != null)
+        if (Thing != null)
         {
             return true;
         }
@@ -103,7 +104,7 @@ public class Tile
 
     public Tile GetClosestEmptyTile()
     {
-        var neighbours = GetAllNeighbours().Where(t => t.Object == null);
+        var neighbours = GetAllNeighbours().Where(t => t.Thing == null);
         var tileFound = false;
         var previousTiles = new List<Tile>();
         var newTiles = new List<Tile>();
@@ -116,7 +117,7 @@ public class Tile
 
             foreach (var tile in neighbours)
             {
-                if (tile.Object == null)
+                if (tile.Thing == null)
                 {
                     return tile;
                 }
@@ -141,24 +142,24 @@ public class Tile
         {
             case TileVisibility.Visible:
                 {
-                    if (Object != null && Object.Renderer != null)
+                    if (Thing != null && Thing.Renderer != null)
                     {
-                        Object.Renderer.enabled = true;
+                        Thing.Renderer.enabled = true;
                     }
 
                     break;
                 }
             case TileVisibility.Fog:
                 {
-                    if (Object != null && Object.Renderer != null)
+                    if (Thing != null && Thing.Renderer != null)
                     {
-                        if (Object.Tiles.Any(t => t.Visibility == TileVisibility.Visible))
+                        if (Thing.Tiles.Any(t => t.Visibility == TileVisibility.Visible))
                         {
-                            Object.Renderer.enabled = true;
+                            Thing.Renderer.enabled = true;
                             break;
                         }
 
-                        Object.Renderer.enabled = false;
+                        Thing.Renderer.enabled = false;
                     }
 
                     break;
@@ -188,7 +189,7 @@ public class Tile
 
     public bool HasRoomBoundaryObject()
     {
-        if (Object != null && Object is Building building && building.BuildingType.IsRoomBoundary) return true;
+        if (Thing != null && Thing is Thing building && building.Type.IsRoomBoundary) return true;
         return false;
     }
 
@@ -260,9 +261,9 @@ public class Tile
 
     public bool IsOxygenProductive()
     {
-        if (Object != null && Object.Properties.ContainsKey(PropertyTypeEnum.Door))
+        if (Thing != null && Thing.Properties.ContainsKey(PropertyTypeEnum.Door))
         {
-            var prop = Object.Properties[PropertyTypeEnum.Door] as Door;
+            var prop = Thing.Properties[PropertyTypeEnum.Door] as Door;
             if (prop.IsOxygenConductive) return true;
         }
         return !HasRoomBoundaryObject();
@@ -279,9 +280,9 @@ public class Tile
     private float GetOxygenPenalties()
     {
         float total = 0;
-        if (Object != null && Object.Properties.ContainsKey(PropertyTypeEnum.Door) && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
+        if (Thing != null && Thing.Properties.ContainsKey(PropertyTypeEnum.Door) && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
         {
-            var prop = Object.Properties[PropertyTypeEnum.Door] as Door;
+            var prop = Thing.Properties[PropertyTypeEnum.Door] as Door;
             total += prop.IsLocked ? 0.2f : 0.8f;
         }
 

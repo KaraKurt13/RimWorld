@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -60,7 +61,7 @@ public class DebugUI : MonoBehaviour
             BuildWall(tile);
 
         if (_objectDestruction && Input.GetMouseButtonDown(0))
-            DestroyObject(tile.Object);
+            DestroyObject(tile.Thing);
 
         if (_oxygen) DisplayOxygen(tile);
         else ClearOxygen();
@@ -115,7 +116,7 @@ public class DebugUI : MonoBehaviour
         }
     }
 
-    private void DestroyObject(Object obj)
+    private void DestroyObject(Thing obj)
     {
         if (obj == null) return;
         obj.Destroy();
@@ -123,7 +124,7 @@ public class DebugUI : MonoBehaviour
 
     private void BuildWall(Tile tile)
     {
-        Engine.CreateWall(tile, BuildingTypeEnum.MetalWall);
+        Engine.CreateWall(tile, ThingTypeEnum.MetalWall);
         tile.UpdateTileDueToObject();
     }
 

@@ -1,0 +1,60 @@
+using Assets.Scripts.Objects.Properties;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Assets.Scripts.Objects
+{
+    public class Thing : MonoBehaviour, ISelectable
+    {
+        public Engine Engine;
+
+        public ThingType Type;
+
+        public Vector2 Center;
+
+        public SpriteRenderer Renderer;
+
+        public BoxCollider2D Collider, TriggerCollider;
+
+        public Dictionary<string, Sprite> AltStateSprites = new();
+
+        public ThingOrientation Orientation;
+
+        public Dictionary<PropertyTypeEnum, Property> Properties { get; set; } = new();
+
+        public List<Tile> Tiles = new List<Tile>();
+
+        public string Name => Type.Name;
+
+        public ThingCategoryEnum ThingCategory { get; }
+
+        public int Width => Type.Width;
+
+        public int Height => Type.Height;
+
+        public bool IsSelected { get; set; }
+
+        private void Start()
+        {
+            Renderer = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        public void InitProperties()
+        {
+            Type.Property?.InitProperty(this);
+        }
+
+        public virtual void Destroy()
+        {
+            foreach (var tile in Tiles)
+            {
+                tile.Thing = null;
+                if (Properties.ContainsKey(PropertyTypeEnum.Wall)) Engine.CurrentWorld.DestroyWallObject(tile);
+                if (Type.IsRoomBoundary) tile.UpdateTileDueToObject();
+            }
+            Destroy(this.gameObject);
+        }
+    }
+}

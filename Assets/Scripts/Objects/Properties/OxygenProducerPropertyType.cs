@@ -10,10 +10,10 @@ namespace Assets.Scripts.Objects.Properties
 
         public float ProduceValue;
 
-        public override void InitProperty(Building building)
+        public override void InitProperty(Thing thing)
         {
             var producer = new OxygenProducer(ProduceValue);
-            building.Properties.Add(PropertyTypeEnum.OxygenProducer, producer);
+            thing.Properties.Add(PropertyTypeEnum.OxygenProducer, producer);
         }
     }
 }

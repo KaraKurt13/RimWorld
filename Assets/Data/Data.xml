@@ -1,52 +1,195 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Data xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  
-  <!--GATHETING OBJECTS-->
-  <GatheringObjects>
-    <GatheringObjectType>
+  <Things>
+    <ThingType>
+      <Name>Storage</Name>
+      <Description>Storage containing items.</Description>
+      <Type>Storage</Type>
+      <InteractionType>ItemsContainer</InteractionType>
+      <Property xsi:type="ItemsContainerPropertyType">
+        <Size>16</Size>
+      </Property>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>100</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Crafting Station</Name>
+      <Description>Crafting items.</Description>
+      <Type>CraftingStation</Type>
+      <InteractionType>CraftingStation</InteractionType>
+      <Property xsi:type="CraftingStationPropertyType">
+        <CraftableItems>
+          <ItemTypeEnum>BasicComponent</ItemTypeEnum>
+        </CraftableItems>
+      </Property>
+      <Width>2</Width>
+      <Height>1</Height>
+      <Durability>100</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Radar</Name>
+      <Description>Radar desc.</Description>
+      <Type>Radar</Type>
+      <InteractionType>Device</InteractionType>
+      <Width>1</Width>
+      <Height>2</Height>
+      <Durability>100</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Main Terminal</Name>
+      <Description>Machine.</Description>
+      <Type>MainTerminal</Type>
+      <InteractionType>Device</InteractionType>
+      <Width>2</Width>
+      <Height>1</Height>
+      <Durability>150</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Oxygen Generator</Name>
+      <Description>O2.</Description>
+      <Type>OxygenGenerator</Type>
+      <InteractionType>Device</InteractionType>
+      <Property xsi:type="OxygenProducerPropertyType">
+        <ProduceValue>0.2</ProduceValue>
+      </Property>
+      <Width>2</Width>
+      <Height>2</Height>
+      <Durability>300</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Weather control</Name>
+      <Description>Weather.</Description>
+      <Type>WeatherControl</Type>
+      <InteractionType>Device</InteractionType>
+      <Width>1</Width>
+      <Height>2</Height>
+      <Durability>150</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Chair</Name>
+      <Description>Chair desc.</Description>
+      <Type>Chair</Type>
+      <InteractionType>None</InteractionType>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>50</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Table</Name>
+      <Description>Table desc.</Description>
+      <Type>Table</Type>
+      <InteractionType>None</InteractionType>
+      <Width>2</Width>
+      <Height>1</Height>
+      <Durability>70</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Metal Wall</Name>
+      <Description>Enduring metal wall.</Description>
+      <Type>MetalWall</Type>
+      <IsRoomBoundary>true</IsRoomBoundary>
+      <InteractionType>None</InteractionType>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>300</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Rock wall</Name>
+      <Description>Rock wall decsription.</Description>
+      <Type>RockWall</Type>
+      <InteractionType>None</InteractionType>
+      <Property xsi:type="MineableResourcePropertyType">
+        <RequiredMiningLevel>1</RequiredMiningLevel>
+        <ItemDrop>
+          <ItemDrop>
+            <Type>Metal</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>3</MaxAmount>
+            <DropChance>0.5</DropChance>
+          </ItemDrop>
+        </ItemDrop>
+      </Property>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>200</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Metal door</Name>
+      <Description>Metal door decsription.</Description>
+      <Type>MetalDoor</Type>
+      <IsRoomBoundary>true</IsRoomBoundary>
+      <InteractionType>Door</InteractionType>
+      <Property xsi:type="DoorPropertyType">
+        <IsOxygenConductive>true</IsOxygenConductive>
+      </Property>
+      <AltStateNames>
+        <string>Closed</string>
+        <string>Opened</string>
+      </AltStateNames>
+      <IsVisionObstacle>true</IsVisionObstacle>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>400</Durability>
+    </ThingType>
+
+    <!-- Gatherings -->
+    <ThingType>
       <Type>BigMetalGarbage</Type>
       <Name>Big metal garbage</Name>
       <Width>3</Width>
       <Height>2</Height>
-      <Drop>
+      <Property xsi:type="GatherableResourcePropertyType">
         <ItemDrop>
-          <Type>Metal</Type>
-          <MinAmount>1</MinAmount>
-          <MaxAmount>3</MaxAmount>
-          <DropChance>1</DropChance>
+          <ItemDrop>
+            <Type>Metal</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>3</MaxAmount>
+            <DropChance>1</DropChance>
+          </ItemDrop>
+          <ItemDrop>
+            <Type>BasicComponent</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>1</MaxAmount>
+            <DropChance>0.5</DropChance>
+          </ItemDrop>
         </ItemDrop>
-        <ItemDrop>
-          <Type>BasicComponent</Type>
-          <MinAmount>1</MinAmount>
-          <MaxAmount>1</MaxAmount>
-          <DropChance>0.5</DropChance>
-        </ItemDrop>
-      </Drop>
-      <PrefabPath>Prefabs/GatheringObjects/BigMetalGarbage</PrefabPath>
-    </GatheringObjectType>
-    <GatheringObjectType>
+      </Property>
+    </ThingType>
+    <ThingType>
       <Type>MetalGarbage</Type>
       <Name>Metal garbage</Name>
       <Width>1</Width>
       <Height>1</Height>
-      <Drop>
+      <Property xsi:type="GatherableResourcePropertyType">
         <ItemDrop>
-          <Type>Metal</Type>
-          <MinAmount>1</MinAmount>
-          <MaxAmount>3</MaxAmount>
-          <DropChance>1</DropChance>
+          <ItemDrop>
+            <Type>Metal</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>3</MaxAmount>
+            <DropChance>1</DropChance>
+          </ItemDrop>
+          <ItemDrop>
+            <Type>BasicComponent</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>1</MaxAmount>
+            <DropChance>0.5</DropChance>
+          </ItemDrop>
         </ItemDrop>
-        <ItemDrop>
-          <Type>BasicComponent</Type>
-          <MinAmount>1</MinAmount>
-          <MaxAmount>1</MaxAmount>
-          <DropChance>0.5</DropChance>
-        </ItemDrop>
-      </Drop>
-      <PrefabPath>Prefabs/GatheringObjects/MetalGarbage</PrefabPath>
-    </GatheringObjectType>
-  </GatheringObjects>
-
+      </Property>
+    </ThingType>
+  </Things>
+  
   <!--ITEMS-->
   <Items>
     <Item>

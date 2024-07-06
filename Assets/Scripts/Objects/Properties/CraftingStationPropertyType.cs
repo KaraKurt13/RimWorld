@@ -10,11 +10,11 @@ namespace Assets.Scripts.Objects.Properties
 
         public List<ItemTypeEnum> CraftableItems { get; set; } = new();
 
-        public override void InitProperty(Building building)
+        public override void InitProperty(Thing thing)
         {
             var craftStation = new CraftingStation();
             craftStation.CraftableItems = CraftableItems;
-            building.Properties.Add(Type, craftStation);
+            thing.Properties.Add(Type, craftStation);
         }
     }
 }

@@ -13,10 +13,10 @@ namespace Assets.Scripts.Objects.Properties
 
         public List<ItemDrop> ItemDrop { get; set; }
 
-        public override void InitProperty(Building building)
+        public override void InitProperty(Thing thing)
         {
             var prop = new MineableResource(ItemDrop, RequiredMiningLevel);
-            building.Properties.Add(PropertyTypeEnum.MineableResource, prop);
+            thing.Properties.Add(PropertyTypeEnum.MineableResource, prop);
         }
     }
 }
