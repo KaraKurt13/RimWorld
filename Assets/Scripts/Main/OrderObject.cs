@@ -1,5 +1,7 @@
+using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -7,7 +9,9 @@ namespace Assets.Scripts.Main
 {
     public class OrderObject : MonoBehaviour
     {
-        public SelectionMode OrderType;
+        public Engine Engine;
+
+        public OrderMode OrderType;
 
         public Object Object;
 
@@ -20,21 +24,22 @@ namespace Assets.Scripts.Main
         [SerializeField]
         private Sprite _miningSprite, _destructionSprite;
 
-        public void CreateOrder(SelectionMode mode, Tile tile)
+        public void CreateOrder(OrderMode mode, Tile tile, Engine engine)
         {
             switch(mode)
             {
-                case SelectionMode.Mining:
+                case OrderMode.Mining:
                     {
                         CreateMiningOrder();
                         break;
                     }
-                case SelectionMode.Destruction:
+                case OrderMode.Destruction:
                     {
                         CreateDestructionOrder();
                         break;
                     }
             }
+            Engine = engine;
             OrderType = mode;
             Tile = tile;
             Object = tile.Object;
@@ -54,12 +59,32 @@ namespace Assets.Scripts.Main
         {
             switch (OrderType)
             {
-                case SelectionMode.Mining:
+                case OrderMode.Mining:
                     {
+                        var prop = Object.Properties[PropertyTypeEnum.MineableResource] as MineableResource;
+                        foreach (var item in prop.ItemDrop)
+                        {
+                            var itemDropped = MathHelper.GetChance(item.DropChance);
+                            if (itemDropped)
+                            {
+                                var amount = Random.Range(item.MinAmount, item.MaxAmount + 1);
+                                var tile = Object.Tiles.First();
+                                if (tile.Object != null)
+                                {
+                                    var newDropTile = tile.GetClosestEmptyTile();
+                                    Engine.CreateDroppedItem(item.Type, amount, newDropTile);
+                                }
+                                else
+                                {
+                                    Engine.CreateDroppedItem(item.Type, amount, tile);
+                                }
+
+                            }
+                        }
                         Object.Destroy();
                         break;
                     }
-                    case SelectionMode.Destruction:
+                    case OrderMode.Destruction:
                     {
                         Object.Destroy();
                         break;

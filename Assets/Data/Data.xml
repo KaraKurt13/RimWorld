@@ -278,6 +278,17 @@
       <Description>Rock wall decsription.</Description>
       <Type>RockWall</Type>
       <InteractionType>None</InteractionType>
+      <Property xsi:type="MineableResourcePropertyType">
+        <RequiredMiningLevel>1</RequiredMiningLevel>
+        <ItemDrop>
+          <ItemDrop>
+            <Type>Metal</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>3</MaxAmount>
+            <DropChance>0.5</DropChance>
+          </ItemDrop>
+        </ItemDrop>
+      </Property>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>200</Durability>

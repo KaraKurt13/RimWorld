@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02064baf818d64940a96182a91ed35e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Engine: {fileID: 0}
   OrderType: 0
   Object: {fileID: 0}
   OrderIcon: {fileID: 1609203755002993457}
@@ -169,7 +170,7 @@ GameObject:
   - component: {fileID: 6978082298799359644}
   m_Layer: 0
   m_Name: Border
-  m_TagString: Untagged
+  m_TagString: InteractibleObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

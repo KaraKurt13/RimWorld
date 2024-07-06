@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace Assets.Scripts.Main
 
         public SelectionInterface SelectionInterface;
 
-        public SelectionMode SelectionMode;
+        public OrderMode SelectionMode;
 
         public GameObject OrderTilePrefab;
 
@@ -34,39 +35,39 @@ namespace Assets.Scripts.Main
             }
         }
 
-        public void ResetSelectionMode()
+        public void ResetOrderMode()
         {
-            SelectionMode = SelectionMode.None;
+            SelectionMode = OrderMode.None;
         }
 
         public void SetContstructionMode()
         {
-            SelectionMode = SelectionMode.Construction;
+            SelectionMode = OrderMode.Construction;
         }
 
         public void SetDestructionMode()
         {
-            SelectionMode = SelectionMode.Destruction;
+            SelectionMode = OrderMode.Destruction;
         }
 
         public void SetMiningMode()
         {
-            SelectionMode = SelectionMode.Mining;
+            SelectionMode = OrderMode.Mining;
         }
 
         private void OnClick(Tile tile)
         {
             switch (SelectionMode)
             {
-                case SelectionMode.None:
+                case OrderMode.None:
                     SelectionInterface.DisplayObjectInformation(tile);
                     break;
-                case SelectionMode.Construction:
+                case OrderMode.Construction:
                     break;
-                case SelectionMode.Mining:
+                case OrderMode.Mining:
                     CreateMiningOrder(tile);
                     break;
-                case SelectionMode.Destruction:
+                case OrderMode.Destruction:
                     CreateDestructionOrder(tile);
                     break;
             }
@@ -74,9 +75,9 @@ namespace Assets.Scripts.Main
 
         private void CreateMiningOrder(Tile tile)
         {
-            if (tile.RelatedOrder != null || tile.Object == null || tile.Object.ObjectType != ObjectTypeEnum.Wall) return;
+            if (tile.RelatedOrder != null || tile.Object == null || !tile.Object.Properties.ContainsKey(PropertyTypeEnum.MineableResource)) return;
             var order = Instantiate(OrderTilePrefab, tile.Center, Quaternion.identity).GetComponent<OrderObject>();
-            order.CreateOrder(SelectionMode.Mining, tile);
+            order.CreateOrder(OrderMode.Mining, tile, Engine);
             tile.RelatedOrder = order;
         }
 
@@ -86,7 +87,7 @@ namespace Assets.Scripts.Main
             var building = tile.Object;
             var order = Instantiate(OrderTilePrefab, building.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.OrderBorders.size = new Vector3(0.24f * building.Width, 0.24f * building.Height);
-            order.CreateOrder(SelectionMode.Destruction, tile);
+            order.CreateOrder(OrderMode.Destruction, tile, Engine);
 
             var size = new Vector2(Constants.TileSize * building.Width, Constants.TileSize * building.Height);
             order.OrderBorders.size = size;

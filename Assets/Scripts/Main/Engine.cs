@@ -167,6 +167,7 @@ public class Engine : MonoBehaviour
         wallObject.Center = tile.Center;
         wallObject.BuildingType = DataLibrary.BuildingTypes[type];
         wallObject.Tiles.Add(tile);
+        wallObject.InitProperties();
         tile.Object = wallObject;
         tile.UpdateTileDueToObject();
         Terrain.Walls.SetTile(new Vector3Int(tile.X,tile.Y), tileBase);

@@ -1,18 +1,22 @@
+using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MineableResource : MonoBehaviour
+namespace Assets.Scripts.Objects.Properties
 {
-    // Start is called before the first frame update
-    void Start()
+    public class MineableResource : Property
     {
-        
-    }
+        public override PropertyTypeEnum Type => PropertyTypeEnum.MineableResource;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public int RequiredMiningLevel;
+
+        public List<ItemDrop> ItemDrop { get; }
+
+        public MineableResource(List<ItemDrop> itemDrop, int requiredLevel)
+        {
+            ItemDrop = itemDrop;
+            RequiredMiningLevel = requiredLevel;
+        }
     }
 }

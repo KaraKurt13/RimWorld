@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main
 {
-    public enum SelectionMode
+    public enum OrderMode
     {
         None,
         Construction,

@@ -1048,7 +1048,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -506456669
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: cf4932f2fea582947aeefa13ebfa9065, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2289,7 +2289,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -506456669
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 5f90a8b0d29a06a479cb813dcbfe8986, type: 3}
   m_Color: {r: 0.7169812, g: 0.08454966, b: 0.08454966, a: 0.46666667}
@@ -2563,7 +2563,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1756169649}
         m_TargetAssemblyTypeName: Assets.Scripts.Main.SelectionManager, Assembly-CSharp
-        m_MethodName: ResetSelectionMode
+        m_MethodName: ResetOrderMode
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6386,7 +6386,6 @@ MonoBehaviour:
   SelectionInterface: {fileID: 2029991742}
   SelectionMode: 0
   OrderTilePrefab: {fileID: 1609203756139535522, guid: 86eb36cc90dc7114ab9e1a9a552e608b, type: 3}
-  Orders: []
 --- !u!1 &1789202536
 GameObject:
   m_ObjectHideFlags: 0

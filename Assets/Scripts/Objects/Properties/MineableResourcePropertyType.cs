@@ -9,11 +9,14 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyTypeEnum Type => PropertyTypeEnum.MineableResource;
 
+        public int RequiredMiningLevel;// Temp
+
         public List<ItemDrop> ItemDrop { get; set; }
 
         public override void InitProperty(Building building)
         {
-            throw new System.NotImplementedException();
+            var prop = new MineableResource(ItemDrop, RequiredMiningLevel);
+            building.Properties.Add(PropertyTypeEnum.MineableResource, prop);
         }
     }
 }

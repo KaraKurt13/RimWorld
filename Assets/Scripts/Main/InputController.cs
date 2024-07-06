@@ -75,10 +75,10 @@ public class InputController : MonoBehaviour
 
         if (hits.Length != 0 && hits.Any(t => t.collider.tag.Equals("InteractibleObject")))
         {
-            if (hits.Any(t => t.collider.GetComponent<OrderObject>() != null))
+            if (hits.Any(t => t.collider.GetComponentInParent<OrderObject>() != null))
             {
                 Debug.Log("Order!");
-                var order = hits.First(h => h.collider.GetComponent<OrderObject>() != null).collider.GetComponent<OrderObject>();
+                var order = hits.First(h => h.collider.GetComponentInParent<OrderObject>() != null).collider.GetComponentInParent<OrderObject>();
                 if (_lastInteractableObject != null)
                 {
                     _lastInteractableObject.Renderer.material.SetInt("_IsSelected", 0);
