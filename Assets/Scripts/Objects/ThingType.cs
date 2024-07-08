@@ -21,7 +21,7 @@ namespace Assets.Scripts.Objects
 
         public ThingTypeEnum Type;
 
-        public BuildingInteractionTypeEnum InteractionType;
+        public ThingCategoryEnum ThingCategory;
 
         public List<string> AltStateNames;
 

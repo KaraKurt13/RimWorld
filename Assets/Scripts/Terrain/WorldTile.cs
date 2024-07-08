@@ -217,7 +217,7 @@ public class WorldTile
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
-        Engine.CreateBuilding(data.Type, data.Orientation, tile);
+        Engine.CreateThing(data.Type, data.Orientation, tile);
     }
 
     private void PlaceWall(WallSaveData data)

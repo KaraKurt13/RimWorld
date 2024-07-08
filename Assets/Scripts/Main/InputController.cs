@@ -106,7 +106,7 @@ public class InputController : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.E))
             {
-                Player.InteractWithObject(obj);
+                Player.InteractWithThing(obj);
             }         
         }
         else

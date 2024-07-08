@@ -89,7 +89,7 @@ public class Engine : MonoBehaviour
         }
 
         thingCenter = thingCenter / tiles.Count;
-        var thing = Instantiate(DataLibrary.BasicBuildingPrefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
+        var thing = Instantiate(thingType.Prefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
         if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
 
         foreach (var altState in thingType.AltStateNames)
@@ -114,14 +114,11 @@ public class Engine : MonoBehaviour
             }
         }
 
-        var colliderSize = new Vector3(thingType.Width * Constants.TileSize, thingType.Height * Constants.TileSize);
-        thing.Collider.size = colliderSize;
-        thing.TriggerCollider.size = colliderSize;
         thing.Engine = this;
         thing.Type = thingType;
         thing.Center = thingCenter;
         thing.Orientation = orientation;
-        if (thing.Type.InteractionType != BuildingInteractionTypeEnum.None) thing.Collider.gameObject.tag = "InteractibleObject";
+        if (thing.Type.ThingCategory != ThingCategoryEnum.None) thing.Collider.gameObject.tag = "InteractibleObject";
         float rotation = 0;
 
         switch (orientation)
@@ -156,118 +153,6 @@ public class Engine : MonoBehaviour
         }
 
         return thing;
-    }
-
-    public Thing CreateBuilding(ThingTypeEnum type, ThingOrientation orientation, Tile initTile)
-    {
-        var buildingType = DataLibrary.ObjectTypes[type];
-        var width = buildingType.Width;
-        var height = buildingType.Height;
-        var tiles = new List<Tile>();
-        var x = initTile.X;
-        var y = initTile.Y;
-
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                Tile nextTile = null;
-                switch (orientation)
-                {
-                    case ThingOrientation.E:
-                        nextTile = CurrentWorld.GetTile(x + i, y + j);
-                        break;
-                    case ThingOrientation.N:
-                        nextTile = CurrentWorld.GetTile(x - j, y + i);
-                        break;
-                    case ThingOrientation.W:
-                        nextTile = CurrentWorld.GetTile(x - i, y - j);
-                        break;
-                    case ThingOrientation.S:
-                        nextTile = CurrentWorld.GetTile(x + j, y - i);
-                        break;
-                }
-
-                tiles.Add(nextTile);
-            }
-        }
-
-        var buildingCenter = new Vector2();
-
-        foreach(var tile in tiles)
-        {
-            buildingCenter.x += tile.Center.x;
-            buildingCenter.y += tile.Center.y;
-        }
-
-        buildingCenter = buildingCenter / tiles.Count;
-        var building = Instantiate(DataLibrary.BasicBuildingPrefab, buildingCenter, Quaternion.identity).GetComponent<Thing>();
-        if (buildingType.IsVisionObstacle) building.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
-
-        foreach (var altState in buildingType.AltStateNames)
-        {
-            var sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString() + "_" + altState);
-            building.AltStateSprites.Add(altState, sprite);
-        }
-
-        if (buildingType.AltStateNames.Count != 0)
-        {
-            building.Renderer.sprite = building.AltStateSprites.Values.First();
-        }
-        else
-        {
-            if (buildingType.Type == ThingTypeEnum.MainTerminal || buildingType.Type == ThingTypeEnum.MetalDoor)
-            {
-                building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString());
-            }
-            else // temp
-            {
-                building.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString());
-            }
-        }
-
-        var colliderSize = new Vector3(buildingType.Width * Constants.TileSize, buildingType.Height * Constants.TileSize);
-        building.Collider.size = colliderSize;
-        building.TriggerCollider.size = colliderSize;
-        building.Engine = this;
-        building.Type = buildingType;
-        building.Center = buildingCenter;
-        building.Orientation = orientation;
-        if (building.Type.InteractionType != BuildingInteractionTypeEnum.None) building.Collider.gameObject.tag = "InteractibleObject";
-        float rotation = 0;
-
-        switch (orientation)
-        {
-            case ThingOrientation.E:
-                rotation = 0;
-                break;
-            case ThingOrientation.N:
-                rotation = 90f;
-                break;
-            case ThingOrientation.W:
-                rotation = 180f;
-                break;
-            case ThingOrientation.S:
-                rotation = 270f;
-                break;
-        }
-
-        building.Collider.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
-
-        foreach(var tile in tiles)
-        {
-            tile.Thing = building;
-            tile.UpdateTileDueToObject();
-            building.Tiles.Add(tile);
-        }
-
-        building.InitProperties();
-        if (building.Properties.Any(t => t.Key == PropertyTypeEnum.OxygenProducer))
-        {
-            OxygenSystem.OxygenProducers.Add(building);
-        }
-
-        return building;
     }
     
     public Thing CreateWall(Tile tile, ThingTypeEnum type)
@@ -310,45 +195,4 @@ public class Engine : MonoBehaviour
         tile.Thing = droppedItem;
         return droppedItem;
     }
-
-    /*public GatheringObject CreateGatheringObject(GatheringObjectTypeEnum type, Tile center)
-    {
-        var gatherType = DataLibrary.GatheringTypes[type];
-
-        var sizeX = gatherType.Width;
-        var sizeY = gatherType.Height;
-        var tiles = new List<Tile>();
-
-        var x = center.X;
-        var y = center.Y;
-        for (int i = 0; i < sizeX; i++)
-        {
-            for (int j = 0; j < sizeY; j++)
-            {
-                var tile = CurrentWorld.GetTile(x + i, y + j);
-                tiles.Add(tile);
-            }
-        }
-
-        var gatheringCenter = new Vector2();
-
-        foreach (var tile in tiles)
-        {
-            gatheringCenter += tile.Center;
-            //gatheringCenter.x += tile.Center.x;
-            //gatheringCenter.y += tile.Center.y;
-        }
-        gatheringCenter = gatheringCenter / tiles.Count;
-
-        var gatheringObject = Instantiate(gatherType.Prefab, gatheringCenter, Quaternion.identity).GetComponent<GatheringObject>();
-        gatheringObject.Engine = this;
-        gatheringObject.Type = gatherType;
-        gatheringObject.Center = gatheringCenter;
-        foreach (var tile in tiles)
-        {
-            tile.Thing = gatheringObject;
-            gatheringObject.Tiles.Add(tile);
-        }
-        return gatheringObject;
-    }*/
 }

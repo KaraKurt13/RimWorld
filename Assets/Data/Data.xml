@@ -5,7 +5,7 @@
       <Name>Storage</Name>
       <Description>Storage containing items.</Description>
       <Type>Storage</Type>
-      <InteractionType>ItemsContainer</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Property xsi:type="ItemsContainerPropertyType">
         <Size>16</Size>
       </Property>
@@ -18,7 +18,7 @@
       <Name>Crafting Station</Name>
       <Description>Crafting items.</Description>
       <Type>CraftingStation</Type>
-      <InteractionType>CraftingStation</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Property xsi:type="CraftingStationPropertyType">
         <CraftableItems>
           <ItemTypeEnum>BasicComponent</ItemTypeEnum>
@@ -33,7 +33,7 @@
       <Name>Radar</Name>
       <Description>Radar desc.</Description>
       <Type>Radar</Type>
-      <InteractionType>Device</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Width>1</Width>
       <Height>2</Height>
       <Durability>100</Durability>
@@ -43,7 +43,7 @@
       <Name>Main Terminal</Name>
       <Description>Machine.</Description>
       <Type>MainTerminal</Type>
-      <InteractionType>Device</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Width>2</Width>
       <Height>1</Height>
       <Durability>150</Durability>
@@ -53,7 +53,7 @@
       <Name>Oxygen Generator</Name>
       <Description>O2.</Description>
       <Type>OxygenGenerator</Type>
-      <InteractionType>Device</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Property xsi:type="OxygenProducerPropertyType">
         <ProduceValue>0.2</ProduceValue>
       </Property>
@@ -66,7 +66,7 @@
       <Name>Weather control</Name>
       <Description>Weather.</Description>
       <Type>WeatherControl</Type>
-      <InteractionType>Device</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Width>1</Width>
       <Height>2</Height>
       <Durability>150</Durability>
@@ -76,7 +76,7 @@
       <Name>Chair</Name>
       <Description>Chair desc.</Description>
       <Type>Chair</Type>
-      <InteractionType>None</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>50</Durability>
@@ -86,7 +86,7 @@
       <Name>Table</Name>
       <Description>Table desc.</Description>
       <Type>Table</Type>
-      <InteractionType>None</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Width>2</Width>
       <Height>1</Height>
       <Durability>70</Durability>
@@ -96,8 +96,8 @@
       <Name>Metal Wall</Name>
       <Description>Enduring metal wall.</Description>
       <Type>MetalWall</Type>
+      <ThingCategory>Wall</ThingCategory>
       <IsRoomBoundary>true</IsRoomBoundary>
-      <InteractionType>None</InteractionType>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>300</Durability>
@@ -107,7 +107,7 @@
       <Name>Rock wall</Name>
       <Description>Rock wall decsription.</Description>
       <Type>RockWall</Type>
-      <InteractionType>None</InteractionType>
+      <ThingCategory>Wall</ThingCategory>
       <Property xsi:type="MineableResourcePropertyType">
         <RequiredMiningLevel>1</RequiredMiningLevel>
         <ItemDrop>
@@ -129,7 +129,7 @@
       <Description>Metal door decsription.</Description>
       <Type>MetalDoor</Type>
       <IsRoomBoundary>true</IsRoomBoundary>
-      <InteractionType>Door</InteractionType>
+      <ThingCategory>Building</ThingCategory>
       <Property xsi:type="DoorPropertyType">
         <IsOxygenConductive>true</IsOxygenConductive>
       </Property>
@@ -145,8 +145,9 @@
 
     <!-- Gatherings -->
     <ThingType>
-      <Type>BigMetalGarbage</Type>
       <Name>Big metal garbage</Name>
+      <Type>BigMetalGarbage</Type>
+      <ThingCategory>GatheringObject</ThingCategory>
       <Width>3</Width>
       <Height>2</Height>
       <Property xsi:type="GatherableResourcePropertyType">
@@ -167,8 +168,9 @@
       </Property>
     </ThingType>
     <ThingType>
-      <Type>MetalGarbage</Type>
       <Name>Metal garbage</Name>
+      <Type>MetalGarbage</Type>
+      <ThingCategory>Building</ThingCategory>
       <Width>1</Width>
       <Height>1</Height>
       <Property xsi:type="GatherableResourcePropertyType">

@@ -7,6 +7,8 @@ using UnityEngine.Events;
 
 public class DroppedItem : Thing, ISelectable
 {
+    //public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.DroppedItem;
+
     public ItemTypeEnum ItemType;
 
     public int Amount;

@@ -28,7 +28,7 @@ namespace Assets.Scripts.Objects
 
         public string Name => Type.Name;
 
-        public ThingCategoryEnum ThingCategory { get; }
+        public virtual ThingCategoryEnum ThingCategory => Type.ThingCategory;
 
         public int Width => Type.Width;
 

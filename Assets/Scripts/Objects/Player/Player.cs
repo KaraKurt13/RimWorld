@@ -7,6 +7,7 @@ using UnityEngine.Events;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
+using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
@@ -94,26 +95,27 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void InteractWithObject(Thing obj)
+    public void InteractWithThing(Thing thing)
     {
-        switch (obj.ThingCategory)
+        Debug.Log(thing.ThingCategory);
+        switch (thing.ThingCategory)
         {
             case ThingCategoryEnum.Building:
                 {
-                    var building = obj.GetComponent<Thing>();
+                    var building = thing;
                     InteractWithBuilding(building);
                     break; 
                 }
 
             case ThingCategoryEnum.DroppedItem:
                 {
-                    var droppedItem = obj.GetComponent<DroppedItem>();
+                    var droppedItem = thing.GetComponent<DroppedItem>();
                     droppedItem.PickUp(Inventory);
                     break;
                 }
             case ThingCategoryEnum.GatheringObject:
                 {
-                    var gatheringObject = obj.GetComponent<Thing>();
+                    var gatheringObject = thing;
                     StartGathering(gatheringObject);
                     break;
                 }
@@ -130,37 +132,24 @@ public class Player : MonoBehaviour
 
     private void InteractWithBuilding(Thing building)
     {
-        switch (building.Type.InteractionType)
+        Debug.Log(building.Properties.First().Key);
+        switch (building.Properties.First().Key)
         {
-            case BuildingInteractionTypeEnum.ItemsContainer:
-                {
-                    EventManager.UIEvent.ContainerOpened?.Invoke(building);
-                    break;
-                }
-            case BuildingInteractionTypeEnum.FluidContainer:
-                {
-                    // Open fluid container
-                    break;
-                }
-            case BuildingInteractionTypeEnum.Device:
-                {
-                    // Open device interface
-                    // Call UI controller method to open device depending on its type
-                    Engine.InterfaceController.DisplayDeviceInterface(building);
-                    break;
-                }
-            case BuildingInteractionTypeEnum.CraftingStation:
-                {
-                    Engine.InterfaceController.DisplayCraftingStation(building);
-                    break;
-                }
-            case BuildingInteractionTypeEnum.Door:
-                {
-                    var prop = (Door)building.Properties[PropertyTypeEnum.Door]; // temp, TODO: later add check for different doors
-                    prop.ToggleDoor();
-                    Engine.CurrentWorld.UpdatePlayerVision();
-                    break;
-                }
+            case PropertyTypeEnum.ItemsContainer:
+                EventManager.UIEvent.ContainerOpened?.Invoke(building);
+                break;
+            case PropertyTypeEnum.Device:
+                break;
+            case PropertyTypeEnum.CraftingStation:
+                Engine.InterfaceController.DisplayCraftingStation(building);
+                break;
+            case PropertyTypeEnum.Door:
+                var prop = (Door)building.Properties[PropertyTypeEnum.Door]; // temp, TODO: later add check for different doors
+                prop.ToggleDoor();
+                Engine.CurrentWorld.UpdatePlayerVision();
+                break;
+            case PropertyTypeEnum.OxygenProducer:
+                break;
         }
     }
 
