@@ -6,8 +6,6 @@ public enum ThingTypeEnum
 {
     MainTerminal,
     Storage,
-    MetalWall,
-    RockWall,
     MetalDoor,
     Radar,
     WeatherControl,
@@ -15,6 +13,26 @@ public enum ThingTypeEnum
     Table,
     OxygenGenerator,
     CraftingStation,
+
     BigMetalGarbage,
-    MetalGarbage
+    MetalGarbage,
+
+    MetalWall,
+    RockWall,
+    BauxiteOre,
+    IronOre,
+    QuartzOre
 }
+
+public static class WallTypes
+{
+    public static readonly ThingTypeEnum[] All = new ThingTypeEnum[]
+    {
+        ThingTypeEnum.MetalWall,
+        ThingTypeEnum.RockWall,
+        ThingTypeEnum.BauxiteOre,
+        ThingTypeEnum.IronOre,
+        ThingTypeEnum.QuartzOre
+    };
+}
+

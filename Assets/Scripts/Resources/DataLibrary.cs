@@ -12,8 +12,6 @@ public static class DataLibrary
 {
     public static TileSprites TileSprites;
 
-    public static TileBase BasicStone;
-
     public static List<StructureTilemap> StructurePrefabs = new();
 
     public static SpriteAtlas BuildingSprites;
@@ -24,7 +22,7 @@ public static class DataLibrary
 
     public static Dictionary<ThingTypeEnum, GameObject> ObjectsPrefabs;
 
-    public static Dictionary<ThingTypeEnum, TileBase> WallTileBases;
+    public static Dictionary<ThingTypeEnum, TileBase> WallTileBases = new();
 
     public static Dictionary<ItemTypeEnum, Item> Items = new();
 
@@ -41,11 +39,9 @@ public static class DataLibrary
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
         BasicBuildingPrefab = Resources.Load<GameObject>("Prefabs/Building");
         WallPrefab = Resources.Load<GameObject>("Prefabs/Things/Wall");
-        BasicStone = Resources.Load<RuleTile>("TileBases/Walls/RockWall");
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         TileSprites = new TileSprites();
         ObjectTypes = XmlDataReader.InitObjectsData();
-        Debug.Log(ObjectTypes.Count);
         Items = XmlDataReader.InitItemsData();
         Biomes = XmlDataReader.InitBiomesData();
         LoadObjectsPrefabs();
@@ -75,9 +71,10 @@ public static class DataLibrary
 
     private static void LoadWallPrefabs()
     {
-        WallTileBases = new();
-        WallTileBases.Add(ThingTypeEnum.RockWall, Resources.Load<TileBase>("TileBases/Walls/RockWall"));
-        WallTileBases.Add(ThingTypeEnum.MetalWall, Resources.Load<TileBase>("TileBases/Walls/MetalWall"));
+        foreach (var wall in WallTypes.All)
+        {
+            WallTileBases.Add(wall, Resources.Load<TileBase>($"TileBases/Walls/{wall}"));
+        }
     }
 
     private static void InitTerrainTypeSettings()

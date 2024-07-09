@@ -125,6 +125,69 @@
     </ThingType>
 
     <ThingType>
+      <Name>QuartzOre wall</Name>
+      <Description>Quartz ore decsription.</Description>
+      <Type>QuartzOre</Type>
+      <ThingCategory>Wall</ThingCategory>
+      <Property xsi:type="MineableResourcePropertyType">
+        <RequiredMiningLevel>1</RequiredMiningLevel>
+        <ItemDrop>
+          <ItemDrop>
+            <Type>Metal</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>3</MaxAmount>
+            <DropChance>0.5</DropChance>
+          </ItemDrop>
+        </ItemDrop>
+      </Property>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>200</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Iron ore</Name>
+      <Description>Rock wall decsription.</Description>
+      <Type>IronOre</Type>
+      <ThingCategory>Wall</ThingCategory>
+      <Property xsi:type="MineableResourcePropertyType">
+        <RequiredMiningLevel>1</RequiredMiningLevel>
+        <ItemDrop>
+          <ItemDrop>
+            <Type>Metal</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>3</MaxAmount>
+            <DropChance>0.5</DropChance>
+          </ItemDrop>
+        </ItemDrop>
+      </Property>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>200</Durability>
+    </ThingType>
+
+    <ThingType>
+      <Name>Bauxite ore</Name>
+      <Description>Rock wall decsription.</Description>
+      <Type>BauxiteOre</Type>
+      <ThingCategory>Wall</ThingCategory>
+      <Property xsi:type="MineableResourcePropertyType">
+        <RequiredMiningLevel>1</RequiredMiningLevel>
+        <ItemDrop>
+          <ItemDrop>
+            <Type>Metal</Type>
+            <MinAmount>1</MinAmount>
+            <MaxAmount>3</MaxAmount>
+            <DropChance>0.5</DropChance>
+          </ItemDrop>
+        </ItemDrop>
+      </Property>
+      <Width>1</Width>
+      <Height>1</Height>
+      <Durability>200</Durability>
+    </ThingType>
+
+    <ThingType>
       <Name>Metal door</Name>
       <Description>Metal door decsription.</Description>
       <Type>MetalDoor</Type>
@@ -259,6 +322,7 @@
       </GatheringClustersGroupSetups>
       <PrimaryGround>OrangeSand</PrimaryGround>
       <SecondaryGround>RedSand</SecondaryGround>
+      <BasicMineralType>QuartzOre</BasicMineralType>
     </Biome>
 
     <Biome>
@@ -285,6 +349,7 @@
       </GatheringClustersGroupSetups>
       <PrimaryGround>IcyGround</PrimaryGround>
       <SecondaryGround>DeepIcyGround</SecondaryGround>
+      <BasicMineralType>IronOre</BasicMineralType>
     </Biome>
 
     <Biome>
@@ -311,153 +376,9 @@
       </GatheringClustersGroupSetups>
       <PrimaryGround>RockyGround</PrimaryGround>
       <SecondaryGround>HardRockyGround</SecondaryGround>
+      <BasicMineralType>BauxiteOre</BasicMineralType>
     </Biome>
   </Biomes>
-
-  <!--BUILDINGS-->
-  <Buildings>
-    <BuildingType>
-      <Name>Storage</Name>
-      <Description>Storage containing items.</Description>
-      <Type>Storage</Type>
-      <InteractionType>ItemsContainer</InteractionType>
-      <Property xsi:type="ItemsContainerPropertyType">
-        <Size>16</Size>
-      </Property>
-      <Width>1</Width>
-      <Height>1</Height>
-      <Durability>100</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Crafting Station</Name>
-      <Description>Crafting items.</Description>
-      <Type>CraftingStation</Type>
-      <InteractionType>CraftingStation</InteractionType>
-      <Property xsi:type="CraftingStationPropertyType">
-        <CraftableItems>
-          <ItemTypeEnum>BasicComponent</ItemTypeEnum>
-        </CraftableItems>
-      </Property>
-      <Width>2</Width>
-      <Height>1</Height>
-      <Durability>100</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Radar</Name>
-      <Description>Radar desc.</Description>
-      <Type>Radar</Type>
-      <InteractionType>Device</InteractionType>
-      <Width>1</Width>
-      <Height>2</Height>
-      <Durability>100</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Main Terminal</Name>
-      <Description>Machine.</Description>
-      <Type>MainTerminal</Type>
-      <InteractionType>Device</InteractionType>
-      <Width>2</Width>
-      <Height>1</Height>
-      <Durability>150</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Oxygen Generator</Name>
-      <Description>O2.</Description>
-      <Type>OxygenGenerator</Type>
-      <InteractionType>Device</InteractionType>
-      <Property xsi:type="OxygenProducerPropertyType">
-        <ProduceValue>0.2</ProduceValue>
-      </Property>
-      <Width>2</Width>
-      <Height>2</Height>
-      <Durability>300</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Weather control</Name>
-      <Description>Weather.</Description>
-      <Type>WeatherControl</Type>
-      <InteractionType>Device</InteractionType>
-      <Width>1</Width>
-      <Height>2</Height>
-      <Durability>150</Durability>
-    </BuildingType>
-    
-    <BuildingType>
-      <Name>Chair</Name>
-      <Description>Chair desc.</Description>
-      <Type>Chair</Type>
-      <InteractionType>None</InteractionType>
-      <Width>1</Width>
-      <Height>1</Height>
-      <Durability>50</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Table</Name>
-      <Description>Table desc.</Description>
-      <Type>Table</Type>
-      <InteractionType>None</InteractionType>
-      <Width>2</Width>
-      <Height>1</Height>
-      <Durability>70</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Metal Wall</Name>
-      <Description>Enduring metal wall.</Description>
-      <Type>MetalWall</Type>
-      <IsRoomBoundary>true</IsRoomBoundary>
-      <InteractionType>None</InteractionType>
-      <Width>1</Width>
-      <Height>1</Height>
-      <Durability>300</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Rock wall</Name>
-      <Description>Rock wall decsription.</Description>
-      <Type>RockWall</Type>
-      <InteractionType>None</InteractionType>
-      <Property xsi:type="MineableResourcePropertyType">
-        <RequiredMiningLevel>1</RequiredMiningLevel>
-        <ItemDrop>
-          <ItemDrop>
-            <Type>Metal</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>3</MaxAmount>
-            <DropChance>0.5</DropChance>
-          </ItemDrop>
-        </ItemDrop>
-      </Property>
-      <Width>1</Width>
-      <Height>1</Height>
-      <Durability>200</Durability>
-    </BuildingType>
-
-    <BuildingType>
-      <Name>Metal door</Name>
-      <Description>Metal door decsription.</Description>
-      <Type>MetalDoor</Type>
-      <IsRoomBoundary>true</IsRoomBoundary>
-      <InteractionType>Door</InteractionType>
-      <Property xsi:type="DoorPropertyType">
-        <IsOxygenConductive>true</IsOxygenConductive>
-      </Property>
-      <AltStateNames>
-        <string>Closed</string>
-        <string>Opened</string>
-      </AltStateNames>
-      <IsVisionObstacle>true</IsVisionObstacle>
-      <Width>1</Width>
-      <Height>1</Height>
-      <Durability>400</Durability>
-    </BuildingType>
-  </Buildings>
 </Data>
 <!--
 

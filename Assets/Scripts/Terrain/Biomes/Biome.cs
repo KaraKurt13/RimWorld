@@ -19,5 +19,7 @@ namespace Assets.Scripts.Terrain
         public TerrainTypeEnum TerrainType;
 
         public GroundTypeEnum PrimaryGround, SecondaryGround;
+
+        public ThingTypeEnum BasicMineralType;
     }
 }

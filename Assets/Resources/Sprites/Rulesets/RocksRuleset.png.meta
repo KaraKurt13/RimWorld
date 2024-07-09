@@ -3,7 +3,7 @@ guid: 59fdc7d8a0854b94fb84a4105c4eaca7
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -63,6 +63,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -240,11 +241,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      RocksRulese_3: 2064505705
-      RocksRulese_2: -947278441
       RocksRulese_0: 1914845887
-      RocksRulese_4: 1599237389
       RocksRulese_1: 959323423
+      RocksRulese_2: -947278441
+      RocksRulese_3: 2064505705
+      RocksRulese_4: 1599237389
       RocksRulese_5: -1650983889
   spritePackingTag: 
   pSDRemoveMatte: 0

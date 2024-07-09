@@ -60,8 +60,10 @@ public static class WorldGenerator
 
     private static void GenerateLandscape(WorldTileSaveData worldTile, float seed) //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
     {
+        var biomeData = DataLibrary.Biomes[worldTile.BiomeType];
         var width = WorldSettings.MapWidth;
         var height = WorldSettings.MapHeight;
+        var mineralType = biomeData.BasicMineralType;
         var noiseMatrix = NoiseHelper.GeneratePerlinNoise(width, height, worldTile.TerrainType, seed); // TODO: Generate due to TerrainType of MapTileInfo
         var minValue = DataLibrary.TerrainTypeSettings[worldTile.TerrainType].MinWallSetValue;
         for (int x = 0; x < width; x++)
@@ -78,7 +80,7 @@ public static class WorldGenerator
                         tile
                     };
                     tile.Object = wall;
-                    wall.Type = ThingTypeEnum.RockWall;
+                    wall.Type = mineralType;
                     worldTile.Objects.Add(wall);
                 }
             }
