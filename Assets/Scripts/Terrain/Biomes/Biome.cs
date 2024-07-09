@@ -21,5 +21,7 @@ namespace Assets.Scripts.Terrain
         public GroundTypeEnum PrimaryGround, SecondaryGround;
 
         public ThingTypeEnum BasicMineralType;
+
+        public List<MineralGenerationData> MineralsGenerationData;
     }
 }

@@ -322,7 +322,24 @@
       </GatheringClustersGroupSetups>
       <PrimaryGround>OrangeSand</PrimaryGround>
       <SecondaryGround>RedSand</SecondaryGround>
-      <BasicMineralType>QuartzOre</BasicMineralType>
+      <BasicMineralType>RockWall</BasicMineralType>
+      <MineralsGenerationData>
+        <MineralGenerationData>
+          <MineralType>IronOre</MineralType>
+          <MineralRatio>0.004</MineralRatio>
+          <AverageTilesAmount>10</AverageTilesAmount>
+        </MineralGenerationData>
+        <MineralGenerationData>
+          <MineralType>BauxiteOre</MineralType>
+          <MineralRatio>0.002</MineralRatio>
+          <AverageTilesAmount>6</AverageTilesAmount>
+        </MineralGenerationData>
+        <MineralGenerationData>
+          <MineralType>QuartzOre</MineralType>
+          <MineralRatio>0.002</MineralRatio>
+          <AverageTilesAmount>5</AverageTilesAmount>
+        </MineralGenerationData>
+      </MineralsGenerationData>
     </Biome>
 
     <Biome>
@@ -349,7 +366,24 @@
       </GatheringClustersGroupSetups>
       <PrimaryGround>IcyGround</PrimaryGround>
       <SecondaryGround>DeepIcyGround</SecondaryGround>
-      <BasicMineralType>IronOre</BasicMineralType>
+      <BasicMineralType>RockWall</BasicMineralType>
+      <MineralsGenerationData>
+        <MineralGenerationData>
+          <MineralType>IronOre</MineralType>
+          <MineralRatio>0.003</MineralRatio>
+          <AverageTilesAmount>10</AverageTilesAmount>
+        </MineralGenerationData>
+        <MineralGenerationData>
+          <MineralType>BauxiteOre</MineralType>
+          <MineralRatio>0.002</MineralRatio>
+          <AverageTilesAmount>6</AverageTilesAmount>
+        </MineralGenerationData>
+        <MineralGenerationData>
+          <MineralType>QuartzOre</MineralType>
+          <MineralRatio>0.002</MineralRatio>
+          <AverageTilesAmount>5</AverageTilesAmount>
+        </MineralGenerationData>
+      </MineralsGenerationData>
     </Biome>
 
     <Biome>
@@ -376,7 +410,24 @@
       </GatheringClustersGroupSetups>
       <PrimaryGround>RockyGround</PrimaryGround>
       <SecondaryGround>HardRockyGround</SecondaryGround>
-      <BasicMineralType>BauxiteOre</BasicMineralType>
+      <BasicMineralType>RockWall</BasicMineralType>
+      <MineralsGenerationData>
+        <MineralGenerationData>
+          <MineralType>IronOre</MineralType>
+          <MineralRatio>0.003</MineralRatio>
+          <AverageTilesAmount>10</AverageTilesAmount>
+        </MineralGenerationData>
+        <MineralGenerationData>
+          <MineralType>BauxiteOre</MineralType>
+          <MineralRatio>0.002</MineralRatio>
+          <AverageTilesAmount>6</AverageTilesAmount>
+        </MineralGenerationData>
+        <MineralGenerationData>
+          <MineralType>QuartzOre</MineralType>
+          <MineralRatio>0.002</MineralRatio>
+          <AverageTilesAmount>5</AverageTilesAmount>
+        </MineralGenerationData>
+      </MineralsGenerationData>
     </Biome>
   </Biomes>
 </Data>

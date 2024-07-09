@@ -15,5 +15,3 @@ namespace Assets.Scripts.Main.SaveData
         public abstract ThingCategoryEnum ObjectCategory { get; }
     }
 }
-
-

@@ -10,27 +10,6 @@ public static class XmlDataReader
 {
     private const string _dataPath = "Assets/Data/Data.xml";
 
-    /*public static Dictionary<GatheringObjectTypeEnum, GatheringObjectType> InitData()
-    {
-        var gathObjects = new Dictionary<GatheringObjectTypeEnum, GatheringObjectType>();
-        XmlDocument xmlDoc = new XmlDocument();
-        xmlDoc.Load(_dataPath);
-        XmlNodeList gatheringObjects = xmlDoc.SelectNodes("Data/GatheringObjects/GatheringObjectType");
-        XmlSerializer ser = new XmlSerializer(typeof(GatheringObjectType));
-
-        foreach (XmlNode gatheringObject in gatheringObjects)
-        {
-            var reader = new XmlNodeReader(gatheringObject);
-            var obj = (GatheringObjectType)ser.Deserialize(reader);
-            var prefabPath = gatheringObject.SelectSingleNode("PrefabPath").InnerText;
-            var prefab = UnityEngine.Resources.Load<GameObject>(prefabPath);
-            obj.Prefab = prefab;
-            gathObjects.Add(obj.Type, obj);
-        }
-
-        return gathObjects;
-    }*/
-
     public static Dictionary<ThingTypeEnum, ThingType> InitObjectsData()
     {
         var objectTypes = new Dictionary<ThingTypeEnum, ThingType>();
@@ -49,25 +28,6 @@ public static class XmlDataReader
 
         return objectTypes;
     }
-
-    /*public static Dictionary<ThingTypeEnum, BuildingType> InitBuildingTypes()
-    {
-        var buildingTypes = new Dictionary<ThingTypeEnum, BuildingType>();
-        XmlDocument xmlDoc = new XmlDocument();
-        xmlDoc.Load(_dataPath);
-        XmlNodeList buildings = xmlDoc.SelectNodes("Data/Buildings/BuildingType");
-        XmlSerializer ser = new XmlSerializer(typeof(BuildingType));
-
-        foreach (XmlNode buildingType in buildings)
-        {
-            var reader = new XmlNodeReader(buildingType);
-            var building = (BuildingType)ser.Deserialize(reader);
-            building.Prefab = Resources.Load<GameObject>("Prefabs/Building/" + building.Name);
-            buildingTypes.Add(building.Type, building);
-        }
-
-        return buildingTypes;
-    }*/
 
     public static Dictionary<ItemTypeEnum, Item> InitItemsData()
     {
