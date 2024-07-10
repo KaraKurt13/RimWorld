@@ -27,13 +27,7 @@ public class Player : MonoBehaviour
 
     public int VisionRange = 13;
 
-    public float OxygenValue = 10, MaxOxygenValue = 10;
-
     public Tile CurrentTile;
-
-    public float _timeForActionFinish;
-
-    private Thing _interactedObject;
 
     private OrderObject _interactedOrder;
 
@@ -67,6 +61,8 @@ public class Player : MonoBehaviour
         _interactedObject = null;
         _interactedOrder = null;
     }
+
+    public float OxygenValue = 10, MaxOxygenValue = 10;
 
     public void OxygenTick()
     {
@@ -160,14 +156,18 @@ public class Player : MonoBehaviour
         _timeForActionFinish = 2f;
     }
 
+    private float _actionProgress = 0f, _timeForActionFinish = 0f;
+
+    public float NormalizedActionProgress;
+
+    private Thing _interactedObject;
+
     private void Action()
     {
-        _timeForActionFinish -= Time.deltaTime;
-
-        Debug.Log(_timeForActionFinish);
-        // Display progress on progress bar
+        _actionProgress += Time.deltaTime;
+        NormalizedActionProgress = _actionProgress / _timeForActionFinish;
         
-        if (_timeForActionFinish <= 0)
+        if (_actionProgress >= _timeForActionFinish)
         {
             CompleteAction();
         }
@@ -192,6 +192,9 @@ public class Player : MonoBehaviour
                 }
         }
 
+        NormalizedActionProgress = 0f;
+        _timeForActionFinish = 0f;
+        _actionProgress = 0f;
         CurrentAction = ActionTypeEnum.None;
     }
 

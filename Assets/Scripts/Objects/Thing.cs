@@ -51,7 +51,7 @@ namespace Assets.Scripts.Objects
             foreach (var tile in Tiles)
             {
                 tile.Thing = null;
-                if (Properties.ContainsKey(PropertyTypeEnum.Wall)) Engine.CurrentWorld.DestroyWallObject(tile);
+                if (ThingCategory == ThingCategoryEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
                 if (Type.IsRoomBoundary) tile.UpdateTileDueToObject();
             }
             Destroy(this.gameObject);

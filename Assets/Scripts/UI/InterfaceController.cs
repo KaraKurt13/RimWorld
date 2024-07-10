@@ -1,5 +1,6 @@
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
+using Assets.Scripts.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +16,13 @@ public class InterfaceController : MonoBehaviour
     public Transform DeviceInterfacesContainer;
 
     public UI_CraftingStation UI_CraftingStation;
+
+    public ActionBarComponent ActionBarComponent;
+
+    public void Update()
+    {
+        ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
+    }
 
     public void Init()
     {
