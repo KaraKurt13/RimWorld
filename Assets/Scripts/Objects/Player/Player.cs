@@ -46,7 +46,7 @@ public class Player : MonoBehaviour
         {
             EventManager.PlayerEvent.PlayerTileChanged?.Invoke(newTile);
             CurrentTile = newTile;
-            Engine.CurrentWorld.UpdatePlayerVision();
+            Engine.VisionController.UpdatePlayerVision();
         }
 
         if (CurrentAction != ActionTypeEnum.None)
@@ -128,7 +128,6 @@ public class Player : MonoBehaviour
 
     private void InteractWithBuilding(Thing building)
     {
-        Debug.Log(building.Properties.First().Key);
         switch (building.Properties.First().Key)
         {
             case PropertyTypeEnum.ItemsContainer:
@@ -142,7 +141,7 @@ public class Player : MonoBehaviour
             case PropertyTypeEnum.Door:
                 var prop = (Door)building.Properties[PropertyTypeEnum.Door]; // temp, TODO: later add check for different doors
                 prop.ToggleDoor();
-                Engine.CurrentWorld.UpdatePlayerVision();
+                Engine.VisionController.UpdatePlayerVision();
                 break;
             case PropertyTypeEnum.OxygenProducer:
                 break;

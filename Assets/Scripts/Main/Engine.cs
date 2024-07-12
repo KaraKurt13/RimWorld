@@ -21,6 +21,8 @@ public class Engine : MonoBehaviour
 
     public OxygenSystem OxygenSystem;
 
+    public VisionController VisionController;
+
     public List<Room> Rooms = new();
 
     public InterfaceController InterfaceController;
@@ -33,6 +35,7 @@ public class Engine : MonoBehaviour
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
         Player.Init();
+        VisionController.Init();
         InterfaceController.Init();
     }
 

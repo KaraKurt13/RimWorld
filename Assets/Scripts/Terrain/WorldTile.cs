@@ -34,8 +34,6 @@ public class WorldTile
 
     private int Width, Height;
 
-    private int _visionBlockLayer;
-
     /// <summary>
     /// Returns tile of certain cell coordinates
     /// </summary>
@@ -83,48 +81,6 @@ public class WorldTile
                     yield return GetTile(centerTile.X + x, centerTile.Y + y);
     }
 
-    public void UpdatePlayerVision()
-    {
-        var player = Engine.Player;
-        var visionRange = player.VisionRange;
-        var fogTilebase = DataLibrary.TileSprites.Fog;
-
-        foreach (var tile in GetAllTiles().Where(x => x.Visibility == TileVisibility.Visible))
-        {
-            tile.Visibility = TileVisibility.Fog;
-            tile.UpdateVisibility();
-            Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), fogTilebase);
-        }
-        var currentTile = player.CurrentTile;
-        var pos = currentTile.Center;
-        var visionTiles = GetTilesCircle(currentTile, visionRange).Where(t => t != null);
-
-        foreach (var tile in visionTiles)
-        {
-            var hit = Physics2D.Linecast(pos, tile.Center, _visionBlockLayer);
-
-            if (hit.collider != null)
-            {
-                tile.Visibility = TileVisibility.Fog;
-                tile.UpdateVisibility();
-                Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), fogTilebase);
-
-                var hitTile = GetTile(Vector2.MoveTowards(hit.point, pos, -0.01f));
-                if (hitTile.Visibility != TileVisibility.Visible)
-                {
-                    hitTile.Visibility = TileVisibility.Visible;
-                    Engine.Terrain.Fog.SetTile(new Vector3Int(hitTile.X, hitTile.Y), null);
-                    hitTile.UpdateVisibility();
-                }
-                continue;
-            }
-
-            tile.Visibility = TileVisibility.Visible;
-            Engine.Terrain.Fog.SetTile(new Vector3Int(tile.X, tile.Y), null);
-            tile.UpdateVisibility();
-        }
-    }
-
     public void InitTerrain()
     {
         Width = WorldSettings.MapWidth;
@@ -132,7 +88,6 @@ public class WorldTile
         Tiles = new Tile[Width, Height];
         _widthOffset = Width / 2;
         _heightOffset = Height / 2;
-        _visionBlockLayer = LayerMask.GetMask("VisionBlock");
         var worldTileData = GameManager.CurrentWorldTile;
 
         PlaceGroundTiles(worldTileData);
@@ -158,8 +113,6 @@ public class WorldTile
 
                 var x = i - _widthOffset;
                 var y = j - _heightOffset;
-
-
 
                 tile.X = x;
                 tile.Y = y;
@@ -248,24 +201,6 @@ public class WorldTile
         }
 
         return true;
-    }
-
-    private void InitFog()
-    {
-        var fogTilemap = Engine.Terrain.Fog;
-        var fogTilebase = DataLibrary.TileSprites.Fog;
-
-        for (int i = 0; i < Width; i++)
-        {
-            for (int j = 0; j < Height; j++)
-            {
-                var x = i - _widthOffset;
-                var y = j - _heightOffset;
-                var tilePos = new Vector3Int(x, y, 0);
-
-                fogTilemap.SetTile(tilePos, fogTilebase);
-            }
-        }
     }
 
     private void InitChunks()

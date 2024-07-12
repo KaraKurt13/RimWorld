@@ -7,7 +7,7 @@ using UnityEngine.UI; // remove
 
 public class Terrain : MonoBehaviour
 {
-    public Tilemap Fog, Ground, Floor, Walls, Roof;
+    public Tilemap Ground, Floor, Walls, Roof;
 
     public RawImage noise; //temp
 
