@@ -87,12 +87,12 @@ namespace Assets.Scripts.Terrain
         {
             foreach (var tile in GetBoundaryTiles().Where(t => t.IsOxygenProductive() && t.GetOrthogonalNeighbours().All(t => t.RelatedRoom == null)))
             {
-                tile.OxygenValue = 0;
+                tile.Deoxygenate();
             }
 
             foreach (var tile in Tiles)
             {
-                tile.OxygenValue = 0; // later add degradation method to slowly decrease oxygen value
+                tile.Deoxygenate(); // later add degradation method to slowly decrease oxygen value
                 tile.RelatedRoom = null;
             }
             

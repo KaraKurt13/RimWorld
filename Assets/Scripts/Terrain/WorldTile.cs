@@ -102,12 +102,8 @@ public class WorldTile
         {
             for (int y = 0; y < Height; y++) 
             {
-                var tile = new Tile();
+                var tile = new Tile(x, y, Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y)));
                 var tileData = data.Tiles[x, y];
-
-                tile.X = x;
-                tile.Y = y;
-                tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 tile.WorldTile = this;
                 Tiles[x, y] = tile;
                 groundTerrain.SetTile(new Vector3Int(x, y, 0), DataLibrary.TileSprites.GroundTiles[tileData.GroundType]);

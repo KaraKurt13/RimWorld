@@ -21,7 +21,7 @@ public class Tile
 
     public Room RelatedRoom;
 
-    public float OxygenValue = 0;
+    public float OxygenValue { get; private set; } = 0;
 
     public List<Tile> Neighbours;
 
@@ -35,11 +35,13 @@ public class Tile
 
     public RoofTypeEnum RoofType;
 
-    public TileVisibility Visibility;
+    public TileVisibility Visibility { get; private set; }
 
-    public int X, Y;
+    public int X { get; }
 
-    public Vector2 Center;
+    public int Y { get; }
+
+    public Vector2 Center { get; }
 
     public bool HasObject() // Later add check for objects 
     {
@@ -136,8 +138,11 @@ public class Tile
         return null;
     }
 
-    public void UpdateVisibility()
+    public void SetVisibility(TileVisibility visibility)
     {
+        if (Visibility == visibility) return;
+
+        Visibility = visibility;
         switch (Visibility)
         {
             case TileVisibility.Visible:
@@ -146,7 +151,6 @@ public class Tile
                     {
                         Thing.Renderer.enabled = true;
                     }
-
                     break;
                 }
             case TileVisibility.Fog:
@@ -161,11 +165,13 @@ public class Tile
 
                         Thing.Renderer.enabled = false;
                     }
-
+                    break;
+                }
+            case TileVisibility.Undiscovered:
+                {
                     break;
                 }
         }
-        
     }
 
     public void UpdateTileDueToObject()
@@ -207,6 +213,13 @@ public class Tile
         return rooms.Distinct();
     }
 
+    public Tile(int x, int y, Vector2 center)
+    {
+        X = x;
+        Y = y;
+        Center = center;
+    }
+
     #region Oxygen
     public void IncreaseOxygen(float value)
     {
@@ -230,6 +243,11 @@ public class Tile
     public void DecreaseOxygen(float value)
     {
         OxygenValue = Mathf.Clamp(OxygenValue - value, 0, 1);
+    }
+
+    public void Deoxygenate()
+    {
+        OxygenValue = 0;
     }
 
     public void OxygenTick()

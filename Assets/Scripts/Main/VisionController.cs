@@ -18,67 +18,65 @@ namespace Assets.Scripts.Main
 
         private WorldTile _worldTile;
 
+        private List<Tile> _currentVisibleTiles = new();
+
         public void Init()
         {
             _worldTile = Engine.CurrentWorld;
             _visionBlockLayer = LayerMask.GetMask("VisionBlock");
-            for (int i = 0; i < WorldSettings.MapWidth; i++)
-            {
-                for (int j = 0; j < WorldSettings.MapHeight; j++)
-                {
-                    var x = i;
-                    var y = j;
-                    var tilePos = new Vector3Int(x, y, 0);
 
+            for (int x = 0; x < WorldSettings.MapWidth; x++)
+            {
+                for (int y = 0; y < WorldSettings.MapHeight; y++)
+                {
+                    var tilePos = new Vector3Int(x, y, 0);
+                    UndiscoveredTilemap.SetTile(tilePos, Undiscovered);
                     FogTilemap.SetTile(tilePos, Fog);
+                    _worldTile.GetTile(x, y).SetVisibility(TileVisibility.Undiscovered);
                 }
             }
 
-            foreach (var tile in _worldTile.GetAllTiles())
-            {
-
-            }
+            UpdatePlayerVision();
         }
 
         public void UpdatePlayerVision()
         {
             var player = Engine.Player;
             var visionRange = player.VisionRange;
-
-            foreach (var tile in Engine.CurrentWorld.GetAllTiles().Where(x => x.Visibility == TileVisibility.Visible))
-            {
-                tile.Visibility = TileVisibility.Fog;
-                tile.UpdateVisibility();
-                FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), Fog);
-            }
             var currentTile = player.CurrentTile;
             var pos = currentTile.Center;
-            var visionTiles = _worldTile.GetTilesCircle(currentTile, visionRange).Where(t => t != null);
+            var tilesInVisionRadius = _worldTile.GetTilesCircle(currentTile, visionRange).Where(t => t != null);
+            var visibleTiles = new List<Tile>();
 
-            foreach (var tile in visionTiles)
+            foreach (var tile in tilesInVisionRadius)
             {
                 var hit = Physics2D.Linecast(pos, tile.Center, _visionBlockLayer);
 
                 if (hit.collider != null)
                 {
-                    tile.Visibility = TileVisibility.Fog;
-                    tile.UpdateVisibility();
+                    tile.SetVisibility(TileVisibility.Fog);
                     FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), Fog);
 
                     var hitTile = _worldTile.GetTile(Vector2.MoveTowards(hit.point, pos, -0.01f));
                     if (hitTile.Visibility != TileVisibility.Visible)
                     {
-                        hitTile.Visibility = TileVisibility.Visible;
+                        hitTile.SetVisibility(TileVisibility.Visible);
+                        visibleTiles.Add(hitTile);
                         FogTilemap.SetTile(new Vector3Int(hitTile.X, hitTile.Y), null);
-                        hitTile.UpdateVisibility();
                     }
                     continue;
                 }
-
-                tile.Visibility = TileVisibility.Visible;
+                tile.SetVisibility(TileVisibility.Visible);
+                visibleTiles.Add(tile);
                 FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), null);
-                tile.UpdateVisibility();
             }
+
+            foreach (var fogTile in _currentVisibleTiles.Except(visibleTiles))
+            {
+                fogTile.SetVisibility(TileVisibility.Fog);
+                FogTilemap.SetTile(new Vector3Int(fogTile.X, fogTile.Y), Fog);
+            }
+            _currentVisibleTiles = visibleTiles;
         }
 
     }
