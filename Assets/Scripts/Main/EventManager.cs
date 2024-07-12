@@ -6,11 +6,6 @@ using UnityEngine.Events;
 
 public static class EventManager
 {
-    public static class PlayerEvent
-    {
-        public static UnityEvent<Tile> PlayerTileChanged = new UnityEvent<Tile>();
-    }
-
     public static class UIEvent
     {
         public static UnityEvent<Thing> ContainerOpened = new UnityEvent<Thing>();

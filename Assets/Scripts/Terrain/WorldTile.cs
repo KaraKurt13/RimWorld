@@ -30,8 +30,6 @@ public class WorldTile
 
     public BiomeTypeEnum BiomeType;
 
-    private int _widthOffset, _heightOffset;
-
     private int Width, Height;
 
     /// <summary>
@@ -42,8 +40,6 @@ public class WorldTile
     /// <returns></returns>
     public Tile GetTile(int x, int y)
     {
-        x = x + _widthOffset;
-        y = y + _heightOffset;
         if (x >= Width || x < 0 || y >= Height || y < 0) return null;
         return Tiles[x, y];
     }
@@ -56,8 +52,8 @@ public class WorldTile
     public Tile GetTile(Vector2 position)
     {
         var tilePos = Engine.Terrain.Ground.WorldToCell(position);
-        var x = tilePos.x + _widthOffset;
-        var y = tilePos.y + _heightOffset;
+        var x = tilePos.x;
+        var y = tilePos.y;
         if (x >= Width || x < 0 || y >= Height || y < 0) return null;
         return Tiles[x, y];
     }
@@ -86,10 +82,8 @@ public class WorldTile
         Width = WorldSettings.MapWidth;
         Height = WorldSettings.MapHeight;
         Tiles = new Tile[Width, Height];
-        _widthOffset = Width / 2;
-        _heightOffset = Height / 2;
-        var worldTileData = GameManager.CurrentWorldTile;
 
+        var worldTileData = GameManager.CurrentWorldTile;
         PlaceGroundTiles(worldTileData);
         InitChunks();
         PlaceObjects(worldTileData);
@@ -104,21 +98,18 @@ public class WorldTile
     {
         var groundTerrain = Engine.Terrain.Ground;
         var floorTerrain = Engine.Terrain.Floor;
-        for (int i = 0; i < Width; i++) 
+        for (int x = 0; x < Width; x++) 
         {
-            for (int j = 0; j < Height; j++) 
+            for (int y = 0; y < Height; y++) 
             {
                 var tile = new Tile();
-                var tileData = data.Tiles[i, j];
-
-                var x = i - _widthOffset;
-                var y = j - _heightOffset;
+                var tileData = data.Tiles[x, y];
 
                 tile.X = x;
                 tile.Y = y;
                 tile.Center = Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y));
                 tile.WorldTile = this;
-                Tiles[i, j] = tile;
+                Tiles[x, y] = tile;
                 groundTerrain.SetTile(new Vector3Int(x, y, 0), DataLibrary.TileSprites.GroundTiles[tileData.GroundType]);
 
                 if (tileData.FloorType != FloorTypeEnum.None)
@@ -162,28 +153,28 @@ public class WorldTile
     private void PlaceGathering(GatheringObjectSaveData data)
     {
         var tileInfo = data.InitTile;
-        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateThing(data.Type, ThingOrientation.E, tile);
     }
 
     private void PlaceBuilding(BuildingSaveData data)
     {
         var tileInfo = data.InitTile;
-        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateThing(data.Type, data.Orientation, tile);
     }
 
     private void PlaceWall(WallSaveData data)
     {
         var tileInfo = data.InitTile;
-        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateWall(tile,data.Type);
     }
 
     private void PlaceDroppedItem(DroppedItemSaveData data)
     {
         var tileInfo = data.InitTile;
-        var tile = GetTile(tileInfo.X - _widthOffset, tileInfo.Y - _heightOffset);
+        var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateDroppedItem(data.Type, data.Amount, tile);
     }
 

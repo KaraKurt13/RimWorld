@@ -33,9 +33,11 @@ public class Player : MonoBehaviour
 
     public void Init()
     {
+        SetPosition(Engine.CurrentWorld.GetTile(123, 122).Center);
         Inventory = new ItemsContainer(18);
         CraftingSystem = new CraftingSystem(Engine, this);
         EventManager.InventoryEvent.ItemPickedUp?.AddListener(Inventory.Add);
+        CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);
     }
 
     private void Update()
@@ -44,7 +46,6 @@ public class Player : MonoBehaviour
         var newTile = Engine.CurrentWorld.GetTile(currentPosition);
         if (newTile != CurrentTile)
         {
-            EventManager.PlayerEvent.PlayerTileChanged?.Invoke(newTile);
             CurrentTile = newTile;
             Engine.VisionController.UpdatePlayerVision();
         }
@@ -241,5 +242,10 @@ public class Player : MonoBehaviour
         var amount = Inventory.Container[type];
         container.Add(type, amount);
         Inventory.Remove(type, amount);
+    }
+
+    public void SetPosition(Vector2 pos)
+    {
+        Transform.position = pos;
     }
 }

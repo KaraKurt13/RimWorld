@@ -37,6 +37,7 @@ public class Engine : MonoBehaviour
         Player.Init();
         VisionController.Init();
         InterfaceController.Init();
+        VisionController.UpdatePlayerVision();
     }
 
     public void Start()

@@ -12,28 +12,29 @@ namespace Assets.Scripts.Main
 
         public TileBase Fog, Undiscovered;
 
-        public WorldTile WorldTile;
-
         public Tilemap FogTilemap, UndiscoveredTilemap;
 
         private int _visionBlockLayer;
 
+        private WorldTile _worldTile;
+
         public void Init()
         {
+            _worldTile = Engine.CurrentWorld;
             _visionBlockLayer = LayerMask.GetMask("VisionBlock");
             for (int i = 0; i < WorldSettings.MapWidth; i++)
             {
                 for (int j = 0; j < WorldSettings.MapHeight; j++)
                 {
-                    var x = i - _widthOffset;
-                    var y = j - _heightOffset;
+                    var x = i;
+                    var y = j;
                     var tilePos = new Vector3Int(x, y, 0);
 
-                    fogTilemap.SetTile(tilePos, fogTilebase);
+                    FogTilemap.SetTile(tilePos, Fog);
                 }
             }
 
-            foreach (var tile in WorldTile.GetAllTiles())
+            foreach (var tile in _worldTile.GetAllTiles())
             {
 
             }
@@ -52,7 +53,7 @@ namespace Assets.Scripts.Main
             }
             var currentTile = player.CurrentTile;
             var pos = currentTile.Center;
-            var visionTiles = WorldTile.GetTilesCircle(currentTile, visionRange).Where(t => t != null);
+            var visionTiles = _worldTile.GetTilesCircle(currentTile, visionRange).Where(t => t != null);
 
             foreach (var tile in visionTiles)
             {
@@ -64,7 +65,7 @@ namespace Assets.Scripts.Main
                     tile.UpdateVisibility();
                     FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), Fog);
 
-                    var hitTile = WorldTile.GetTile(Vector2.MoveTowards(hit.point, pos, -0.01f));
+                    var hitTile = _worldTile.GetTile(Vector2.MoveTowards(hit.point, pos, -0.01f));
                     if (hitTile.Visibility != TileVisibility.Visible)
                     {
                         hitTile.Visibility = TileVisibility.Visible;

@@ -249,7 +249,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 5
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -2279,7 +2279,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 617223203}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0000024959445, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2304,7 +2304,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56da3a368562cbc4ca80bc87b09b45b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Fog: {fileID: 1385776150}
   Ground: {fileID: 1293702625}
   Floor: {fileID: 263287631}
   Walls: {fileID: 1541758092}
@@ -3783,6 +3782,8 @@ MonoBehaviour:
   Engine: {fileID: 406199822}
   Fog: {fileID: 11400000, guid: cedacd7336ed50b44b4d8e4528ea2954, type: 2}
   Undiscovered: {fileID: 11400000, guid: c49c14f3846e2b642aaa1e60d208ca23, type: 2}
+  FogTilemap: {fileID: 1385776150}
+  UndiscoveredTilemap: {fileID: 86974839}
 --- !u!1 &951092839
 GameObject:
   m_ObjectHideFlags: 0

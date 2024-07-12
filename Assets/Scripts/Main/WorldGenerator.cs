@@ -24,10 +24,6 @@ public static class WorldGenerator
         var width = WorldSettings.MapWidth;
         var height = WorldSettings.MapHeight;
         _currentWorld.Tiles = new TileSaveData[width, height];
-        //var tiles = new TileSaveData[width, height];
-        //var _widthOffset = width / 2;
-        //var _heightOffset = height / 2;
-
         var biomeSettings = DataLibrary.Biomes[biomeType];
 
         var groundMatrix = NoiseHelper.GeneratePerlinNoise(width, height, _currentWorld.TerrainType, seed);
@@ -56,8 +52,6 @@ public static class WorldGenerator
         GenerateLandscape(seed);
         GenerateStructures();
         GenerateGatherings();
-        //InitFog();
-        //Engine.CreateStructure();
     }
 
     private static void GenerateLandscape(float seed) //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
