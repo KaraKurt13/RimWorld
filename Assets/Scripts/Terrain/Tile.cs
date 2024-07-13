@@ -169,6 +169,15 @@ public class Tile
                 }
             case TileVisibility.Undiscovered:
                 {
+                    if (Thing != null && Thing.Renderer != null)
+                    {
+                        if (Thing.Tiles.Any(t => t.Visibility == TileVisibility.Visible))
+                        {
+                            Thing.Renderer.enabled = true;
+                            break;
+                        }
+                        Thing.Renderer.enabled = false;
+                    }
                     break;
                 }
         }

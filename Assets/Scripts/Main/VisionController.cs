@@ -30,8 +30,8 @@ namespace Assets.Scripts.Main
                 for (int y = 0; y < WorldSettings.MapHeight; y++)
                 {
                     var tilePos = new Vector3Int(x, y, 0);
-                    UndiscoveredTilemap.SetTile(tilePos, Undiscovered);
-                    FogTilemap.SetTile(tilePos, Fog);
+                    //UndiscoveredTilemap.SetTile(tilePos, Undiscovered);
+                    FogTilemap.SetTile(tilePos, Undiscovered);
                     _worldTile.GetTile(x, y).SetVisibility(TileVisibility.Undiscovered);
                 }
             }
@@ -54,8 +54,12 @@ namespace Assets.Scripts.Main
 
                 if (hit.collider != null)
                 {
-                    tile.SetVisibility(TileVisibility.Fog);
-                    FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), Fog);
+                    Debug.Log("hit!");
+                    if (tile.Visibility == TileVisibility.Visible)
+                    {
+                        tile.SetVisibility(TileVisibility.Fog);
+                        FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), Fog);
+                    }
 
                     var hitTile = _worldTile.GetTile(Vector2.MoveTowards(hit.point, pos, -0.01f));
                     if (hitTile.Visibility != TileVisibility.Visible)

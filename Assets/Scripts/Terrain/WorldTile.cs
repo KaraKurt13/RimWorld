@@ -87,6 +87,8 @@ public class WorldTile
         PlaceGroundTiles(worldTileData);
         InitChunks();
         PlaceObjects(worldTileData);
+        Engine.Terrain.Walls.GetComponent<TilemapCollider2D>().enabled = false;
+        Engine.Terrain.Walls.GetComponent<TilemapCollider2D>().enabled = true;
     }
 
     public void DestroyWallObject(Tile tile)
