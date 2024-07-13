@@ -15,7 +15,7 @@ public class Engine : MonoBehaviour
 {
     public Player Player;
 
-    public Terrain Terrain;
+    public TilemapTerrain Terrain;
 
     public WorldTile CurrentWorld;
 

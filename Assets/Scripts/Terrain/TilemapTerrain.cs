@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI; // remove
 
-public class Terrain : MonoBehaviour
+public class TilemapTerrain : MonoBehaviour
 {
     public Tilemap Ground, Floor, Walls, Roof;
 

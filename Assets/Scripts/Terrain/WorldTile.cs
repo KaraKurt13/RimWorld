@@ -93,8 +93,6 @@ public class WorldTile
     public void DestroyWallObject(Tile tile)
     {
         Engine.Terrain.Walls.SetTile(new Vector3Int(tile.X, tile.Y, 0), null);
-        //Engine.Terrain.Walls.GetComponent<TilemapCollider2D>().enabled = false;
-        //Engine.Terrain.Walls.GetComponent<TilemapCollider2D>().enabled = true; 
     }
 
     private void PlaceGroundTiles(WorldTileSaveData data)
