@@ -176,7 +176,7 @@ public class Engine : MonoBehaviour
         wallObject.InitProperties();
         tile.Thing = wallObject;
         tile.UpdateTileDueToObject();
-        Terrain.Walls.SetTile(new Vector3Int(tile.X,tile.Y), tileBase);
+        Terrain.SetWall(tile.X, tile.Y, tileBase);
         return wallObject;
     }
 

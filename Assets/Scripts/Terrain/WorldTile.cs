@@ -50,7 +50,7 @@ public class WorldTile
     /// <returns></returns>
     public Tile GetTile(Vector2 position)
     {
-        var tilePos = Engine.Terrain.Ground.WorldToCell(position);
+        var tilePos = Engine.Terrain.WorldToCell(position);
         var x = tilePos.x;
         var y = tilePos.y;
         if (x >= Width || x < 0 || y >= Height || y < 0) return null;
@@ -86,33 +86,31 @@ public class WorldTile
         PlaceGroundTiles(worldTileData);
         InitChunks();
         PlaceObjects(worldTileData);
-        Engine.Terrain.Walls.GetComponent<TilemapCollider2D>().enabled = false;
-        Engine.Terrain.Walls.GetComponent<TilemapCollider2D>().enabled = true;
     }
 
     public void DestroyWallObject(Tile tile)
     {
-        Engine.Terrain.Walls.SetTile(new Vector3Int(tile.X, tile.Y, 0), null);
+        Engine.Terrain.SetWall(tile.X, tile.Y, null);
+        Engine.Terrain.UpdateWallsCollider();
     }
 
     private void PlaceGroundTiles(WorldTileSaveData data)
     {
-        var groundTerrain = Engine.Terrain.Ground;
-        var floorTerrain = Engine.Terrain.Floor;
+        var terrain = Engine.Terrain;
         for (int x = 0; x < Width; x++) 
         {
             for (int y = 0; y < Height; y++) 
             {
-                var tile = new Tile(x, y, Engine.Terrain.Ground.GetCellCenterWorld(new Vector3Int(x, y)));
+                var tile = new Tile(x, y, Engine.Terrain.GetCellCenterWorld(new Vector3Int(x, y)));
                 var tileData = data.Tiles[x, y];
                 tile.WorldTile = this;
                 Tiles[x, y] = tile;
-                groundTerrain.SetTile(new Vector3Int(x, y, 0), DataLibrary.TileSprites.GroundTiles[tileData.GroundType]);
+                terrain.SetGround(x, y, DataLibrary.TileSprites.GroundTiles[tileData.GroundType]);
 
                 if (tileData.FloorType != FloorTypeEnum.None)
                 {
                     var floorType = DataLibrary.TileSprites.FloorTiles[tileData.FloorType];
-                    floorTerrain.SetTile(new Vector3Int(tile.X, tile.Y, 0), floorType);
+                    terrain.SetFloor(tile.X, tile.Y, floorType);
                 }
             }
         }
@@ -145,6 +143,8 @@ public class WorldTile
                     break;
             }
         }
+
+        Engine.Terrain.UpdateWallsCollider();
     }
 
     private void PlaceGathering(GatheringObjectSaveData data)
