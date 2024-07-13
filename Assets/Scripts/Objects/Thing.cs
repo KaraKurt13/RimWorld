@@ -54,7 +54,15 @@ namespace Assets.Scripts.Objects
                 if (ThingCategory == ThingCategoryEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
                 if (Type.IsRoomBoundary) tile.UpdateTileDueToObject();
             }
+            
+            if (Collider != null) Collider.enabled = false;
+            if (TriggerCollider != null) TriggerCollider.enabled = false;
             Destroy(this.gameObject);
         }
+
+        public bool IsVisible()
+        {
+            return Tiles.Any(t => t.Visibility == TileVisibility.Visible);
+        }    
     }
 }

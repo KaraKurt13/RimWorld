@@ -38,6 +38,10 @@ public class Engine : MonoBehaviour
         VisionController.Init();
         InterfaceController.Init();
         VisionController.UpdatePlayerVision();
+        foreach (var tile in CurrentWorld.GetAllTiles())
+        {
+            tile.UpdateObjectsRendering();
+        }
     }
 
     public void Start()

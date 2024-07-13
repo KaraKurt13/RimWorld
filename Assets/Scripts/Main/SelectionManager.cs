@@ -24,7 +24,7 @@ namespace Assets.Scripts.Main
             mousePos.z = Camera.main.transform.position.z * -1; // ?????????? WHY?
             var position = Camera.main.ScreenToWorldPoint(mousePos);
             var tile = Engine.CurrentWorld.GetTile(position);
-            if (tile != null)
+            if (tile != null && tile.Visibility != TileVisibility.Undiscovered)
             {
                 SelectionInterface.DisplayTileInformation(Engine.CurrentWorld.GetTile(tile.X, tile.Y));
             }
@@ -57,6 +57,7 @@ namespace Assets.Scripts.Main
 
         private void OnClick(Tile tile)
         {
+            if (tile.Visibility == TileVisibility.Undiscovered) return;
             switch (SelectionMode)
             {
                 case OrderMode.None:

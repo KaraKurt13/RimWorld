@@ -93,10 +93,12 @@ namespace Assets.Scripts.Main
             }
 
             Destroy();
+            Engine.VisionController.UpdatePlayerVision();
         }
 
         public void Destroy()
         {
+            Collider.enabled = false;
             Destroy(this.gameObject);
         }
     }

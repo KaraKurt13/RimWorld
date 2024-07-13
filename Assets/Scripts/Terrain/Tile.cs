@@ -141,8 +141,12 @@ public class Tile
     public void SetVisibility(TileVisibility visibility)
     {
         if (Visibility == visibility) return;
-
         Visibility = visibility;
+        UpdateObjectsRendering();
+    }
+
+    public void UpdateObjectsRendering()
+    {
         switch (Visibility)
         {
             case TileVisibility.Visible:
@@ -157,7 +161,7 @@ public class Tile
                 {
                     if (Thing != null && Thing.Renderer != null)
                     {
-                        if (Thing.Tiles.Any(t => t.Visibility == TileVisibility.Visible))
+                        if (Thing.IsVisible())
                         {
                             Thing.Renderer.enabled = true;
                             break;
@@ -171,7 +175,7 @@ public class Tile
                 {
                     if (Thing != null && Thing.Renderer != null)
                     {
-                        if (Thing.Tiles.Any(t => t.Visibility == TileVisibility.Visible))
+                        if (Thing.IsVisible())
                         {
                             Thing.Renderer.enabled = true;
                             break;

@@ -12,7 +12,7 @@ namespace Assets.Scripts.Main
 
         public TileBase Fog, Undiscovered;
 
-        public Tilemap FogTilemap, UndiscoveredTilemap;
+        public Tilemap FogTilemap;
 
         private int _visionBlockLayer;
 
@@ -30,7 +30,6 @@ namespace Assets.Scripts.Main
                 for (int y = 0; y < WorldSettings.MapHeight; y++)
                 {
                     var tilePos = new Vector3Int(x, y, 0);
-                    //UndiscoveredTilemap.SetTile(tilePos, Undiscovered);
                     FogTilemap.SetTile(tilePos, Undiscovered);
                     _worldTile.GetTile(x, y).SetVisibility(TileVisibility.Undiscovered);
                 }
@@ -54,7 +53,7 @@ namespace Assets.Scripts.Main
 
                 if (hit.collider != null)
                 {
-                    Debug.Log("hit!");
+                    //Debug.DrawLine(pos, tile.Center, Color.red, 3f);
                     if (tile.Visibility == TileVisibility.Visible)
                     {
                         tile.SetVisibility(TileVisibility.Fog);
@@ -70,6 +69,7 @@ namespace Assets.Scripts.Main
                     }
                     continue;
                 }
+                Debug.DrawLine(pos, tile.Center, Color.green, 3f);
                 tile.SetVisibility(TileVisibility.Visible);
                 visibleTiles.Add(tile);
                 FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), null);
