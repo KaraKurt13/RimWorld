@@ -19,9 +19,12 @@ public class InterfaceController : MonoBehaviour
 
     public ActionBarComponent ActionBarComponent;
 
+    public RadarComponent RadarComponent;
+
     public void Update()
     {
         ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
+        //RadarComponent.ShowIf()
     }
 
     public void Init()
