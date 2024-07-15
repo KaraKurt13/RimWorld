@@ -11,6 +11,7 @@ namespace Assets.Scripts.Objects.Properties
     [XmlInclude(typeof(OxygenProducerPropertyType))]
     [XmlInclude(typeof(MineableResourcePropertyType))]
     [XmlInclude(typeof(GatherableResourcePropertyType))]
+    [XmlInclude(typeof(DevicePropertyType))]
     public abstract class PropertyType
     {
         public abstract PropertyTypeEnum Type { get; }

@@ -5,77 +5,91 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InterfaceController : MonoBehaviour
+namespace Assets.Scripts.UI
 {
-    public Engine Engine;
-
-    public SelectionInterface SelectionInterface;
-
-    public InventoryInterface InventoryInterface;
-
-    public Transform DeviceInterfacesContainer;
-
-    public UI_CraftingStation UI_CraftingStation;
-
-    public ActionBarComponent ActionBarComponent;
-
-    public RadarComponent RadarComponent;
-
-    public void Update()
+    public class InterfaceController : MonoBehaviour
     {
-        ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
-        //RadarComponent.ShowIf()
-    }
+        public Engine Engine;
 
-    public void Init()
-    {
-        InventoryInterface.Init();
-    }
+        public SelectionInterface SelectionInterface;
 
-    public void DisplayDeviceInterface(Thing building)
-    {
-        var type = building.Type;
-        switch (type.Type)
+        public DeviceComponentsController DeviceComponentsController;
+
+        public InventoryInterface InventoryInterface;
+
+        public UI_CraftingStation UI_CraftingStation;
+
+        public ActionBarComponent ActionBarComponent;
+
+        public RadarComponent RadarComponent;
+
+        public void NotifyChange()
         {
-            case ThingTypeEnum.MainTerminal:
-                DisplayMainTerminal();
-                break;
-            case ThingTypeEnum.Radar:
-                DisplayRadar();
-                break;
-            case ThingTypeEnum.WeatherControl:
-                DisplayWeatherControl();
-                break;
-            case ThingTypeEnum.OxygenGenerator:
-                DisplayOxygenGenerator();
-                break;
+            ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
+            if (Engine.Player.InteractedThing != null)
+            {
+                var propType = Engine.Player.InteractedThing.Property.Type;
+                if (propType == PropertyTypeEnum.Device)
+                    DeviceComponentsController.ComponentsUpdate();
+                else
+                    DeviceComponentsController.HideAll();
+            }
+            else
+            {
+                DeviceComponentsController.HideAll();
+            }
         }
-        DeviceInterfacesContainer.Find(type.ToString()).gameObject.SetActive(true);
-    }
 
-    private void DisplayMainTerminal() // add properties
-    {
+        public void Init()
+        {
+            InventoryInterface.Init();
+            DeviceComponentsController.Init();
+        }
 
-    }
+        public void DisplayDeviceInterface(Thing building)
+        {
+            var type = building.Type;
+            switch (type.Type)
+            {
+                case ThingTypeEnum.MainTerminal:
+                    DisplayMainTerminal();
+                    break;
+                case ThingTypeEnum.Radar:
+                    DisplayRadar();
+                    break;
+                case ThingTypeEnum.WeatherControl:
+                    DisplayWeatherControl();
+                    break;
+                case ThingTypeEnum.OxygenGenerator:
+                    DisplayOxygenGenerator();
+                    break;
+            }
+        }
 
-    private void DisplayRadar()
-    {
+        private void DisplayMainTerminal() // add properties
+        {
 
-    }
+        }
 
-    private void DisplayWeatherControl()
-    {
+        private void DisplayRadar()
+        {
 
-    }
+        }
 
-    private void DisplayOxygenGenerator()
-    {
+        private void DisplayWeatherControl()
+        {
 
-    }
+        }
 
-    public void DisplayCraftingStation(Thing building)
-    {
-        var craftingStation = (CraftingStation)building.Properties[PropertyTypeEnum.CraftingStation];
-        UI_CraftingStation.DisplayCraftableStationInterface(craftingStation);
+        private void DisplayOxygenGenerator()
+        {
+
+        }
+
+        public void DisplayCraftingStation(Thing building)
+        {
+            var craftingStation = (CraftingStation)building.Property;
+            UI_CraftingStation.DisplayCraftableStationInterface(craftingStation);
+        }
     }
 }

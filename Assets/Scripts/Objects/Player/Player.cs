@@ -29,8 +29,6 @@ public class Player : MonoBehaviour
 
     public Tile CurrentTile;
 
-    private OrderObject _interactedOrder;
-
     public void Init()
     {
         SetPosition(Engine.CurrentWorld.GetTile(123, 122).Center);
@@ -38,6 +36,7 @@ public class Player : MonoBehaviour
         CraftingSystem = new CraftingSystem(Engine, this);
         EventManager.InventoryEvent.ItemPickedUp?.AddListener(Inventory.Add);
         CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);
+        Engine.InterfaceController.NotifyChange();
     }
 
     private void Update()
@@ -56,13 +55,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void CancelAction()
-    {
-        CurrentAction = ActionTypeEnum.None;
-        _interactedObject = null;
-        _interactedOrder = null;
-    }
-
+    #region Oxygen
     public float OxygenValue = 10, MaxOxygenValue = 10;
 
     public void OxygenTick()
@@ -91,23 +84,30 @@ public class Player : MonoBehaviour
             // Dosomething
         }
     }
+    #endregion Oxygen
+
+    #region Interaction
+    public Thing InteractedThing;
+
+    private OrderObject _interactedOrder;
 
     public void InteractWithThing(Thing thing)
     {
-        Debug.Log(thing.ThingCategory);
+        InteractedThing = thing;
         switch (thing.ThingCategory)
         {
             case ThingCategoryEnum.Building:
                 {
                     var building = thing;
                     InteractWithBuilding(building);
-                    break; 
+                    break;
                 }
 
             case ThingCategoryEnum.DroppedItem:
                 {
                     var droppedItem = thing.GetComponent<DroppedItem>();
                     droppedItem.PickUp(Inventory);
+                    InteractedThing = null;
                     break;
                 }
             case ThingCategoryEnum.GatheringObject:
@@ -117,19 +117,13 @@ public class Player : MonoBehaviour
                     break;
                 }
         }
-    }
-
-    public void InteractWithOrder(OrderObject order)
-    {
-        CurrentAction = ActionTypeEnum.Order;
-        _interactedObject = null;
-        _interactedOrder = order;
-        _timeForActionFinish = 2f;
+        Engine.InterfaceController.NotifyChange();
     }
 
     private void InteractWithBuilding(Thing building)
     {
-        switch (building.Properties.First().Key)
+        InteractedThing = building;
+        switch (building.Property.Type)
         {
             case PropertyTypeEnum.ItemsContainer:
                 EventManager.UIEvent.ContainerOpened?.Invoke(building);
@@ -140,7 +134,7 @@ public class Player : MonoBehaviour
                 Engine.InterfaceController.DisplayCraftingStation(building);
                 break;
             case PropertyTypeEnum.Door:
-                var prop = (Door)building.Properties[PropertyTypeEnum.Door]; // temp, TODO: later add check for different doors
+                var prop = (Door)building.Property; // temp, TODO: later add check for different doors
                 prop.ToggleDoor();
                 Engine.VisionController.UpdatePlayerVision();
                 break;
@@ -149,18 +143,38 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void InteractWithOrder(OrderObject order)
+    {
+        CurrentAction = ActionTypeEnum.Order;
+        InteractedThing = null;
+        _interactedOrder = order;
+        _timeForActionFinish = 2f;
+        Debug.Log(_timeForActionFinish);
+        Engine.InterfaceController.NotifyChange();
+    }
+
+    public void CancelAction()
+    {
+        CurrentAction = ActionTypeEnum.None;
+        InteractedThing = null;
+        _interactedOrder = null;
+        _actionProgress = 0f;
+        Engine.InterfaceController.NotifyChange();
+    }
+
+    #endregion Interaction
+
+
     private void StartGathering(Thing obj)
     {
         CurrentAction = ActionTypeEnum.Gathering;
-        _interactedObject = obj;
+        InteractedThing = obj;
         _timeForActionFinish = 2f;
     }
 
     private float _actionProgress = 0f, _timeForActionFinish = 0f;
 
     public float NormalizedActionProgress;
-
-    private Thing _interactedObject;
 
     private void Action()
     {
@@ -179,9 +193,9 @@ public class Player : MonoBehaviour
         {
             case ActionTypeEnum.Gathering:
                 {
-                    var gatheringObject = (Thing)_interactedObject;
-                    //gatheringObject.CompleteGathering();
-                    _interactedObject = null;
+                    var gathering = (GatherableResource)InteractedThing.Property;
+                    gathering.CompleteGathering();
+                    InteractedThing = null;
                     break;
                 }
             case ActionTypeEnum.Order:
@@ -196,6 +210,7 @@ public class Player : MonoBehaviour
         _timeForActionFinish = 0f;
         _actionProgress = 0f;
         CurrentAction = ActionTypeEnum.None;
+        Engine.InterfaceController.NotifyChange();
     }
 
     public void DropItem(ItemTypeEnum item)

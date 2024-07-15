@@ -18,7 +18,7 @@ namespace Assets.Scripts.Objects.Properties
             var closedSprite = building.AltStateSprites["Closed"];
             var defaultDoor = new Door(building.Renderer, openedSprite, closedSprite, building.Collider);
             defaultDoor.IsOxygenConductive = IsOxygenConductive;
-            building.Properties.Add(PropertyTypeEnum.Door, defaultDoor);
+            building.Property = defaultDoor;
         }
     }
 }

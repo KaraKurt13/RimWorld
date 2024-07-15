@@ -102,7 +102,6 @@ public static class WorldGenerator
         var tileForMineral = tile;
         for (int i = 0; i < depositAmount; i++)
         {
-            Debug.Log(tileForMineral.Object);
             var saveData = tileForMineral.Object as WallSaveData;
             saveData.Type = type;
             tileForMineral.Object = saveData;

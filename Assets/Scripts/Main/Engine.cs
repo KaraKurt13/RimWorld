@@ -2,6 +2,7 @@ using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
+using Assets.Scripts.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -155,7 +156,7 @@ public class Engine : MonoBehaviour
         }
 
         thing.InitProperties();
-        if (thing.Properties.Any(t => t.Key == PropertyTypeEnum.OxygenProducer))
+        if (thing.Property?.Type == PropertyTypeEnum.OxygenProducer)
         {
             OxygenSystem.OxygenProducers.Add(thing);
         }

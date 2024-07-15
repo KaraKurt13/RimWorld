@@ -22,7 +22,7 @@ namespace Assets.Scripts.Objects
 
         public ThingOrientation Orientation;
 
-        public Dictionary<PropertyTypeEnum, Property> Properties { get; set; } = new();
+        public Property Property { get; set; }
 
         public List<Tile> Tiles = new List<Tile>();
 

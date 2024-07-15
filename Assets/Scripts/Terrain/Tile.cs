@@ -292,9 +292,9 @@ public class Tile
 
     public bool IsOxygenProductive()
     {
-        if (Thing != null && Thing.Properties.ContainsKey(PropertyTypeEnum.Door))
+        if (Thing != null && Thing.Property?.Type == PropertyTypeEnum.Door)
         {
-            var prop = Thing.Properties[PropertyTypeEnum.Door] as Door;
+            var prop = Thing.Property as Door;
             if (prop.IsOxygenConductive) return true;
         }
         return !HasRoomBoundaryObject();
@@ -311,9 +311,9 @@ public class Tile
     private float GetOxygenPenalties()
     {
         float total = 0;
-        if (Thing != null && Thing.Properties.ContainsKey(PropertyTypeEnum.Door) && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
+        if (Thing != null && Thing.Property?.Type == PropertyTypeEnum.Door && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
         {
-            var prop = Thing.Properties[PropertyTypeEnum.Door] as Door;
+            var prop = Thing.Property as Door;
             total += prop.IsLocked ? 0.2f : 0.8f;
         }
 

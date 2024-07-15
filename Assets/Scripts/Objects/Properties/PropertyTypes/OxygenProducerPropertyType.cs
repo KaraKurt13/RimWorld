@@ -12,8 +12,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public override void InitProperty(Thing thing)
         {
-            var producer = new OxygenProducer(ProduceValue);
-            thing.Properties.Add(PropertyTypeEnum.OxygenProducer, producer);
+            thing.Property = new OxygenProducer(ProduceValue);
         }
     }
 }

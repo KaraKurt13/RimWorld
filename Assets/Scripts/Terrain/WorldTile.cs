@@ -73,7 +73,16 @@ public class WorldTile
         for (int y = -radius; y <= radius; y++)
             for (int x = -radius; x <= radius; x++)
                 if (x * x + y * y <= radius * radius)
-                    yield return GetTile(centerTile.X + x, centerTile.Y + y);
+                {
+                    var tile = GetTile(centerTile.X + x, centerTile.Y + y);
+                    if (tile != null) yield return tile;
+                }
+    }
+
+    public IEnumerable<Tile> GetTilesRing(Tile centerTile, int radius)
+    {
+        var circle = GetTilesCircle(centerTile, radius);
+        return circle.Where(t => t.GetOrthogonalNeighbours().Any(n => !circle.Contains(n)));
     }
 
     public void InitTerrain()

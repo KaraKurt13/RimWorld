@@ -47,7 +47,7 @@ namespace Assets.Scripts.Main
             foreach (var building in OxygenProducers)
             {
                 if (building.Tiles.Any(t => t.RelatedRoom == null)) return;
-                var property = building.Properties[PropertyTypeEnum.OxygenProducer] as OxygenProducer;
+                var property = building.Property as OxygenProducer;
                 var produceValue = property.ProduceValue;
                 var tiles = building.Tiles;
 

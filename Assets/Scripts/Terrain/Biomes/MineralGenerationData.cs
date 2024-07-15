@@ -12,8 +12,6 @@ public class MineralGenerationData
 
     public int CalculateMineralDeposits(int stoneTilesCount)
     {
-        Debug.Log(MineralRatio);
-        Debug.Log(stoneTilesCount * MineralRatio);
         return Mathf.FloorToInt(stoneTilesCount * MineralRatio);
     }
 }

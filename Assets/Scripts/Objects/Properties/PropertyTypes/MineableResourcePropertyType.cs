@@ -14,8 +14,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public override void InitProperty(Thing thing)
         {
-            var prop = new MineableResource(ItemDrop, RequiredMiningLevel);
-            thing.Properties.Add(PropertyTypeEnum.MineableResource, prop);
+            thing.Property = new MineableResource(ItemDrop, RequiredMiningLevel);
         }
     }
 }

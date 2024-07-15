@@ -4849,6 +4849,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1120181848}
+  - component: {fileID: 1120181849}
   m_Layer: 5
   m_Name: Devices
   m_TagString: Untagged
@@ -4876,6 +4877,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1120181849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120181847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47ae23da7688635488647404ecb72083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 406199822}
+  RadarComponent: {fileID: 28393349}
 --- !u!1 &1136380508
 GameObject:
   m_ObjectHideFlags: 0
@@ -6834,6 +6849,7 @@ MonoBehaviour:
   VisionRange: 13
   OxygenValue: 10
   MaxOxygenValue: 10
+  InteractedThing: {fileID: 0}
   NormalizedActionProgress: 0
 --- !u!212 &1747130550
 SpriteRenderer:
@@ -7623,7 +7639,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1860102520}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 28393349}
+        m_TargetAssemblyTypeName: Assets.Scripts.UI.RadarComponent, Assembly-CSharp
+        m_MethodName: StartScanning
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1860102520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8041,10 +8069,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Engine: {fileID: 406199822}
   SelectionInterface: {fileID: 2029991742}
+  DeviceComponentsController: {fileID: 1120181849}
   InventoryInterface: {fileID: 2029991743}
-  DeviceInterfacesContainer: {fileID: 1200782263}
   UI_CraftingStation: {fileID: 474501579}
   ActionBarComponent: {fileID: 1795146241}
+  RadarComponent: {fileID: 0}
 --- !u!114 &2029991742
 MonoBehaviour:
   m_ObjectHideFlags: 0

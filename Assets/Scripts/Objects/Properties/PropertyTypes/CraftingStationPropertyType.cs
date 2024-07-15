@@ -14,7 +14,7 @@ namespace Assets.Scripts.Objects.Properties
         {
             var craftStation = new CraftingStation();
             craftStation.CraftableItems = CraftableItems;
-            thing.Properties.Add(Type, craftStation);
+            thing.Property = craftStation;
         }
     }
 }

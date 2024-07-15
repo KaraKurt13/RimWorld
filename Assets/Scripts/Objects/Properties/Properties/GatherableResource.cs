@@ -4,16 +4,20 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class GatherableResourcePropertyType : PropertyType
+    public class GatherableResource : Property
     {
         public override PropertyTypeEnum Type => PropertyTypeEnum.GatherableResource;
 
         public List<ItemDrop> ItemDrop;
 
-        public override void InitProperty(Thing thing)
+        public GatherableResource(List<ItemDrop> itemDrops)
         {
-            var prop = new GatherableResource(ItemDrop);
-            thing.Properties.Add(Type, prop);
+            ItemDrop = itemDrops;
+        }
+
+        public void CompleteGathering()
+        {
+
         }
     }
 }
