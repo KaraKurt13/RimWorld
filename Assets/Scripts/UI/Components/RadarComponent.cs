@@ -16,16 +16,6 @@ namespace Assets.Scripts.UI
 
         public void InitRadarMap()
         {
-            return;
-            MapTexture = new Texture2D(WorldSettings.MapWidth, WorldSettings.MapHeight);
-            foreach (var tile in Engine.CurrentWorld.GetAllTiles())
-            {
-                if (tile.Thing == null) continue;
-                var color = tile.Thing.ThingCategory == ThingCategoryEnum.Wall ? Color.black : Color.grey;
-                MapTexture.SetPixel(tile.X, tile.Y, color);
-            }
-            MapTexture.Apply();
-            Map.texture = MapTexture;
         }
 
         private Coroutine _scanningCoroutine;
