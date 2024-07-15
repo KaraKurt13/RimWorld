@@ -18,7 +18,6 @@ namespace Assets.Scripts.UI
 
         public void SetProgess(float progress)
         {
-            Debug.Log(progress);
             ProgressBar.localScale = new Vector2(progress, 1);
         }
 

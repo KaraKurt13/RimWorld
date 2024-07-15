@@ -33,11 +33,13 @@ namespace Assets.Scripts.UI
                     DeviceComponentsController.ComponentsUpdate();
                 else
                     DeviceComponentsController.HideAll();
+
             }
             else
             {
                 DeviceComponentsController.HideAll();
             }
+
         }
 
         public void Init()
