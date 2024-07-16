@@ -280,13 +280,14 @@ GameObject:
   - component: {fileID: 121191550}
   - component: {fileID: 121191552}
   - component: {fileID: 121191551}
+  - component: {fileID: 121191553}
   m_Layer: 5
   m_Name: Container
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &121191550
 RectTransform:
   m_ObjectHideFlags: 0
@@ -304,9 +305,9 @@ RectTransform:
   - {fileID: 1029633590}
   m_Father: {fileID: 1302105586}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1622.5, y: -540}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 578.4531, y: 722.3484}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &121191551
@@ -347,6 +348,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 121191549}
   m_CullTransparentMesh: 1
+--- !u!114 &121191553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121191549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f17905b89a669b544b768ec5b86c1a25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 406199822}
+  SlotPrefab: {fileID: 6674453117937003401, guid: 57e8eda5702193b4dbf8cfb7d5e5c02d, type: 3}
+  Slots: {fileID: 1029633590}
 --- !u!1 &122988127
 GameObject:
   m_ObjectHideFlags: 0
@@ -2039,6 +2055,7 @@ GameObject:
   - component: {fileID: 563649145}
   - component: {fileID: 563649147}
   - component: {fileID: 563649146}
+  - component: {fileID: 563649148}
   m_Layer: 5
   m_Name: Description
   m_TagString: Untagged
@@ -2064,9 +2081,9 @@ RectTransform:
   - {fileID: 771783129}
   m_Father: {fileID: 1723514070}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1100, y: -361.385}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 400, y: 722.77}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &563649146
@@ -2107,6 +2124,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 563649144}
   m_CullTransparentMesh: 1
+--- !u!114 &563649148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563649144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2be362c0d1a320e409ed9a724130f59c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 406199822}
+  Name: {fileID: 1789202538}
+  Description: {fileID: 2143327552}
+  DropButton: {fileID: 771783130}
 --- !u!1 &575927665
 GameObject:
   m_ObjectHideFlags: 0
@@ -3295,13 +3328,14 @@ GameObject:
   - component: {fileID: 751101714}
   - component: {fileID: 751101716}
   - component: {fileID: 751101715}
+  - component: {fileID: 751101717}
   m_Layer: 5
   m_Name: Inventory
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &751101714
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3360,6 +3394,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 751101713}
   m_CullTransparentMesh: 1
+--- !u!114 &751101717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 751101713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6312e92081f68364ca110fa8debf3ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 406199822}
+  Slots: {fileID: 892330865}
+  SlotPrefab: {fileID: 6674453117937003401, guid: 57e8eda5702193b4dbf8cfb7d5e5c02d, type: 3}
+  ItemDescriptionSubcomponent: {fileID: 563649148}
+  ItemsContainerSubcomponent: {fileID: 121191553}
 --- !u!1 &771783128
 GameObject:
   m_ObjectHideFlags: 0
@@ -6659,6 +6710,7 @@ GameObject:
   - component: {fileID: 1723514071}
   - component: {fileID: 1723514073}
   - component: {fileID: 1723514074}
+  - component: {fileID: 1723514075}
   m_Layer: 5
   m_Name: PlayerInventory
   m_TagString: Untagged
@@ -6684,8 +6736,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -540}
-  m_SizeDelta: {x: 1300, y: 722.77}
+  m_AnchoredPosition: {x: 658.27344, y: -540}
+  m_SizeDelta: {x: 1300, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1723514071
 MonoBehaviour:
@@ -6765,6 +6817,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 2
   m_VerticalFit: 2
+--- !u!114 &1723514075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723514069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6312e92081f68364ca110fa8debf3ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 406199822}
+  Slots: {fileID: 892330865}
+  SlotPrefab: {fileID: 6674453117937003401, guid: 57e8eda5702193b4dbf8cfb7d5e5c02d, type: 3}
+  ItemDescriptionSubcomponent: {fileID: 0}
+  ItemsContainerSubcomponent: {fileID: 0}
 --- !u!1 &1747130545
 GameObject:
   m_ObjectHideFlags: 0
@@ -8070,6 +8139,7 @@ MonoBehaviour:
   Engine: {fileID: 406199822}
   SelectionInterface: {fileID: 2029991742}
   DeviceComponentsController: {fileID: 1120181849}
+  PlayerInventoryComponent: {fileID: 751101717}
   InventoryInterface: {fileID: 2029991743}
   UI_CraftingStation: {fileID: 474501579}
   ActionBarComponent: {fileID: 1795146241}

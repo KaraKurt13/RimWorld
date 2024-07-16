@@ -149,7 +149,6 @@ public class Player : MonoBehaviour
         InteractedThing = null;
         _interactedOrder = order;
         _timeForActionFinish = 2f;
-        Debug.Log(_timeForActionFinish);
         Engine.InterfaceController.NotifyChange();
     }
 
@@ -229,6 +228,7 @@ public class Player : MonoBehaviour
                 {
                     Engine.CreateDroppedItem(item, itemAmount, fTile);
                     Inventory.Remove(item, itemAmount);
+                    Engine.InterfaceController.NotifyChange();
                     return;
                 }
             }
@@ -238,6 +238,7 @@ public class Player : MonoBehaviour
         {
             Engine.CreateDroppedItem(item, itemAmount, currentTile);
             Inventory.Remove(item, itemAmount);
+            Engine.InterfaceController.NotifyChange();
             return;
         }
         
@@ -245,6 +246,7 @@ public class Player : MonoBehaviour
         if (tile == null) return;
         Engine.CreateDroppedItem(item, itemAmount, tile);
         Inventory.Remove(item, itemAmount);
+        Engine.InterfaceController.NotifyChange();
     }
 
     public void PutItemToContainer(ItemsContainer container, ItemTypeEnum type)
@@ -257,6 +259,7 @@ public class Player : MonoBehaviour
         var amount = Inventory.Container[type];
         container.Add(type, amount);
         Inventory.Remove(type, amount);
+        Engine.InterfaceController.NotifyChange();
     }
 
     public void SetPosition(Vector2 pos)

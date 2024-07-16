@@ -14,6 +14,7 @@ namespace Assets.Scripts.UI
         public SelectionInterface SelectionInterface;
 
         public DeviceComponentsController DeviceComponentsController;
+        public PlayerInventoryComponent PlayerInventoryComponent;
 
         public InventoryInterface InventoryInterface;
 
@@ -25,27 +26,24 @@ namespace Assets.Scripts.UI
 
         public void NotifyChange()
         {
-            ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
-            if (Engine.Player.InteractedThing != null)
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
-                var propType = Engine.Player.InteractedThing.Property.Type;
-                if (propType == PropertyTypeEnum.Device)
-                    DeviceComponentsController.ComponentsUpdate();
-                else
-                    DeviceComponentsController.HideAll();
-
-            }
-            else
-            {
+                PlayerInventoryComponent.Hide();
                 DeviceComponentsController.HideAll();
+                return;
             }
+            ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
+            PlayerInventoryComponent.ShowIf(Input.GetKeyDown(KeyCode.I)
+                || Engine.Player.InteractedThing?.Property?.Type == PropertyTypeEnum.ItemsContainer); ;
+            DeviceComponentsController.ComponentsUpdate();
 
         }
 
         public void Init()
         {
-            InventoryInterface.Init();
+            //InventoryInterface.Init();
             DeviceComponentsController.Init();
+            PlayerInventoryComponent.Init();
         }
 
         public void DisplayDeviceInterface(Thing building)

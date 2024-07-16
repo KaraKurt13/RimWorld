@@ -1,0 +1,34 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Assets.Scripts.UI
+{
+    public class ItemDescriptionSubcomponent : MonoBehaviour
+    {
+        public Engine Engine;
+
+        public TextMeshProUGUI Name, Description;
+
+        public Button DropButton;
+
+        public void Undraw()
+        {
+            Name.text = string.Empty;
+            Description.text = string.Empty;
+            DropButton.onClick.RemoveAllListeners();
+            DropButton.gameObject.SetActive(false);
+        }
+
+        public void Draw(ItemTypeEnum item)
+        {
+            var type = DataLibrary.Items[item];
+            Name.text = type.Name;
+            Description.text = type.Description;
+            DropButton.onClick.AddListener(() => { Engine.Player.DropItem(item); });
+            DropButton.gameObject.SetActive(true);
+        }
+    }
+}

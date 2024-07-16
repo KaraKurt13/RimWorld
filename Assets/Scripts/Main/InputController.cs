@@ -61,9 +61,15 @@ public class InputController : MonoBehaviour
             }
         }
 
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Player.CancelAction();
+            Engine.InterfaceController.NotifyChange();
+        }
+
         if (Input.GetKeyDown(KeyCode.I))
         {
-            Engine.InterfaceController.InventoryInterface.ToggleInventoryUI();
+            Engine.InterfaceController.NotifyChange();
         }
     }
 
@@ -78,7 +84,6 @@ public class InputController : MonoBehaviour
         {
             if (hits.Any(t => t.collider.GetComponentInParent<OrderObject>() != null))
             {
-                Debug.Log("Order!");
                 var order = hits.First(h => h.collider.GetComponentInParent<OrderObject>() != null).collider.GetComponentInParent<OrderObject>();
                 if (_lastInteractableObject != null)
                 {
