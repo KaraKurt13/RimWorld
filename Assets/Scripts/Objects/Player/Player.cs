@@ -131,7 +131,7 @@ public class Player : MonoBehaviour
             case PropertyTypeEnum.Device:
                 break;
             case PropertyTypeEnum.CraftingStation:
-                Engine.InterfaceController.DisplayCraftingStation(building);
+                Engine.InterfaceController.NotifyChange();
                 break;
             case PropertyTypeEnum.Door:
                 var prop = (Door)building.Property; // temp, TODO: later add check for different doors

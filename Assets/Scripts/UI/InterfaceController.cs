@@ -16,16 +16,14 @@ namespace Assets.Scripts.UI
         public DeviceComponentsController DeviceComponentsController;
         public PlayerInventoryComponent PlayerInventoryComponent;
         public ActionBarComponent ActionBarComponent;
-
-        public UI_CraftingStation UI_CraftingStation;
-
-
+        public CraftingStationComponent CraftingStationComponent;
 
         public void NotifyChange()
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 PlayerInventoryComponent.Hide();
+                CraftingStationComponent.Hide();
                 DeviceComponentsController.HideAll();
                 return;
             }
@@ -33,7 +31,7 @@ namespace Assets.Scripts.UI
             PlayerInventoryComponent.ShowIf(Input.GetKeyDown(KeyCode.I)
                 || Engine.Player.InteractedThing?.Property?.Type == PropertyTypeEnum.ItemsContainer); ;
             DeviceComponentsController.ComponentsUpdate();
-
+            CraftingStationComponent.ShowIf(Engine.Player.InteractedThing?.Property?.Type == PropertyTypeEnum.CraftingStation);
         }
 
         public void Init()
@@ -42,10 +40,12 @@ namespace Assets.Scripts.UI
             PlayerInventoryComponent.Init();
         }
 
-        public void DisplayCraftingStation(Thing building)
+        public bool HasMovementBlockingInterface()
         {
-            var craftingStation = (CraftingStation)building.Property;
-            UI_CraftingStation.DisplayCraftableStationInterface(craftingStation);
+            if (PlayerInventoryComponent.isActiveAndEnabled) return true;
+            if (DeviceComponentsController.isActiveAndEnabled) return true;
+
+            return false;
         }
     }
 }

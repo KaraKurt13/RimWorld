@@ -489,7 +489,6 @@ GameObject:
   - component: {fileID: 189435909}
   - component: {fileID: 189435911}
   - component: {fileID: 189435910}
-  - component: {fileID: 189435912}
   m_Layer: 5
   m_Name: Description
   m_TagString: Untagged
@@ -555,21 +554,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 189435908}
   m_CullTransparentMesh: 1
---- !u!114 &189435912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 189435908}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b19467a85d92d1418693cb59ed055ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  NameText: {fileID: 1871132449}
-  DescriptionText: {fileID: 220495853}
-  DescriptionContainer: {fileID: 590118930}
 --- !u!1 &196783933
 GameObject:
   m_ObjectHideFlags: 0
@@ -1373,7 +1357,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 402917724}
-  - component: {fileID: 402917725}
   m_Layer: 5
   m_Name: Result
   m_TagString: Untagged
@@ -1402,20 +1385,6 @@ RectTransform:
   m_AnchoredPosition: {x: 225, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &402917725
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 402917723}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 96d7a482245a32448a8b38897c306dde, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Amount: {fileID: 1138672823}
-  Sprite: {fileID: 834312411}
 --- !u!1 &405397871
 GameObject:
   m_ObjectHideFlags: 0
@@ -1844,7 +1813,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1200782263}
-  - {fileID: 474501578}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1861,14 +1829,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 474501578}
-  - component: {fileID: 474501579}
+  - component: {fileID: 474501580}
   m_Layer: 5
   m_Name: CraftStation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &474501578
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1876,21 +1844,21 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 474501577}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 738512872}
   - {fileID: 951092840}
-  m_Father: {fileID: 464213589}
+  m_Father: {fileID: 2029991740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &474501579
+--- !u!114 &474501580
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1899,18 +1867,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 474501577}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69aa2855135621f40a279d3e697e0a16, type: 3}
+  m_Script: {fileID: 11500000, guid: 38abf3c4013e14542957ec49f96fa6bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Engine: {fileID: 406199822}
-  CraftableItemsContainer: {fileID: 237441328}
-  Ingredients: {fileID: 2096198456}
-  CraftResult: {fileID: 402917725}
-  CraftableItemDescription: {fileID: 189435912}
-  CreateButton: {fileID: 637760548}
-  Recipe: {fileID: 122988127}
+  CraftableItems: {fileID: 237441328}
   CraftableItemPrefab: {fileID: 3731696655095568279, guid: 9c1091b2bdb57f04e9bd2238a00ad2d2, type: 3}
+  ResultAmount: {fileID: 1138672823}
+  ResultSprite: {fileID: 834312411}
   IngredientPrefab: {fileID: 4640589556012917000, guid: cb44da5b073be0347be1edc46d60425d, type: 3}
+  Ingredients: {fileID: 2096198456}
+  CreateButton: {fileID: 637760548}
+  RecipeContainer: {fileID: 122988127}
+  ItemName: {fileID: 1871132449}
+  DescriptionText: {fileID: 220495853}
+  DescriptionContainer: {fileID: 590118930}
 --- !u!1 &558264654
 GameObject:
   m_ObjectHideFlags: 0
@@ -8117,6 +8088,7 @@ RectTransform:
   - {fileID: 248733114}
   - {fileID: 1108939743}
   - {fileID: 399208964}
+  - {fileID: 474501578}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -8141,7 +8113,7 @@ MonoBehaviour:
   DeviceComponentsController: {fileID: 1120181849}
   PlayerInventoryComponent: {fileID: 751101717}
   ActionBarComponent: {fileID: 1795146241}
-  UI_CraftingStation: {fileID: 474501579}
+  CraftingStationComponent: {fileID: 474501580}
 --- !u!114 &2029991742
 MonoBehaviour:
   m_ObjectHideFlags: 0

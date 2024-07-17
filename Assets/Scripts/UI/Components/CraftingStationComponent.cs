@@ -1,0 +1,115 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using Assets.Scripts.Objects.Properties;
+using UnityEngine.UI;
+using Assets.Scripts.Craft;
+
+namespace Assets.Scripts.UI
+{
+    public class CraftingStationComponent : ComponentBase
+    {
+        public Transform CraftableItems;
+
+        public GameObject CraftableItemPrefab;
+        
+        // ADD UPDATE ON ITEMS CONTAINERS UPDATE
+        protected override void Draw()
+        {
+            var craftingStation = Engine.Player.InteractedThing.Property as CraftingStation;
+            foreach (var cItem in craftingStation.CraftableItems)
+            {
+                var settings = Instantiate(CraftableItemPrefab, CraftableItems).GetComponent<CraftableItemSubcomponent>();
+                var item = DataLibrary.Items[cItem];
+                settings.Image.sprite = item.Sprite;
+                settings.Name.text = item.Name;
+                settings.CraftRecipe = item.CraftRecipe;
+                settings.Button.onClick.AddListener(() => DrawRecipe(settings.CraftRecipe));
+                settings.GetComponent<Image>().color = Engine.Player.CraftingSystem.CraftIsPossible(settings.CraftRecipe) ? Color.green : Color.red;
+            }
+        }
+
+        protected override void Refresh()
+        {
+
+        }
+
+        protected override void Undraw()
+        {
+            foreach (Transform item in CraftableItems)
+            {
+                Destroy(item.gameObject);
+            }
+
+            UndrawDescription();
+            UndrawRecipe();
+        }
+
+
+        public TextMeshProUGUI ResultAmount;
+        public Image ResultSprite;
+
+        public GameObject IngredientPrefab;
+        public Transform Ingredients;
+
+        public Button CreateButton;
+
+        public GameObject RecipeContainer;
+
+        public void DrawRecipe(CraftRecipe recipe)
+        {
+            foreach (var ingredient in recipe.Ingredients)
+            {
+                var settings = Instantiate(IngredientPrefab, Ingredients).GetComponent<CraftIngredientSubcomponent>();
+                settings.Sprite.sprite = DataLibrary.Items[ingredient.Item].Sprite;
+                settings.Amount.text = ingredient.Amount.ToString();
+                settings.CraftIngredient = ingredient;
+                settings.GetComponent<Image>().color = Engine.Player.CraftingSystem.PlayerHasRequiredIngredient(ingredient) ? Color.green : Color.red;
+            }
+
+            var craftResult = recipe.Result;
+            var item = DataLibrary.Items[craftResult.Item];
+
+            ResultSprite.sprite = item.Sprite;
+            ResultAmount.text = craftResult.Amount.ToString();
+
+            RecipeContainer.SetActive(true);
+            DrawDescription(item);
+
+            CreateButton.onClick.AddListener(() => Engine.Player.CraftingSystem.CraftItem(item.CraftRecipe));
+            CreateButton.enabled = Engine.Player.CraftingSystem.CraftIsPossible(item.CraftRecipe) ? true : false;
+            CreateButton.gameObject.SetActive(true);
+        }
+
+        private void UndrawRecipe()
+        {
+            foreach (Transform ingredient in Ingredients)
+            {
+                Destroy(ingredient.gameObject);
+            }
+
+            RecipeContainer.SetActive(false);
+            CreateButton.onClick.RemoveAllListeners();
+            CreateButton.gameObject.SetActive(false);
+        }
+
+        public TextMeshProUGUI ItemName, DescriptionText;
+
+        public GameObject DescriptionContainer;
+
+        private void DrawDescription(Item item)
+        {
+            ItemName.text = item.Name;
+            DescriptionText.text = item.Description;
+            DescriptionContainer.SetActive(true);
+        }
+
+        private void UndrawDescription()
+        {
+            ItemName.text = string.Empty;
+            DescriptionText.text = string.Empty;
+            DescriptionContainer.SetActive(false);
+        }
+    }
+}

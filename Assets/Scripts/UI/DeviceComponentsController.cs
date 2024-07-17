@@ -24,12 +24,13 @@ namespace Assets.Scripts.UI
                 return;
             }
             var prop = Engine.Player.InteractedThing.Property as DeviceProperty;
-
+            gameObject.SetActive(true);
             RadarComponent.ShowIf(prop.DeviceType == DeviceTypeEnum.Radar);
         }
 
         public void HideAll()
         {
+            gameObject.SetActive(false);
             RadarComponent.Hide();
         }
     }
