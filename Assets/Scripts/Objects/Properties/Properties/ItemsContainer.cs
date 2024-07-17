@@ -11,11 +11,14 @@ namespace Assets.Scripts.Objects.Properties
 
         public int Size;
 
+        public string Name;
+
         public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
 
-        public ItemsContainer(int size)
+        public ItemsContainer(int size, string name)
         {
             Size = size;
+            Name = name;
         }
 
         public void Add(ItemTypeEnum item, int amount)

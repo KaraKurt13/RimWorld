@@ -362,6 +362,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Engine: {fileID: 406199822}
   SlotPrefab: {fileID: 6674453117937003401, guid: 57e8eda5702193b4dbf8cfb7d5e5c02d, type: 3}
+  ContainerName: {fileID: 1018564726}
   Slots: {fileID: 1029633590}
 --- !u!1 &122988127
 GameObject:
@@ -7256,7 +7257,7 @@ GameObject:
   - component: {fileID: 1795146240}
   - component: {fileID: 1795146241}
   m_Layer: 7
-  m_Name: Slider
+  m_Name: ActionBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8028,7 +8029,6 @@ GameObject:
   - component: {fileID: 2029991737}
   - component: {fileID: 2029991741}
   - component: {fileID: 2029991742}
-  - component: {fileID: 2029991743}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -8140,10 +8140,8 @@ MonoBehaviour:
   SelectionInterface: {fileID: 2029991742}
   DeviceComponentsController: {fileID: 1120181849}
   PlayerInventoryComponent: {fileID: 751101717}
-  InventoryInterface: {fileID: 2029991743}
-  UI_CraftingStation: {fileID: 474501579}
   ActionBarComponent: {fileID: 1795146241}
-  RadarComponent: {fileID: 0}
+  UI_CraftingStation: {fileID: 474501579}
 --- !u!114 &2029991742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8159,30 +8157,6 @@ MonoBehaviour:
   InterfaceController: {fileID: 2029991741}
   TileInformation: {fileID: 712229473}
   SelectionBox: {fileID: 265163916}
---- !u!114 &2029991743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2029991736}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 353a085df973454438a39c6137925dc8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Engine: {fileID: 406199822}
-  InterfaceController: {fileID: 2029991741}
-  PlayerInventorySlots: {fileID: 892330865}
-  ContainerInventorySlots: {fileID: 1029633590}
-  SlotPrefab: {fileID: 6674453117937003401, guid: 57e8eda5702193b4dbf8cfb7d5e5c02d, type: 3}
-  Interface: {fileID: 751101713}
-  PlayerInventoryInterface: {fileID: 1723514069}
-  DescriptionInterface: {fileID: 563649144}
-  ContainerInterface: {fileID: 121191549}
-  D_Name: {fileID: 1789202538}
-  D_ItemDescription: {fileID: 2143327552}
-  DropButton: {fileID: 771783130}
 --- !u!1 &2041702435
 GameObject:
   m_ObjectHideFlags: 0

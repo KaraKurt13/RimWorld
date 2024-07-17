@@ -1,6 +1,7 @@
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace Assets.Scripts.UI
@@ -10,6 +11,8 @@ namespace Assets.Scripts.UI
         public Engine Engine;
 
         public GameObject SlotPrefab;
+
+        public TextMeshProUGUI ContainerName;
 
         public Transform Slots;
 
@@ -44,6 +47,8 @@ namespace Assets.Scripts.UI
                 });
                 index++;
             }
+
+            ContainerName.text = _currentContainer.Name;
             gameObject.SetActive(true);
         }
 
@@ -51,6 +56,7 @@ namespace Assets.Scripts.UI
         {
             gameObject.SetActive(false);
             _currentContainer = null;
+            ContainerName.text = string.Empty;
             UndrawContainerSlots();
         }
 

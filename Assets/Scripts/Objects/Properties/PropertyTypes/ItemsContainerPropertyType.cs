@@ -13,7 +13,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public override void InitProperty(Thing thing)
         {
-            thing.Property = new ItemsContainer(Size);
+            thing.Property = new ItemsContainer(Size, thing.Name);
         }
     }
 }

@@ -15,14 +15,11 @@ namespace Assets.Scripts.UI
 
         public DeviceComponentsController DeviceComponentsController;
         public PlayerInventoryComponent PlayerInventoryComponent;
-
-        public InventoryInterface InventoryInterface;
+        public ActionBarComponent ActionBarComponent;
 
         public UI_CraftingStation UI_CraftingStation;
 
-        public ActionBarComponent ActionBarComponent;
 
-        public RadarComponent RadarComponent;
 
         public void NotifyChange()
         {
@@ -41,49 +38,8 @@ namespace Assets.Scripts.UI
 
         public void Init()
         {
-            //InventoryInterface.Init();
             DeviceComponentsController.Init();
             PlayerInventoryComponent.Init();
-        }
-
-        public void DisplayDeviceInterface(Thing building)
-        {
-            var type = building.Type;
-            switch (type.Type)
-            {
-                case ThingTypeEnum.MainTerminal:
-                    DisplayMainTerminal();
-                    break;
-                case ThingTypeEnum.Radar:
-                    DisplayRadar();
-                    break;
-                case ThingTypeEnum.WeatherControl:
-                    DisplayWeatherControl();
-                    break;
-                case ThingTypeEnum.OxygenGenerator:
-                    DisplayOxygenGenerator();
-                    break;
-            }
-        }
-
-        private void DisplayMainTerminal() // add properties
-        {
-
-        }
-
-        private void DisplayRadar()
-        {
-
-        }
-
-        private void DisplayWeatherControl()
-        {
-
-        }
-
-        private void DisplayOxygenGenerator()
-        {
-
         }
 
         public void DisplayCraftingStation(Thing building)

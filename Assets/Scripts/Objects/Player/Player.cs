@@ -32,7 +32,7 @@ public class Player : MonoBehaviour
     public void Init()
     {
         SetPosition(Engine.CurrentWorld.GetTile(123, 122).Center);
-        Inventory = new ItemsContainer(18);
+        Inventory = new ItemsContainer(18, "Player inventory");
         CraftingSystem = new CraftingSystem(Engine, this);
         EventManager.InventoryEvent.ItemPickedUp?.AddListener(Inventory.Add);
         CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);

@@ -57,11 +57,12 @@ namespace Assets.Scripts.UI
             }
         }
 
-        // ADD DESCRIPTION DRAW UNDRAW
         private void DrawPlayerInventory()
         {
             UndrawItemSlots();
+            ItemDescriptionSubcomponent.Undraw();
             ItemsContainerSubcomponent.Undraw();
+
             var items = Engine.Player.Inventory.Container.ToList();
             var index = 0;
             foreach (var item in items)
@@ -83,6 +84,7 @@ namespace Assets.Scripts.UI
         {
             var currentContainer = Engine.Player.InteractedThing.Property as ItemsContainer;
             ItemsContainerSubcomponent.Draw(currentContainer);
+            ItemDescriptionSubcomponent.Undraw();
             UndrawItemSlots();
             
             var items = Engine.Player.Inventory.Container.ToList();
