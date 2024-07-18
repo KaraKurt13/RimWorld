@@ -19,6 +19,9 @@ namespace Assets.Scripts.Objects.Properties
         {
             Size = size;
             Name = name;
+            Add(ItemTypeEnum.Stone, 1);
+            Add(ItemTypeEnum.Metal, 2);
+            Add(ItemTypeEnum.BasicComponent, 3);
         }
 
         public void Add(ItemTypeEnum item, int amount)

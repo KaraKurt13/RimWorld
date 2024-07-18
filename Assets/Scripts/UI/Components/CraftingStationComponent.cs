@@ -5,6 +5,7 @@ using UnityEngine;
 using Assets.Scripts.Objects.Properties;
 using UnityEngine.UI;
 using Assets.Scripts.Craft;
+using Unity.Burst.CompilerServices;
 
 namespace Assets.Scripts.UI
 {
@@ -22,7 +23,8 @@ namespace Assets.Scripts.UI
             {
                 var settings = Instantiate(CraftableItemPrefab, CraftableItems).GetComponent<CraftableItemSubcomponent>();
                 var item = DataLibrary.Items[cItem];
-                settings.Image.sprite = item.Sprite;
+                settings.Sprite.sprite = item.Sprite;
+                settings.Rarity.color = Constants.RarityColors[item.Rarity];
                 settings.Name.text = item.Name;
                 settings.CraftRecipe = item.CraftRecipe;
                 settings.Button.onClick.AddListener(() => DrawRecipe(settings.CraftRecipe));
@@ -48,7 +50,7 @@ namespace Assets.Scripts.UI
 
 
         public TextMeshProUGUI ResultAmount;
-        public Image ResultSprite;
+        public Image ResultSprite, ResultRarity;
 
         public GameObject IngredientPrefab;
         public Transform Ingredients;
@@ -63,6 +65,7 @@ namespace Assets.Scripts.UI
             {
                 var settings = Instantiate(IngredientPrefab, Ingredients).GetComponent<CraftIngredientSubcomponent>();
                 settings.Sprite.sprite = DataLibrary.Items[ingredient.Item].Sprite;
+                settings.Rarity.color = Constants.RarityColors[DataLibrary.Items[ingredient.Item].Rarity];
                 settings.Amount.text = ingredient.Amount.ToString();
                 settings.CraftIngredient = ingredient;
                 settings.GetComponent<Image>().color = Engine.Player.CraftingSystem.PlayerHasRequiredIngredient(ingredient) ? Color.green : Color.red;
@@ -72,6 +75,7 @@ namespace Assets.Scripts.UI
             var item = DataLibrary.Items[craftResult.Item];
 
             ResultSprite.sprite = item.Sprite;
+            ResultRarity.color = Constants.RarityColors[item.Rarity];
             ResultAmount.text = craftResult.Amount.ToString();
 
             RecipeContainer.SetActive(true);

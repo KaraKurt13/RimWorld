@@ -9,6 +9,8 @@ public class Item
 
     public ItemTypeEnum Type;
 
+    public ItemRarity Rarity;
+
     public string Description;
 
     public Sprite Sprite;

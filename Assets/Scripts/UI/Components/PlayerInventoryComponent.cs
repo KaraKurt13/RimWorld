@@ -50,7 +50,8 @@ namespace Assets.Scripts.UI
         {
             foreach (var slot in _inventorySlots)
             {
-                slot.Image.sprite = null;
+                slot.Sprite.sprite = null;
+                slot.Rarity.color = Constants.RarityColors[ItemRarity.None];
                 slot.ItemType = ItemTypeEnum.None;
                 slot.Button.onClick.RemoveAllListeners();
                 slot.Amount.gameObject.SetActive(false);
@@ -70,7 +71,8 @@ namespace Assets.Scripts.UI
                 var slot = _inventorySlots[index];
                 if (slot.ItemType == item.Key) continue;
                 var itemData = DataLibrary.Items[item.Key];
-                slot.Image.sprite = itemData.Sprite;
+                slot.Sprite.sprite = itemData.Sprite;
+                slot.Rarity.color = Constants.RarityColors[itemData.Rarity];
                 slot.ItemType = item.Key;
                 slot.Button.onClick.RemoveAllListeners();
                 slot.Button.onClick.AddListener(() => { ItemDescriptionSubcomponent.Draw(item.Key); });
@@ -94,7 +96,8 @@ namespace Assets.Scripts.UI
                 var slot = _inventorySlots[index];
                 if (slot.ItemType == item.Key) continue;
                 var itemData = DataLibrary.Items[item.Key];
-                slot.Image.sprite = itemData.Sprite;
+                slot.Sprite.sprite = itemData.Sprite;
+                slot.Rarity.color = Constants.RarityColors[itemData.Rarity];
                 slot.ItemType = item.Key;
                 slot.Button.onClick.RemoveAllListeners();
                 slot.Button.onClick.AddListener(() => { Engine.Player.PutItemToContainer(currentContainer, slot.ItemType); });

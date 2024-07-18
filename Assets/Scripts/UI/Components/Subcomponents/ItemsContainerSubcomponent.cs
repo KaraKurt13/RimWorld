@@ -39,7 +39,8 @@ namespace Assets.Scripts.UI
                 var slot = _containerSlots[index];
                 slot.Amount.gameObject.SetActive(true);
                 slot.Amount.text = item.Value.ToString();
-                slot.Image.sprite = itemObject.Sprite;
+                slot.Sprite.sprite = itemObject.Sprite;
+                slot.Rarity.color = Constants.RarityColors[itemObject.Rarity];
                 slot.Button.onClick.AddListener(() =>
                 {
                     _currentContainer.TakeItemFromContainer(playerInv, item.Key);

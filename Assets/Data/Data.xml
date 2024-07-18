@@ -263,6 +263,7 @@
     <Item>
       <Name>Stone</Name>
       <Type>Stone</Type>
+      <Rarity>Common</Rarity>
       <Description>Piece of rock.</Description>
       <SpritePath>Sprites/Items/Materials/Stone</SpritePath>
       <IsStackable>1</IsStackable>
@@ -270,6 +271,7 @@
     <Item>
       <Name>Metal</Name>
       <Type>Metal</Type>
+      <Rarity>Uncommon</Rarity>
       <Description>Metal fragments.</Description>
       <SpritePath>Sprites/Items/Materials/Metal</SpritePath>
       <IsStackable>1</IsStackable>
@@ -277,6 +279,7 @@
     <Item>
       <Name>Basic component</Name>
       <Type>BasicComponent</Type>
+      <Rarity>Rare</Rarity>
       <Description>Basic computer component. Can be used to craft primitive electronic devices.</Description>
       <SpritePath>Sprites/Items/Materials/BasicComponent</SpritePath>
       <IsStackable>1</IsStackable>

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class StorageSlot : MonoBehaviour
 {
-    public Image Image;
+    public Image Sprite, Rarity;
 
     public Button Button;
 

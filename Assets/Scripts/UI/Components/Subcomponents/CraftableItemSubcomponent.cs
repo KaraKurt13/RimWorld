@@ -9,7 +9,7 @@ namespace Assets.Scripts.UI
 {
     public class CraftableItemSubcomponent : MonoBehaviour
     {
-        public Image Image;
+        public Image Sprite, Rarity;
 
         public TextMeshProUGUI Name;
 
