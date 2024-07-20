@@ -22,6 +22,8 @@ public class Engine : MonoBehaviour
 
     public OxygenSystem OxygenSystem;
 
+    public TimeController TimeController;
+
     public VisionController VisionController;
 
     public List<Room> Rooms = new();
@@ -43,6 +45,7 @@ public class Engine : MonoBehaviour
         {
             tile.UpdateObjectsRendering();
         }
+        TimeController.Init();
     }
 
     public void Start()

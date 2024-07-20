@@ -1472,6 +1472,7 @@ GameObject:
   - component: {fileID: 406199823}
   - component: {fileID: 406199822}
   - component: {fileID: 406199824}
+  - component: {fileID: 406199825}
   m_Layer: 0
   m_Name: Engine
   m_TagString: Untagged
@@ -1493,6 +1494,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Player: {fileID: 1747130549}
   Terrain: {fileID: 617223207}
+  TimeController: {fileID: 406199825}
   VisionController: {fileID: 927106586}
   InterfaceController: {fileID: 2029991741}
 --- !u!4 &406199823
@@ -1538,6 +1540,26 @@ MonoBehaviour:
   RoomWallSelectionPrefab: {fileID: 8290452035071591934, guid: db7984b36a2f3474e878c1b3b983ee2e, type: 3}
   RoomTileSelectionPrefab: {fileID: 8290452035071591934, guid: bef6d4f16aa08084782b6dd5cc4522ec, type: 3}
   OxygenPrefab: {fileID: 8290452035071591934, guid: c68cac7c87bbba84ea0563caa1435c8e, type: 3}
+--- !u!114 &406199825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406199821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45a15e937a34b14faa34f9df01d036a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Engine: {fileID: 406199822}
+  GlobalLight: {fileID: 619394801}
+  TicksPerSecond: 0
+  TicksPerMinute: 0
+  TicksPerGameHour: 0
+  CurrentTickTime: 0
+  TotalTicksPerDay: 0
+  CurrentTimeOfDay: 0
 --- !u!1 &406714544
 GameObject:
   m_ObjectHideFlags: 0

@@ -23,6 +23,8 @@ public class Player : MonoBehaviour
 
     public CraftingSystem CraftingSystem;
 
+    private List<VisionModifierBase> VisionModifiers = new();
+
     public ActionTypeEnum CurrentAction = ActionTypeEnum.None;
 
     public int VisionRange = 13;

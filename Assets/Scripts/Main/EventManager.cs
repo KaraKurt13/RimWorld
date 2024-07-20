@@ -17,8 +17,4 @@ public static class EventManager
     {
         public static UnityEvent<ItemTypeEnum, int> ItemPickedUp = new UnityEvent<ItemTypeEnum, int>();      
     }
-
-
-
-
 }
