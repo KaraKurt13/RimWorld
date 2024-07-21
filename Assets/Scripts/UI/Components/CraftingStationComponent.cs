@@ -61,6 +61,7 @@ namespace Assets.Scripts.UI
 
         public void DrawRecipe(CraftRecipe recipe)
         {
+            UndrawRecipe();
             foreach (var ingredient in recipe.Ingredients)
             {
                 var settings = Instantiate(IngredientPrefab, Ingredients).GetComponent<CraftIngredientSubcomponent>();

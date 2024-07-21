@@ -8,6 +8,7 @@ using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
 using Unity.VisualScripting;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 public class Player : MonoBehaviour
 {
@@ -150,6 +151,7 @@ public class Player : MonoBehaviour
 
     private void InteractWithBuilding(Thing building)
     {
+        if (building.Property == null) return;
         InteractedThing = building;
         switch (building.Property.Type)
         {
