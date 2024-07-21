@@ -23,7 +23,6 @@ namespace Assets.Scripts.Main
 
         public TimeOfDay CurrentTimeOfDay;
 
-        // Total = 86400
         private Dictionary<TimeOfDay, (int startTick, int endTick)> _timeOfDayRanges;
 
         private Dictionary<(int startTick, int endTick), (Color startColor, Color endColor)> _lightColors;
@@ -61,7 +60,7 @@ namespace Assets.Scripts.Main
                 { (16 * TicksPerGameHour, 18 * TicksPerGameHour), (_timeOfDayColors[TimeOfDay.Afternoon], _timeOfDayColors[TimeOfDay.Evening]) },
                 { (20 * TicksPerGameHour, 22 * TicksPerGameHour), (_timeOfDayColors[TimeOfDay.Evening], _timeOfDayColors[TimeOfDay.Night]) },
             };
-            SetTime((int)((5.9f * TicksPerGameHour)));
+            SetTime((int)((20.9 * TicksPerGameHour)));
             InitLightColorUpdate();
         }
 
