@@ -23,22 +23,48 @@ public class Player : MonoBehaviour
 
     public CraftingSystem CraftingSystem;
 
-    private List<VisionModifierBase> VisionModifiers = new();
+    private Dictionary<VisionModifierTypeEnum, VisionModifierBase> VisionModifiers = new();
 
     public ActionTypeEnum CurrentAction = ActionTypeEnum.None;
-
-    public int VisionRange = 13;
 
     public Tile CurrentTile;
 
     public void Init()
     {
         SetPosition(Engine.CurrentWorld.GetTile(123, 122).Center);
+        CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);
+
+        VisionRange = _basicVisionRange;
+        VisionModifiers.Add(VisionModifierTypeEnum.TimeOfDayModifier, new TimeOfDayVisionModifier(this, Engine.TimeController.CurrentTimeOfDay));
+        UpdateVision();
+
         Inventory = new ItemsContainer(18, "Player inventory");
         CraftingSystem = new CraftingSystem(Engine, this);
-        EventManager.InventoryEvent.ItemPickedUp?.AddListener(Inventory.Add);
-        CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);
+
         Engine.InterfaceController.NotifyChange();
+    }
+
+    public void TimeOfDayUpdate(TimeOfDay time)
+    {
+        var mod = VisionModifiers[VisionModifierTypeEnum.TimeOfDayModifier] as TimeOfDayVisionModifier;
+        mod.UpdateModifier(time);
+        UpdateVision();
+    }
+
+
+    public int VisionRange;
+    private int _basicVisionRange = 12;
+    private int _minVisionRange = 2, _maxVisionRange = 16;
+
+    private void UpdateVision()
+    {
+        var totalMod = 0;
+        foreach (var mod in VisionModifiers.Values)
+        {
+            totalMod += mod.ModifierValue;
+        }
+        VisionRange = Mathf.Clamp(_basicVisionRange + totalMod, _minVisionRange, _maxVisionRange);
+        Engine.VisionController.UpdatePlayerVision();
     }
 
     private void Update()

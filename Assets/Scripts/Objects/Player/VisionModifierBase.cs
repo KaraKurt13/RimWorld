@@ -6,7 +6,9 @@ public abstract class VisionModifierBase
 {
     public Player Player;
 
-    public abstract int ModifierValue { get; }
+    public abstract VisionModifierTypeEnum Type { get; }
+
+    public int ModifierValue { get; protected set; }
 
     public VisionModifierBase(Player player)
     {

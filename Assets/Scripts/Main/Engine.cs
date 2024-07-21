@@ -37,15 +37,20 @@ public class Engine : MonoBehaviour
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
-        Player.Init();
-        VisionController.Init();
-        InterfaceController.Init();
-        VisionController.UpdatePlayerVision();
         foreach (var tile in CurrentWorld.GetAllTiles())
         {
             tile.UpdateObjectsRendering();
         }
         TimeController.Init();
+        VisionController.Init();
+        Player.Init();
+        InterfaceController.Init();
+        VisionController.UpdatePlayerVision();
+    }
+
+    public void TimeOfDayUpdate(TimeOfDay time)
+    {
+        Player.TimeOfDayUpdate(time);
     }
 
     public void Start()

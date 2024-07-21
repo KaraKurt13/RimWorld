@@ -34,8 +34,6 @@ namespace Assets.Scripts.Main
                     _worldTile.GetTile(x, y).SetVisibility(TileVisibility.Undiscovered);
                 }
             }
-
-            UpdatePlayerVision();
         }
 
         public void UpdatePlayerVision()
