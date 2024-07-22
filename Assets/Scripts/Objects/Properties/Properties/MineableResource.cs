@@ -1,6 +1,8 @@
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
@@ -13,10 +15,8 @@ namespace Assets.Scripts.Objects.Properties
 
         public List<ItemDrop> ItemDrop { get; }
 
-        public MineableResource(List<ItemDrop> itemDrop, int requiredLevel)
+        public MineableResource(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
-            ItemDrop = itemDrop;
-            RequiredMiningLevel = requiredLevel;
         }
     }
 }

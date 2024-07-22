@@ -1,8 +1,13 @@
 using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
+using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -18,9 +23,9 @@ public static class DataLibrary
 
     public static GameObject BasicBuildingPrefab;
 
-    public static Dictionary<ThingTypeEnum, ThingType> ObjectTypes;
+    public static Dictionary<PropertyTypeEnum, Type> PropertyTypes = new();
 
-    public static Dictionary<ThingTypeEnum, GameObject> ObjectsPrefabs;
+    public static Dictionary<ThingTypeEnum, ThingType> ThingTypes;
 
     public static Dictionary<ThingTypeEnum, TileBase> WallTileBases = new();
 
@@ -36,31 +41,37 @@ public static class DataLibrary
 
     public static void Init()
     {
+        JsonDataReader.Init();
+        InitData();
+        InitPropertyTypes();
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
         BasicBuildingPrefab = Resources.Load<GameObject>("Prefabs/Building");
         WallPrefab = Resources.Load<GameObject>("Prefabs/Things/Wall");
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         TileSprites = new TileSprites();
-        ObjectTypes = XmlDataReader.InitObjectsData();
-        Items = XmlDataReader.InitItemsData();
-        Biomes = XmlDataReader.InitBiomesData();
         LoadObjectsPrefabs();
         LoadStructurePrefabs();
         LoadWallPrefabs();
         InitTerrainTypeSettings();
     }
 
+    private static void InitPropertyTypes()
+    {
+        var types = Assembly.GetExecutingAssembly().GetTypes().Where(t => t.IsSubclassOf(typeof(Property)));
+        foreach (var type in types)
+        {
+            var typeEnum = Enum.Parse<PropertyTypeEnum>(type.Name);
+            PropertyTypes.Add(typeEnum, type);
+        }
+    }
+
     private static void LoadObjectsPrefabs()
     {
-        ObjectsPrefabs = new();
-
-        foreach (ThingTypeEnum type in System.Enum.GetValues(typeof(ThingTypeEnum)))
+        foreach (var thing in ThingTypes)
         {
-            var objectPrefab = Resources.Load<GameObject>("Prefabs/Building/" + type.ToString());
-            if (objectPrefab == null) continue;
-            ObjectsPrefabs.Add(type, objectPrefab);
+            thing.Value.Prefab = Resources.Load<GameObject>("Prefabs/Things/" + thing.Value.Name.ToString());
+            Debug.Log(thing.Key.ToString() + " _ " + thing.Value.Prefab);
         }
-
     }
 
     private static void LoadStructurePrefabs()
@@ -105,5 +116,12 @@ public static class DataLibrary
             Octaves = 3,
             MinWallSetValue = 0.65f
         });
+    }
+
+    private static void InitData()
+    {
+        ThingTypes = JsonDataReader.DeserializeObjects<ThingTypeEnum, ThingType>("Things");
+        Biomes = JsonDataReader.DeserializeObjects<BiomeTypeEnum, Biome>("Biomes");
+        Items = JsonDataReader.DeserializeObjects<ItemTypeEnum, Item>("Items");
     }
 }

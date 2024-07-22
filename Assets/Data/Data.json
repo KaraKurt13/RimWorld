@@ -1,0 +1,336 @@
+{
+  "Things": [
+    {
+      "Name": "Storage",
+      "Description": "Storage containing items.",
+      "Type": "Storage",
+      "ThingCategory": "Building",
+      "PropertyType": "ItemsContainer",
+      "Width": 1,
+      "Height": 1,
+      "Durability": 100
+    },
+    {
+      "Name": "Crafting Station",
+      "Description": "Crafting items.",
+      "Type": "CraftingStation",
+      "ThingCategory": "Building",
+      "PropertyType": "CraftingStation",
+      "Width": 2,
+      "Height": 1,
+      "Durability": 100
+    },
+    {
+      "Name": "Radar",
+      "Description": "Radar desc.",
+      "Type": "Radar",
+      "ThingCategory": "Building",
+      "PropertyType": "DeviceProperty",
+      "Width": 1,
+      "Height": 2,
+      "Durability": 100
+    },
+    {
+      "Name": "Main Terminal",
+      "Description": "Machine.",
+      "Type": "MainTerminal",
+      "ThingCategory": "Building",
+      "PropertyType": "DeviceProperty",
+      "Width": 2,
+      "Height": 1,
+      "Durability": 150
+    },
+    {
+      "Name": "Oxygen Generator",
+      "Description": "O2.",
+      "Type": "OxygenGenerator",
+      "ThingCategory": "Building",
+      "PropertyType": "OxygenProducer",
+      "PropertyParameters": {
+        "ProduceValue": 0.2
+      },
+      "Width": 2,
+      "Height": 2,
+      "Durability": 300
+    },
+    {
+      "Name": "Weather control",
+      "Description": "Weather.",
+      "Type": "WeatherControl",
+      "ThingCategory": "Building",
+      "PropertyType": "DeviceProperty",
+      "Width": 1,
+      "Height": 2,
+      "Durability": 150
+    },
+    {
+      "Name": "Chair",
+      "Description": "Chair desc.",
+      "Type": "Chair",
+      "ThingCategory": "Building",
+      "Width": 1,
+      "Height": 1,
+      "Durability": 50
+    },
+    {
+      "Name": "Table",
+      "Description": "Table desc.",
+      "Type": "Table",
+      "ThingCategory": "Building",
+      "Width": 2,
+      "Height": 1,
+      "Durability": 70
+    },
+    {
+      "Name": "Metal Wall",
+      "Description": "Enduring metal wall.",
+      "Type": "MetalWall",
+      "ThingCategory": "Wall",
+      "IsRoomBoundary": true,
+      "Width": 1,
+      "Height": 1,
+      "Durability": 300
+    },
+    {
+      "Name": "Rock wall",
+      "Description": "Rock wall description.",
+      "Type": "RockWall",
+      "ThingCategory": "Wall",
+      "Width": 1,
+      "Height": 1,
+      "Durability": 200
+    },
+    {
+      "Name": "QuartzOre wall",
+      "Description": "Quartz ore description.",
+      "Type": "QuartzOre",
+      "ThingCategory": "Wall",
+      "PropertyType": "MineableResource",
+      "Width": 1,
+      "Height": 1,
+      "Durability": 200
+    },
+    {
+      "Name": "Iron ore",
+      "Description": "Rock wall description.",
+      "Type": "IronOre",
+      "ThingCategory": "Wall",
+      "PropertyType": "MineableResource",
+      "Width": 1,
+      "Height": 1,
+      "Durability": 200
+    },
+    {
+      "Name": "Bauxite ore",
+      "Description": "Rock wall description.",
+      "Type": "BauxiteOre",
+      "ThingCategory": "Wall",
+      "PropertyType": "MineableResource",
+      "Width": 1,
+      "Height": 1,
+      "Durability": 200
+    },
+    {
+      "Name": "Metal door",
+      "Description": "Metal door description.",
+      "Type": "MetalDoor",
+      "IsRoomBoundary": true,
+      "ThingCategory": "Building",
+      "PropertyType": "Door",
+      "AltStateNames": [ "Closed", "Opened" ],
+      "IsVisionObstacle": true,
+      "Width": 1,
+      "Height": 1,
+      "Durability": 400
+    },
+    {
+      "Name": "Big metal garbage",
+      "Type": "BigMetalGarbage",
+      "ThingCategory": "GatheringObject",
+      "PropertyType": "GatherableResource",
+      "Width": 3,
+      "Height": 2
+    },
+    {
+      "Name": "Metal garbage",
+      "Type": "MetalGarbage",
+      "ThingCategory": "Building",
+      "PropertyType": "GatherableResource",
+      "Width": 1,
+      "Height": 1
+    }
+  ],
+  "Items": [
+    {
+      "Name": "Stone",
+      "Type": "Stone",
+      "Rarity": "Common",
+      "Description": "Piece of rock.",
+      "SpritePath": "Sprites/Items/Materials/Stone",
+      "IsStackable": true
+    },
+    {
+      "Name": "Metal",
+      "Type": "Metal",
+      "Rarity": "Uncommon",
+      "Description": "Metal fragments.",
+      "SpritePath": "Sprites/Items/Materials/Metal",
+      "IsStackable": true
+    },
+    {
+      "Name": "Basic component",
+      "Type": "BasicComponent",
+      "Rarity": "Rare",
+      "Description": "Basic computer component. Can be used to craft primitive electronic devices.",
+      "SpritePath": "Sprites/Items/Materials/BasicComponent",
+      "IsStackable": true,
+      "CraftRecipe": {
+        "Ingredients": [
+          {
+            "Item": "Metal",
+            "Amount": 2
+          },
+          {
+            "Item": "Stone",
+            "Amount": 1
+          }
+        ],
+        "Result": {
+          "Item": "BasicComponent",
+          "Amount": 2
+        }
+      }
+    }
+  ],
+  "Biomes": [
+    {
+      "Name": "Red wasteland",
+      "Description": "Red wasteland descr",
+      "Type": "RedWasteland",
+      "AverageTemperature": 20,
+      "GatheringClustersGroupSetups": [
+        {
+          "ClustersMinAmount": 20,
+          "ClustersMaxAmount": 25,
+          "ClusterSetup": {
+            "GenerationType": "Randomized",
+            "GatheringTypes": [
+              "MetalGarbage",
+              "BigMetalGarbage"
+            ],
+            "GatheringAmounts": [
+              6,
+              3
+            ]
+          }
+        }
+      ],
+      "PrimaryGround": "OrangeSand",
+      "SecondaryGround": "RedSand",
+      "BasicMineralType": "RockWall",
+      "MineralsGenerationData": [
+        {
+          "MineralType": "IronOre",
+          "MineralRatio": 0.004,
+          "AverageTilesAmount": 10
+        },
+        {
+          "MineralType": "BauxiteOre",
+          "MineralRatio": 0.002,
+          "AverageTilesAmount": 6
+        },
+        {
+          "MineralType": "QuartzOre",
+          "MineralRatio": 0.002,
+          "AverageTilesAmount": 5
+        }
+      ]
+    },
+    {
+      "Name": "Icy Wasteland",
+      "Description": "Icy Wasteland descr",
+      "Type": "IcyWasteland",
+      "AverageTemperature": -20,
+      "GatheringClustersGroupSetups": [
+        {
+          "ClustersMinAmount": 20,
+          "ClustersMaxAmount": 25,
+          "ClusterSetup": {
+            "GenerationType": "Randomized",
+            "GatheringTypes": [
+              "MetalGarbage",
+              "BigMetalGarbage"
+            ],
+            "GatheringAmounts": [
+              3,
+              1
+            ]
+          }
+        }
+      ],
+      "PrimaryGround": "IcyGround",
+      "SecondaryGround": "DeepIcyGround",
+      "BasicMineralType": "RockWall",
+      "MineralsGenerationData": [
+        {
+          "MineralType": "IronOre",
+          "MineralRatio": 0.003,
+          "AverageTilesAmount": 10
+        },
+        {
+          "MineralType": "BauxiteOre",
+          "MineralRatio": 0.002,
+          "AverageTilesAmount": 6
+        },
+        {
+          "MineralType": "QuartzOre",
+          "MineralRatio": 0.002,
+          "AverageTilesAmount": 5
+        }
+      ]
+    },
+    {
+      "Name": "Rocky Wasteland",
+      "Description": "Rocky Wasteland descr",
+      "Type": "RockyWasteland",
+      "AverageTemperature": 10,
+      "GatheringClustersGroupSetups": [
+        {
+          "ClustersMinAmount": 22,
+          "ClustersMaxAmount": 26,
+          "ClusterSetup": {
+            "GenerationType": "Randomized",
+            "GatheringTypes": [
+              "MetalGarbage",
+              "BigMetalGarbage"
+            ],
+            "GatheringAmounts": [
+              2,
+              1
+            ]
+          }
+        }
+      ],
+      "PrimaryGround": "RockyGround",
+      "SecondaryGround": "HardRockyGround",
+      "BasicMineralType": "RockWall",
+      "MineralsGenerationData": [
+        {
+          "MineralType": "IronOre",
+          "MineralRatio": 0.003,
+          "AverageTilesAmount": 10
+        },
+        {
+          "MineralType": "BauxiteOre",
+          "MineralRatio": 0.002,
+          "AverageTilesAmount": 6
+        },
+        {
+          "MineralType": "QuartzOre",
+          "MineralRatio": 0.002,
+          "AverageTilesAmount": 5
+        }
+      ]
+    }
+  ]
+}

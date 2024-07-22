@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
@@ -42,12 +43,12 @@ namespace Assets.Scripts.Objects.Properties
             }
         }
 
-        public Door(SpriteRenderer renderer, Sprite openedSprite, Sprite closedSprite, BoxCollider2D collider)
+        public Door(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
-            _opened = openedSprite;
-            _closed = closedSprite;
-            _renderer = renderer;
-            _collider = collider;
+            _opened = thing.AltStateSprites["Opened"];
+            _closed = thing.AltStateSprites["Closed"];
+            _renderer = thing.Renderer;
+            _collider = thing.Collider;
         }
     }
 }

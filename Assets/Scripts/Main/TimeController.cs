@@ -60,7 +60,7 @@ namespace Assets.Scripts.Main
                 { (16 * TicksPerGameHour, 18 * TicksPerGameHour), (_timeOfDayColors[TimeOfDay.Afternoon], _timeOfDayColors[TimeOfDay.Evening]) },
                 { (20 * TicksPerGameHour, 22 * TicksPerGameHour), (_timeOfDayColors[TimeOfDay.Evening], _timeOfDayColors[TimeOfDay.Night]) },
             };
-            SetTime((int)((20.9 * TicksPerGameHour)));
+            SetTime((int)((5.9f * TicksPerGameHour)));
             InitLightColorUpdate();
         }
 
@@ -113,8 +113,6 @@ namespace Assets.Scripts.Main
             {
                 float normalized = ((float)CurrentTickTime - (float)_currentLigthUpdate.Value.Key.startTick) / ((float)_currentLigthUpdate.Value.Key.endTick - (float)_currentLigthUpdate.Value.Key.startTick);
 
-                Debug.Log(normalized);
-                //Debug.Log(CurrentTickTime + " __ " + _currentLigthUpdate.Value.Key.startTick + " __ " + _currentLigthUpdate.Value.Key.endTick);
                 GlobalLight.color = Color.Lerp(_currentLigthUpdate.Value.Value.startColor, _currentLigthUpdate.Value.Value.endColor, normalized);
                 if (CurrentTickTime == _currentLigthUpdate.Value.Key.endTick) _currentLigthUpdate = null;
                 return;
@@ -125,7 +123,7 @@ namespace Assets.Scripts.Main
             .FirstOrDefault(t => t.Value.Key.startTick == CurrentTickTime);
 
             if (newLight == null) return;
-            Debug.Log("Light update required!");
+
             _currentLigthUpdate = newLight;
         }
 

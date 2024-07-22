@@ -1,6 +1,7 @@
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Xml.Serialization;
 using UnityEngine;
 
@@ -25,7 +26,9 @@ namespace Assets.Scripts.Objects
 
         public List<string> AltStateNames;
 
-        public PropertyType Property;
+        public PropertyTypeEnum PropertyType;
+
+        public dynamic PropertyParameters;
 
         public float Durability;
 

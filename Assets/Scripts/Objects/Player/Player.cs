@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
 
     public Rigidbody2D RigidBody;
 
-    public ItemsContainer Inventory;
+    public UnitContainer Inventory;
 
     public PlayerMovement PlayerMovement;
 
@@ -43,7 +43,7 @@ public class Player : MonoBehaviour
         UpdateVision();
         UpdatePlayerLight(Engine.TimeController.CurrentTimeOfDay);
 
-        Inventory = new ItemsContainer(18, "Player inventory");
+        Inventory = new UnitContainer(18);
         CraftingSystem = new CraftingSystem(Engine, this);
 
         Engine.InterfaceController.NotifyChange();
@@ -224,7 +224,7 @@ public class Player : MonoBehaviour
             case PropertyTypeEnum.ItemsContainer:
                 EventManager.UIEvent.ContainerOpened?.Invoke(building);
                 break;
-            case PropertyTypeEnum.Device:
+            case PropertyTypeEnum.DeviceProperty:
                 break;
             case PropertyTypeEnum.CraftingStation:
                 Engine.InterfaceController.NotifyChange();

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
@@ -10,9 +11,8 @@ namespace Assets.Scripts.Objects.Properties
 
         public float ProduceValue;
 
-        public OxygenProducer(float produceValue)
+        public OxygenProducer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
-            ProduceValue = produceValue;
         }
     }
 }

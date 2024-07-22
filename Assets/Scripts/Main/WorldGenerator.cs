@@ -186,7 +186,7 @@ public static class WorldGenerator
         {
             var type = gathering.Key;
             var amount = gathering.Value;
-            var gatheringObject = DataLibrary.ObjectTypes[type];
+            var gatheringObject = DataLibrary.ThingTypes[type];
 
             for (int i = 0; i < amount; i++)
             {
@@ -288,7 +288,7 @@ public static class WorldGenerator
                 var objectOrientation = parts.Count() >= 2 ?  // Temp, remove after adding multiple orientations to all objects
                     (ThingOrientation)Enum.Parse(typeof(ThingOrientation), parts[1]) : ThingOrientation.E;
 
-                var objectData = DataLibrary.ObjectTypes[objectType];
+                var objectData = DataLibrary.ThingTypes[objectType];
                 var obj = new BuildingSaveData();
                 obj.Type = objectType;
                 obj.InitTile = tile;

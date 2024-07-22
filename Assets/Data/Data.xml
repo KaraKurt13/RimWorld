@@ -6,9 +6,7 @@
       <Description>Storage containing items.</Description>
       <Type>Storage</Type>
       <ThingCategory>Building</ThingCategory>
-      <Property xsi:type="ItemsContainerPropertyType">
-        <Size>16</Size>
-      </Property>
+      <PropertyType>ItemsContainer</PropertyType>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>100</Durability>
@@ -19,11 +17,7 @@
       <Description>Crafting items.</Description>
       <Type>CraftingStation</Type>
       <ThingCategory>Building</ThingCategory>
-      <Property xsi:type="CraftingStationPropertyType">
-        <CraftableItems>
-          <ItemTypeEnum>BasicComponent</ItemTypeEnum>
-        </CraftableItems>
-      </Property>
+      <PropertyType>CraftingStation</PropertyType>
       <Width>2</Width>
       <Height>1</Height>
       <Durability>100</Durability>
@@ -34,9 +28,7 @@
       <Description>Radar desc.</Description>
       <Type>Radar</Type>
       <ThingCategory>Building</ThingCategory>
-      <Property xsi:type="DevicePropertyType">
-        <DeviceType>Radar</DeviceType>
-      </Property>
+      <PropertyType>DeviceProperty</PropertyType>
       <Width>1</Width>
       <Height>2</Height>
       <Durability>100</Durability>
@@ -47,6 +39,7 @@
       <Description>Machine.</Description>
       <Type>MainTerminal</Type>
       <ThingCategory>Building</ThingCategory>
+      <PropertyType>DeviceProperty</PropertyType>
       <Width>2</Width>
       <Height>1</Height>
       <Durability>150</Durability>
@@ -57,9 +50,10 @@
       <Description>O2.</Description>
       <Type>OxygenGenerator</Type>
       <ThingCategory>Building</ThingCategory>
-      <Property xsi:type="OxygenProducerPropertyType">
+      <PropertyType>OxygenProducer</PropertyType>
+      <PropertyParameters>
         <ProduceValue>0.2</ProduceValue>
-      </Property>
+      </PropertyParameters>
       <Width>2</Width>
       <Height>2</Height>
       <Durability>300</Durability>
@@ -70,6 +64,7 @@
       <Description>Weather.</Description>
       <Type>WeatherControl</Type>
       <ThingCategory>Building</ThingCategory>
+      <PropertyType>DeviceProperty</PropertyType>
       <Width>1</Width>
       <Height>2</Height>
       <Durability>150</Durability>
@@ -111,17 +106,6 @@
       <Description>Rock wall decsription.</Description>
       <Type>RockWall</Type>
       <ThingCategory>Wall</ThingCategory>
-      <Property xsi:type="MineableResourcePropertyType">
-        <RequiredMiningLevel>1</RequiredMiningLevel>
-        <ItemDrop>
-          <ItemDrop>
-            <Type>Metal</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>3</MaxAmount>
-            <DropChance>0.5</DropChance>
-          </ItemDrop>
-        </ItemDrop>
-      </Property>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>200</Durability>
@@ -132,17 +116,7 @@
       <Description>Quartz ore decsription.</Description>
       <Type>QuartzOre</Type>
       <ThingCategory>Wall</ThingCategory>
-      <Property xsi:type="MineableResourcePropertyType">
-        <RequiredMiningLevel>1</RequiredMiningLevel>
-        <ItemDrop>
-          <ItemDrop>
-            <Type>Metal</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>3</MaxAmount>
-            <DropChance>0.5</DropChance>
-          </ItemDrop>
-        </ItemDrop>
-      </Property>
+      <PropertyType>MineableResource</PropertyType>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>200</Durability>
@@ -153,17 +127,7 @@
       <Description>Rock wall decsription.</Description>
       <Type>IronOre</Type>
       <ThingCategory>Wall</ThingCategory>
-      <Property xsi:type="MineableResourcePropertyType">
-        <RequiredMiningLevel>1</RequiredMiningLevel>
-        <ItemDrop>
-          <ItemDrop>
-            <Type>Metal</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>3</MaxAmount>
-            <DropChance>0.5</DropChance>
-          </ItemDrop>
-        </ItemDrop>
-      </Property>
+      <PropertyType>MineableResource</PropertyType>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>200</Durability>
@@ -174,17 +138,7 @@
       <Description>Rock wall decsription.</Description>
       <Type>BauxiteOre</Type>
       <ThingCategory>Wall</ThingCategory>
-      <Property xsi:type="MineableResourcePropertyType">
-        <RequiredMiningLevel>1</RequiredMiningLevel>
-        <ItemDrop>
-          <ItemDrop>
-            <Type>Metal</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>3</MaxAmount>
-            <DropChance>0.5</DropChance>
-          </ItemDrop>
-        </ItemDrop>
-      </Property>
+      <PropertyType>MineableResource</PropertyType>
       <Width>1</Width>
       <Height>1</Height>
       <Durability>200</Durability>
@@ -196,9 +150,7 @@
       <Type>MetalDoor</Type>
       <IsRoomBoundary>true</IsRoomBoundary>
       <ThingCategory>Building</ThingCategory>
-      <Property xsi:type="DoorPropertyType">
-        <IsOxygenConductive>true</IsOxygenConductive>
-      </Property>
+      <PropertyType>Door</PropertyType>
       <AltStateNames>
         <string>Closed</string>
         <string>Opened</string>
@@ -214,24 +166,9 @@
       <Name>Big metal garbage</Name>
       <Type>BigMetalGarbage</Type>
       <ThingCategory>GatheringObject</ThingCategory>
+      <PropertyType>GatherableResource</PropertyType>
       <Width>3</Width>
       <Height>2</Height>
-      <Property xsi:type="GatherableResourcePropertyType">
-        <ItemDrop>
-          <ItemDrop>
-            <Type>Metal</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>3</MaxAmount>
-            <DropChance>1</DropChance>
-          </ItemDrop>
-          <ItemDrop>
-            <Type>BasicComponent</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>1</MaxAmount>
-            <DropChance>0.5</DropChance>
-          </ItemDrop>
-        </ItemDrop>
-      </Property>
     </ThingType>
     <ThingType>
       <Name>Metal garbage</Name>
@@ -239,22 +176,6 @@
       <ThingCategory>Building</ThingCategory>
       <Width>1</Width>
       <Height>1</Height>
-      <Property xsi:type="GatherableResourcePropertyType">
-        <ItemDrop>
-          <ItemDrop>
-            <Type>Metal</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>3</MaxAmount>
-            <DropChance>1</DropChance>
-          </ItemDrop>
-          <ItemDrop>
-            <Type>BasicComponent</Type>
-            <MinAmount>1</MinAmount>
-            <MaxAmount>1</MaxAmount>
-            <DropChance>0.5</DropChance>
-          </ItemDrop>
-        </ItemDrop>
-      </Property>
     </ThingType>
   </Things>
   

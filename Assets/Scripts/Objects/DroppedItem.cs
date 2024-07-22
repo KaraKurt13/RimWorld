@@ -15,7 +15,7 @@ public class DroppedItem : Thing, ISelectable
 
     public SpriteRenderer SpriteRenderer;
 
-    public void PickUp(ItemsContainer container)
+    public void PickUp(UnitContainer container)
     {
         if (!container.ItemCanBeAdded(ItemType)) return;
         container.Add(ItemType, Amount);

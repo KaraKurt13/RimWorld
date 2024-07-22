@@ -1,11 +1,40 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
+using System.Linq;
+using System.Xml.Serialization;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
+    [XmlInclude(typeof(Door))]
     public abstract class Property
     {
+        private Thing thing;
+
         public abstract PropertyTypeEnum Type { get; }
+
+        public Property(ExpandoObject parameters, Thing thing)
+        {
+            if (parameters == null) return;
+
+            var type = GetType();
+            foreach (var kvp in parameters)
+            {
+                var property = type.GetProperty(kvp.Key);
+                Debug.Log(kvp.Key);
+                if (property == null)
+                {
+                    Debug.LogWarning($"Not found property name {kvp.Key} in {type}");
+                    continue;
+                }
+
+                Debug.Log($"Succesfully added {kvp.Key} to object {type.Name} with value {kvp.Value}");
+                var value = kvp.Value;
+                property.SetValue(this, value);
+            }
+        }
     }
 }

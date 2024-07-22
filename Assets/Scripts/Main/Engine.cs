@@ -65,7 +65,7 @@ public class Engine : MonoBehaviour
 
     public Thing CreateThing(ThingTypeEnum type, ThingOrientation orientation, Tile initTile)
     {
-        var thingType = DataLibrary.ObjectTypes[type];
+        var thingType = DataLibrary.ThingTypes[type];
         var width = thingType.Width;
         var height = thingType.Height;
         var tiles = new List<Tile>();
@@ -106,6 +106,7 @@ public class Engine : MonoBehaviour
         }
 
         thingCenter = thingCenter / tiles.Count;
+        Debug.Log(thingType.Prefab);
         var thing = Instantiate(thingType.Prefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
         if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
 
@@ -180,7 +181,7 @@ public class Engine : MonoBehaviour
         var tileBase = DataLibrary.WallTileBases[type];
         wallObject.Engine = this;
         wallObject.Center = tile.Center;
-        wallObject.Type = DataLibrary.ObjectTypes[type];
+        wallObject.Type = DataLibrary.ThingTypes[type];
         wallObject.Tiles.Add(tile);
         wallObject.InitProperties();
         tile.Thing = wallObject;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
@@ -15,10 +16,10 @@ namespace Assets.Scripts.Objects.Properties
 
         public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
 
-        public ItemsContainer(int size, string name)
+        public ItemsContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
-            Size = size;
-            Name = name;
+            Size = 12;
+            Name = thing.Name;
             Add(ItemTypeEnum.Stone, 1);
             Add(ItemTypeEnum.Metal, 2);
             Add(ItemTypeEnum.BasicComponent, 3);
@@ -29,18 +30,15 @@ namespace Assets.Scripts.Objects.Properties
             if (Container.ContainsKey(item))
             {
                 Container[item] += amount;
-                EventManager.UIEvent.StorageChanged?.Invoke();
                 return;
             }
             Container.Add(item, amount);
-            EventManager.UIEvent.StorageChanged?.Invoke();
         }
 
         public void Remove(ItemTypeEnum item, int amount)
         {
             Container[item] -= amount;
             if (Container[item] == 0) Container.Remove(item);
-            EventManager.UIEvent.StorageChanged?.Invoke();
         }
 
         public bool ItemCanBeAdded(ItemTypeEnum item)
@@ -52,7 +50,7 @@ namespace Assets.Scripts.Objects.Properties
             return false;
         }
 
-        public void TakeItemFromContainer(ItemsContainer playerInventory, ItemTypeEnum type)
+        public void TakeItemFromContainer(UnitContainer playerInventory, ItemTypeEnum type)
         {
             if (!playerInventory.ItemCanBeAdded(type))
             {

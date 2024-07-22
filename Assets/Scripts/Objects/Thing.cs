@@ -1,5 +1,7 @@
 using Assets.Scripts.Objects.Properties;
+using System;
 using System.Collections;
+using System.Dynamic;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -43,7 +45,8 @@ namespace Assets.Scripts.Objects
 
         public void InitProperties()
         {
-            Type.Property?.InitProperty(this);
+            if (Type.PropertyType == PropertyTypeEnum.None) return;
+            Property = (Property)Activator.CreateInstance(DataLibrary.PropertyTypes[Type.PropertyType],new object[] { Type.PropertyParameters as ExpandoObject, this });
         }
 
         public virtual void Destroy()

@@ -8,7 +8,7 @@ namespace Assets.Scripts.Objects.Properties
     {
         None,
         ItemsContainer,
-        Device,
+        DeviceProperty,
         CraftingStation,
         Wall,
         Door,

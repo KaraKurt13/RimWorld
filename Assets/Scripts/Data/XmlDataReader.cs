@@ -2,6 +2,7 @@ using Assets.Scripts.Objects;
 using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Xml;
 using System.Xml.Serialization;
 using UnityEngine;
@@ -18,10 +19,19 @@ public static class XmlDataReader
         XmlNodeList objects = xmlDoc.SelectNodes("Data/Things/ThingType");
         XmlSerializer ser = new XmlSerializer(typeof(ThingType));
 
+
         foreach (XmlNode objectType in objects)
         {
             var reader = new XmlNodeReader(objectType);
             var obj = (ThingType)ser.Deserialize(reader);
+            if (obj.PropertyParameters != null)
+            {
+                var dict = (ExpandoObject)obj.PropertyParameters;
+                foreach (var kvp in (IDictionary<string, object>)dict)
+                {
+                    Debug.Log($"Key: {kvp.Key}, Value: {kvp.Value}");
+                }
+            }
             obj.Prefab = Resources.Load<GameObject>("Prefabs/Things/" + obj.Name);
             objectTypes.Add(obj.Type, obj);
         }
