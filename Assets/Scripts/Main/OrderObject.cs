@@ -63,7 +63,7 @@ namespace Assets.Scripts.Main
                 case OrderMode.Mining:
                     {
                         var prop = Object.Property as MineableResource;
-                        foreach (var item in prop.ItemDrop)
+                        foreach (var item in prop.ItemDrops)
                         {
                             var itemDropped = MathHelper.GetChance(item.DropChance);
                             if (itemDropped)

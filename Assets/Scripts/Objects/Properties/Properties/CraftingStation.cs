@@ -13,6 +13,6 @@ namespace Assets.Scripts.Objects.Properties
 
         public override PropertyTypeEnum Type => PropertyTypeEnum.CraftingStation;
 
-        public List<ItemTypeEnum> CraftableItems { get; set; }
+        public List<ItemTypeEnum> CraftableItems { get; private set; }
     }
 }

@@ -52,7 +52,7 @@ public static class XmlDataReader
             var reader = new XmlNodeReader(itemNode);
             var item = (Item)ser.Deserialize(reader);
             var spritePath = itemNode.SelectSingleNode("SpritePath").InnerText;
-            var sprite = UnityEngine.Resources.Load<Sprite>(spritePath);
+            var sprite = Resources.Load<Sprite>(spritePath);
             item.Sprite = sprite;
             dict.Add(item.Type, item);
         }

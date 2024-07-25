@@ -19,7 +19,7 @@ public static class JsonDataReader
     public static void Init()
     {
         var jsonContent = File.ReadAllText(_dataPath);
-        _data= JsonConvert.DeserializeObject<Dictionary<string, List<ExpandoObject>>>(jsonContent);
+        _data = JsonConvert.DeserializeObject<Dictionary<string, List<ExpandoObject>>>(jsonContent);
     }
 
     public static Dictionary<TEnum, TType> DeserializeObjects<TEnum, TType>(string name)
@@ -40,9 +40,84 @@ public static class JsonDataReader
             var value = (TEnum)property.GetValue(obj);
             dictionary.Add(value, obj);
         }
-        Debug.Log(dictionary.Count);
         return dictionary;
     }
 
+    public static void InitObjectProperties(ExpandoObject data, object obj)
+    {
+        if (data == null || obj == null) return;
+
+        var objType = obj.GetType();
+        var dict = data as IDictionary<string, object>;
+
+        foreach (var kvp in dict)
+        {
+            var property = objType.GetProperty(kvp.Key);
+
+            if (property == null)
+            {
+                Debug.LogWarning($"Property '{kvp.Key}' not found on type '{objType}'");
+                continue;
+            }
+
+            var propertyType = property.PropertyType;
+            var value = kvp.Value;
+
+            try
+            {
+                // Проверка и конвертация int64 в int32
+                if (propertyType == typeof(int) && value is long)
+                {
+                    value = Convert.ToInt32(value);
+                }
+                // Проверка и конвертация double в float
+                else if (propertyType == typeof(float) && value is double)
+                {
+                    value = Convert.ToSingle(value);
+                }
+                // Проверка и конвертация строк в enum
+                else if (propertyType.IsEnum && value is string)
+                {
+                    value = Enum.Parse(propertyType, (string)value);
+                }
+                // Проверяем, является ли свойство списком
+                else if (propertyType.IsGenericType && propertyType.GetGenericTypeDefinition() == typeof(List<>))
+                {
+                    var itemType = propertyType.GetGenericArguments()[0];
+                    var list = (IList)Activator.CreateInstance(propertyType);
+
+                    foreach (var item in (IEnumerable<object>)value)
+                    {
+                        // Используем десериализацию для конвертации элемента в нужный тип
+                        var serializedItem = JsonConvert.SerializeObject(item);
+                        var deserializedItem = JsonConvert.DeserializeObject(serializedItem, itemType);
+                        list.Add(deserializedItem);
+                    }
+
+                    value = list;
+                }
+                else
+                {
+                    // Прямое присваивание значения если типы совпадают
+                    if (propertyType.IsInstanceOfType(value))
+                    {
+                        value = kvp.Value;
+                    }
+                    else
+                    {
+                        // Обработка других типов
+                        value = Convert.ChangeType(value, propertyType);
+                    }
+                }
+
+                property.SetValue(obj, value);
+                Debug.Log($"Successfully set property '{kvp.Key}' on type '{objType}' with value '{value}'");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"Failed to set property '{kvp.Key}' on type '{objType}': {ex.Message}");
+            }
+        }
+    }
 
 }

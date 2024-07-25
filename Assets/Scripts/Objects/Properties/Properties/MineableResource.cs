@@ -11,9 +11,9 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyTypeEnum Type => PropertyTypeEnum.MineableResource;
 
-        public int RequiredMiningLevel;
+        public int RequiredMiningLevel { get; private set; }
 
-        public List<ItemDrop> ItemDrop { get; }
+        public List<ItemDrop> ItemDrops { get; private set; }
 
         public MineableResource(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {

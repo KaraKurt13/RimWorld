@@ -5,6 +5,8 @@ using System.Dynamic;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 
 namespace Assets.Scripts.Objects
 {
@@ -46,7 +48,17 @@ namespace Assets.Scripts.Objects
         public void InitProperties()
         {
             if (Type.PropertyType == PropertyTypeEnum.None) return;
-            Property = (Property)Activator.CreateInstance(DataLibrary.PropertyTypes[Type.PropertyType],new object[] { Type.PropertyParameters as ExpandoObject, this });
+
+            dynamic parameters = new ExpandoObject();
+            string par = JsonConvert.SerializeObject(Type.PropertyParameters);
+            Property = (Property)Activator.CreateInstance(DataLibrary.PropertyTypes[Type.PropertyType], new object[] { null, this });
+            if (Type.PropertyParameters != null)
+            {
+                parameters = JsonConvert.DeserializeObject<ExpandoObject>(par, new JsonGameConverter());
+                JsonDataReader.InitObjectProperties(parameters, Property);
+            }
+                
+            
         }
 
         public virtual void Destroy()

@@ -24,11 +24,11 @@ namespace Assets.Scripts.Objects
 
         public ThingCategoryEnum ThingCategory;
 
-        public List<string> AltStateNames;
+        public List<string> AltStateNames = new();
 
         public PropertyTypeEnum PropertyType;
 
-        public dynamic PropertyParameters;
+        public dynamic PropertyParameters { get; set; }
 
         public float Durability;
 

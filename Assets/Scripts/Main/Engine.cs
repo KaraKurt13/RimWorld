@@ -106,7 +106,7 @@ public class Engine : MonoBehaviour
         }
 
         thingCenter = thingCenter / tiles.Count;
-        Debug.Log(thingType.Prefab);
+
         var thing = Instantiate(thingType.Prefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
         if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
 
@@ -136,7 +136,7 @@ public class Engine : MonoBehaviour
         thing.Type = thingType;
         thing.Center = thingCenter;
         thing.Orientation = orientation;
-        if (thing.Type.ThingCategory != ThingCategoryEnum.None) thing.Collider.gameObject.tag = "InteractibleObject";
+        if (thing.Type.ThingCategory != ThingCategoryEnum.None) thing.TriggerCollider.gameObject.tag = "InteractibleObject";
         float rotation = 0;
 
         switch (orientation)
@@ -155,7 +155,8 @@ public class Engine : MonoBehaviour
                 break;
         }
 
-        thing.Collider.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
+        if (thing.Collider != null) thing.Collider.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
+        if (thing.TriggerCollider != null) thing.TriggerCollider.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
 
         foreach (var tile in tiles)
         {

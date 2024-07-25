@@ -24,7 +24,7 @@ namespace Assets.Scripts.Objects.Properties
             foreach (var kvp in parameters)
             {
                 var property = type.GetProperty(kvp.Key);
-                Debug.Log(kvp.Key);
+
                 if (property == null)
                 {
                     Debug.LogWarning($"Not found property name {kvp.Key} in {type}");
@@ -32,7 +32,8 @@ namespace Assets.Scripts.Objects.Properties
                 }
 
                 Debug.Log($"Succesfully added {kvp.Key} to object {type.Name} with value {kvp.Value}");
-                var value = kvp.Value;
+                var value =  kvp.Value;
+                Debug.Log(value.GetType());
                 property.SetValue(this, value);
             }
         }

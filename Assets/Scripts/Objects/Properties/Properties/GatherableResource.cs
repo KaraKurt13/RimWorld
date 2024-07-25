@@ -9,7 +9,7 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyTypeEnum Type => PropertyTypeEnum.GatherableResource;
 
-        public List<ItemDrop> ItemDrop;
+        public List<ItemDrop> ItemDrops { get; private set; }
 
         public GatherableResource(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {

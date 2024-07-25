@@ -6,6 +6,9 @@
       "Type": "Storage",
       "ThingCategory": "Building",
       "PropertyType": "ItemsContainer",
+      "PropertyParameters": {
+            "Size": 6,
+      },
       "Width": 1,
       "Height": 1,
       "Durability": 100
@@ -16,6 +19,9 @@
       "Type": "CraftingStation",
       "ThingCategory": "Building",
       "PropertyType": "CraftingStation",
+      "PropertyParameters": {
+        "CraftableItems": [ "BasicComponent"]
+      },
       "Width": 2,
       "Height": 1,
       "Durability": 100
@@ -26,6 +32,9 @@
       "Type": "Radar",
       "ThingCategory": "Building",
       "PropertyType": "DeviceProperty",
+      "PropertyParameters": {
+       "DeviceType": "Radar",
+      },
       "Width": 1,
       "Height": 2,
       "Durability": 100
@@ -96,6 +105,18 @@
       "Description": "Rock wall description.",
       "Type": "RockWall",
       "ThingCategory": "Wall",
+      "PropertyType": "MineableResource",
+      "PropertyParameters": {
+       "RequiredMiningLevel": 1,
+       "ItemDrops": [
+        {
+         "Type": "Stone",
+         "MinAmount": 1,
+         "MaxAmount": 3,
+         "DropChance": 0.5,
+        },
+       ],
+       },
       "Width": 1,
       "Height": 1,
       "Durability": 200
@@ -106,6 +127,17 @@
       "Type": "QuartzOre",
       "ThingCategory": "Wall",
       "PropertyType": "MineableResource",
+      "PropertyParameters": {
+       "RequiredMiningLevel": 1,
+       "ItemDrops": [
+        {
+         "Type": "Stone",
+         "MinAmount": 1,
+         "MaxAmount": 2,
+         "DropChance": 1,
+        },
+       ],
+       },
       "Width": 1,
       "Height": 1,
       "Durability": 200

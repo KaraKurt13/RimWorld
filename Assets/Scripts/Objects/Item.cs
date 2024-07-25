@@ -15,6 +15,8 @@ public class Item
 
     public Sprite Sprite;
 
+    public string SpritePath;
+
     public bool IsStackable;
 
     public CraftRecipe CraftRecipe;

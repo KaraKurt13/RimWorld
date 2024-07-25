@@ -10,15 +10,14 @@ namespace Assets.Scripts.Objects.Properties
     {
         public Dictionary<ItemTypeEnum, int> Container = new();
 
-        public int Size;
+        public int Size { get; private set; }
 
-        public string Name;
+        public string Name { get; private set; }
 
         public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
 
         public ItemsContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
-            Size = 12;
             Name = thing.Name;
             Add(ItemTypeEnum.Stone, 1);
             Add(ItemTypeEnum.Metal, 2);

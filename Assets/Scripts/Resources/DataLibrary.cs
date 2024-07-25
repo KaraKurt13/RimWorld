@@ -70,7 +70,6 @@ public static class DataLibrary
         foreach (var thing in ThingTypes)
         {
             thing.Value.Prefab = Resources.Load<GameObject>("Prefabs/Things/" + thing.Value.Name.ToString());
-            Debug.Log(thing.Key.ToString() + " _ " + thing.Value.Prefab);
         }
     }
 
@@ -123,5 +122,10 @@ public static class DataLibrary
         ThingTypes = JsonDataReader.DeserializeObjects<ThingTypeEnum, ThingType>("Things");
         Biomes = JsonDataReader.DeserializeObjects<BiomeTypeEnum, Biome>("Biomes");
         Items = JsonDataReader.DeserializeObjects<ItemTypeEnum, Item>("Items");
+
+        foreach (var item in Items.Values)
+        {
+            item.Sprite = Resources.Load<Sprite>(item.SpritePath);
+        }
     }
 }
