@@ -208,7 +208,7 @@ public class Tile
 
     public bool HasRoomBoundaryObject()
     {
-        if (Thing != null && Thing is Thing building && building.Type.IsRoomBoundary) return true;
+        if (Thing != null && Thing.ThingCategory == ThingCategoryEnum.Wall) return true;
         return false;
     }
 

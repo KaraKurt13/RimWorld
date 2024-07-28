@@ -17,7 +17,7 @@ public static class DataLibrary
 {
     public static TileSprites TileSprites;
 
-    public static List<StructureTilemap> StructurePrefabs = new();
+    public static Dictionary<StructureTypeEnum, GameObject> StructurePrefabs = new();
 
     public static SpriteAtlas BuildingSprites;
 
@@ -75,8 +75,12 @@ public static class DataLibrary
 
     private static void LoadStructurePrefabs()
     {
-        var prefab = Resources.Load<GameObject>("Prefabs/StructureTilemap");
-        StructurePrefabs.Add(prefab.GetComponent<StructureTilemap>() );
+        foreach (StructureTypeEnum type in Enum.GetValues(typeof(StructureTypeEnum)))
+        {
+            var prefab = Resources.Load<GameObject>($"Prefabs/Structures/{type}");
+            if (prefab == null) continue;
+            StructurePrefabs.Add(type, prefab);
+        }
     }
 
     private static void LoadWallPrefabs()

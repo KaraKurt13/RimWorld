@@ -148,6 +148,17 @@
       "Type": "IronOre",
       "ThingCategory": "Wall",
       "PropertyType": "MineableResource",
+      "PropertyParameters": {
+       "RequiredMiningLevel": 1,
+       "ItemDrops": [
+        {
+         "Type": "Stone",
+         "MinAmount": 1,
+         "MaxAmount": 2,
+         "DropChance": 1,
+        },
+       ],
+       },
       "Width": 1,
       "Height": 1,
       "Durability": 200
@@ -158,6 +169,17 @@
       "Type": "BauxiteOre",
       "ThingCategory": "Wall",
       "PropertyType": "MineableResource",
+      "PropertyParameters": {
+       "RequiredMiningLevel": 1,
+       "ItemDrops": [
+        {
+         "Type": "Stone",
+         "MinAmount": 1,
+         "MaxAmount": 2,
+         "DropChance": 1,
+        },
+       ],
+       },
       "Width": 1,
       "Height": 1,
       "Durability": 200

@@ -28,6 +28,7 @@ public class CraftingSystem
 
         var result = recipe.Result;
         playerInventory.Add(result.Item, result.Amount);
+        Engine.InterfaceController.NotifyChange();
     }
 
     public bool CraftIsPossible(CraftRecipe recipe)
@@ -38,7 +39,7 @@ public class CraftingSystem
         {
             if (!PlayerHasRequiredIngredient(ingredient)) return false;
         }
-
+        
         return true;
     }
 

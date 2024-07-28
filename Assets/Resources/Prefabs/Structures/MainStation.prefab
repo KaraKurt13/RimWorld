@@ -1209,7 +1209,7 @@ GameObject:
   - component: {fileID: 7363605909184539967}
   - component: {fileID: 6020709026081459645}
   m_Layer: 0
-  m_Name: StructureTilemap
+  m_Name: MainStation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

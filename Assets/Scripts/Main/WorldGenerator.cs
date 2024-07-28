@@ -230,6 +230,96 @@ public static class WorldGenerator
 
     }
 
+    private static void ClearTile(TileSaveData tile)
+    {
+        var obj = tile.Object;
+        var tiles = obj.Tiles;
+        _currentWorld.Objects.Remove(obj);
+        
+        foreach (var t in tiles)
+        {
+            t.Object = null;
+        }
+    }
+
+    public static void GenerateWorld()
+    {
+        MapTileInfo[,] mapTiles = new MapTileInfo[WorldSettings.WorldWidth,WorldSettings.WorldHeigh];
+        GenerateBiomes(mapTiles);
+        GenerateTerrain(mapTiles);
+        World.MapTiles = mapTiles;
+        World.Width = WorldSettings.WorldWidth;
+        World.Height = WorldSettings.WorldHeigh;
+    }
+
+    static void GenerateBiomes(MapTileInfo[,] map)
+    {
+        var width = WorldSettings.WorldWidth;
+        var height = WorldSettings.WorldHeigh;
+        var gen = NoiseHelper.GeneratePerlinNoise(width, height, TerrainTypeEnum.Plain, Random.Range(0, 1000f)); //change to another noise generator
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                var tileInfo = map[i, j] = new MapTileInfo();
+                tileInfo.X = i;
+                tileInfo.Y = j;
+                var value = gen[i, j];
+                if (value >= 0 && value <= 0.33)
+                {
+                    tileInfo.BiomeType = BiomeTypeEnum.RedWasteland;
+                }
+                else
+                {
+                    if (value >= 0.34 && value <= 0.67)
+                    {
+                        tileInfo.BiomeType = BiomeTypeEnum.IcyWasteland;
+                    }
+                    else
+                    {
+                        tileInfo.BiomeType = BiomeTypeEnum.RockyWasteland;
+                    }
+                }
+            }
+        }
+
+    }
+
+    static void GenerateTerrain(MapTileInfo[,] map)
+    {
+        var width = WorldSettings.WorldWidth;
+        var height = WorldSettings.WorldHeigh;
+        var gen = NoiseHelper.GeneratePerlinNoise(width, height, TerrainTypeEnum.Plain, Random.Range(0, 1000f));
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                var value = gen[i, j];
+                if (value >= 0 && value <= 0.33)
+                {
+                    map[i, j].TerrainType = TerrainTypeEnum.Plain;
+                }
+                else
+                {
+                    if (value >= 0.34 && value <= 0.67)
+                    {
+                        map[i, j].TerrainType = TerrainTypeEnum.Hills;
+                    }
+                    else
+                    {
+                        map[i, j].TerrainType = TerrainTypeEnum.Mountains;
+                    }
+                }
+            }
+        }
+    }
+
+    #region Structures
+    private static StructureSaveData GenerateStructure()
+    {
+
+    }
+
     private static void GenerateStructures()
     {
         var structure = new StructureSaveData();
@@ -318,7 +408,7 @@ public static class WorldGenerator
 
                         if (t.Object != null)
                         {
-                            Debug.Log("ERROR. gatherings cannot be placed!");
+                            Debug.Log($"ERROR. {objFullName} cannot be placed!");
                         }
                         tile.Object = obj;
                         tiles.Add(tile);
@@ -328,93 +418,6 @@ public static class WorldGenerator
                 obj.Tiles = tiles;
             }
         }
-
-        //structure.Name = prefab.Name;
-        //structure.Type = prefab.Type;
-        //CurrentWorld.Structures.Add(structure);*/
     }
-
-    private static void ClearTile(TileSaveData tile)
-    {
-        var obj = tile.Object;
-        var tiles = obj.Tiles;
-        _currentWorld.Objects.Remove(obj);
-        
-        foreach (var t in tiles)
-        {
-            t.Object = null;
-        }
-    }
-
-    public static void GenerateWorld()
-    {
-        MapTileInfo[,] mapTiles = new MapTileInfo[WorldSettings.WorldWidth,WorldSettings.WorldHeigh];
-        GenerateBiomes(mapTiles);
-        GenerateTerrain(mapTiles);
-        World.MapTiles = mapTiles;
-        World.Width = WorldSettings.WorldWidth;
-        World.Height = WorldSettings.WorldHeigh;
-    }
-
-    static void GenerateBiomes(MapTileInfo[,] map)
-    {
-        var width = WorldSettings.WorldWidth;
-        var height = WorldSettings.WorldHeigh;
-        var gen = NoiseHelper.GeneratePerlinNoise(width, height, TerrainTypeEnum.Plain, Random.Range(0, 1000f)); //change to another noise generator
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                var tileInfo = map[i, j] = new MapTileInfo();
-                tileInfo.X = i;
-                tileInfo.Y = j;
-                var value = gen[i, j];
-                if (value >= 0 && value <= 0.33)
-                {
-                    tileInfo.BiomeType = BiomeTypeEnum.RedWasteland;
-                }
-                else
-                {
-                    if (value >= 0.34 && value <= 0.67)
-                    {
-                        tileInfo.BiomeType = BiomeTypeEnum.IcyWasteland;
-                    }
-                    else
-                    {
-                        tileInfo.BiomeType = BiomeTypeEnum.RockyWasteland;
-                    }
-                }
-            }
-        }
-
-    }
-
-    static void GenerateTerrain(MapTileInfo[,] map)
-    {
-        var width = WorldSettings.WorldWidth;
-        var height = WorldSettings.WorldHeigh;
-        var gen = NoiseHelper.GeneratePerlinNoise(width, height, TerrainTypeEnum.Plain, Random.Range(0, 1000f));
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                var value = gen[i, j];
-                if (value >= 0 && value <= 0.33)
-                {
-                    map[i, j].TerrainType = TerrainTypeEnum.Plain;
-                }
-                else
-                {
-                    if (value >= 0.34 && value <= 0.67)
-                    {
-                        map[i, j].TerrainType = TerrainTypeEnum.Hills;
-                    }
-                    else
-                    {
-                        map[i, j].TerrainType = TerrainTypeEnum.Mountains;
-                    }
-                }
-            }
-        }
-    }
+    #endregion Structures
 }
