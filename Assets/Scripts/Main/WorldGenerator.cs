@@ -1,4 +1,5 @@
 using Assets.Scripts.Main.SaveData;
+using Assets.Scripts.Objects;
 using Assets.Scripts.Terrain;
 using System;
 using System.Collections;
@@ -315,9 +316,13 @@ public static class WorldGenerator
     }
 
     #region Structures
-    private static StructureSaveData GenerateStructure()
+    private static StructureSaveData GenerateStructure(StructureTypeEnum type)
     {
+        var structure = new StructureSaveData();
+        var tilemapPrefab = DataLibrary.StructurePrefabs[type].GetComponent<StructureTilemap>();
+        var walls = tilemapPrefab.Walls;
 
+        return structure;
     }
 
     private static void GenerateStructures()
@@ -419,5 +424,7 @@ public static class WorldGenerator
             }
         }
     }
+
+    private void 
     #endregion Structures
 }
