@@ -1,11 +1,15 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Main.SaveData;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Terrain;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Tilemaps;
+using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
 
 public static class WorldGenerator
@@ -51,8 +55,8 @@ public static class WorldGenerator
         }
 
         GenerateLandscape(seed);
-        GenerateStructures();
-        GenerateGatherings();
+        GenerateStructure(StructureTypeEnum.MainStation);
+        //GenerateGatherings();
     }
 
     private static void GenerateLandscape(float seed) //standart: scale = 30, octaves = 3, persistence = 0.05, lacunarity = 8f, noisevalue = 0.65f
@@ -234,6 +238,7 @@ public static class WorldGenerator
     private static void ClearTile(TileSaveData tile)
     {
         var obj = tile.Object;
+        if (obj == null) return;
         var tiles = obj.Tiles;
         _currentWorld.Objects.Remove(obj);
         
@@ -316,16 +321,159 @@ public static class WorldGenerator
     }
 
     #region Structures
-    private static StructureSaveData GenerateStructure(StructureTypeEnum type)
+    private static void GenerateStructure(StructureTypeEnum type)
     {
         var structure = new StructureSaveData();
         var tilemapPrefab = DataLibrary.StructurePrefabs[type].GetComponent<StructureTilemap>();
-        var walls = tilemapPrefab.Walls;
+        var structureCenter = GetStructureCenter(tilemapPrefab.GetCombinedBounds());
+        if (structureCenter == null)
+        {
+            Debug.Log("CANT PLACE STRUCTURE!");
+            return;
+        }
 
-        return structure;
+        foreach (var tilemap in tilemapPrefab.GetAllTilemaps())
+        {
+            tilemap.cellBounds.center.Set(structureCenter.X, structureCenter.Y, 0);
+            var bounds = tilemap.cellBounds;
+            var min = new Vector3Int(bounds.xMin - 1, bounds.yMin - 1);
+            var max = new Vector3Int(bounds.xMax + 1, bounds.yMax + 1);
+            bounds.min = min;
+            bounds.max = max;
+            for (int x = bounds.xMin; x <= bounds.xMax; x++)
+            {
+                for (int y = bounds.yMin; y <= bounds.yMax; y++)
+                {
+                    var tile = _currentWorld.GetTile(structureCenter.X + x, structureCenter.Y + y);
+                    if (tile != null) ClearTile(tile);
+                }
+            }
+        }
+
+        PlaceStructureFloor(tilemapPrefab.Floor, structureCenter);
+        PlaceStructureWalls(tilemapPrefab.Walls, structureCenter);
+        //PlaceStructureObjects(tilemapPrefab.Objects, structureCenter);
+        return;
     }
 
-    private static void GenerateStructures()
+    private static TileSaveData GetStructureCenter(BoundsInt structureBounds)
+    {
+        Stopwatch stop = new Stopwatch();
+        stop.Start();
+        var possibleCenter = _currentWorld.GetAllTiles().ToList().Shuffle().First(t => CanPlaceStructure(t, structureBounds));
+
+        if (possibleCenter == null) return null;
+        Debug.Log(stop.ElapsedMilliseconds);
+        stop.Stop();
+        return possibleCenter;
+    }
+
+    private static bool CanPlaceStructure(TileSaveData tile, BoundsInt bounds)
+    {
+        Debug.Log(tile.X + " _ " + tile.Y);
+        
+        var tileX = tile.X;
+        var tileY = tile.Y;
+        foreach (var bound in bounds.allPositionsWithin)
+        {
+            var checkTile = _currentWorld.GetTile(bound.x + tileX, bound.y + tileY);
+            if (checkTile == null || checkTile.IsReservedForStructure) return false;
+        }
+        
+        
+        return true;
+    }
+
+    private static void PlaceStructureWalls(Tilemap walls, TileSaveData center)
+    {
+        foreach (var bound in walls.cellBounds.allPositionsWithin)
+        {
+            if (walls.HasTile(bound))
+            {
+                var tile = _currentWorld.GetTile(center.X + bound.x, center.Y + bound.y);
+                var tileBase = walls.GetTile(bound);
+                var wallEnum = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), tileBase.name);
+                var wall = new WallSaveData();
+                wall.Type = wallEnum;
+                wall.InitTile = tile;
+                tile.Object = wall;
+
+                _currentWorld.Objects.Add(wall);
+            }
+        }
+    }
+
+    private static void PlaceStructureFloor(Tilemap floor, TileSaveData center)
+    {
+        foreach (var bound in floor.cellBounds.allPositionsWithin)
+        {
+            if (floor.HasTile(bound))
+            {
+                var tile = _currentWorld.GetTile(center.X + bound.x,center.Y + bound.y);
+                var tileBase = floor.GetTile(bound);
+                var floorEnum = (FloorTypeEnum)Enum.Parse(typeof(FloorTypeEnum), tileBase.name);
+                tile.FloorType = floorEnum;
+            }
+        }
+    }
+
+    private static void PlaceStructureObjects(Tilemap objects, TileSaveData center)
+    {
+        foreach (var bound in objects.cellBounds.allPositionsWithin)
+        {
+            if (objects.HasTile(bound))
+            {
+                var tile = _currentWorld.GetTile(center.X + bound.x, center.Y + bound.y);
+
+                var objFullName = objects.GetTile(bound).name;
+                var parts = objFullName.Split("_");
+                var objectType = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), parts[0]);
+                var objectOrientation = parts.Count() >= 2 ?  // Temp, remove after adding multiple orientations to all objects
+                    (ThingOrientation)Enum.Parse(typeof(ThingOrientation), parts[1]) : ThingOrientation.E;
+
+                var objectData = DataLibrary.ThingTypes[objectType];
+                var obj = new BuildingSaveData();
+                obj.Type = objectType;
+                obj.InitTile = tile;
+                obj.Orientation = objectOrientation;
+                var tiles = new List<TileSaveData>();
+
+                for (int i = 0; i < objectData.Width; i++)
+                {
+                    for (int j = 0; j < objectData.Height; j++)
+                    {
+                        TileSaveData t = null;
+                        switch (objectOrientation)
+                        {
+                            case ThingOrientation.E:
+                                t = _currentWorld.GetTile(obj.InitTile.X + j, obj.InitTile.Y - i);
+                                break;
+                            case ThingOrientation.N:
+                                t = _currentWorld.GetTile(obj.InitTile.X + i, obj.InitTile.Y + j);
+                                break;
+                            case ThingOrientation.W:
+                                t = _currentWorld.GetTile(obj.InitTile.X - j, obj.InitTile.Y + i);
+                                break;
+                            case ThingOrientation.S:
+                                t = _currentWorld.GetTile(obj.InitTile.X - i, obj.InitTile.Y - j);
+                                break;
+                        }
+
+                        if (t.Object != null)
+                        {
+                            Debug.Log($"ERROR. {objFullName} cannot be placed!");
+                        }
+                        tile.Object = obj;
+                        tiles.Add(tile);
+                    }
+                }
+                _currentWorld.Objects.Add(obj);
+                obj.Tiles = tiles;
+            }
+        }
+    }
+
+    /*private static void GenerateStructures()
     {
         var structure = new StructureSaveData();
         var prefab = DataLibrary.StructurePrefabs[0]; //Get random prefab
@@ -425,6 +573,6 @@ public static class WorldGenerator
         }
     }
 
-    private void 
+    private void */
     #endregion Structures
 }

@@ -16,5 +16,7 @@ namespace Assets.Scripts.Main.SaveData
         public RoofTypeEnum RoofType;
 
         public int X, Y;
+
+        public bool IsReservedForStructure = false;
     }
 }
