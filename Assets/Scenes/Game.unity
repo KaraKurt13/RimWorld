@@ -1510,7 +1510,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1136380510}
   - {fileID: 1756169648}
   - {fileID: 1961340451}
   - {fileID: 927106585}
@@ -5072,68 +5071,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Engine: {fileID: 406199822}
   RadarComponent: {fileID: 28393349}
---- !u!1 &1136380508
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1136380510}
-  - component: {fileID: 1136380511}
-  - component: {fileID: 1136380512}
-  m_Layer: 0
-  m_Name: Resources
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1136380510
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136380508}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 406199823}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1136380511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136380508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 963af4931af332a4e90cc36fbb2e1733, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Structures:
-  - {fileID: 11400000, guid: 650509cd32dd1a149826b441ab9c6c66, type: 2}
---- !u!114 &1136380512
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1136380508}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4da982a291d3454a9a997a2ea209df2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Computer: {fileID: 4102363615233320998, guid: 5039a1b22109ec34fabad8c4e17f39b7, type: 3}
-  Storage: {fileID: 7853323012271948393, guid: ea16dd27733fc334f9c8d44b2765026a, type: 3}
-  Wall: {fileID: 4229949253724537482, guid: df3b0ae17ac72c141a79089b9597b897, type: 3}
 --- !u!1 &1138672821
 GameObject:
   m_ObjectHideFlags: 0

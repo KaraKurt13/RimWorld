@@ -21,7 +21,7 @@ public class StructureTilemap : MonoBehaviour
         {
             var min = Vector3Int.Min(combinedBounds.min, tilemap.cellBounds.min);
             var max = Vector3Int.Max(combinedBounds.max, tilemap.cellBounds.max);
-            combinedBounds = new BoundsInt(min, max);
+            combinedBounds.SetMinMax(min,max);
         }
         return combinedBounds;
     }

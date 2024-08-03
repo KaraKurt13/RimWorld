@@ -35,7 +35,8 @@ public class Player : MonoBehaviour
 
     public void Init()
     {
-        SetPosition(Engine.CurrentWorld.GetTile(123, 122).Center);
+        var tile = GameManager.CurrentWorldTile.PlayerSpawnPoint;
+        SetPosition(Engine.CurrentWorld.GetTile(tile.x, tile.y).Center);
         CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);
 
         VisionRange = _basicVisionRange;

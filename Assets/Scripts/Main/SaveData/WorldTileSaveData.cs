@@ -9,13 +9,13 @@ namespace Assets.Scripts.Main.SaveData
     {
         public TileSaveData[,] Tiles;
 
-        public List<StructureSaveData> Structures = new();
-
         public List<ObjectSaveData> Objects = new();
 
         public BiomeTypeEnum BiomeType;
 
         public TerrainTypeEnum TerrainType;
+
+        public Vector2Int PlayerSpawnPoint;
 
         public float Seed;
 

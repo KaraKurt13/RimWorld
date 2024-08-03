@@ -111,7 +111,7 @@ public static class JsonDataReader
                 }
 
                 property.SetValue(obj, value);
-                Debug.Log($"Successfully set property '{kvp.Key}' on type '{objType}' with value '{value}'");
+                //Debug.Log($"Successfully set property '{kvp.Key}' on type '{objType}' with value '{value}'");
             }
             catch (Exception ex)
             {
