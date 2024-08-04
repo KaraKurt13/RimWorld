@@ -282,9 +282,9 @@ public static class WorldGenerator
             }
         }
 
-        PlaceStructureFloor(tilemapPrefab.Floor, _structureData.Center);
-        PlaceStructureWalls(tilemapPrefab.Walls, _structureData.Center);
-        PlaceStructureObjects(tilemapPrefab.Objects, _structureData.Center);
+        PlaceStructureFloor(tilemapPrefab.Floor);
+        PlaceStructureWalls(tilemapPrefab.Walls);
+        PlaceStructureObjects(tilemapPrefab.Objects);
 
         return _structureData;
     }
@@ -310,7 +310,7 @@ public static class WorldGenerator
         return true;
     }
 
-    private static void PlaceStructureWalls(Tilemap walls, TileSaveData center)
+    private static void PlaceStructureWalls(Tilemap walls)
     {
         foreach (var bound in walls.cellBounds.allPositionsWithin)
         {
@@ -329,7 +329,7 @@ public static class WorldGenerator
         }
     }
 
-    private static void PlaceStructureFloor(Tilemap floor, TileSaveData center)
+    private static void PlaceStructureFloor(Tilemap floor)
     {
         foreach (var bound in floor.cellBounds.allPositionsWithin)
         {
@@ -343,7 +343,7 @@ public static class WorldGenerator
         }
     }
 
-    private static void PlaceStructureObjects(Tilemap objects, TileSaveData center)
+    private static void PlaceStructureObjects(Tilemap objects)
     {
         foreach (var bound in objects.cellBounds.allPositionsWithin)
         {

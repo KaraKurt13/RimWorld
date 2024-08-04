@@ -9,17 +9,18 @@ using System.Linq;
 using System.IO;
 using Newtonsoft.Json;
 using System;
+using Newtonsoft.Json.Linq;
 
 public static class JsonDataReader
 {
     private const string _dataPath = "Assets/Data/Data.json";
 
-    private static Dictionary<string, List<ExpandoObject>> _data;
+    private static Dictionary<string, object> _data;
 
     public static void Init()
     {
         var jsonContent = File.ReadAllText(_dataPath);
-        _data = JsonConvert.DeserializeObject<Dictionary<string, List<ExpandoObject>>>(jsonContent);
+        _data = JsonConvert.DeserializeObject<Dictionary<string, object>>(jsonContent);
     }
 
     public static Dictionary<TEnum, TType> DeserializeObjects<TEnum, TType>(string name)
@@ -28,18 +29,34 @@ public static class JsonDataReader
     {
         var dataChapter = _data[name];
         var dictionary = new Dictionary<TEnum, TType>();
-        foreach (var item in dataChapter)
+
+        if (dataChapter is JObject jObject)
         {
-            string json = JsonConvert.SerializeObject(item);
-            var obj = JsonConvert.DeserializeObject<TType>(json);
-            var property = typeof(TType).GetField("Type");
-            if (property == null)
-            {
-                throw new ArgumentException($"Property TYPE not found in type {typeof(TType).Name}");
-            }
-            var value = (TEnum)property.GetValue(obj);
-            dictionary.Add(value, obj);
+            dictionary = jObject.ToObject<Dictionary<TEnum,TType>>();
         }
+        else if (dataChapter is JArray jArray)
+        {
+            foreach (var item in jArray)
+            {
+                JObject obj = item as JObject;
+                if (obj == null)
+                {
+                    Debug.LogWarning($"Can't deserialize object in {name} dictionary!");
+                    continue;
+                }
+
+                var typedObject = obj.ToObject<TType>();
+                var property = typeof(TType).GetField("Type");
+                if (property == null)
+                {
+                    throw new ArgumentException($"Property TYPE not found in type {typeof(TType).Name}");
+                }
+
+                var value = (TEnum)Enum.Parse(typeof(TEnum), property.GetValue(typedObject).ToString());
+                dictionary.Add(value, typedObject);
+            }
+        }
+
         return dictionary;
     }
 

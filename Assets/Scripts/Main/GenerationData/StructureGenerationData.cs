@@ -11,6 +11,6 @@ namespace Assets.Scripts.Main.SaveData
 
         public TileSaveData Center;
 
-        public List<BuildingSaveData> Buildings;
+        public List<BuildingSaveData> Buildings = new();
     }
 }
