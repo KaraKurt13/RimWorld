@@ -59,7 +59,9 @@ public static class WorldGenerator
         }
         _shuffledTiles = _tiles.Shuffle().ToList();
         GenerateLandscape(seed);
-        _currentWorld.PlayerSpawnPoint = GenerateStructure(StructureTypeEnum.MainStation);
+        var playerBase = GenerateStructure(StructureTypeEnum.MainStation);
+        _currentWorld.PlayerSpawnPoint = new Vector2Int(playerBase.Center.X, playerBase.Center.Y);
+        _currentWorld.StructuresData.Add(playerBase);
         //GenerateGatherings();
     }
 
@@ -244,14 +246,19 @@ public static class WorldGenerator
     }
 
     #region Structures
-    private static Vector2Int GenerateStructure(StructureTypeEnum type)
+
+    private static int _centerX, _centerY;
+
+    private static StructureGenerationData _structureData;
+
+    private static StructureGenerationData GenerateStructure(StructureTypeEnum type)
     {
-        var structure = new StructureSaveData();
+        _structureData = new StructureGenerationData();
         var tilemapPrefab = DataLibrary.StructurePrefabs[type].GetComponent<StructureTilemap>();
         var structureBounds = tilemapPrefab.GetCombinedBounds();
-        var structureCenter = GetStructureCenter(structureBounds);
+        _structureData.Center = GetStructureCenter(structureBounds);
 
-        if (structureCenter == null)
+        if (_structureData.Center == null)
         {
             throw new Exception($"Can't place structure {type}");
         }
@@ -275,11 +282,11 @@ public static class WorldGenerator
             }
         }
 
-        PlaceStructureFloor(tilemapPrefab.Floor, structureCenter);
-        PlaceStructureWalls(tilemapPrefab.Walls, structureCenter);
-        PlaceStructureObjects(tilemapPrefab.Objects, structureCenter);
+        PlaceStructureFloor(tilemapPrefab.Floor, _structureData.Center);
+        PlaceStructureWalls(tilemapPrefab.Walls, _structureData.Center);
+        PlaceStructureObjects(tilemapPrefab.Objects, _structureData.Center);
 
-        return new Vector2Int(structureCenter.X, structureCenter.Y);
+        return _structureData;
     }
 
     private static TileSaveData GetStructureCenter(BoundsInt structureBounds)
@@ -289,9 +296,6 @@ public static class WorldGenerator
 
         return possibleCenter;
     }
-
-    private static int _centerX;
-    private static int _centerY;
 
     private static bool CanPlaceStructure(TileSaveData tile, BoundsInt bounds)
     {
@@ -390,6 +394,7 @@ public static class WorldGenerator
                     }
                 }
                 _currentWorld.Objects.Add(obj);
+                _structureData.Buildings.Add(obj);
                 obj.Tiles = tiles;
             }
         }

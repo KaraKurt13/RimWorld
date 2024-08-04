@@ -23,6 +23,8 @@ public static class DataLibrary
 
     public static GameObject BasicBuildingPrefab;
 
+    public static Dictionary<MessageTypeEnum, List<Message>> Messages = new();
+
     public static Dictionary<PropertyTypeEnum, Type> PropertyTypes = new();
 
     public static Dictionary<ThingTypeEnum, ThingType> ThingTypes;
@@ -126,6 +128,8 @@ public static class DataLibrary
         ThingTypes = JsonDataReader.DeserializeObjects<ThingTypeEnum, ThingType>("Things");
         Biomes = JsonDataReader.DeserializeObjects<BiomeTypeEnum, Biome>("Biomes");
         Items = JsonDataReader.DeserializeObjects<ItemTypeEnum, Item>("Items");
+        Messages = JsonDataReader.DeserializeObjects<MessageTypeEnum, List<Message>>("Messages");
+        Debug.Log(Messages.Count);
 
         foreach (var item in Items.Values)
         {

@@ -386,5 +386,23 @@
         }
       ]
     }
-  ]
+  ],
+  "Messages": {
+        "Welcoming":[
+            { 
+                "Name": "Welcome, researcher!",
+                "Text":  "Hi!\nWe happy to announce, that your mission has just begun!\nGood luck!"
+            }
+        ],
+        "Quest":[
+            { 
+                "Name": "Quest 1!",
+                "Text":  "Hi!\nWe happy to announce, that your mission has just begun!\nGood luck!"
+            },
+            { 
+                "Name": "Quest 2!",
+                "Text":  "Hi!\nWe happy to announce, that your mission has just begun!\nGood luck!"
+            }
+        ]
+  }
 }

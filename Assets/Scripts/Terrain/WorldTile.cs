@@ -167,7 +167,8 @@ public class WorldTile
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
-        Engine.CreateThing(data.Type, data.Orientation, tile);
+        var building = Engine.CreateThing(data.Type, data.Orientation, tile);
+
     }
 
     private void PlaceWall(WallSaveData data)
@@ -182,6 +183,11 @@ public class WorldTile
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateDroppedItem(data.Type, data.Amount, tile);
+    }
+
+    private void GenerateStructureContent()
+    {
+
     }
 
     private bool CanPlaceObject(Tile tile, int width, int height)
