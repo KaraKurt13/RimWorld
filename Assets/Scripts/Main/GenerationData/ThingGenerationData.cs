@@ -4,11 +4,11 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main.SaveData
 {
-    public abstract class ObjectSaveData
+    public abstract class ThingGenerationData
     {
-        public TileSaveData InitTile;
+        public TileGenerationData InitTile;
 
-        public List<TileSaveData> Tiles;
+        public List<TileGenerationData> Tiles;
 
         public ThingOrientation Orientation;
 

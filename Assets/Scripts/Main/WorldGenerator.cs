@@ -14,15 +14,15 @@ using Random = UnityEngine.Random;
 
 public static class WorldGenerator
 {
-    private static WorldTileSaveData _currentWorld;
+    private static WorldTileGenerationData _currentWorld;
 
-    public static List<TileSaveData> _tiles = new();
-    public static List<TileSaveData> _shuffledTiles = new();
+    public static List<TileGenerationData> _tiles = new();
+    public static List<TileGenerationData> _shuffledTiles = new();
 
-    public static WorldTileSaveData GenerateWorldTile(int x, int y)
+    public static WorldTileGenerationData GenerateWorldTile(int x, int y)
     {
         var tileInfo = World.MapTiles[x, y];
-        _currentWorld = new WorldTileSaveData();
+        _currentWorld = new WorldTileGenerationData();
         InitTerrain(tileInfo.BiomeType, tileInfo.TerrainType, Random.Range(0, 1000f));
         return _currentWorld;
     }
@@ -31,7 +31,7 @@ public static class WorldGenerator
     {
         var width = WorldSettings.MapWidth;
         var height = WorldSettings.MapHeight;
-        _currentWorld.Tiles = new TileSaveData[width, height];
+        _currentWorld.Tiles = new TileGenerationData[width, height];
         var biomeSettings = DataLibrary.Biomes[biomeType];
 
         var groundMatrix = NoiseHelper.GeneratePerlinNoise(width, height, _currentWorld.TerrainType, seed);
@@ -40,7 +40,7 @@ public static class WorldGenerator
         {
             for (int j = 0; j < height; j++)
             {
-                var tile = new TileSaveData();
+                var tile = new TileGenerationData();
 
                 tile.X = i;
                 tile.Y = j;
@@ -73,14 +73,14 @@ public static class WorldGenerator
         var basicMineralType = biomeData.BasicMineralType;
         var noiseMatrix = NoiseHelper.GeneratePerlinNoise(width, height, _currentWorld.TerrainType, seed); // TODO: Generate due to TerrainType of MapTileInfo
         var minValue = DataLibrary.TerrainTypeSettings[_currentWorld.TerrainType].MinWallSetValue;
-        var generatedBasicMinerals = new List<WallSaveData>();
+        var generatedBasicMinerals = new List<WallGenerationData>();
         for (int x = 0; x < width; x++)
         {
             for (int y = 0; y < height; y++)
             {
                 if (noiseMatrix[x, y] > minValue)
                 {
-                    var wall = new WallSaveData();
+                    var wall = new WallGenerationData();
                     var tile = _currentWorld.GetTile(x, y);
                     wall.InitTile = tile;
                     wall.Tiles = new()
@@ -108,17 +108,17 @@ public static class WorldGenerator
         }
     }
 
-    private static void GenerateMineralDeposit(TileSaveData tile, ThingTypeEnum basicType, ThingTypeEnum type, int depositAmount)
+    private static void GenerateMineralDeposit(TileGenerationData tile, ThingTypeEnum basicType, ThingTypeEnum type, int depositAmount)
     {
         var tileForMineral = tile;
         for (int i = 0; i < depositAmount; i++)
         {
-            var saveData = tileForMineral.Object as WallSaveData;
+            var saveData = tileForMineral.Object as WallGenerationData;
             saveData.Type = type;
             tileForMineral.Object = saveData;
 
             var neigbours = GetOrthogonalNeighbours(tileForMineral)
-                .Where(t => t.Object != null && t.Object is WallSaveData data && data.Type == basicType);
+                .Where(t => t.Object != null && t.Object is WallGenerationData data && data.Type == basicType);
             if (neigbours.Count() == 0)
             {
                 Debug.Log("Not enough tiles for ore generation");
@@ -128,7 +128,7 @@ public static class WorldGenerator
         }
     }
 
-    private static IEnumerable<TileSaveData> GetNeigbourTiles(TileSaveData tile)
+    private static IEnumerable<TileGenerationData> GetNeigbourTiles(TileGenerationData tile)
     {
         int[] rowOffsets = { -1, 1, 0, 0, -1, -1, 1, 1 };
         int[] colOffsets = { 0, 0, -1, 1, -1, 1, -1, 1 };
@@ -144,7 +144,7 @@ public static class WorldGenerator
         }
     }
 
-    private static IEnumerable<TileSaveData> GetOrthogonalNeighbours(TileSaveData tile)
+    private static IEnumerable<TileGenerationData> GetOrthogonalNeighbours(TileGenerationData tile)
     {
         int[] rowOffsetsOrt = { -1, 1, 0, 0 };
         int[] colOffsetsOrt = { 0, 0, -1, 1 };
@@ -160,7 +160,7 @@ public static class WorldGenerator
         }
     }
 
-    private static void ClearTile(TileSaveData tile)
+    private static void ClearTile(TileGenerationData tile)
     {
         var obj = tile.Object;
         if (obj == null) return;
@@ -289,7 +289,7 @@ public static class WorldGenerator
         return _structureData;
     }
 
-    private static TileSaveData GetStructureCenter(BoundsInt structureBounds)
+    private static TileGenerationData GetStructureCenter(BoundsInt structureBounds)
     {
         var possibleCenter = _shuffledTiles.First(t => CanPlaceStructure(t, structureBounds));
         if (possibleCenter == null) return null;
@@ -297,7 +297,7 @@ public static class WorldGenerator
         return possibleCenter;
     }
 
-    private static bool CanPlaceStructure(TileSaveData tile, BoundsInt bounds)
+    private static bool CanPlaceStructure(TileGenerationData tile, BoundsInt bounds)
     {
         _centerX = tile.X - (int)bounds.center.x + 1;
         _centerY = tile.Y - (int)bounds.center.y + 1;
@@ -319,7 +319,7 @@ public static class WorldGenerator
                 var tile = _currentWorld.GetTile(_centerX + bound.x, _centerY + bound.y);
                 var tileBase = walls.GetTile(bound);
                 var wallEnum = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), tileBase.name);
-                var wall = new WallSaveData();
+                var wall = new WallGenerationData();
                 wall.Type = wallEnum;
                 wall.InitTile = tile;
                 tile.Object = wall;
@@ -358,17 +358,17 @@ public static class WorldGenerator
                     (ThingOrientation)Enum.Parse(typeof(ThingOrientation), parts[1]) : ThingOrientation.E;
 
                 var objectData = DataLibrary.ThingTypes[objectType];
-                var obj = new BuildingSaveData();
+                var obj = new BuildingGenerationData();
                 obj.Type = objectType;
                 obj.InitTile = tile;
                 obj.Orientation = objectOrientation;
-                var tiles = new List<TileSaveData>();
+                var tiles = new List<TileGenerationData>();
 
                 for (int i = 0; i < objectData.Width; i++)
                 {
                     for (int j = 0; j < objectData.Height; j++)
                     {
-                        TileSaveData t = null;
+                        TileGenerationData t = null;
                         switch (objectOrientation)
                         {
                             case ThingOrientation.E:
@@ -415,7 +415,7 @@ public static class WorldGenerator
         }
     }
 
-    private static void GenerateGatheringClusterGroup(GatheringClustersGroupSetup setup, int clustersAmount, List<TileSaveData> tiles)
+    private static void GenerateGatheringClusterGroup(GatheringClustersGroupSetup setup, int clustersAmount, List<TileGenerationData> tiles)
     {
         var possibleCenterTiles = tiles.Where(t => _currentWorld.GetTilesCircle(t, 6).Count() > 40).ToList(); // Add some kind of calculation of required tiles
 
@@ -430,7 +430,7 @@ public static class WorldGenerator
         }
     }
 
-    private static List<TileSaveData> GenerateGatheringCluster(GatheringClusterSetup setup, List<TileSaveData> tiles, TileSaveData centerTile)
+    private static List<TileGenerationData> GenerateGatheringCluster(GatheringClusterSetup setup, List<TileGenerationData> tiles, TileGenerationData centerTile)
     {
         var generationType = setup.GenerationType; // Later add different generation depending on type
         var clusterTiles = _currentWorld.GetTilesCircle(centerTile, 6).Where(t => t != null && t.Object == null);
@@ -456,13 +456,13 @@ public static class WorldGenerator
         return clusterTiles.ToList();
     }
 
-    private static void PlaceGatheringObject(int width, int height, ThingTypeEnum type, TileSaveData center)
+    private static void PlaceGatheringObject(int width, int height, ThingTypeEnum type, TileGenerationData center)
     {
-        var tiles = new List<TileSaveData>();
+        var tiles = new List<TileGenerationData>();
 
         var x = center.X;
         var y = center.Y;
-        var gathering = new GatheringObjectSaveData();
+        var gathering = new GatheringObjectGenerationData();
         gathering.Type = type;
         gathering.InitTile = _currentWorld.GetTile(x, y);
         for (int i = 0; i < width; i++)

@@ -7,7 +7,7 @@ public static class World
 {
     public static MapTileInfo[,] MapTiles;
 
-    public static List<WorldTileSaveData> GeneratedTiles = new();
+    public static List<WorldTileGenerationData> GeneratedTiles = new();
 
     public static int Width, Height;
 }

@@ -10,4 +10,10 @@ public static class ContentGenerator
         var data = new MessageContentData();
         return data;
     }
+
+    public static ItemsContainerContentData GenerateItemsContent(StructureTypeEnum structure)
+    {
+        var data = new ItemsContainerContentData();
+        return data;
+    }
 }

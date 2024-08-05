@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 public static class GameManager
 {
-    public static WorldTileSaveData CurrentWorldTile;
+    public static WorldTileGenerationData CurrentWorldTile;
 
     public static void GenerateNewWorldTile(int x, int y)
     {

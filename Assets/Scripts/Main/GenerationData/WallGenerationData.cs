@@ -5,11 +5,8 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main.SaveData
 {
-    public class ItemsContainerSaveData
+    public class WallGenerationData : BuildingGenerationData
     {
-        public Dictionary<ItemTypeEnum, int> Container = new();
-
-        public int Size;
+        public override ThingCategoryEnum ObjectCategory => ThingCategoryEnum.Wall;
     }
-
 }

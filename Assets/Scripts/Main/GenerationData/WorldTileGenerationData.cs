@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main.SaveData
 {
-    public class WorldTileSaveData
+    public class WorldTileGenerationData
     {
-        public TileSaveData[,] Tiles;
+        public TileGenerationData[,] Tiles;
 
-        public List<ObjectSaveData> Objects = new();
+        public List<ThingGenerationData> Objects = new();
 
         public List<StructureGenerationData> StructuresData = new();
 
@@ -21,7 +21,7 @@ namespace Assets.Scripts.Main.SaveData
 
         public float Seed;
 
-        public bool CanPlaceObject(TileSaveData tile, int width, int height)
+        public bool CanPlaceObject(TileGenerationData tile, int width, int height)
         {
             var x = tile.X;
             var y = tile.Y;
@@ -37,7 +37,7 @@ namespace Assets.Scripts.Main.SaveData
             return true;
         }
 
-        public IEnumerable<TileSaveData> GetAllTiles()
+        public IEnumerable<TileGenerationData> GetAllTiles()
         {
             for (int i = 0; i < WorldSettings.MapHeight; i++)
             {
@@ -48,7 +48,7 @@ namespace Assets.Scripts.Main.SaveData
             }
         }
 
-        public IEnumerable<TileSaveData> GetTilesCircle(TileSaveData centerTile, int radius) // CHANGE LATER
+        public IEnumerable<TileGenerationData> GetTilesCircle(TileGenerationData centerTile, int radius) // CHANGE LATER
         {
             for (int y = -radius; y <= radius; y++)
                 for (int x = -radius; x <= radius; x++)
@@ -56,7 +56,7 @@ namespace Assets.Scripts.Main.SaveData
                         yield return GetTile(centerTile.X + x, centerTile.Y + y);
         }
 
-        public TileSaveData GetTile(int x, int y)
+        public TileGenerationData GetTile(int x, int y)
         {
             if (x >= WorldSettings.MapWidth || x < 0 || y >= WorldSettings.MapHeight || y < 0) return null;
             return Tiles[x, y];

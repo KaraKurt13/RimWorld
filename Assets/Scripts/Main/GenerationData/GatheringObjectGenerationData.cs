@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main.SaveData
 {
-    public class GatheringObjectSaveData : ObjectSaveData
+    public class GatheringObjectGenerationData : ThingGenerationData
     {
         public override ThingCategoryEnum ObjectCategory => ThingCategoryEnum.GatheringObject;
 

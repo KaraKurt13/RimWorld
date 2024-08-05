@@ -4,12 +4,12 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main.SaveData
 {
-    public class BuildingSaveData : ObjectSaveData
+    public class BuildingGenerationData : ThingGenerationData
     {
         public override ThingCategoryEnum ObjectCategory => ThingCategoryEnum.Building;
 
         public ThingTypeEnum Type;
 
-        public ItemsContainerSaveData ItemsContainerData;
+        public ContentGenerationData Content;
     }
 }

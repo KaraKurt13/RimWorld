@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ItemsContentData : ContentGenerationData
+public class ItemsContainerContentData : ContentGenerationData
 {
     public Dictionary<ItemTypeEnum, int> Items;
 }

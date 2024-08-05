@@ -103,7 +103,7 @@ public class WorldTile
         Engine.Terrain.UpdateWallsCollider();
     }
 
-    private void PlaceGroundTiles(WorldTileSaveData data)
+    private void PlaceGroundTiles(WorldTileGenerationData data)
     {
         var terrain = Engine.Terrain;
         for (int x = 0; x < Width; x++) 
@@ -130,23 +130,20 @@ public class WorldTile
         }
     }
 
-    private void PlaceObjects(WorldTileSaveData data)
+    private void PlaceObjects(WorldTileGenerationData data)
     {
         foreach (var objData in data.Objects)
         {
             switch (objData.ObjectCategory)
             {
                 case ThingCategoryEnum.Building:
-                    PlaceBuilding((BuildingSaveData)objData);
-                    break;
-                case ThingCategoryEnum.DroppedItem:
-                    PlaceDroppedItem((DroppedItemSaveData)objData);
+                    PlaceBuilding((BuildingGenerationData)objData);
                     break;
                 case ThingCategoryEnum.GatheringObject:
-                    PlaceGathering((GatheringObjectSaveData)objData);
+                    PlaceGathering((GatheringObjectGenerationData)objData);
                     break;
                 case ThingCategoryEnum.Wall:
-                    PlaceWall((WallSaveData)objData);
+                    PlaceWall((WallGenerationData)objData);
                     break;
                 case ThingCategoryEnum.Trader:
                     break;
@@ -156,14 +153,14 @@ public class WorldTile
         Engine.Terrain.UpdateWallsCollider();
     }
 
-    private void PlaceGathering(GatheringObjectSaveData data)
+    private void PlaceGathering(GatheringObjectGenerationData data)
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateThing(data.Type, ThingOrientation.E, tile);
     }
 
-    private void PlaceBuilding(BuildingSaveData data)
+    private void PlaceBuilding(BuildingGenerationData data)
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
@@ -171,18 +168,11 @@ public class WorldTile
 
     }
 
-    private void PlaceWall(WallSaveData data)
+    private void PlaceWall(WallGenerationData data)
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateWall(tile,data.Type);
-    }
-
-    private void PlaceDroppedItem(DroppedItemSaveData data)
-    {
-        var tileInfo = data.InitTile;
-        var tile = GetTile(tileInfo.X, tileInfo.Y);
-        Engine.CreateDroppedItem(data.Type, data.Amount, tile);
     }
 
     private void GenerateStructureContent()

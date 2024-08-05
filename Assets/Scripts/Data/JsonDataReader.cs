@@ -41,8 +41,7 @@ public static class JsonDataReader
                 JObject obj = item as JObject;
                 if (obj == null)
                 {
-                    Debug.LogWarning($"Can't deserialize object in {name} dictionary!");
-                    continue;
+                    throw new ArgumentException($"Can't deserialize object in {name} dictionary!");
                 }
 
                 var typedObject = obj.ToObject<TType>();

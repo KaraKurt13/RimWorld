@@ -19,6 +19,8 @@ public static class DataLibrary
 
     public static Dictionary<StructureTypeEnum, GameObject> StructurePrefabs = new();
 
+    public static Dictionary<StructureTypeEnum, StructureContentData> StructuresContentData = new();
+
     public static SpriteAtlas BuildingSprites;
 
     public static GameObject BasicBuildingPrefab;

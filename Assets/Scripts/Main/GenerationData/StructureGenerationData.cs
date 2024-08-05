@@ -7,10 +7,10 @@ namespace Assets.Scripts.Main.SaveData
 {
     public class StructureGenerationData
     {
-        public List<TileSaveData> Tiles = new();
+        public List<TileGenerationData> Tiles = new();
 
-        public TileSaveData Center;
+        public TileGenerationData Center;
 
-        public List<BuildingSaveData> Buildings = new();
+        public List<BuildingGenerationData> Buildings = new();
     }
 }

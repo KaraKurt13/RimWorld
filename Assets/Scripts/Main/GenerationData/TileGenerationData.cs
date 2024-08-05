@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main.SaveData
 {
-    public class TileSaveData
+    public class TileGenerationData
     {
         public FloorTypeEnum FloorType;
 
-        public ObjectSaveData Object;
+        public ThingGenerationData Object;
 
         public GroundTypeEnum GroundType;
 
