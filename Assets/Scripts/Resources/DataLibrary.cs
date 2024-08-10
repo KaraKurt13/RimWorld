@@ -131,8 +131,9 @@ public static class DataLibrary
         Biomes = JsonDataReader.DeserializeObjects<BiomeTypeEnum, Biome>("Biomes");
         Items = JsonDataReader.DeserializeObjects<ItemTypeEnum, Item>("Items");
         Messages = JsonDataReader.DeserializeObjects<MessageTypeEnum, List<Message>>("Messages");
-        Debug.Log(Messages.Count);
+        StructuresContentData = JsonDataReader.DeserializeObjects<StructureTypeEnum, StructureContentData>("StructuresContent");
 
+        Debug.Log(StructuresContentData.Count);
         foreach (var item in Items.Values)
         {
             item.Sprite = Resources.Load<Sprite>(item.SpritePath);

@@ -10,6 +10,7 @@ using Unity.VisualScripting;
 using Assets.Scripts.Main.SaveData;
 using UnityEngine.Video;
 using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Properties;
 
 public class WorldTile
 {
@@ -132,6 +133,15 @@ public class WorldTile
 
     private void PlaceObjects(WorldTileGenerationData data)
     {
+        foreach (var structure in data.StructuresData)
+        {
+            foreach (var obj in structure.Buildings)
+            {
+                var objProperty = DataLibrary.ThingTypes[obj.Type].PropertyType;
+                obj.Content = GenerateStructureContent(structure.Type, objProperty);
+            }
+        }
+
         foreach (var objData in data.Objects)
         {
             switch (objData.ObjectCategory)
@@ -153,6 +163,15 @@ public class WorldTile
         Engine.Terrain.UpdateWallsCollider();
     }
 
+    private ContentGenerationData GenerateStructureContent(StructureTypeEnum structure, PropertyTypeEnum property)
+    {
+        if (!PropertyParameters.PropertiesContent.ContainsKey(property)) return null;
+
+        var content = Activator.CreateInstance(PropertyParameters.PropertiesContent[property]) as ContentGenerationData;
+        content.GenerateContent(structure);
+        return content;
+    }
+
     private void PlaceGathering(GatheringObjectGenerationData data)
     {
         var tileInfo = data.InitTile;
@@ -165,6 +184,7 @@ public class WorldTile
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
         var building = Engine.CreateThing(data.Type, data.Orientation, tile);
+        if (data.Content != null) data.Content.ApplyContent(building.Property);
 
     }
 
@@ -173,11 +193,6 @@ public class WorldTile
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
         Engine.CreateWall(tile,data.Type);
-    }
-
-    private void GenerateStructureContent()
-    {
-
     }
 
     private bool CanPlaceObject(Tile tile, int width, int height)

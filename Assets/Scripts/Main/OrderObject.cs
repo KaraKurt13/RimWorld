@@ -65,7 +65,7 @@ namespace Assets.Scripts.Main
                         var prop = Object.Property as MineableResource;
                         foreach (var item in prop.ItemDrops)
                         {
-                            var itemDropped = MathHelper.GetChance(item.DropChance);
+                            var itemDropped = MathHelper.TryChance(item.DropChance);
                             if (itemDropped)
                             {
                                 var amount = Random.Range(item.MinAmount, item.MaxAmount + 1);

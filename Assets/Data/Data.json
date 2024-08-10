@@ -404,5 +404,25 @@
                 "Text":  "Hi!\nWe happy to announce, that your mission has just begun!\nGood luck!"
             }
         ]
+  },
+  "StructuresContent":{
+        "MainStation":{
+            "Items":{
+                "Stone": {
+                    "MinAmount": 2,
+                    "MaxAmount": 4,
+                    "SpawnChance": 1
+                },
+                "BasicComponent": {
+                    "MinAmount": 1,
+                    "MaxAmount": 1,
+                    "SpawnChance": 1
+                }
+            },
+            "Messages": [
+                "Welcoming",
+                "Quest"
+            ]
+        }
   }
 }

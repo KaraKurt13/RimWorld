@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class StructureContentData
 {
-    public List<KeyValuePair<ItemTypeEnum, ItemAmountSubdata>> Items;
+    public int MinContainersLoot, MaxConteinersLoot;
+    public int MinTerminalMessages, MaxTerminalMessages;
+    public Dictionary<ItemTypeEnum, ItemAmountSubdata> Items;
     public List<MessageTypeEnum> Messages;
 }

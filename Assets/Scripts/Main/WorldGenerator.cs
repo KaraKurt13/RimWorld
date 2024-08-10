@@ -254,6 +254,7 @@ public static class WorldGenerator
     private static StructureGenerationData GenerateStructure(StructureTypeEnum type)
     {
         _structureData = new StructureGenerationData();
+        _structureData.Type = type;
         var tilemapPrefab = DataLibrary.StructurePrefabs[type].GetComponent<StructureTilemap>();
         var structureBounds = tilemapPrefab.GetCombinedBounds();
         _structureData.Center = GetStructureCenter(structureBounds);

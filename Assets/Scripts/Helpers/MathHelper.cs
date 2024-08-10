@@ -5,7 +5,7 @@ using UnityEngine;
 
 public static class MathHelper
 {
-    public static bool GetChance(float chance)
+    public static bool TryChance(float chance)
     {
         var random = Random.Range(0, 1f);
         if (chance >= random)

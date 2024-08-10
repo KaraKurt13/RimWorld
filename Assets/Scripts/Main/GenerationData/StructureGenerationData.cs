@@ -7,6 +7,8 @@ namespace Assets.Scripts.Main.SaveData
 {
     public class StructureGenerationData
     {
+        public StructureTypeEnum Type;
+        
         public List<TileGenerationData> Tiles = new();
 
         public TileGenerationData Center;
