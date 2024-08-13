@@ -19,19 +19,18 @@ namespace Assets.Scripts.Objects.Properties
         public ItemsContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
             Name = thing.Name;
-            Add(ItemTypeEnum.Stone, 1);
-            Add(ItemTypeEnum.Metal, 2);
-            Add(ItemTypeEnum.BasicComponent, 3);
         }
 
-        public void Add(ItemTypeEnum item, int amount)
+        public bool Add(ItemTypeEnum item, int amount)
         {
+            if (Container.Count == Size) return false;
             if (Container.ContainsKey(item))
             {
                 Container[item] += amount;
-                return;
+                return true;
             }
             Container.Add(item, amount);
+            return true;
         }
 
         public void Remove(ItemTypeEnum item, int amount)

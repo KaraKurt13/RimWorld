@@ -6,6 +6,6 @@ public class StructureContentData
 {
     public int MinContainersLoot, MaxConteinersLoot;
     public int MinTerminalMessages, MaxTerminalMessages;
-    public Dictionary<ItemTypeEnum, ItemAmountSubdata> Items;
-    public List<MessageTypeEnum> Messages;
+    public Dictionary<ItemTypeEnum, ItemSpawnSubdata> Items = new();
+    public List<MessageTypeEnum> Messages = new();
 }

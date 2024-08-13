@@ -19,7 +19,9 @@ public static class DataLibrary
 
     public static Dictionary<StructureTypeEnum, GameObject> StructurePrefabs = new();
 
-    public static Dictionary<StructureTypeEnum, StructureContentData> StructuresContentData = new();
+    public static Dictionary<StructureTypeEnum, StructureContentData> SpecificStructureContent = new();
+
+    public static Dictionary<StructureCategoryEnum, StructureContentData> OverallStructureContent = new();
 
     public static SpriteAtlas BuildingSprites;
 
@@ -42,6 +44,20 @@ public static class DataLibrary
     public static GameObject DroppedItemPrefab;
 
     public static GameObject WallPrefab;
+
+    public static readonly Dictionary<StructureTypeEnum, StructureCategoryEnum> StructureCategories = new()
+    {
+        { StructureTypeEnum.MainStation, StructureCategoryEnum.MainStation },
+
+        { StructureTypeEnum.BigResearchStation, StructureCategoryEnum.ResearchFacility },
+    };
+
+    public static readonly List<PropertyTypeEnum> ContentProperties = new()
+    { 
+        PropertyTypeEnum.ItemsContainer,
+        PropertyTypeEnum.Terminal
+    };
+
 
     public static void Init()
     {
@@ -131,9 +147,9 @@ public static class DataLibrary
         Biomes = JsonDataReader.DeserializeObjects<BiomeTypeEnum, Biome>("Biomes");
         Items = JsonDataReader.DeserializeObjects<ItemTypeEnum, Item>("Items");
         Messages = JsonDataReader.DeserializeObjects<MessageTypeEnum, List<Message>>("Messages");
-        StructuresContentData = JsonDataReader.DeserializeObjects<StructureTypeEnum, StructureContentData>("StructuresContent");
+        SpecificStructureContent = JsonDataReader.DeserializeObjects<StructureTypeEnum, StructureContentData>("SpecificStructureContent");
+        OverallStructureContent = JsonDataReader.DeserializeObjects<StructureCategoryEnum, StructureContentData>("OverallStructureContent");
 
-        Debug.Log(StructuresContentData.Count);
         foreach (var item in Items.Values)
         {
             item.Sprite = Resources.Load<Sprite>(item.SpritePath);

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ItemAmountSubdata
+public class ItemSpawnSubdata
 {
     public int MinAmount, MaxAmount;
 

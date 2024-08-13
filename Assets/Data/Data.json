@@ -389,7 +389,7 @@
   ],
   "Messages": {
         "Welcoming":[
-            { 
+            {
                 "Name": "Welcome, researcher!",
                 "Text":  "Hi!\nWe happy to announce, that your mission has just begun!\nGood luck!"
             }
@@ -405,7 +405,7 @@
             }
         ]
   },
-  "StructuresContent":{
+  "SpecificStructureContent":{
         "MainStation":{
             "Items":{
                 "Stone": {
@@ -423,6 +423,20 @@
                 "Welcoming",
                 "Quest"
             ]
+        }
+  },
+  "OverallStructureContent":{
+        "MainStation": {
+
+        },
+        "ResearchFacility":{
+            
+        },
+        "TerraformationFacility":{
+
+        },
+        "MilitaryFacility":{
+
         }
   }
 }

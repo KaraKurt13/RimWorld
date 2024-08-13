@@ -11,6 +11,8 @@ using Assets.Scripts.Main.SaveData;
 using UnityEngine.Video;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
+using Assets.Scripts.Objects.Content;
+using Assets.Scripts.Helpers;
 
 public class WorldTile
 {
@@ -133,14 +135,7 @@ public class WorldTile
 
     private void PlaceObjects(WorldTileGenerationData data)
     {
-        foreach (var structure in data.StructuresData)
-        {
-            foreach (var obj in structure.Buildings)
-            {
-                var objProperty = DataLibrary.ThingTypes[obj.Type].PropertyType;
-                obj.Content = GenerateStructureContent(structure.Type, objProperty);
-            }
-        }
+        foreach (var structure in data.StructuresData) GenerateStructureContent(structure);
 
         foreach (var objData in data.Objects)
         {
@@ -163,13 +158,63 @@ public class WorldTile
         Engine.Terrain.UpdateWallsCollider();
     }
 
-    private ContentGenerationData GenerateStructureContent(StructureTypeEnum structure, PropertyTypeEnum property)
+    private void GenerateStructureContent(StructureGenerationData structure)
     {
-        if (!PropertyParameters.PropertiesContent.ContainsKey(property)) return null;
+        // Creating and filling contentPool with content, specified for this type and category of structure
+        var contentPool = new ContentPool();
+        FillContentPool(structure.Type, contentPool);
 
-        var content = Activator.CreateInstance(PropertyParameters.PropertiesContent[property]) as ContentGenerationData;
-        content.GenerateContent(structure);
-        return content;
+        var thingWithContent = structure.Buildings
+            .Where(b => DataLibrary.ContentProperties.Contains(DataLibrary.ThingTypes[b.Type].PropertyType));
+        var terminals = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyTypeEnum.Terminal);
+        var itemContainers = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyTypeEnum.ItemsContainer).ToList();
+
+        var containersAmount = itemContainers.Count();
+        var terminalsAmount = terminals.Count();
+
+        contentPool.GuaranteedItemsShareFactor = containersAmount == 0 ?
+            0 : Mathf.CeilToInt(contentPool.GuaranteedItems.Count / containersAmount);
+        contentPool.RollItemsShareFactor = containersAmount == 0 ? 
+            0 : Mathf.CeilToInt(contentPool.RollItems.Count / containersAmount);
+        contentPool.MessagesShareFactor = terminalsAmount == 0 ?
+            0 : Mathf.CeilToInt(contentPool.Messages.Count / terminalsAmount);
+
+        var items = contentPool.GuaranteedItems.Keys.ToList();
+        foreach (var thing in thingWithContent)
+        {
+            var property = DataLibrary.ThingTypes[thing.Type].PropertyType;
+
+            thing.Content = Activator.CreateInstance(PropertyParameters.PropertiesContent[property]) as ContentGenerationData;
+            thing.Content.RedistributeContent(contentPool);
+        }
+    }
+
+    private void FillContentPool(StructureTypeEnum type, ContentPool contentPool)
+    {
+        var structureCategory = DataLibrary.StructureCategories[type];
+        var specData = DataLibrary.SpecificStructureContent[type];
+        var overallData = DataLibrary.OverallStructureContent[structureCategory];
+
+        foreach (var item in specData.Items)
+        {
+            var itemType = item.Key;
+            var itemData = item.Value;
+            if (MathHelper.TryChance(itemData.SpawnChance))
+                contentPool.GuaranteedItems.Add(itemType, Random.Range(itemData.MinAmount, itemData.MaxAmount + 1));
+        }
+
+        foreach (var item in overallData.Items)
+        {
+            var itemType = item.Key;
+            var itemData = item.Value;
+            if (MathHelper.TryChance(itemData.SpawnChance))
+                contentPool.RollItems.Add(itemType, Random.Range(itemData.MinAmount, itemData.MaxAmount + 1));
+        }
+
+        foreach (var message in specData.Messages)
+        {
+            contentPool.Messages.Add(message);
+        }
     }
 
     private void PlaceGathering(GatheringObjectGenerationData data)
