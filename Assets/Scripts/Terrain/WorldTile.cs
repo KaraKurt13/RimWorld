@@ -171,15 +171,15 @@ public class WorldTile
 
         var containersAmount = itemContainers.Count();
         var terminalsAmount = terminals.Count();
-
+        
         contentPool.GuaranteedItemsShareFactor = containersAmount == 0 ?
-            0 : Mathf.CeilToInt(contentPool.GuaranteedItems.Count / containersAmount);
+            0 : Mathf.CeilToInt((float)contentPool.GuaranteedItems.Count / containersAmount);
         contentPool.RollItemsShareFactor = containersAmount == 0 ? 
-            0 : Mathf.CeilToInt(contentPool.RollItems.Count / containersAmount);
+            0 : Mathf.CeilToInt((float)contentPool.RollItems.Count / containersAmount);
         contentPool.MessagesShareFactor = terminalsAmount == 0 ?
-            0 : Mathf.CeilToInt(contentPool.Messages.Count / terminalsAmount);
-
+            0 : Mathf.CeilToInt((float)contentPool.Messages.Count / terminalsAmount);
         var items = contentPool.GuaranteedItems.Keys.ToList();
+
         foreach (var thing in thingWithContent)
         {
             var property = DataLibrary.ThingTypes[thing.Type].PropertyType;

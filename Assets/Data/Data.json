@@ -423,6 +423,20 @@
                 "Welcoming",
                 "Quest"
             ]
+        },
+        "SmallResearchStation":{
+            "Items":{
+                "Stone": {
+                    "MinAmount": 33,
+                    "MaxAmount": 44,
+                    "SpawnChance": 1
+                },
+                "BasicComponent": {
+                    "MinAmount": 6,
+                    "MaxAmount": 9,
+                    "SpawnChance": 1
+                }
+            },
         }
   },
   "OverallStructureContent":{

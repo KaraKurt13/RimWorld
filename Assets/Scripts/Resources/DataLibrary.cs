@@ -49,7 +49,7 @@ public static class DataLibrary
     {
         { StructureTypeEnum.MainStation, StructureCategoryEnum.MainStation },
 
-        { StructureTypeEnum.BigResearchStation, StructureCategoryEnum.ResearchFacility },
+        { StructureTypeEnum.SmallResearchStation, StructureCategoryEnum.ResearchFacility },
     };
 
     public static readonly List<PropertyTypeEnum> ContentProperties = new()

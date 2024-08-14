@@ -62,6 +62,7 @@ public static class WorldGenerator
         var playerBase = GenerateStructure(StructureTypeEnum.MainStation);
         _currentWorld.PlayerSpawnPoint = new Vector2Int(playerBase.Center.X, playerBase.Center.Y);
         _currentWorld.StructuresData.Add(playerBase);
+        _currentWorld.StructuresData.Add(GenerateStructure(StructureTypeEnum.SmallResearchStation));
         //GenerateGatherings();
     }
 
