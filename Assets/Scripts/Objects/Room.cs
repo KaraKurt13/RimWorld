@@ -85,7 +85,7 @@ namespace Assets.Scripts.Terrain
 
         public void Destroy()
         {
-            foreach (var tile in GetBoundaryTiles().Where(t => t.IsOxygenProductive() && t.GetOrthogonalNeighbours().All(t => t.RelatedRoom == null)))
+            foreach (var tile in GetBoundaryTiles().Where(t => t.GetOxygenConductivityValue() > 0 && t.GetOrthogonalNeighbours().All(t => t.RelatedRoom == null)))
             {
                 tile.Deoxygenate();
             }

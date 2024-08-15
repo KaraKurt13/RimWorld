@@ -30,7 +30,10 @@ namespace Assets.Scripts.Main
             
             foreach (var room in Engine.Rooms)
             {
-                var tiles = room.GetSpaceTiles().Union(room.GetBoundaryTiles().Where(t => t.IsOxygenProductive())).OrderByDescending(t => t.OxygenValue);
+                var tiles = room.GetSpaceTiles()
+                    .Union(room.GetBoundaryTiles()
+                    .Where(t => t.GetOxygenConductivityValue() > 0))
+                    .OrderByDescending(t => t.OxygenValue);
                 foreach (var tile in tiles)
                 {
                     tile.OxygenTick();

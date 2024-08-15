@@ -131,8 +131,8 @@ public class DebugUI : MonoBehaviour
     {
         ClearOxygen();
         if (tile.RelatedRoom == null) return;
-        var tiles = tile.RelatedRoom.GetSpaceTiles().Union(tile.RelatedRoom.GetBoundaryTiles().Where(t => t.IsOxygenProductive()));
-        Debug.Log(tiles.Count());
+        var tiles = tile.RelatedRoom.GetSpaceTiles().Union(tile.RelatedRoom.GetBoundaryTiles().Where(t => t.GetOxygenConductivityValue() > 0));
+
         foreach (var t in tiles)
         {
             var pos = t.Center;

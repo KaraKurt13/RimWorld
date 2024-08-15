@@ -208,7 +208,7 @@ public class Tile
 
     public bool HasRoomBoundaryObject()
     {
-        if (Thing != null && Thing.ThingCategory == ThingCategoryEnum.Wall) return true;
+        if (Thing != null && Thing.Type.IsRoomBoundary) return true;
         return false;
     }
 
@@ -236,7 +236,7 @@ public class Tile
     #region Oxygen
     public void IncreaseOxygen(float value)
     {
-        var increasedOxygen = OxygenValue + value;
+        var increasedOxygen = OxygenValue + value * GetOxygenConductivityValue();
         if (increasedOxygen > 1)
         {
             OxygenValue = 1;
@@ -290,21 +290,21 @@ public class Tile
         
     }
 
-    public bool IsOxygenProductive()
+    public float GetOxygenConductivityValue()
     {
-        if (Thing != null && Thing.Property?.Type == PropertyTypeEnum.Door)
+        if (Thing?.ThingCategory == ThingCategoryEnum.Wall) return 0;
+        if (Thing?.Property is Door door)
         {
-            var prop = Thing.Property as Door;
-            if (prop.IsOxygenConductive) return true;
+            return door.IsLocked ? 0.4f : 0.9f; // Return oxygenproductivity value of door
         }
-        return !HasRoomBoundaryObject();
+            return 1f;
     }
 
     private IEnumerable<Tile> GetOxygenConductiveTiles()
     {
         foreach (var neighbour in GetAllNeighbours())
         {
-            if (neighbour.IsOxygenProductive()) yield return neighbour;
+            if (neighbour.GetOxygenConductivityValue() > 0) yield return neighbour;
         }
     }
 
