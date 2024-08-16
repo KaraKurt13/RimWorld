@@ -168,7 +168,7 @@ public class Player : MonoBehaviour
         Engine.InterfaceController.NotifyChange();
     }
 
-    public void PutItemToContainer(ItemsContainer container, ItemTypeEnum type)
+    public void PutItemToContainer(SimpleItemsContainer container, ItemTypeEnum type)
     {
         if (!container.ItemCanBeAdded(type))
         {
@@ -222,7 +222,7 @@ public class Player : MonoBehaviour
         InteractedThing = building;
         switch (building.Property.Type)
         {
-            case PropertyEnum.ItemsContainer:
+            case PropertyEnum.SimpleItemsContainer:
                 EventManager.UIEvent.ContainerOpened?.Invoke(building);
                 break;
             case PropertyEnum.DeviceProperty:

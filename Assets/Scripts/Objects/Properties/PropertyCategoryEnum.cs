@@ -6,10 +6,12 @@ namespace Assets.Scripts.Objects.Properties
 {
     public enum PropertyCategoryEnum
     {
+        None,
         Door,
         Device,
         ItemsContainer,
         CraftingStation,
-        Terminal
+        Terminal,
+        Resource
     }
 }

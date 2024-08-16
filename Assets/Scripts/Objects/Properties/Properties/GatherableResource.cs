@@ -11,6 +11,8 @@ namespace Assets.Scripts.Objects.Properties
 
         public List<ItemDrop> ItemDrops { get; private set; }
 
+        public override PropertyCategoryEnum Category => PropertyCategoryEnum.Resource;
+
         public GatherableResource(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
         }

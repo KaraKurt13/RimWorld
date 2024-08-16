@@ -16,11 +16,11 @@ namespace Assets.Scripts.UI
 
         public Transform Slots;
 
-        private ItemsContainer _currentContainer;
+        private SimpleItemsContainer _currentContainer;
 
         private List<StorageSlot> _containerSlots = new();
 
-        public void Draw(ItemsContainer currentContainer)
+        public void Draw(SimpleItemsContainer currentContainer)
         {
             UndrawContainerSlots();
             _currentContainer = currentContainer;

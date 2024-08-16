@@ -39,7 +39,7 @@ public class UnitContainer
         return false;
     }
 
-    public void TakeItemFromContainer(ItemsContainer playerInventory, ItemTypeEnum type)
+    public void TakeItemFromContainer(SimpleItemsContainer playerInventory, ItemTypeEnum type)
     {
         if (!playerInventory.ItemCanBeAdded(type))
         {

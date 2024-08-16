@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Unity.VisualScripting;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.U2D;
@@ -45,19 +46,39 @@ public static class DataLibrary
 
     public static GameObject WallPrefab;
 
+    public static readonly List<PropertyEnum> PropertiesWithContent = new()
+    {
+        PropertyEnum.MainTerminal,
+        PropertyEnum.SimpleTerminal,
+        PropertyEnum.SimpleItemsContainer,
+    };
+
+    public static readonly Dictionary<PropertyCategoryEnum, Type> ContentPropertyTypes = new()
+    {
+        { PropertyCategoryEnum.ItemsContainer, typeof(ItemsContainerContentData) },
+        { PropertyCategoryEnum.Terminal, typeof(MessageContentData) }
+    };
+
     public static readonly Dictionary<StructureTypeEnum, StructureCategoryEnum> StructureCategories = new()
     {
         { StructureTypeEnum.MainStation, StructureCategoryEnum.MainStation },
-
         { StructureTypeEnum.SmallResearchStation, StructureCategoryEnum.ResearchFacility },
     };
 
-    public static readonly List<PropertyEnum> ContentProperties = new()
-    { 
-        PropertyEnum.ItemsContainer,
-        PropertyEnum.Terminal
-    };
+    public static PropertyCategoryEnum GetPropertyCategory(PropertyEnum type) // Refactor later
+    {
+        switch (type) 
+        {
+            case PropertyEnum.MainTerminal:
+                return PropertyCategoryEnum.Terminal;
+            case PropertyEnum.SimpleTerminal:
+                return PropertyCategoryEnum.Terminal;
+            case PropertyEnum.SimpleItemsContainer:
+                return PropertyCategoryEnum.ItemsContainer;
+        }
 
+        return PropertyCategoryEnum.None;
+    }
 
     public static void Init()
     {
@@ -77,7 +98,7 @@ public static class DataLibrary
 
     private static void InitPropertyTypes()
     {
-        var types = Assembly.GetExecutingAssembly().GetTypes().Where(t => t.IsSubclassOf(typeof(Property)));
+        var types = Assembly.GetExecutingAssembly().GetTypes().Where(t => t.IsSubclassOf(typeof(Property)) && !t.IsAbstract);
         foreach (var type in types)
         {
             var typeEnum = Enum.Parse<PropertyEnum>(type.Name);

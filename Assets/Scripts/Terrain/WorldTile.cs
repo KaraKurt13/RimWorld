@@ -13,6 +13,7 @@ using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Objects.Content;
 using Assets.Scripts.Helpers;
+using UnityEditor.ShaderGraph.Internal;
 
 public class WorldTile
 {
@@ -164,10 +165,15 @@ public class WorldTile
         var contentPool = new ContentPool();
         FillContentPool(structure.Type, contentPool);
 
-        var thingWithContent = structure.Buildings
-            .Where(b => DataLibrary.ContentProperties.Contains(DataLibrary.ThingTypes[b.Type].PropertyType));
-        var terminals = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyEnum.Terminal);
-        var itemContainers = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyEnum.ItemsContainer).ToList();
+        var thingsWithContent = structure.Buildings
+            .Select(b => (BuildingData: b, Category: DataLibrary.GetPropertyCategory(DataLibrary.ThingTypes[b.Type].PropertyType)))
+            .Where(b => b.Category != PropertyCategoryEnum.None)
+            .ToList();
+
+        var terminals = thingsWithContent
+            .Where(b => b.Category == PropertyCategoryEnum.Terminal);
+        var itemContainers = thingsWithContent
+            .Where(b => b.Category == PropertyCategoryEnum.ItemsContainer);
 
         var containersAmount = itemContainers.Count();
         var terminalsAmount = terminals.Count();
@@ -180,12 +186,10 @@ public class WorldTile
             0 : Mathf.CeilToInt((float)contentPool.Messages.Count / terminalsAmount);
         var items = contentPool.GuaranteedItems.Keys.ToList();
 
-        foreach (var thing in thingWithContent)
+        foreach (var thing in thingsWithContent)
         {
-            var property = DataLibrary.ThingTypes[thing.Type].PropertyType;
-
-            thing.Content = Activator.CreateInstance(PropertyParameters.PropertiesContent[property]) as ContentGenerationData;
-            thing.Content.RedistributeContent(contentPool);
+            thing.BuildingData.Content = Activator.CreateInstance(DataLibrary.ContentPropertyTypes[thing.Category]) as ContentGenerationData;
+            thing.BuildingData.Content.RedistributeContent(contentPool);
         }
     }
 

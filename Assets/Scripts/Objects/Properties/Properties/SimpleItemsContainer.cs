@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class ItemsContainer : Property
+    public class SimpleItemsContainer : Property
     {
         public Dictionary<ItemTypeEnum, int> Container = new();
 
@@ -14,9 +14,11 @@ namespace Assets.Scripts.Objects.Properties
 
         public string Name { get; private set; }
 
-        public override PropertyEnum Type => PropertyEnum.ItemsContainer;
+        public override PropertyEnum Type => PropertyEnum.SimpleItemsContainer;
 
-        public ItemsContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        public override PropertyCategoryEnum Category => PropertyCategoryEnum.ItemsContainer;
+
+        public SimpleItemsContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
             Name = thing.Name;
         }

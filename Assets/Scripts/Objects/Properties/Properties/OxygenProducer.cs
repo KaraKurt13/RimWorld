@@ -9,6 +9,8 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyEnum Type => PropertyEnum.OxygenProducer;
 
+        public override PropertyCategoryEnum Category => PropertyCategoryEnum.Device;
+
         public float ProduceValue { get; private set; }
 
         public OxygenProducer(ExpandoObject parameters, Thing thing) : base(parameters, thing)

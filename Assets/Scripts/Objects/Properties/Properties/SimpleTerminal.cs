@@ -7,7 +7,7 @@ namespace Assets.Scripts.Objects.Properties
 {
     public class SimpleTerminal : TerminalProperty
     {
-        public override PropertyEnum Type => PropertyEnum.Terminal;
+        public override PropertyEnum Type => PropertyEnum.SimpleTerminal;
 
         public SimpleTerminal(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {

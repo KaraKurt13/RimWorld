@@ -8,7 +8,7 @@ namespace Assets.Scripts.Objects.Properties
     public enum PropertyEnum
     {
         None,
-        ItemsContainer,
+        SimpleItemsContainer,
         DeviceProperty,
         CraftingStation,
         Wall,
@@ -19,14 +19,5 @@ namespace Assets.Scripts.Objects.Properties
         
         SimpleTerminal,
         MainTerminal,
-    }
-
-    public static class PropertyParameters
-    {
-        public static readonly Dictionary<PropertyEnum, Type> PropertiesContent = new()
-        {
-            { PropertyEnum.ItemsContainer, typeof(ItemsContainerContentData) },
-            { PropertyEnum.Terminal, typeof(MessageContentData) }
-        };
     }
 }

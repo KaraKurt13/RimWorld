@@ -31,7 +31,7 @@ namespace Assets.Scripts.UI
 
         protected override void Draw()
         {
-            if (Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.ItemsContainer)
+            if (Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.SimpleItemsContainer)
                 DrawItemsContainer();
             else DrawPlayerInventory();
         }
@@ -84,7 +84,7 @@ namespace Assets.Scripts.UI
 
         private void DrawItemsContainer()
         {
-            var currentContainer = Engine.Player.InteractedThing.Property as ItemsContainer;
+            var currentContainer = Engine.Player.InteractedThing.Property as SimpleItemsContainer;
             ItemsContainerSubcomponent.Draw(currentContainer);
             ItemDescriptionSubcomponent.Undraw();
             UndrawItemSlots();

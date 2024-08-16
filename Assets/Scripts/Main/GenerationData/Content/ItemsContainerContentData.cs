@@ -13,7 +13,7 @@ public class ItemsContainerContentData : ContentGenerationData
 
     public override void ApplyContent(Property property)
     {
-        var prop = property as ItemsContainer;
+        var prop = property as SimpleItemsContainer;
         foreach (var item in Items)
         {
             if (!prop.Add(item.Key, item.Value))

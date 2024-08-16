@@ -11,6 +11,8 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyEnum Type => PropertyEnum.MineableResource;
 
+        public override PropertyCategoryEnum Category => PropertyCategoryEnum.Resource;
+
         public int RequiredMiningLevel { get; private set; }
 
         public List<ItemDrop> ItemDrops { get; private set; }
