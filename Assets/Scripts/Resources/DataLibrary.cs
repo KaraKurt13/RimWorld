@@ -29,7 +29,7 @@ public static class DataLibrary
 
     public static Dictionary<MessageTypeEnum, List<Message>> Messages = new();
 
-    public static Dictionary<PropertyTypeEnum, Type> PropertyTypes = new();
+    public static Dictionary<PropertyEnum, Type> PropertyTypes = new();
 
     public static Dictionary<ThingTypeEnum, ThingType> ThingTypes;
 
@@ -52,10 +52,10 @@ public static class DataLibrary
         { StructureTypeEnum.SmallResearchStation, StructureCategoryEnum.ResearchFacility },
     };
 
-    public static readonly List<PropertyTypeEnum> ContentProperties = new()
+    public static readonly List<PropertyEnum> ContentProperties = new()
     { 
-        PropertyTypeEnum.ItemsContainer,
-        PropertyTypeEnum.Terminal
+        PropertyEnum.ItemsContainer,
+        PropertyEnum.Terminal
     };
 
 
@@ -80,7 +80,7 @@ public static class DataLibrary
         var types = Assembly.GetExecutingAssembly().GetTypes().Where(t => t.IsSubclassOf(typeof(Property)));
         foreach (var type in types)
         {
-            var typeEnum = Enum.Parse<PropertyTypeEnum>(type.Name);
+            var typeEnum = Enum.Parse<PropertyEnum>(type.Name);
             PropertyTypes.Add(typeEnum, type);
         }
     }

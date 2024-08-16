@@ -9,7 +9,7 @@ namespace Assets.Scripts.Objects.Properties
 {
     public class MineableResource : Property
     {
-        public override PropertyTypeEnum Type => PropertyTypeEnum.MineableResource;
+        public override PropertyEnum Type => PropertyEnum.MineableResource;
 
         public int RequiredMiningLevel { get; private set; }
 

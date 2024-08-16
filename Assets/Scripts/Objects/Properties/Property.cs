@@ -9,12 +9,13 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    [XmlInclude(typeof(Door))]
     public abstract class Property
     {
         private Thing thing;
 
-        public abstract PropertyTypeEnum Type { get; }
+        public abstract PropertyEnum Type { get; }
+
+        public abstract PropertyCategoryEnum Category { get; }
 
         public Property(ExpandoObject parameters, Thing thing)
         {

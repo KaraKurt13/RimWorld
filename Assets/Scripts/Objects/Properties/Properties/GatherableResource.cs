@@ -7,7 +7,7 @@ namespace Assets.Scripts.Objects.Properties
 {
     public class GatherableResource : Property
     {
-        public override PropertyTypeEnum Type => PropertyTypeEnum.GatherableResource;
+        public override PropertyEnum Type => PropertyEnum.GatherableResource;
 
         public List<ItemDrop> ItemDrops { get; private set; }
 

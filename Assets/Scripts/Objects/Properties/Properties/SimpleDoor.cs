@@ -5,9 +5,9 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class Door : Property
+    public class SimpleDoor : DoorProperty
     {
-        public override PropertyTypeEnum Type => PropertyTypeEnum.Door;
+        public override PropertyEnum Type => PropertyEnum.SimpleDoor;
 
         public bool IsLocked = true;
 
@@ -43,7 +43,7 @@ namespace Assets.Scripts.Objects.Properties
             }
         }
 
-        public Door(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        public SimpleDoor(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
             _opened = thing.AltStateSprites["Opened"];
             _closed = thing.AltStateSprites["Closed"];

@@ -47,7 +47,7 @@ namespace Assets.Scripts.Objects
 
         public void InitProperties()
         {
-            if (Type.PropertyType == PropertyTypeEnum.None) return;
+            if (Type.PropertyType == PropertyEnum.None) return;
 
             dynamic parameters = new ExpandoObject();
             string par = JsonConvert.SerializeObject(Type.PropertyParameters);

@@ -26,7 +26,7 @@ namespace Assets.Scripts.Objects
 
         public List<string> AltStateNames = new();
 
-        public PropertyTypeEnum PropertyType;
+        public PropertyEnum PropertyType;
 
         public dynamic PropertyParameters { get; set; }
 

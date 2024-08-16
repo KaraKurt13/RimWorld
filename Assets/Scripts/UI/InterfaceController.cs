@@ -29,9 +29,9 @@ namespace Assets.Scripts.UI
             }
             ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
             PlayerInventoryComponent.ShowIf(Input.GetKeyDown(KeyCode.I)
-                || Engine.Player.InteractedThing?.Property?.Type == PropertyTypeEnum.ItemsContainer); ;
+                || Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.ItemsContainer); ;
             DeviceComponentsController.ComponentsUpdate();
-            CraftingStationComponent.ShowIf(Engine.Player.InteractedThing?.Property?.Type == PropertyTypeEnum.CraftingStation);
+            CraftingStationComponent.ShowIf(Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.CraftingStation);
         }
 
         public void Init()

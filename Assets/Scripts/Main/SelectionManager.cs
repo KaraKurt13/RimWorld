@@ -77,7 +77,7 @@ namespace Assets.Scripts.Main
 
         private void CreateMiningOrder(Tile tile)
         {
-            if (tile.RelatedOrder != null || tile.Thing == null || tile.Thing.Property.Type != PropertyTypeEnum.MineableResource) return;
+            if (tile.RelatedOrder != null || tile.Thing == null || tile.Thing.Property.Type != PropertyEnum.MineableResource) return;
             var order = Instantiate(OrderTilePrefab, tile.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.CreateOrder(OrderMode.Mining, tile, Engine);
             tile.RelatedOrder = order;

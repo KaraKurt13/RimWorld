@@ -7,7 +7,9 @@ namespace Assets.Scripts.Objects.Properties
 {
     public class DeviceProperty : Property
     {
-        public override PropertyTypeEnum Type => PropertyTypeEnum.DeviceProperty;
+        public override PropertyEnum Type => PropertyEnum.DeviceProperty;
+
+        public override PropertyCategoryEnum Category => PropertyCategoryEnum.Device;
 
         public DeviceTypeEnum DeviceType { get; private set; }
 

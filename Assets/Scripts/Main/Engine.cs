@@ -166,7 +166,7 @@ public class Engine : MonoBehaviour
         }
 
         thing.InitProperties();
-        if (thing.Property?.Type == PropertyTypeEnum.OxygenProducer)
+        if (thing.Property?.Type == PropertyEnum.OxygenProducer)
         {
             OxygenSystem.OxygenProducers.Add(thing);
         }

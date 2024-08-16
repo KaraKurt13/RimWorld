@@ -222,20 +222,20 @@ public class Player : MonoBehaviour
         InteractedThing = building;
         switch (building.Property.Type)
         {
-            case PropertyTypeEnum.ItemsContainer:
+            case PropertyEnum.ItemsContainer:
                 EventManager.UIEvent.ContainerOpened?.Invoke(building);
                 break;
-            case PropertyTypeEnum.DeviceProperty:
+            case PropertyEnum.DeviceProperty:
                 break;
-            case PropertyTypeEnum.CraftingStation:
+            case PropertyEnum.CraftingStation:
                 Engine.InterfaceController.NotifyChange();
                 break;
-            case PropertyTypeEnum.Door:
-                var prop = (Door)building.Property; // temp, TODO: later add check for different doors
+            case PropertyEnum.SimpleDoor:
+                var prop = (SimpleDoor)building.Property; // temp, TODO: later add check for different doors
                 prop.ToggleDoor();
                 Engine.VisionController.UpdatePlayerVision();
                 break;
-            case PropertyTypeEnum.OxygenProducer:
+            case PropertyEnum.OxygenProducer:
                 break;
         }
     }

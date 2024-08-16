@@ -1,0 +1,16 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Dynamic;
+using UnityEngine;
+
+namespace Assets.Scripts.Objects.Properties
+{
+    public class SimpleTerminal : TerminalProperty
+    {
+        public override PropertyEnum Type => PropertyEnum.Terminal;
+
+        public SimpleTerminal(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        {
+        }
+    }
+}

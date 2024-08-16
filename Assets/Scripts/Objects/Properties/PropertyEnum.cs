@@ -5,26 +5,28 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public enum PropertyTypeEnum
+    public enum PropertyEnum
     {
         None,
         ItemsContainer,
         DeviceProperty,
         CraftingStation,
         Wall,
-        Door,
+        SimpleDoor,
         OxygenProducer,
         MineableResource,
         GatherableResource,
-        Terminal
+        
+        SimpleTerminal,
+        MainTerminal,
     }
 
     public static class PropertyParameters
     {
-        public static readonly Dictionary<PropertyTypeEnum, Type> PropertiesContent = new()
+        public static readonly Dictionary<PropertyEnum, Type> PropertiesContent = new()
         {
-            { PropertyTypeEnum.ItemsContainer, typeof(ItemsContainerContentData) },
-            { PropertyTypeEnum.Terminal, typeof(MessageContentData) }
+            { PropertyEnum.ItemsContainer, typeof(ItemsContainerContentData) },
+            { PropertyEnum.Terminal, typeof(MessageContentData) }
         };
     }
 }

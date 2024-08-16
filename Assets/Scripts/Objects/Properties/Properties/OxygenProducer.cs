@@ -7,7 +7,7 @@ namespace Assets.Scripts.Objects.Properties
 {
     public class OxygenProducer : Property
     {
-        public override PropertyTypeEnum Type => PropertyTypeEnum.OxygenProducer;
+        public override PropertyEnum Type => PropertyEnum.OxygenProducer;
 
         public float ProduceValue { get; private set; }
 

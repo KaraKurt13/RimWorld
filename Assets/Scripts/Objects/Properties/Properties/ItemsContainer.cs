@@ -14,7 +14,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public string Name { get; private set; }
 
-        public override PropertyTypeEnum Type => PropertyTypeEnum.ItemsContainer;
+        public override PropertyEnum Type => PropertyEnum.ItemsContainer;
 
         public ItemsContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {

@@ -18,7 +18,7 @@ namespace Assets.Scripts.UI
 
         public void ComponentsUpdate()
         {
-            if (Engine.Player.InteractedThing?.Property?.Type != PropertyTypeEnum.DeviceProperty)
+            if (Engine.Player.InteractedThing?.Property?.Type != PropertyEnum.DeviceProperty)
             {
                 HideAll();
                 return;

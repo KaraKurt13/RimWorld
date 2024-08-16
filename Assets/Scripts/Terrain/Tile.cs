@@ -293,7 +293,7 @@ public class Tile
     public float GetOxygenConductivityValue()
     {
         if (Thing?.ThingCategory == ThingCategoryEnum.Wall) return 0;
-        if (Thing?.Property is Door door)
+        if (Thing?.Property is SimpleDoor door)
         {
             return door.IsLocked ? 0.4f : 0.9f; // Return oxygenproductivity value of door
         }
@@ -311,9 +311,9 @@ public class Tile
     private float GetOxygenPenalties()
     {
         float total = 0;
-        if (Thing != null && Thing.Property?.Type == PropertyTypeEnum.Door && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
+        if (Thing != null && Thing.Property?.Type == PropertyEnum.SimpleDoor && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
         {
-            var prop = Thing.Property as Door;
+            var prop = Thing.Property as SimpleDoor;
             total += prop.IsLocked ? 0.2f : 0.8f;
         }
 

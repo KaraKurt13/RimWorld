@@ -166,8 +166,8 @@ public class WorldTile
 
         var thingWithContent = structure.Buildings
             .Where(b => DataLibrary.ContentProperties.Contains(DataLibrary.ThingTypes[b.Type].PropertyType));
-        var terminals = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyTypeEnum.Terminal);
-        var itemContainers = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyTypeEnum.ItemsContainer).ToList();
+        var terminals = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyEnum.Terminal);
+        var itemContainers = thingWithContent.Where(b => DataLibrary.ThingTypes[b.Type].PropertyType == PropertyEnum.ItemsContainer).ToList();
 
         var containersAmount = itemContainers.Count();
         var terminalsAmount = terminals.Count();
