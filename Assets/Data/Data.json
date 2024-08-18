@@ -47,7 +47,8 @@
       "PropertyType": "MainTerminal",
       "Width": 2,
       "Height": 1,
-      "Durability": 150
+      "Durability": 150,
+      "IsDestructible": false
     },
     {
       "Name": "Oxygen Generator",

@@ -85,7 +85,7 @@ namespace Assets.Scripts.Main
 
         private void CreateDestructionOrder(Tile tile)
         {
-            if (tile.RelatedOrder != null || tile.Thing == null || tile.Thing.ThingCategory != ThingCategoryEnum.Building) return;
+            if (tile.RelatedOrder != null || tile.Thing == null || tile.Thing.ThingCategory != ThingCategoryEnum.Building || !tile.Thing.Type.IsDestructible) return;
             var building = tile.Thing;
             var order = Instantiate(OrderTilePrefab, building.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.OrderBorders.size = new Vector3(0.24f * building.Width, 0.24f * building.Height);

@@ -20,6 +20,8 @@ namespace Assets.Scripts.Objects
 
         public bool IsRoomBoundary;
 
+        public bool IsDestructible = true;
+
         public ThingTypeEnum Type;
 
         public ThingCategoryEnum ThingCategory;
