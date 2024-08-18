@@ -75,7 +75,12 @@ namespace Assets.Scripts.Main
             if (CurrentTickTime == TotalTicksPerDay) CurrentTickTime = 0;
             if (TimeOfDayChanged()) Engine.TimeOfDayUpdate(CurrentTimeOfDay);
             LightColorUpdate();
-            TimeText.text = CurrentTimeOfDay.ToString() + "\n" + TicksToTime(CurrentTickTime);
+            TimeText.text = GetTimeString();
+        }
+
+        public string GetTimeString()
+        {
+            return CurrentTimeOfDay.ToString() + "\n" + TicksToTime(CurrentTickTime);
         }
 
         public void SetTime(TimeOfDay time)

@@ -26,7 +26,7 @@ namespace Assets.Scripts.UI
                 return;
             }
 
-            //MainTerminalComponent.ShowIf(interactedThing.Property.Type == PropertyEnum.MainTerminal);
+            MainTerminalComponent.ShowIf(interactedThing.Property.Type == PropertyEnum.MainTerminal);
             SimpleTerminalComponent.ShowIf(interactedThing.Property.Type == PropertyEnum.SimpleTerminal);
             gameObject.SetActive(true);
         }
@@ -34,7 +34,7 @@ namespace Assets.Scripts.UI
         public void HideAll()
         {
             gameObject.SetActive(false);
-            //MainTerminalComponent.Hide();
+            MainTerminalComponent.Hide();
             SimpleTerminalComponent.Hide();
         }
     }

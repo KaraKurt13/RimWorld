@@ -1,4 +1,5 @@
 using Assets.Scripts.Objects.Properties;
+using Assets.Scripts.UI.Subcomponents;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -10,32 +11,22 @@ namespace Assets.Scripts.UI
     {
         public Transform MessagesContainer;
 
-        public TextMeshProUGUI Header, Text;
-
         public GameObject MessagePrefab;
 
         public GameObject MessageContext;
+
+        public MessageContextSubcomponent MessageSectionSubcomponent;
 
         private List<TerminalMessageSubcomponent> _messages = new();
 
         private TerminalMessageSubcomponent _openedMessage;
 
+        private SimpleTerminal _terminal;
+
         protected override void Draw()
         {
-            var terminal = Engine.Player.InteractedThing.Property as SimpleTerminal;
-            foreach (var mes in terminal.Messages)
-            {
-                var messageObject = Instantiate(MessagePrefab, MessagesContainer).GetComponent<TerminalMessageSubcomponent>();
-                messageObject.Name.text = mes.Name;
-                messageObject.RelatedMessage = mes;
-                messageObject.Button.onClick.AddListener(() =>
-                {
-                    DrawMessage(messageObject);
-                    mes.OnRead();
-                }
-                );
-            }
-
+            _terminal = Engine.Player.InteractedThing.Property as SimpleTerminal;
+            DrawMessagesList();
             gameObject.SetActive(true);
         }
 
@@ -53,15 +44,20 @@ namespace Assets.Scripts.UI
             _messages.Clear();
         }
 
-        private void DrawMessage(TerminalMessageSubcomponent message)
+        private void DrawMessagesList()
         {
-            var relatedMessage = message.RelatedMessage;
-            Header.text = relatedMessage.Name;
-            Text.text = relatedMessage.GetText(); // add params later
-            _openedMessage = message;
-            relatedMessage.UpdateStatus(MessageStatus.Read);
-            message.Update();
-            MessageContext.SetActive(true);
+            foreach (var mes in _terminal.Messages)
+            {
+                var messageObject = Instantiate(MessagePrefab, MessagesContainer).GetComponent<TerminalMessageSubcomponent>();
+                messageObject.Name.text = mes.Name;
+                messageObject.RelatedMessage = mes;
+                messageObject.Button.onClick.AddListener(() =>
+                {
+                    MessageSectionSubcomponent.DrawMessage(messageObject);
+                    mes.OnRead();
+                }
+                );
+            }
         }
     }
 }

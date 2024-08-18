@@ -44,7 +44,7 @@
       "Description": "Machine.",
       "Type": "MainTerminal",
       "ThingCategory": "Building",
-      "PropertyType": "SimpleTerminal",
+      "PropertyType": "MainTerminal",
       "Width": 2,
       "Height": 1,
       "Durability": 150
