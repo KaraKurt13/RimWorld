@@ -7,7 +7,7 @@ namespace Assets.Scripts.Objects.Properties
 {
     public abstract class TerminalProperty : Property
     {
-        public List<Message> Messages;
+        public List<Message> Messages = new();
 
         public override PropertyCategoryEnum Category => PropertyCategoryEnum.Terminal;
 

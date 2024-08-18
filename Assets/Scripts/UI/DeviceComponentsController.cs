@@ -18,14 +18,15 @@ namespace Assets.Scripts.UI
 
         public void ComponentsUpdate()
         {
-            if (Engine.Player.InteractedThing?.Property?.Type != PropertyEnum.DeviceProperty)
+            if (Engine.Player.InteractedThing?.Property?.Category != PropertyCategoryEnum.Device)
             {
                 HideAll();
                 return;
             }
             var prop = Engine.Player.InteractedThing.Property as DeviceProperty;
-            gameObject.SetActive(true);
             RadarComponent.ShowIf(prop.DeviceType == DeviceTypeEnum.Radar);
+
+            gameObject.SetActive(true);
         }
 
         public void HideAll()

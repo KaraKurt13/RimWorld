@@ -44,7 +44,7 @@
       "Description": "Machine.",
       "Type": "MainTerminal",
       "ThingCategory": "Building",
-      "PropertyType": "MainTerminal",
+      "PropertyType": "SimpleTerminal",
       "Width": 2,
       "Height": 1,
       "Durability": 150
@@ -391,7 +391,8 @@
         "Welcoming":[
             {
                 "Name": "Welcome, researcher!",
-                "Text":  "Hi!\nWe happy to announce, that your mission has just begun!\nGood luck!"
+                "Text":  "Hi!\nWe happy to announce, that your mission has just begun!\nGood luck!",
+                "Status": "Important"
             }
         ],
         "Quest":[

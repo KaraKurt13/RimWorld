@@ -13,6 +13,11 @@ public class MessageContentData : ContentGenerationData
 
     public override void ApplyContent(Property property)
     {
+        var terminal = property as TerminalProperty;
+        foreach (var message in Messages)
+        {
+            terminal.Messages.Add(DataLibrary.Messages[message].Random()); // temp
+        }
         //var prop = property as Terminal;
     }
 

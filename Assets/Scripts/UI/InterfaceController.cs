@@ -14,6 +14,8 @@ namespace Assets.Scripts.UI
         public SelectionInterface SelectionInterface;
 
         public DeviceComponentsController DeviceComponentsController;
+        public TerminalComponentsController TerminalComponentsController;
+
         public PlayerInventoryComponent PlayerInventoryComponent;
         public ActionBarComponent ActionBarComponent;
         public CraftingStationComponent CraftingStationComponent;
@@ -25,12 +27,14 @@ namespace Assets.Scripts.UI
                 PlayerInventoryComponent.Hide();
                 CraftingStationComponent.Hide();
                 DeviceComponentsController.HideAll();
+                TerminalComponentsController.HideAll();
                 return;
             }
             ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
             PlayerInventoryComponent.ShowIf(Input.GetKeyDown(KeyCode.I)
                 || Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.SimpleItemsContainer); ;
             DeviceComponentsController.ComponentsUpdate();
+            TerminalComponentsController.ComponentsUpdate();
             CraftingStationComponent.ShowIf(Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.CraftingStation);
         }
 

@@ -30,6 +30,8 @@ namespace Assets.Scripts.UI
                 settings.Button.onClick.AddListener(() => DrawRecipe(settings.CraftRecipe));
                 settings.GetComponent<Image>().color = Engine.Player.CraftingSystem.CraftIsPossible(settings.CraftRecipe) ? Color.green : Color.red;
             }
+
+            gameObject.SetActive(true);
         }
 
         protected override void Refresh()
@@ -39,6 +41,7 @@ namespace Assets.Scripts.UI
 
         protected override void Undraw()
         {
+            gameObject.SetActive(false);
             foreach (Transform item in CraftableItems)
             {
                 Destroy(item.gameObject);
