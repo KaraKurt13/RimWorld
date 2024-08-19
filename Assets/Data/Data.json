@@ -57,7 +57,7 @@
       "ThingCategory": "Building",
       "PropertyType": "OxygenProducer",
       "PropertyParameters": {
-        "ProduceValue": 0.2
+        "MaxProduceValue": 0.2
       },
       "Width": 2,
       "Height": 2,

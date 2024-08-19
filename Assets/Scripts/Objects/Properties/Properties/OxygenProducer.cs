@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class OxygenProducer : Property
+    public class OxygenProducer : DeviceProperty
     {
         public override PropertyEnum Type => PropertyEnum.OxygenProducer;
 
-        public override PropertyCategoryEnum Category => PropertyCategoryEnum.Device;
+        public float MaxProduceValue { get; private set; }
 
-        public float ProduceValue { get; private set; }
+        public float CurrentProduceValue { get; set; } = 0;
 
         public OxygenProducer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {

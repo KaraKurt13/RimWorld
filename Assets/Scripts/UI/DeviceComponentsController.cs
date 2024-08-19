@@ -11,6 +11,8 @@ namespace Assets.Scripts.UI
 
         public RadarComponent RadarComponent;
 
+        public OxygenProducerComponent OxygenProducerComponent;
+
         public void Init()
         {
             RadarComponent.InitRadarMap();
@@ -25,6 +27,7 @@ namespace Assets.Scripts.UI
             }
             var prop = Engine.Player.InteractedThing.Property as DeviceProperty;
             RadarComponent.ShowIf(prop.DeviceType == DeviceTypeEnum.Radar);
+            OxygenProducerComponent.ShowIf(prop.Type == PropertyEnum.OxygenProducer);
 
             gameObject.SetActive(true);
         }
