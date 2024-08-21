@@ -21,11 +21,11 @@ public class Player : MonoBehaviour
 
     public UnitContainer Inventory;
 
+    public Stats Stats;
+
     public PlayerMovement PlayerMovement;
 
     public CraftingSystem CraftingSystem;
-
-    private Dictionary<VisionModifierTypeEnum, VisionModifierBase> VisionModifiers = new();
 
     public ActionTypeEnum CurrentAction = ActionTypeEnum.None;
 
@@ -38,10 +38,9 @@ public class Player : MonoBehaviour
         var tile = GameManager.CurrentWorldTile.PlayerSpawnPoint;
         SetPosition(Engine.CurrentWorld.GetTile(tile.x, tile.y).Center);
         CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);
-
-        VisionRange = _basicVisionRange;
-        VisionModifiers.Add(VisionModifierTypeEnum.TimeOfDayModifier, new TimeOfDayVisionModifier(this, Engine.TimeController.CurrentTimeOfDay));
-        UpdateVision();
+        Stats = new Stats(this, Engine);
+        Stats.VisionModifiers.Add(VisionModifierTypeEnum.TimeOfDayModifier, new TimeOfDayVisionModifier(this, Engine.TimeController.CurrentTimeOfDay));
+        Stats.UpdateVision();
         UpdatePlayerLight(Engine.TimeController.CurrentTimeOfDay);
 
         Inventory = new UnitContainer(18);
@@ -52,30 +51,15 @@ public class Player : MonoBehaviour
 
     public void TimeOfDayUpdate(TimeOfDay time)
     {
-        var mod = VisionModifiers[VisionModifierTypeEnum.TimeOfDayModifier] as TimeOfDayVisionModifier;
+        var mod = Stats.VisionModifiers[VisionModifierTypeEnum.TimeOfDayModifier] as TimeOfDayVisionModifier;
         mod.UpdateModifier(time);
-        UpdateVision();
+        Stats.UpdateVision();
         UpdatePlayerLight(time);
     }
 
     private void UpdatePlayerLight(TimeOfDay time)
     {
         Light.enabled = time == TimeOfDay.Night ? true : false;
-    }
-
-    public int VisionRange;
-    private int _basicVisionRange = 12;
-    private int _minVisionRange = 2, _maxVisionRange = 16;
-
-    private void UpdateVision()
-    {
-        var totalMod = 0;
-        foreach (var mod in VisionModifiers.Values)
-        {
-            totalMod += mod.ModifierValue;
-        }
-        VisionRange = Mathf.Clamp(_basicVisionRange + totalMod, _minVisionRange, _maxVisionRange);
-        Engine.VisionController.UpdatePlayerVision();
     }
 
     private void Update()
@@ -88,6 +72,8 @@ public class Player : MonoBehaviour
             Engine.VisionController.UpdatePlayerVision();
         }
 
+        Stats.VitalsTick();
+
         if (CurrentAction != ActionTypeEnum.None)
         {
             Action();
@@ -98,37 +84,6 @@ public class Player : MonoBehaviour
     {
         Transform.position = pos;
     }
-
-    #region Oxygen
-    public float OxygenValue = 10, MaxOxygenValue = 10;
-
-    public void OxygenTick()
-    {
-        OxygenValue = Mathf.Clamp(OxygenValue - 0.25f, 0, 10);
-        var tileOxygen = CurrentTile.OxygenValue;
-
-        float oxygenToGet = 0;
-        if (CurrentTile.OxygenValue > 0) // Later add property of oxygen taking, it will increase with modules updates
-        {
-            if (tileOxygen > 0.5)
-            {
-                oxygenToGet = 10 - OxygenValue > 0.5f ? 0.5f : 10 - OxygenValue;
-            }
-            else
-            {
-                oxygenToGet = 10 - OxygenValue > CurrentTile.OxygenValue ? CurrentTile.OxygenValue : 10 - OxygenValue;
-            }
-
-            OxygenValue += oxygenToGet;
-            CurrentTile.DecreaseOxygen(oxygenToGet);
-        }
-
-        if (OxygenValue < 0)
-        { 
-            // Dosomething
-        }
-    }
-    #endregion Oxygen
 
     #region Items
     public void DropItem(ItemTypeEnum item)

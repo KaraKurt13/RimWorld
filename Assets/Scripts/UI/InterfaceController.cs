@@ -17,6 +17,8 @@ namespace Assets.Scripts.UI
         public TerminalComponentsController TerminalComponentsController;
 
         public PlayerInventoryComponent PlayerInventoryComponent;
+        public PlayerStatsComponent PlayerStatsComponent;
+
         public ActionBarComponent ActionBarComponent;
         public CraftingStationComponent CraftingStationComponent;
 

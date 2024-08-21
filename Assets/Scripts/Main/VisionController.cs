@@ -39,7 +39,7 @@ namespace Assets.Scripts.Main
         public void UpdatePlayerVision()
         {
             var player = Engine.Player;
-            var visionRange = player.VisionRange;
+            var visionRange = player.Stats.VisionRange;
             var currentTile = player.CurrentTile;
             var pos = currentTile.Center;
             var tilesInVisionRadius = _worldTile.GetTilesCircle(currentTile, visionRange).Where(t => t != null);

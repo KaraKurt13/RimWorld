@@ -41,7 +41,7 @@ namespace Assets.Scripts.Main
             }
 
             ProduceOxygen();
-            Engine.Player.OxygenTick();
+            Engine.Player.Stats.OxygenTick();
             _timeTillTick = _basicTimeForTick;
         }
 
