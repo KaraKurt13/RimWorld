@@ -46,6 +46,9 @@ public static class DataLibrary
 
     public static GameObject WallPrefab;
 
+    public static TileBase WireTileBase;
+    public static GameObject WirePrefab;
+
     public static readonly List<PropertyEnum> PropertiesWithContent = new()
     {
         PropertyEnum.MainTerminal,
@@ -88,6 +91,8 @@ public static class DataLibrary
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
         BasicBuildingPrefab = Resources.Load<GameObject>("Prefabs/Building");
         WallPrefab = Resources.Load<GameObject>("Prefabs/Things/Wall");
+        WirePrefab = Resources.Load<GameObject>("Prefabs/Things/Wire");
+        WireTileBase = Resources.Load<TileBase>("TileBases/WiresRuleset");
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         TileSprites = new TileSprites();
         LoadObjectsPrefabs();

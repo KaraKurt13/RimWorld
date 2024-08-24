@@ -107,6 +107,11 @@ public class WorldTile
         Engine.Terrain.UpdateWallsCollider();
     }
 
+    public void DestroyWireObject(Tile tile)
+    {
+        Engine.Terrain.SetWire(tile.X, tile.Y, null);
+    }
+
     private void PlaceGroundTiles(WorldTileGenerationData data)
     {
         var terrain = Engine.Terrain;

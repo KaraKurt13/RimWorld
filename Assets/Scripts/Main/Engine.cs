@@ -28,6 +28,8 @@ public class Engine : MonoBehaviour
 
     public List<Room> Rooms = new();
 
+    public List<PowerNetwork> PowerNetworks = new();
+
     public InterfaceController InterfaceController;
 
     private void Init()
@@ -61,6 +63,7 @@ public class Engine : MonoBehaviour
     private void Update()
     {
         OxygenSystem.Tick();
+        foreach (var network in PowerNetworks) network.Tick();
     }
 
     public Thing CreateThing(ThingTypeEnum type, ThingOrientation orientation, Tile initTile)
@@ -189,6 +192,21 @@ public class Engine : MonoBehaviour
         tile.UpdateTileDueToObject();
         Terrain.SetWall(tile.X, tile.Y, tileBase);
         return wallObject;
+    }
+
+    public Thing CreateWire(Tile tile)
+    {
+        if (tile.Wire != null) return null;
+
+        var wireObject = Instantiate(DataLibrary.WirePrefab, tile.Center, Quaternion.identity).GetComponent<Wire>();
+        wireObject.Engine = this;
+        wireObject.Center = tile.Center;
+        wireObject.Tiles.Add(tile);
+        new PowerNetwork(this, new List<Wire>() { wireObject });
+        tile.Wire = wireObject;
+        tile.UpdatePowerNetwork();
+        Terrain.SetWire(tile.X, tile.Y, DataLibrary.WireTileBase);
+        return wireObject;
     }
 
     public DroppedItem CreateDroppedItem(ItemTypeEnum item,int amount,Tile tile)

@@ -8,7 +8,8 @@ public class DebugUI : MonoBehaviour
 {
     public Engine Engine;
 
-    public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false, _building = false, _oxygen = false;
+    public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false, _building = false, _oxygen = false
+        , _wires = false, _wiresDestruction = false;
 
     public GameObject ChunkSelectionBox;
 
@@ -18,6 +19,11 @@ public class DebugUI : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.P)) Engine.Terrain.ToggleWiresLayer();
+        if (Input.GetKeyDown(KeyCode.T)) _wires = !_wires;
+        if (Input.GetKeyDown(KeyCode.Q)) _wiresDestruction = !_wiresDestruction;
+
+
         if (Input.GetKeyDown(KeyCode.C))
         {
             _chunkDisplay = !_chunkDisplay;
@@ -58,6 +64,13 @@ public class DebugUI : MonoBehaviour
 
         if (_building && Input.GetMouseButtonDown(0))
             BuildWall(tile);
+
+        if (_wires && Input.GetMouseButtonDown(0))
+            BuildWire(tile);
+
+        if (_wiresDestruction && Input.GetMouseButtonDown(0))
+            DestroyWire(tile);
+
 
         if (_objectDestruction && Input.GetMouseButtonDown(0))
             DestroyObject(tile.Thing);
@@ -125,6 +138,18 @@ public class DebugUI : MonoBehaviour
     {
         Engine.CreateWall(tile, ThingTypeEnum.MetalWall);
         tile.UpdateTileDueToObject();
+    }
+
+    private void BuildWire(Tile tile)
+    {
+        Engine.CreateWire(tile);
+        tile.UpdateTileDueToObject();
+    }
+
+    private void DestroyWire(Tile tile)
+    {
+        if (tile.Wire == null) return;
+        tile.Wire.Destroy();
     }
 
     private void DisplayOxygen(Tile tile)

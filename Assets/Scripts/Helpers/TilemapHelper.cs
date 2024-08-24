@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,6 +14,7 @@ public static class TilemapHelper
         yield return null;
     }
 
+    #region Rooms
     public static IEnumerable<Tile> GetConnectedWalls(Tile tile)
     {
         var queue = new Queue<Tile>();
@@ -80,6 +82,98 @@ public static class TilemapHelper
 
         return null;
     }
+
+    public static Room CreateRoom(List<Tile> roomTiles)
+    {
+        var room = new Room();
+        var walls = roomTiles.SelectMany(t => t.GetAllNeighbours().Where(n => n.HasRoomBoundaryObject())).Distinct();
+        room.Engine = Engine;
+        room.Tiles = roomTiles;
+        room.Chunks = roomTiles.Union(walls).Select(t => t.Chunk)
+            .Distinct()
+            .ToList();
+        foreach (var tile in room.Tiles)
+        {
+            if (tile.RelatedRoom != null)
+            {
+                tile.RelatedRoom.Tiles.Remove(tile);
+            }
+            tile.RelatedRoom = room;
+        }
+
+        Engine.Rooms.Add(room);
+        return room;
+    }
+
+    public static Room MergeRooms(IEnumerable<Room> rooms)
+    {
+        var tiles = rooms.SelectMany(r => r.Tiles).Distinct().ToList();
+
+        foreach (var room in rooms)
+        {
+            room.Destroy();
+        }
+        var newRoom = CreateRoom(tiles);
+        return newRoom;
+    }
+    #endregion Rooms
+
+    #region PowerNetwork
+    public static IEnumerable<Wire> GetConnectedWires(Tile tile)
+    {
+        var queue = new Queue<Tile>();
+        var checkedTiles = new HashSet<Tile>();
+        queue.Enqueue(tile);
+        while (queue.Count > 0)
+        {
+            var tileToCheck = queue.Dequeue();
+            var neighbours = tileToCheck.GetOrthogonalNeighbours()
+                .Where(t => t.Wire != null
+                && !checkedTiles.Contains(t)
+                && !queue.Contains(t));
+
+            checkedTiles.Add(tileToCheck);
+            if (tileToCheck.Wire != null) yield return tileToCheck.Wire;
+
+            foreach (var neighbour in neighbours)
+            {
+                queue.Enqueue(neighbour);
+            }
+        }
+    }
+
+    public static PowerNetwork MergePowerNetworks(IEnumerable<PowerNetwork> powerNetworks)
+    {
+        var wires = powerNetworks.SelectMany(n => n.Wires).ToList();
+        foreach (var network in powerNetworks) network.Destroy();
+        return new PowerNetwork(Engine, wires);
+    }
+
+    public static void CheckPowerNetworkForSeparation(PowerNetwork powerNetwork)
+    {
+        if (powerNetwork == null) return;
+
+        var wiresToCheck = new HashSet<Wire>(powerNetwork.Wires);
+        var wireNetworks = new List<IEnumerable<Wire>>();
+        while (wiresToCheck.Count != 0)
+        {
+            var wireToCheck = wiresToCheck.First();
+            var possibleWireNetwork = GetConnectedWires(wireToCheck.Tiles.Single());
+            wiresToCheck.ExceptWith(possibleWireNetwork);
+            wireNetworks.Add(possibleWireNetwork);
+        }
+
+        if (wireNetworks.Count > 1)
+        {
+            foreach (var wireNetwork in wireNetworks)
+            {
+                new PowerNetwork(Engine, wireNetwork);
+            }
+            powerNetwork.Destroy();
+        }    
+    }
+    
+    #endregion PowerNetwork
 
     public static IEnumerable<Chunk> GetSurroundedChunks(IEnumerable<Chunk> boundaryChunks)
     {
@@ -149,39 +243,5 @@ public static class TilemapHelper
                 queue.Add(neighbor);
             }
         }
-    }
-
-    public static  Room CreateRoom(List<Tile> roomTiles)
-    {
-        var room = new Room();
-        var walls = roomTiles.SelectMany(t => t.GetAllNeighbours().Where(n => n.HasRoomBoundaryObject())).Distinct();
-        room.Engine = Engine;
-        room.Tiles = roomTiles;
-        room.Chunks = roomTiles.Union(walls).Select(t => t.Chunk)
-            .Distinct()
-            .ToList();
-        foreach (var tile in room.Tiles)
-        {
-            if (tile.RelatedRoom != null)
-            {
-                tile.RelatedRoom.Tiles.Remove(tile);
-            }
-            tile.RelatedRoom = room;
-        }
-
-        Engine.Rooms.Add(room);
-        return room;
-    }
-
-    public static Room MergeRooms(IEnumerable<Room> rooms)
-    {
-        var tiles = rooms.SelectMany(r => r.Tiles).Distinct().ToList();
-       
-        foreach (var room in rooms)
-        {
-            room.Destroy();
-        }
-        var newRoom = CreateRoom(tiles);
-        return newRoom;
     }
 }

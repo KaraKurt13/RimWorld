@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Wires_Tileset_0
+      name: WireTileBase_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +124,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22bfa5c3a0635b848917011635b020f9
-      internalID: 550603291
+      spriteID: 97a8e7c7d2d3cfc43a830bf81209bea3
+      internalID: 1610892910
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Wires_Tileset_1
+      name: WireTileBase_1
       rect:
         serializedVersion: 2
         x: 24
@@ -145,14 +145,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 13c66ff33be162d4d8ecb3bb6afad217
-      internalID: 1871084057
+      spriteID: fa93989064049ba4fa22614ae627a874
+      internalID: -1174421480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Wires_Tileset_2
+      name: WireTileBase_2
       rect:
         serializedVersion: 2
         x: 48
@@ -166,14 +166,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ee739e61f8d41c41a057f36eb44c480
-      internalID: 2060662718
+      spriteID: 30a94ad312320d64998619a9cbb18eef
+      internalID: -1367861929
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Wires_Tileset_3
+      name: WireTileBase_3
       rect:
         serializedVersion: 2
         x: 72
@@ -187,14 +187,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71b9610b603cfc54297f512d7c0f4ea6
-      internalID: 1218926936
+      spriteID: b582b376a58b26648892642f39abb00a
+      internalID: -343181338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Wires_Tileset_4
+      name: WireTileBase_4
       rect:
         serializedVersion: 2
         x: 96
@@ -208,8 +208,29 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 76de7abe504c3da4da91a6d943c2be3f
-      internalID: 1632615483
+      spriteID: 5fa1239df020b3e47b19e7a744de899c
+      internalID: 1038719961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WireTileBase_5
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03db57103383c344c9ecd5096f0b7eab
+      internalID: -1294084535
       vertices: []
       indices: 
       edges: []
@@ -225,11 +246,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Wires_Tileset_0: 550603291
-      Wires_Tileset_1: 1871084057
-      Wires_Tileset_2: 2060662718
-      Wires_Tileset_3: 1218926936
-      Wires_Tileset_4: 1632615483
+      WireTileBase_0: 1610892910
+      WireTileBase_1: -1174421480
+      WireTileBase_2: -1367861929
+      WireTileBase_3: -343181338
+      WireTileBase_4: 1038719961
+      WireTileBase_5: -1294084535
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

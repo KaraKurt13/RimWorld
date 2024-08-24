@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI; // remove
 
@@ -12,9 +13,14 @@ public class TilemapTerrain : MonoBehaviour
     public TextMeshProUGUI persistence, lacunarity; // temp
 
     [SerializeField]
-    private Tilemap _ground, _floor, _walls, _roof;
+    private Tilemap _ground, _floor, _walls, _roof, _wires;
     [SerializeField]
     private TilemapCollider2D _wallsCollider;
+
+    public void ToggleWiresLayer() // temp
+    {
+        _wires.gameObject.SetActive(!_wires.gameObject.activeSelf);
+    }
 
     public Vector3Int WorldToCell(Vector2 worldPosition)
     {
@@ -49,5 +55,10 @@ public class TilemapTerrain : MonoBehaviour
     public void SetRoof(int x, int y, TileBase tileBase)
     {
         _roof.SetTile(new Vector3Int(x, y), tileBase);
+    }
+
+    public void SetWire(int x, int y, TileBase tileBase)
+    {
+        _wires.SetTile(new Vector3Int(x, y), tileBase);
     }
 }

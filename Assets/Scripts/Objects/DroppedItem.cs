@@ -5,20 +5,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class DroppedItem : Thing, ISelectable
+namespace Assets.Scripts.Objects
 {
-    public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.DroppedItem;
-
-    public ItemTypeEnum ItemType;
-
-    public int Amount;
-
-    public SpriteRenderer SpriteRenderer;
-
-    public void PickUp(UnitContainer container)
+    public class DroppedItem : Thing, ISelectable
     {
-        if (!container.ItemCanBeAdded(ItemType)) return;
-        container.Add(ItemType, Amount);
-        Destroy(gameObject);
+        public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.DroppedItem;
+
+        public ItemTypeEnum ItemType;
+
+        public int Amount;
+
+        public SpriteRenderer SpriteRenderer;
+
+        public void PickUp(UnitContainer container)
+        {
+            if (!container.ItemCanBeAdded(ItemType)) return;
+            container.Add(ItemType, Amount);
+            Destroy(gameObject);
+        }
     }
 }

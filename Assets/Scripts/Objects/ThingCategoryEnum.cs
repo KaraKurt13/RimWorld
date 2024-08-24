@@ -11,4 +11,5 @@ public enum ThingCategoryEnum
     Wall,
     Door,
     Trader,
+    Wire,
 }

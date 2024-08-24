@@ -8,6 +8,7 @@ using static UnityEngine.RuleTile.TilingRuleOutput;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
+using Unity.VisualScripting;
 
 public class Tile
 {
@@ -16,6 +17,7 @@ public class Tile
     public Chunk Chunk;
 
     public Thing Thing;
+    public Wire Wire;
 
     public OrderObject RelatedOrder;
 
@@ -203,6 +205,25 @@ public class Tile
         {
             var walls = TilemapHelper.GetConnectedWalls(this);
             TilemapHelper.CreateRoomIfPossible(walls);
+        }
+    }
+
+    public void UpdatePowerNetwork()
+    {
+        var networks = GetOrthogonalNeighbours()
+            .Where(n => n.Wire != null)
+            .Select(t => t.Wire.RelatedNetwork)
+            .Distinct();
+        Debug.Log("neigbo = " + networks.Count());
+        if (Wire == null)
+        {
+            TilemapHelper.CheckPowerNetworkForSeparation(networks.SingleOrDefault());
+            return;
+        }
+        else
+        {
+            if (networks.Count() == 0) return;
+            TilemapHelper.MergePowerNetworks(networks.Append(Wire.RelatedNetwork));
         }
     }
 
