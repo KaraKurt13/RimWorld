@@ -17,11 +17,6 @@ public class TilemapTerrain : MonoBehaviour
     [SerializeField]
     private TilemapCollider2D _wallsCollider;
 
-    public void ToggleWiresLayer() // temp
-    {
-        _wires.gameObject.SetActive(!_wires.gameObject.activeSelf);
-    }
-
     public Vector3Int WorldToCell(Vector2 worldPosition)
     {
         return _ground.WorldToCell(worldPosition);

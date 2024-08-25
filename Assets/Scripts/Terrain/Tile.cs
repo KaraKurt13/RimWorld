@@ -214,7 +214,6 @@ public class Tile
             .Where(n => n.Wire != null)
             .Select(t => t.Wire.RelatedNetwork)
             .Distinct();
-        Debug.Log("neigbo = " + networks.Count());
         if (Wire == null)
         {
             TilemapHelper.CheckPowerNetworkForSeparation(networks.SingleOrDefault());
