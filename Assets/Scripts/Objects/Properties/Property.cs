@@ -11,14 +11,20 @@ namespace Assets.Scripts.Objects.Properties
 {
     public abstract class Property
     {
-        private Thing thing;
+        protected Thing Thing;
 
         public abstract PropertyEnum Type { get; }
 
         public abstract PropertyCategoryEnum Category { get; }
 
+        public virtual void Tick()
+        {
+
+        }
+
         public Property(ExpandoObject parameters, Thing thing)
         {
+            Thing = thing;
             if (parameters == null) return;
 
             var type = GetType();
@@ -33,7 +39,7 @@ namespace Assets.Scripts.Objects.Properties
                 }
 
                 Debug.Log($"Succesfully added {kvp.Key} to object {type.Name} with value {kvp.Value}");
-                var value =  kvp.Value;
+                var value = kvp.Value;
                 Debug.Log(value.GetType());
                 property.SetValue(this, value);
             }

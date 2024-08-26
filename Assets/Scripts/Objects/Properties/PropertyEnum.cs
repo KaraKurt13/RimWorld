@@ -19,5 +19,7 @@ namespace Assets.Scripts.Objects.Properties
         
         SimpleTerminal,
         MainTerminal,
+
+        SolarPanelGenerator,
     }
 }

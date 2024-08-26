@@ -16,11 +16,74 @@ namespace Assets.Scripts.Objects
 
         public List<PowerContainer> PowerContainers = new();
 
-        public List<Thing> PowerConsumers = new();
+        public List<IPowerConsumer> PowerConsumers = new();
 
         public void Tick()
         {
+            var totalGeneration = PowerGenerators.Sum(g => g.GenerationTick());
+            foreach (var consumer in PowerConsumers)
+            {
+                consumer.TryConsume(ref totalGeneration);
+            }
 
+            if (PowerContainers.Count == 0) return;
+
+            var containersToFill = PowerContainers.Count(c => !c.IsFull()); 
+
+            if (containersToFill != 0 && totalGeneration != 0)
+            {
+                DistributePowerBetweenContainers(totalGeneration);
+            }
+
+            foreach (var consumer in PowerConsumers.Where(c => !c.IsPowered))
+            {
+                var requiredPower = consumer.RequiredPower;
+                if (PowerContainers.Sum(c => c.CurrentCharge) < requiredPower) continue;
+                PowerUpConsumerFromContainers(consumer);
+            }
+
+        }
+
+        private void DistributePowerBetweenContainers(float totalPower)
+        {
+            var containersToFill = PowerContainers.Where(c => !c.IsFull());
+            var containersAmount = containersToFill.Count();
+            if (containersAmount == 0) return;
+
+            var powerPerContainer = totalPower / containersAmount;
+            foreach (var container in containersToFill)
+            {
+                float powerToAdd = Mathf.Min(powerPerContainer, container.MaxCapacity - container.CurrentCharge);
+                container.AddPower(powerToAdd);
+                totalPower -= powerToAdd;
+            }
+
+            if (totalPower > 0)
+            {
+                DistributePowerBetweenContainers(totalPower);
+            }
+        }
+
+        private void PowerUpConsumerFromContainers(IPowerConsumer consumer)
+        {
+            var requiredValue = consumer.RequiredPower;
+            var powerContainers = PowerContainers.Where(c => c.CurrentCharge > 0);
+            var totalAvailableCharge = PowerContainers.Sum(c => c.CurrentCharge);
+            foreach (var container in powerContainers)
+            {
+                var share = (container.CurrentCharge / totalAvailableCharge) * requiredValue;
+                var chargeToConsume = Mathf.Min(share, container.CurrentCharge);
+                container.RemovePower(chargeToConsume);
+            }
+
+            consumer.TryConsume(ref requiredValue);
+        }
+
+        public bool RequiresPowerGeneration()
+        {
+            if (PowerContainers.Count(c => !c.IsFull()) > 0) return true;
+            if (PowerConsumers.Count > 0) return true; // maybe add check for functionality later
+            return false;
         }
 
         public void AddWire(Wire wire)

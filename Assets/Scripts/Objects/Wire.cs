@@ -11,6 +11,8 @@ namespace Assets.Scripts.Objects
 
         public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.Wire;
 
+        public bool IsDestructible = true;
+
         public override void Destroy()
         {
             var tile = Tiles.Single();

@@ -177,7 +177,7 @@ public class DebugUI : MonoBehaviour
 
     private void BuildWire(Tile tile)
     {
-        Engine.CreateWire(tile);
+        Engine.CreateWire(tile, true);
         tile.UpdateTileDueToObject();
     }
 

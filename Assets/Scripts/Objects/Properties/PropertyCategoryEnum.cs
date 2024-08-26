@@ -12,6 +12,7 @@ namespace Assets.Scripts.Objects.Properties
         ItemsContainer,
         CraftingStation,
         Terminal,
-        Resource
+        Resource,
+        PowerGenerator
     }
 }

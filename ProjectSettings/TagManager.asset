@@ -45,6 +45,9 @@ TagManager:
   - name: Objects
     uniqueID: 1208413587
     locked: 0
+  - name: Wires
+    uniqueID: 1330734125
+    locked: 0
   - name: Units
     uniqueID: 1020588669
     locked: 0

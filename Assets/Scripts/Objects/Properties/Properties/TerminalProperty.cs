@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public abstract class TerminalProperty : Property
+    public abstract class TerminalProperty : Property, IPowerDevice
     {
         public List<Message> Messages = new();
 

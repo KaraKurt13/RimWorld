@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class OxygenProducer : DeviceProperty
+    public class OxygenProducer : DeviceProperty, IPowerDevice
     {
         public override PropertyEnum Type => PropertyEnum.OxygenProducer;
 

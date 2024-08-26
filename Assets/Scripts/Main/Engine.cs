@@ -194,13 +194,14 @@ public class Engine : MonoBehaviour
         return wallObject;
     }
 
-    public Thing CreateWire(Tile tile)
+    public Thing CreateWire(Tile tile, bool destructible)
     {
         if (tile.Wire != null) return null;
 
         var wireObject = Instantiate(DataLibrary.WirePrefab, tile.Center, Quaternion.identity).GetComponent<Wire>();
         wireObject.Engine = this;
         wireObject.Center = tile.Center;
+        wireObject.IsDestructible = destructible;
         wireObject.Tiles.Add(tile);
         new PowerNetwork(this, new List<Wire>() { wireObject });
         tile.Wire = wireObject;

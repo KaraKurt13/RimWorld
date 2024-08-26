@@ -7,6 +7,7 @@ using System.Linq;
 using UnityEngine;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using UnityEditor.Tilemaps;
 
 namespace Assets.Scripts.Objects
 {
@@ -45,6 +46,11 @@ namespace Assets.Scripts.Objects
             Renderer = GetComponentInChildren<SpriteRenderer>();
         }
 
+        private void Update()
+        {
+            Property?.Tick();
+        }
+
         public void InitProperties()
         {
             if (Type.PropertyType == PropertyEnum.None) return;
@@ -57,8 +63,19 @@ namespace Assets.Scripts.Objects
                 parameters = JsonConvert.DeserializeObject<ExpandoObject>(par, new JsonGameConverter());
                 JsonDataReader.InitObjectProperties(parameters, Property);
             }
-                
-            
+
+            if (Property is IPowerDevice)
+            {
+                foreach (var tile in Tiles)
+                {
+                    if (tile.Wire != null)
+                    {
+                        tile.Wire.IsDestructible = false;
+                        continue;
+                    }
+                    Engine.CreateWire(tile, false);
+                }
+            }
         }
 
         public virtual void Destroy()
@@ -67,6 +84,10 @@ namespace Assets.Scripts.Objects
             {
                 tile.Thing = null;
                 if (ThingCategory == ThingCategoryEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
+                if (Property is IPowerDevice)
+                {
+                    tile.Wire.Destroy();
+                }
                 if (Type.IsRoomBoundary) tile.UpdateTileDueToObject();
             }
             
@@ -78,6 +99,11 @@ namespace Assets.Scripts.Objects
         public bool IsVisible()
         {
             return Tiles.Any(t => t.Visibility == TileVisibility.Visible);
-        }    
+        }
+
+        public PowerNetwork GetConnectedNetwork()
+        {
+            return Tiles.Select(t => t?.Wire.RelatedNetwork).SingleOrDefault();
+        }
     }
 }
