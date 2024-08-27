@@ -9,6 +9,8 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyEnum Type => PropertyEnum.MainTerminal;
 
+        public override float RequiredPower { get; set; }
+
         public MainTerminal(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
         }

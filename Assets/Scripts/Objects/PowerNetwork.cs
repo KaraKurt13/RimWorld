@@ -111,18 +111,23 @@ namespace Assets.Scripts.Objects
             Engine = engine;
             Engine.PowerNetworks.Add(this);
             foreach (var wire in wires) AddWire(wire);
+            var tiles = wires.SelectMany(w => w.Tiles);
             PowerGenerators.AddRange(
-                wires
-                .SelectMany(w => w.Tiles)
+                tiles
                 .Select(t => t.Thing?.Property)
                 .OfType<PowerGenerator>()
                 .Distinct());
 
             PowerContainers.AddRange(
-                wires
-                .SelectMany(w => w.Tiles)
+                tiles
                 .Select(t => t.Thing?.Property)
                 .OfType<PowerContainer>()
+                .Distinct());
+
+            PowerConsumers.AddRange(
+                tiles
+                .Select(t => t.Thing?.Property)
+                .OfType<IPowerConsumer>()
                 .Distinct());
         }
     }

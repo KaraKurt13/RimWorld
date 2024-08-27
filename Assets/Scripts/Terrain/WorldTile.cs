@@ -124,7 +124,7 @@ public class WorldTile
                 tile.WorldTile = this;
                 Tiles[x, y] = tile;
                 terrain.SetGround(x, y, DataLibrary.TileSprites.GroundTiles[tileData.GroundType]);
-
+                
                 if (tileData.FloorType != FloorTypeEnum.None)
                 {
                     var floorType = DataLibrary.TileSprites.FloorTiles[tileData.FloorType];
@@ -162,6 +162,12 @@ public class WorldTile
         }
 
         Engine.Terrain.UpdateWallsCollider();
+
+        foreach (var wireData in data.WireObjects)
+        {
+            var tile = Tiles[wireData.X, wireData.Y];
+            Engine.CreateWire(tile, true);
+        }
     }
 
     private void GenerateStructureContent(StructureGenerationData structure)

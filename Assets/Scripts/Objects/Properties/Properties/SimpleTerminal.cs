@@ -9,6 +9,8 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyEnum Type => PropertyEnum.SimpleTerminal;
 
+        public override float RequiredPower { get; set; }
+
         public SimpleTerminal(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
         }

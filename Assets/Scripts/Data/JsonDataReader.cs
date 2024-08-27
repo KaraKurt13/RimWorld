@@ -81,22 +81,18 @@ public static class JsonDataReader
 
             try
             {
-                // Проверка и конвертация int64 в int32
                 if (propertyType == typeof(int) && value is long)
                 {
                     value = Convert.ToInt32(value);
                 }
-                // Проверка и конвертация double в float
                 else if (propertyType == typeof(float) && value is double)
                 {
                     value = Convert.ToSingle(value);
                 }
-                // Проверка и конвертация строк в enum
                 else if (propertyType.IsEnum && value is string)
                 {
                     value = Enum.Parse(propertyType, (string)value);
                 }
-                // Проверяем, является ли свойство списком
                 else if (propertyType.IsGenericType && propertyType.GetGenericTypeDefinition() == typeof(List<>))
                 {
                     var itemType = propertyType.GetGenericArguments()[0];
@@ -104,7 +100,6 @@ public static class JsonDataReader
 
                     foreach (var item in (IEnumerable<object>)value)
                     {
-                        // Используем десериализацию для конвертации элемента в нужный тип
                         var serializedItem = JsonConvert.SerializeObject(item);
                         var deserializedItem = JsonConvert.DeserializeObject(serializedItem, itemType);
                         list.Add(deserializedItem);
@@ -114,7 +109,6 @@ public static class JsonDataReader
                 }
                 else
                 {
-                    // Прямое присваивание значения если типы совпадают
                     if (propertyType.IsInstanceOfType(value))
                     {
                         value = kvp.Value;

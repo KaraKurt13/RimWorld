@@ -45,6 +45,9 @@
       "Type": "MainTerminal",
       "ThingCategory": "Building",
       "PropertyType": "MainTerminal",
+      "PropertyParameters":{
+            "RequiredPower" : 2.
+      },
       "Width": 2,
       "Height": 1,
       "Durability": 150,
@@ -57,6 +60,7 @@
       "ThingCategory": "Building",
       "PropertyType": "OxygenProducer",
       "PropertyParameters": {
+        "RequiredPower": 1,
         "MaxProduceValue": 0.2
       },
       "Width": 2,

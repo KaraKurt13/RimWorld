@@ -5,13 +5,14 @@ using UnityEngine.Tilemaps;
 
 public class StructureTilemap : MonoBehaviour
 {
-    public Tilemap Floor, Walls, Objects, Roof;
+    public Tilemap Floor, Walls, Objects, Roof, Wires;
 
     public IEnumerable<Tilemap> GetAllTilemaps()
     {
         yield return Floor;
         yield return Walls;
         yield return Objects;
+        yield return Wires;
     }
 
     public BoundsInt GetCombinedBounds()

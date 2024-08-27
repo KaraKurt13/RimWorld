@@ -11,6 +11,8 @@ namespace Assets.Scripts.Main.SaveData
 
         public List<ThingGenerationData> Objects = new();
 
+        public List<TileGenerationData> WireObjects = new();
+
         public List<StructureGenerationData> StructuresData = new();
 
         public BiomeTypeEnum BiomeType;

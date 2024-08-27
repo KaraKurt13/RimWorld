@@ -284,10 +284,15 @@ public static class WorldGenerator
             }
         }
 
-        PlaceStructureFloor(tilemapPrefab.Floor);
-        PlaceStructureWalls(tilemapPrefab.Walls);
-        PlaceStructureObjects(tilemapPrefab.Objects);
-
+        foreach (var bound in structureBounds.allPositionsWithin)
+        {
+            var tile = _currentWorld.GetTile(_centerX + bound.x, _centerY + bound.y);
+            if (tilemapPrefab.Walls.HasTile(bound)) PlaceStructureWall(tile, tilemapPrefab.Walls.GetTile(bound));
+            if (tilemapPrefab.Floor.HasTile(bound)) PlaceStructureFloor(tile, tilemapPrefab.Floor.GetTile(bound));
+            if (tilemapPrefab.Objects.HasTile(bound)) PlaceStructureObject(tile, tilemapPrefab.Objects.GetTile(bound));
+            if (tilemapPrefab.Wires.HasTile(bound)) _currentWorld.WireObjects.Add(tile);
+        }
+        
         return _structureData;
     }
 
@@ -312,94 +317,67 @@ public static class WorldGenerator
         return true;
     }
 
-    private static void PlaceStructureWalls(Tilemap walls)
+    private static void PlaceStructureWall(TileGenerationData tile, TileBase tileBase)
     {
-        foreach (var bound in walls.cellBounds.allPositionsWithin)
-        {
-            if (walls.HasTile(bound))
-            {
-                var tile = _currentWorld.GetTile(_centerX + bound.x, _centerY + bound.y);
-                var tileBase = walls.GetTile(bound);
-                var wallEnum = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), tileBase.name);
-                var wall = new WallGenerationData();
-                wall.Type = wallEnum;
-                wall.InitTile = tile;
-                tile.Object = wall;
-
-                _currentWorld.Objects.Add(wall);
-            }
-        }
+        var wall = new WallGenerationData();
+        wall.Type = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), tileBase.name);
+        wall.InitTile = tile;
+        tile.Object = wall;
+        _currentWorld.Objects.Add(wall);
     }
 
-    private static void PlaceStructureFloor(Tilemap floor)
+    private static void PlaceStructureFloor(TileGenerationData tile, TileBase tileBase)
     {
-        foreach (var bound in floor.cellBounds.allPositionsWithin)
-        {
-            if (floor.HasTile(bound))
-            {
-                var tile = _currentWorld.GetTile(_centerX + bound.x, _centerY + bound.y);
-                var tileBase = floor.GetTile(bound);
-                var floorEnum = (FloorTypeEnum)Enum.Parse(typeof(FloorTypeEnum), tileBase.name);
-                tile.FloorType = floorEnum;
-            }
-        }
+        tile.FloorType = (FloorTypeEnum)Enum.Parse(typeof(FloorTypeEnum), tileBase.name);
     }
 
-    private static void PlaceStructureObjects(Tilemap objects)
+    private static void PlaceStructureObject(TileGenerationData tile, TileBase tileBase)
     {
-        foreach (var bound in objects.cellBounds.allPositionsWithin)
+        var objFullName = tileBase.name;
+        var parts = objFullName.Split("_");
+        var objectType = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), parts[0]);
+        var objectOrientation = parts.Count() >= 2 ?  // Temp, remove after adding multiple orientations to all objects
+            (ThingOrientation)Enum.Parse(typeof(ThingOrientation), parts[1]) : ThingOrientation.E;
+
+        var objectData = DataLibrary.ThingTypes[objectType];
+        var obj = new BuildingGenerationData();
+        obj.Type = objectType;
+        obj.InitTile = tile;
+        obj.Orientation = objectOrientation;
+        var tiles = new List<TileGenerationData>();
+
+        for (int i = 0; i < objectData.Width; i++)
         {
-            if (objects.HasTile(bound))
+            for (int j = 0; j < objectData.Height; j++)
             {
-                var tile = _currentWorld.GetTile(_centerX + bound.x, _centerY + bound.y);
-
-                var objFullName = objects.GetTile(bound).name;
-                var parts = objFullName.Split("_");
-                var objectType = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), parts[0]);
-                var objectOrientation = parts.Count() >= 2 ?  // Temp, remove after adding multiple orientations to all objects
-                    (ThingOrientation)Enum.Parse(typeof(ThingOrientation), parts[1]) : ThingOrientation.E;
-
-                var objectData = DataLibrary.ThingTypes[objectType];
-                var obj = new BuildingGenerationData();
-                obj.Type = objectType;
-                obj.InitTile = tile;
-                obj.Orientation = objectOrientation;
-                var tiles = new List<TileGenerationData>();
-
-                for (int i = 0; i < objectData.Width; i++)
+                TileGenerationData t = null;
+                switch (objectOrientation)
                 {
-                    for (int j = 0; j < objectData.Height; j++)
-                    {
-                        TileGenerationData t = null;
-                        switch (objectOrientation)
-                        {
-                            case ThingOrientation.E:
-                                t = _currentWorld.GetTile(obj.InitTile.X + i, obj.InitTile.Y + j);
-                                break;
-                            case ThingOrientation.N:
-                                t = _currentWorld.GetTile(obj.InitTile.X - j, obj.InitTile.Y + i);
-                                break;
-                            case ThingOrientation.W:
-                                t = _currentWorld.GetTile(obj.InitTile.X - i, obj.InitTile.Y - j);
-                                break;
-                            case ThingOrientation.S:
-                                t = _currentWorld.GetTile(obj.InitTile.X + j, obj.InitTile.Y - i);
-                                break;
-                        }
-
-                        if (t.Object != null)
-                        {
-                            Debug.Log($"ERROR. {objFullName} cannot be placed because of {t.Object}!");
-                        }
-                        tile.Object = obj;
-                        tiles.Add(tile);
-                    }
+                    case ThingOrientation.E:
+                        t = _currentWorld.GetTile(obj.InitTile.X + i, obj.InitTile.Y + j);
+                        break;
+                    case ThingOrientation.N:
+                        t = _currentWorld.GetTile(obj.InitTile.X - j, obj.InitTile.Y + i);
+                        break;
+                    case ThingOrientation.W:
+                        t = _currentWorld.GetTile(obj.InitTile.X - i, obj.InitTile.Y - j);
+                        break;
+                    case ThingOrientation.S:
+                        t = _currentWorld.GetTile(obj.InitTile.X + j, obj.InitTile.Y - i);
+                        break;
                 }
-                _currentWorld.Objects.Add(obj);
-                _structureData.Buildings.Add(obj);
-                obj.Tiles = tiles;
+
+                if (t.Object != null)
+                {
+                    Debug.Log($"ERROR. {objFullName} cannot be placed because of {t.Object}!");
+                }
+                tile.Object = obj;
+                tiles.Add(tile);
             }
         }
+        _currentWorld.Objects.Add(obj);
+        _structureData.Buildings.Add(obj);
+        obj.Tiles = tiles;
     }
     #endregion Structures
 

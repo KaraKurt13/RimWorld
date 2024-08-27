@@ -6,12 +6,13 @@ namespace Assets.Scripts.Objects
 {
     public interface IPowerConsumer
     {
-        public float RequiredPower { get; }
+        public abstract float RequiredPower { get; set; }
 
-        public bool IsPowered { get; protected set; }
+        public bool IsPowered { get; set; }
 
         public void TryConsume(ref float incommingPower)
         {
+            Debug.Log($"Consuming {incommingPower}V with required {RequiredPower}V");
             if (incommingPower - RequiredPower > 0)
             {
                 incommingPower -= RequiredPower;
