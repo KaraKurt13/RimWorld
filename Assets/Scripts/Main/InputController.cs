@@ -99,7 +99,7 @@ public class InputController : MonoBehaviour
                 return;
             }
 
-            var obj = hits.First().collider.GetComponentInParent<Thing>();
+            var obj = hits.First(t => t.collider.tag.Equals("InteractibleObject")).collider.GetComponentInParent<Thing>();
             if (_lastInteractableObject != null && _lastInteractableObject != obj)
             {
                 _lastInteractableObject.Renderer.material.SetInt("_IsSelected", 0);
