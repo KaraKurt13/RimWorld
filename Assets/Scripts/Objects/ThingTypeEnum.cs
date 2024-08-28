@@ -14,6 +14,9 @@ public enum ThingTypeEnum
     OxygenGenerator,
     CraftingStation,
 
+    SmallBattery,
+    SolarPanel,
+
     BigMetalGarbage,
     MetalGarbage,
 

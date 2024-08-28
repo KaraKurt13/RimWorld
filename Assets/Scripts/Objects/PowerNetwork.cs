@@ -21,9 +21,12 @@ namespace Assets.Scripts.Objects
         public void Tick()
         {
             var totalGeneration = PowerGenerators.Sum(g => g.GenerationTick());
+ 
             foreach (var consumer in PowerConsumers)
             {
                 consumer.TryConsume(ref totalGeneration);
+                Debug.Log(consumer.IsPowered);
+
             }
 
             if (PowerContainers.Count == 0) return;
@@ -66,7 +69,7 @@ namespace Assets.Scripts.Objects
 
         private void PowerUpConsumerFromContainers(IPowerConsumer consumer)
         {
-            var requiredValue = consumer.RequiredPower;
+            var requiredValue = consumer.GetConsumptionPerTick();
             var powerContainers = PowerContainers.Where(c => c.CurrentCharge > 0);
             var totalAvailableCharge = PowerContainers.Sum(c => c.CurrentCharge);
             foreach (var container in powerContainers)
@@ -129,6 +132,30 @@ namespace Assets.Scripts.Objects
                 .Select(t => t.Thing?.Property)
                 .OfType<IPowerConsumer>()
                 .Distinct());
+        }
+
+        public float GetMaxCapacity()
+        {
+            if (PowerContainers.Count == 0) return 0;
+            return PowerContainers.Sum(c => c.MaxCapacity);
+        }
+
+        public float GetCurrentCharge()
+        {
+            if (PowerContainers.Count == 0) return 0;
+            return PowerContainers.Sum(c => c.CurrentCharge);
+        }
+
+        public float GetPowerUsagePerSecond()
+        {
+            if (PowerConsumers.Count == 0) return 0;
+            return PowerConsumers.Sum(c => c.RequiredPower);
+        }
+
+        public float GetPowerGenerationPerSecond()
+        {
+            if (PowerGenerators.Count == 0) return 0;
+            return PowerGenerators.Sum(g => g.GetCurrentGenerationPerSecond());
         }
     }
 }

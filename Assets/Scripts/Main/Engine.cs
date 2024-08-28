@@ -35,6 +35,7 @@ public class Engine : MonoBehaviour
     private void Init()
     {
         TilemapHelper.Engine = this;
+        TimeController.Init();
         OxygenSystem = new(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
@@ -43,7 +44,7 @@ public class Engine : MonoBehaviour
         {
             tile.UpdateObjectsRendering();
         }
-        TimeController.Init();
+
         VisionController.Init();
         Player.Init();
         InterfaceController.Init();
@@ -60,7 +61,7 @@ public class Engine : MonoBehaviour
         Init();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         OxygenSystem.Tick();
         foreach (var network in PowerNetworks) network.Tick();

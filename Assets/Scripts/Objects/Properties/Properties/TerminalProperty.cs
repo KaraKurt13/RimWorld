@@ -17,6 +17,7 @@ namespace Assets.Scripts.Objects.Properties
 
         protected TerminalProperty(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
+
         }
     }
 }

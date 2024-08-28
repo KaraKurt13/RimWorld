@@ -13,6 +13,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public MainTerminal(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
+
         }
     }
 }

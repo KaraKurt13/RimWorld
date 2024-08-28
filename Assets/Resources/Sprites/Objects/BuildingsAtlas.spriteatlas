@@ -55,6 +55,8 @@ SpriteAtlas:
     - {fileID: 21300000, guid: 37877d2ce936843408d2812627702e17, type: 3}
     - {fileID: 21300000, guid: 471182a310573dd449b595ce47a26ce7, type: 3}
     - {fileID: 21300000, guid: ad9f5776eb3ee9143aad5ef16b8bebb9, type: 3}
+    - {fileID: 21300000, guid: ceac42985df76934daa67bdfe17e9894, type: 3}
+    - {fileID: 21300000, guid: f4a835e14db87a545bbddba4fae76163, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
@@ -64,6 +66,7 @@ SpriteAtlas:
     - d10145b14b3221f43bdcb299bb0a6f01: -615618875
     - d10145b14b3221f43bdcb299bb0a6f01: 1489092524
     - d10145b14b3221f43bdcb299bb0a6f01: 1316505815
+    - f4a835e14db87a545bbddba4fae76163: 21300000
     - a94c3333f30e1764ba614f3f02921182: 1769797776
     - a94c3333f30e1764ba614f3f02921182: -901267690
     - a94c3333f30e1764ba614f3f02921182: -136301488
@@ -74,6 +77,7 @@ SpriteAtlas:
     - 705c7c287c863c546b5b093822b9e673: -1921049358
     - 705c7c287c863c546b5b093822b9e673: 229999570
     - 705c7c287c863c546b5b093822b9e673: -548010815
+    - ceac42985df76934daa67bdfe17e9894: 21300000
     - 34b8b12b7c9db1b418a88fd321ff45c4: 21300000
     - f979125b09396c34c9b335c347c0da8d: 21300000
     - 37877d2ce936843408d2812627702e17: 21300000
@@ -85,6 +89,7 @@ SpriteAtlas:
   - {fileID: -615618875, guid: d10145b14b3221f43bdcb299bb0a6f01, type: 3}
   - {fileID: 1489092524, guid: d10145b14b3221f43bdcb299bb0a6f01, type: 3}
   - {fileID: 1316505815, guid: d10145b14b3221f43bdcb299bb0a6f01, type: 3}
+  - {fileID: 21300000, guid: f4a835e14db87a545bbddba4fae76163, type: 3}
   - {fileID: 1769797776, guid: a94c3333f30e1764ba614f3f02921182, type: 3}
   - {fileID: -901267690, guid: a94c3333f30e1764ba614f3f02921182, type: 3}
   - {fileID: -136301488, guid: a94c3333f30e1764ba614f3f02921182, type: 3}
@@ -95,6 +100,7 @@ SpriteAtlas:
   - {fileID: -1921049358, guid: 705c7c287c863c546b5b093822b9e673, type: 3}
   - {fileID: 229999570, guid: 705c7c287c863c546b5b093822b9e673, type: 3}
   - {fileID: -548010815, guid: 705c7c287c863c546b5b093822b9e673, type: 3}
+  - {fileID: 21300000, guid: ceac42985df76934daa67bdfe17e9894, type: 3}
   - {fileID: 21300000, guid: 34b8b12b7c9db1b418a88fd321ff45c4, type: 3}
   - {fileID: 21300000, guid: f979125b09396c34c9b335c347c0da8d, type: 3}
   - {fileID: 21300000, guid: 37877d2ce936843408d2812627702e17, type: 3}
@@ -105,6 +111,7 @@ SpriteAtlas:
   - MetalDoor_W_Closed
   - MetalDoor_N_Closed
   - MetalDoor_S_Closed
+  - SolarPanel
   - MetalDoor_N_Opened
   - MetalDoor_W_Opened
   - MetalDoor_E_Opened
@@ -115,6 +122,7 @@ SpriteAtlas:
   - MainTerminal_S
   - MainTerminal_N
   - MainTerminal_E
+  - SmallBattery
   - Chair
   - CraftingStation
   - Storage

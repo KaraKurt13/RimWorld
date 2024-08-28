@@ -15,11 +15,11 @@ namespace Assets.Scripts.Main
 
         public TextMeshProUGUI TimeText; // Temp, later add special component
 
-        public int TicksPerSecond, TicksPerGameHour;
+        public static int TicksPerSecond = 50, TicksPerGameHour = TicksPerSecond * 60;
 
         public int CurrentTickTime = 0;
 
-        public int TotalTicksPerDay;
+        public static int TotalTicksPerDay = TicksPerGameHour * 24;
 
         public TimeOfDay CurrentTimeOfDay;
 
@@ -33,9 +33,6 @@ namespace Assets.Scripts.Main
 
         public void Init()
         {
-            TicksPerSecond = 50;
-            TicksPerGameHour = TicksPerSecond * 60;
-            TotalTicksPerDay = TicksPerGameHour * 24;
             _timeOfDayRanges = new()
             {
                 { TimeOfDay.Morning, ((6 * TicksPerGameHour) + 1, 12 * TicksPerGameHour) },

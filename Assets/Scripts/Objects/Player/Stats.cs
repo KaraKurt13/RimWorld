@@ -1,3 +1,4 @@
+using Assets.Scripts.Main;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -137,9 +138,9 @@ public class Stats
         VisionRange = _basicVisionRange;
         Oxygen = MaxOxygen;
 
-        _maxTicksForSatiation = Engine.TimeController.TicksPerSecond * 6;
+        _maxTicksForSatiation = TimeController.TicksPerSecond * 6;
         _ticksForSatiation = _maxTicksForSatiation;
-        _maxTicksForHydration = Engine.TimeController.TicksPerSecond * 3;
+        _maxTicksForHydration = TimeController.TicksPerSecond * 3;
         _ticksForHydration = _maxTicksForHydration;
         Satiation = MaxSatiation;
         Hydration = MaxHydration;

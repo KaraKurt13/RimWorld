@@ -1,3 +1,4 @@
+using Assets.Scripts.Main;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,14 +13,21 @@ namespace Assets.Scripts.Objects
 
         public void TryConsume(ref float incommingPower)
         {
-            Debug.Log($"Consuming {incommingPower}V with required {RequiredPower}V");
-            if (incommingPower - RequiredPower > 0)
+            var requiredPowerPerTick = GetConsumptionPerTick();
+            Debug.Log($"Consuming {incommingPower}V with required {requiredPowerPerTick}V");
+            
+            if (incommingPower - requiredPowerPerTick > 0)
             {
-                incommingPower -= RequiredPower;
+                incommingPower -= requiredPowerPerTick;
                 IsPowered = true;
                 return;
             }
             IsPowered = false;
+        }
+
+        public float GetConsumptionPerTick()
+        {
+            return RequiredPower / TimeController.TicksPerSecond;
         }
     }
 }

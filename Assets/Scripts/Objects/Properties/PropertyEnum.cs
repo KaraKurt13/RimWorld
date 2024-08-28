@@ -21,5 +21,6 @@ namespace Assets.Scripts.Objects.Properties
         MainTerminal,
 
         SolarPanelGenerator,
+        PowerContainer,
     }
 }

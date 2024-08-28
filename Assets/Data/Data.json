@@ -78,6 +78,32 @@
       "Durability": 150
     },
     {
+      "Name": "Solar panel",
+      "Description": "Solar panel descr.",
+      "Type": "SolarPanel",
+      "ThingCategory": "Building",
+      "PropertyType": "SolarPanelGenerator",
+      "PropertyParameters": {
+        "MaxGenerationValue": 10
+      },
+      "Width": 1,
+      "Height": 2,
+      "Durability": 150
+    },
+    {
+      "Name": "Small Battery",
+      "Description": "Small battery descr.",
+      "Type": "SmallBattery",
+      "ThingCategory": "Building",
+      "PropertyType": "PowerContainer",
+      "PropertyParameters": {
+        "MaxCapacity": 200
+      },
+      "Width": 1,
+      "Height": 2,
+      "Durability": 200
+    },
+    {
       "Name": "Chair",
       "Description": "Chair desc.",
       "Type": "Chair",
