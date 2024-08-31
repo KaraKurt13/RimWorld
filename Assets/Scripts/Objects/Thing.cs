@@ -93,6 +93,7 @@ namespace Assets.Scripts.Objects
             
             if (Collider != null) Collider.enabled = false;
             if (TriggerCollider != null) TriggerCollider.enabled = false;
+            Engine.InterfaceController.NotifyChange();
             Destroy(this.gameObject);
         }
 
@@ -103,7 +104,7 @@ namespace Assets.Scripts.Objects
 
         public PowerNetwork GetConnectedNetwork()
         {
-            return Tiles.Select(t => t?.Wire.RelatedNetwork).SingleOrDefault();
+            return Tiles.Select(t => t?.Wire.RelatedNetwork).Distinct().SingleOrDefault();
         }
     }
 }

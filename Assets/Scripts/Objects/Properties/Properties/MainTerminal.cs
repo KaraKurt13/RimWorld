@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class MainTerminal : TerminalProperty
+    public class MainTerminal : TerminalProperty , IPowerDevice
     {
         public override PropertyEnum Type => PropertyEnum.MainTerminal;
 

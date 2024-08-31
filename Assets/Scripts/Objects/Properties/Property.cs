@@ -11,7 +11,7 @@ namespace Assets.Scripts.Objects.Properties
 {
     public abstract class Property
     {
-        protected Thing Thing;
+        public Thing Thing;
 
         public abstract PropertyEnum Type { get; }
 

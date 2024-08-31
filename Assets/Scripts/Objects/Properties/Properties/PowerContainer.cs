@@ -23,7 +23,6 @@ namespace Assets.Scripts.Objects.Properties
         public void AddPower(float value)
         {
             CurrentCharge += value;
-            Debug.Log($"current capacity of battery {CurrentCharge}");
         }
 
         public void RemovePower(float value)
