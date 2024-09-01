@@ -13,6 +13,7 @@ using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.U2D;
+using UnityEngine.Video;
 
 public static class DataLibrary
 {
@@ -48,6 +49,7 @@ public static class DataLibrary
 
     public static TileBase WireTileBase;
     public static GameObject WirePrefab;
+    public static GameObject BasicThingPrefab;
 
     public static readonly List<PropertyEnum> PropertiesWithContent = new()
     {
@@ -92,6 +94,7 @@ public static class DataLibrary
         BasicBuildingPrefab = Resources.Load<GameObject>("Prefabs/Building");
         WallPrefab = Resources.Load<GameObject>("Prefabs/Things/Wall");
         WirePrefab = Resources.Load<GameObject>("Prefabs/Things/Wire");
+        BasicThingPrefab = Resources.Load<GameObject>("Prefabs/Things/BasicThingPrefab");
         WireTileBase = Resources.Load<TileBase>("TileBases/WiresRuleset");
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         TileSprites = new TileSprites();

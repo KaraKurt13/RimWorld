@@ -111,7 +111,7 @@ public class Engine : MonoBehaviour
 
         thingCenter = thingCenter / tiles.Count;
 
-        var thing = Instantiate(thingType.Prefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
+        var thing = Instantiate(DataLibrary.BasicThingPrefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
         if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
 
         foreach (var altState in thingType.AltStateNames)
