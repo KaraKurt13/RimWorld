@@ -20,7 +20,7 @@ namespace Assets.Scripts.UI
 
         private void Update()
         {
-            if (PowerSection.activeSelf) UpdatePoweGraph(); // replace with UpdatePowerSection
+            if (PowerSection.activeSelf) UpdatePowerSection(); // replace with UpdatePowerSection
         }
 
         protected override void Draw()
@@ -92,9 +92,9 @@ namespace Assets.Scripts.UI
 
         private StringBuilder _builder = new();
 
-        private List<KeyValuePair<PowerDevicePrefab, PowerContainer>> _powerContainers = new();
-        private List<KeyValuePair<PowerDevicePrefab, IPowerConsumer>> _powerConsumers = new();
-        private List<KeyValuePair<PowerDevicePrefab, PowerGenerator>> _powerGenerators = new();
+        private List<(PowerDevicePrefab, PowerContainer)> _powerContainers = new();
+        private List<(PowerDevicePrefab, IPowerConsumer)> _powerConsumers = new();
+        private List<(PowerDevicePrefab, PowerGenerator)> _powerGenerators = new();
 
         public void DrawPowerSection()
         {
@@ -114,8 +114,8 @@ namespace Assets.Scripts.UI
                 generator.AdditionalInfo.text = $"G: {powerGenerator.GetCurrentGenerationPerSecond()}W/s ";
 
                 if (powerGenerator is IPowerControllable generatorControl) InitPowerToggle(generator.ToggleButton, generatorControl);
-                
-                
+                else generator.ToggleButton.DisableBothButtons();
+                _powerGenerators.Add((generator,powerGenerator));
             }
 
             foreach (var powerConsumer in powerConsumers)
@@ -127,14 +127,16 @@ namespace Assets.Scripts.UI
 
                 if (powerConsumer is IPowerControllable control) InitPowerToggle(consumer.ToggleButton, control);
                 else consumer.ToggleButton.DisableBothButtons();
+                _powerConsumers.Add((consumer, powerConsumer));
             }
 
             foreach (var powerContainer in powerContainers)
             {
                 var container = Instantiate(PowerDevicePrefab, PowerContainers).GetComponent<PowerDevicePrefab>();
                 container.Name.text = powerContainer.Thing.Type.Name;
-                container.AdditionalInfo.text = $"{powerContainer.CurrentCharge}W / {powerContainer.MaxCapacity}W";
+                container.AdditionalInfo.text = $"{powerContainer.CurrentCharge:F1}W / {powerContainer.MaxCapacity:F0}W";
                 container.ToggleButton.DisableBothButtons();
+                _powerContainers.Add((container, powerContainer));
             }
 
             PowerSection.SetActive(true);
@@ -156,6 +158,35 @@ namespace Assets.Scripts.UI
             });
         }
 
+        private void UpdatePowerSection()
+        {
+            UpdatePoweGraph();
+            foreach (var consumer in _powerConsumers)
+            {
+                var prefab = consumer.Item1;
+                var consumerThing = consumer.Item2;
+                var property = consumerThing as Property;
+                prefab.Name.text = property.Thing.Type.Name;
+                prefab.AdditionalInfo.text = $"G: {consumerThing.RequiredPower}W/s ";
+            }
+
+            foreach (var generator in _powerGenerators)
+            {
+                var prefab = generator.Item1;
+                var generatorThing = generator.Item2;
+                prefab.Name.text = generatorThing.Thing.Type.Name;
+                prefab.AdditionalInfo.text = $"G: {generatorThing.GetCurrentGenerationPerSecond()}W/s ";
+            }
+
+            foreach (var container in _powerContainers)
+            {
+                var prefab = container.Item1;
+                var containerThing = container.Item2;
+                prefab.Name.text = containerThing.Thing.Type.Name;
+                prefab.AdditionalInfo.text = $"{containerThing.CurrentCharge:F0}W / {containerThing.MaxCapacity:F0}W";
+            }
+        }
+
         private void UpdatePoweGraph()
         {
             var network = _terminal.GetConnectedNetwork();
@@ -171,6 +202,9 @@ namespace Assets.Scripts.UI
         public void UndrawPowerSection()
         {
             PowerSection.SetActive(false);
+            _powerConsumers.Clear();
+            _powerGenerators.Clear();
+            _powerContainers.Clear();
             UnityHelper.DestroyAllChildren(PowerConsumers);
             UnityHelper.DestroyAllChildren(PowerGenerators);
             UnityHelper.DestroyAllChildren(PowerContainers);
