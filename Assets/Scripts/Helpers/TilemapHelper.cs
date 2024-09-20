@@ -184,8 +184,10 @@ public static class TilemapHelper
         while (uncheckedChunks.Count() > 0)
         {
             var chunkToCheck = uncheckedChunks.First();
-            var queue = new HashSet<Chunk>();
-            queue.Add(chunkToCheck);
+            var queue = new HashSet<Chunk>
+            {
+                chunkToCheck
+            };
 
             var isEnclosed = true;
             while (queue.Count() > 0)
@@ -241,6 +243,31 @@ public static class TilemapHelper
             foreach (var neighbor in neighbors)
             {
                 queue.Add(neighbor);
+            }
+        }
+    }
+
+    public static IEnumerable<Tile> GetOrientationTiles(ThingOrientation orientation, int x, int y, int width, int height)
+    {
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                switch (orientation)
+                {
+                    case ThingOrientation.E:
+                        yield return Engine.CurrentWorld.GetTile(x + i, y + j);
+                        break;
+                    case ThingOrientation.N:
+                        yield return Engine.CurrentWorld.GetTile(x - j, y + i);
+                        break;
+                    case ThingOrientation.W:
+                        yield return Engine.CurrentWorld.GetTile(x - i, y - j);
+                        break;
+                    case ThingOrientation.S:
+                        yield return Engine.CurrentWorld.GetTile(x + j, y - i);
+                        break;
+                }
             }
         }
     }

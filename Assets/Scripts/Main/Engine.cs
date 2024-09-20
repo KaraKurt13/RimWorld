@@ -72,54 +72,41 @@ public class Engine : MonoBehaviour
         var thingType = DataLibrary.ThingTypes[type];
         var width = thingType.Width;
         var height = thingType.Height;
-        var tiles = new List<Tile>();
         var x = initTile.X;
         var y = initTile.Y;
-
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                Tile nextTile = null;
-                switch (orientation)
-                {
-                    case ThingOrientation.E:
-                        nextTile = CurrentWorld.GetTile(x + i, y + j);
-                        break;
-                    case ThingOrientation.N:
-                        nextTile = CurrentWorld.GetTile(x - j, y + i);
-                        break;
-                    case ThingOrientation.W:
-                        nextTile = CurrentWorld.GetTile(x - i, y - j);
-                        break;
-                    case ThingOrientation.S:
-                        nextTile = CurrentWorld.GetTile(x + j, y - i);
-                        break;
-                }
-
-                tiles.Add(nextTile);
-            }
-        }
+        var tiles = TilemapHelper.GetOrientationTiles(orientation, x, y, width, height);
+        var id = GetNextId();
 
         var thingCenter = new Vector2();
-
         foreach (var tile in tiles)
         {
             thingCenter.x += tile.Center.x;
             thingCenter.y += tile.Center.y;
         }
-
-        thingCenter = thingCenter / tiles.Count;
+        thingCenter = thingCenter / tiles.Count();
 
         var thing = Instantiate(DataLibrary.BasicThingPrefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
-        if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
+        thing.Engine = this;
+        thing.Type = thingType;
+        thing.Center = thingCenter;
+        thing.Orientation = orientation;
+        thing.gameObject.name = $"{thing.Type.Name}{id}";
 
+        var colliderSize = new Vector2(Constants.TileSize * width, Constants.TileSize * height);
+        if (thingType.IsObstacle)
+        {
+            thing.Collider.enabled = true;
+            thing.Collider.size = colliderSize;
+        }
+        if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
+        thing.TriggerCollider.size = colliderSize;
+
+        thing.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(thingType.Type.ToString() + "_" + orientation.ToString());
         foreach (var altState in thingType.AltStateNames)
         {
             var sprite = DataLibrary.BuildingSprites.GetSprite(thingType.Type.ToString() + "_" + orientation.ToString() + "_" + altState);
             thing.AltStateSprites.Add(altState, sprite);
         }
-
         if (thingType.AltStateNames.Count != 0)
         {
             thing.Renderer.sprite = thing.AltStateSprites.Values.First();
@@ -136,31 +123,10 @@ public class Engine : MonoBehaviour
             }
         }
 
-        thing.Engine = this;
-        thing.Type = thingType;
-        thing.Center = thingCenter;
-        thing.Orientation = orientation;
         if (thing.Type.ThingCategory != ThingCategoryEnum.None) thing.TriggerCollider.gameObject.tag = "InteractibleObject";
-        float rotation = 0;
 
-        switch (orientation)
-        {
-            case ThingOrientation.E:
-                rotation = 0;
-                break;
-            case ThingOrientation.N:
-                rotation = 90f;
-                break;
-            case ThingOrientation.W:
-                rotation = 180f;
-                break;
-            case ThingOrientation.S:
-                rotation = 270f;
-                break;
-        }
-
-        if (thing.Collider != null) thing.Collider.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
-        if (thing.TriggerCollider != null) thing.TriggerCollider.gameObject.transform.localEulerAngles = new Vector3(0, 0, rotation);
+        var rotation = Constants.GetOrientationRotation(orientation);
+        thing.CollidersContainer.transform.localEulerAngles = new Vector3(0, 0, rotation);
 
         foreach (var tile in tiles)
         {
@@ -233,5 +199,12 @@ public class Engine : MonoBehaviour
         // droppedItem.Name; ????
         tile.Thing = droppedItem;
         return droppedItem;
+    }
+
+    private int _id;
+
+    private string GetNextId()
+    {
+        return $"[{++_id}]";
     }
 }

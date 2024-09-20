@@ -9,7 +9,6 @@ namespace Assets.Scripts.Objects
 {
     public class ThingType
     {
-        [XmlIgnore]
         public GameObject Prefab;
 
         public string Name;
@@ -18,9 +17,16 @@ namespace Assets.Scripts.Objects
 
         public bool IsVisionObstacle = false;
 
-        public bool IsRoomBoundary;
+        public bool IsRoomBoundary = false;
 
         public bool IsDestructible = true;
+
+        public bool IsObstacle = true;
+
+        public bool IsRotatable = true;
+
+        // Used for thing like doors
+        public bool AutorotationRequired = false;
 
         public ThingTypeEnum Type;
 

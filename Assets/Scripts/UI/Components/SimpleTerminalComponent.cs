@@ -19,8 +19,6 @@ namespace Assets.Scripts.UI
 
         private List<TerminalMessageSubcomponent> _messages = new();
 
-        private TerminalMessageSubcomponent _openedMessage;
-
         private SimpleTerminal _terminal;
 
         protected override void Draw()
@@ -39,7 +37,6 @@ namespace Assets.Scripts.UI
         {
             gameObject.SetActive(false);
             MessageContext.SetActive(false);
-            _openedMessage = null;
             UnityHelper.DestroyAllChildren(MessagesContainer);
             _messages.Clear();
         }

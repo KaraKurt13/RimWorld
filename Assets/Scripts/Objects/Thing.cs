@@ -39,6 +39,8 @@ namespace Assets.Scripts.Objects
 
         public int Height => Type.Height;
 
+        public GameObject CollidersContainer;
+
         public bool IsSelected { get; set; }
 
         private void Start()

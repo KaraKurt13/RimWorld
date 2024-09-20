@@ -11,8 +11,6 @@ namespace Assets.Scripts.UI
     {
         public Button On, Off;
 
-        private bool _isOn = true;
-
         public void SetState(bool isOn)
         {
             On.interactable = isOn;

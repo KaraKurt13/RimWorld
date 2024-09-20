@@ -27,8 +27,6 @@ public static class DataLibrary
 
     public static SpriteAtlas BuildingSprites;
 
-    public static GameObject BasicBuildingPrefab;
-
     public static Dictionary<MessageTypeEnum, List<Message>> Messages = new();
 
     public static Dictionary<PropertyEnum, Type> PropertyTypes = new();
@@ -91,10 +89,9 @@ public static class DataLibrary
         InitData();
         InitPropertyTypes();
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
-        BasicBuildingPrefab = Resources.Load<GameObject>("Prefabs/Building");
-        WallPrefab = Resources.Load<GameObject>("Prefabs/Things/Wall");
-        WirePrefab = Resources.Load<GameObject>("Prefabs/Things/Wire");
-        BasicThingPrefab = Resources.Load<GameObject>("Prefabs/Things/BasicThingPrefab");
+        WallPrefab = Resources.Load<GameObject>("Prefabs/Wall");
+        WirePrefab = Resources.Load<GameObject>("Prefabs/Wire");
+        BasicThingPrefab = Resources.Load<GameObject>("Prefabs/BasicThingPrefab");
         WireTileBase = Resources.Load<TileBase>("TileBases/WiresRuleset");
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         TileSprites = new TileSprites();

@@ -15,4 +15,21 @@ public static class Constants
     };
 
     public static float TileSize = 0.24f;
+
+    public static float GetOrientationRotation(ThingOrientation orientation)
+    {
+        switch (orientation)
+        {
+            case ThingOrientation.E:
+                return 0f;
+            case ThingOrientation.N:
+                return 90f;
+            case ThingOrientation.W:
+                return 180f;
+            case ThingOrientation.S:
+                return 270f;
+        }
+
+        return 0f;
+    }
 }

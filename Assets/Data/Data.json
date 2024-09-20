@@ -73,6 +73,7 @@
       "Type": "WeatherControl",
       "ThingCategory": "Building",
       "PropertyType": "DeviceProperty",
+      "IsRotatable": false,
       "Width": 1,
       "Height": 2,
       "Durability": 150
@@ -233,6 +234,7 @@
       "Type": "BigMetalGarbage",
       "ThingCategory": "GatheringObject",
       "PropertyType": "GatherableResource",
+      "IsObstacle": false,
       "Width": 3,
       "Height": 2
     },
@@ -241,6 +243,7 @@
       "Type": "MetalGarbage",
       "ThingCategory": "Building",
       "PropertyType": "GatherableResource",
+      "IsObstacle": false,
       "Width": 1,
       "Height": 1
     }
