@@ -1,6 +1,7 @@
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
+using Assets.Scripts.UI;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
@@ -49,6 +50,9 @@ public static class DataLibrary
     public static GameObject WirePrefab;
     public static GameObject BasicThingPrefab;
 
+    // UI prefabs
+    public static GameObject ItemBorderedIcon;
+
     public static readonly List<PropertyEnum> PropertiesWithContent = new()
     {
         PropertyEnum.MainTerminal,
@@ -94,6 +98,7 @@ public static class DataLibrary
         BasicThingPrefab = Resources.Load<GameObject>("Prefabs/BasicThingPrefab");
         WireTileBase = Resources.Load<TileBase>("TileBases/WiresRuleset");
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
+        ItemBorderedIcon = Resources.Load<GameObject>("Prefabs/UI/ItemBorderedIcon");
         TileSprites = new TileSprites();
         LoadObjectsPrefabs();
         LoadStructurePrefabs();

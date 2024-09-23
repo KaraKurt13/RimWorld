@@ -51,11 +51,8 @@ namespace Assets.Scripts.UI
             UndrawRecipe();
         }
 
-
-        public TextMeshProUGUI ResultAmount;
-        public Image ResultSprite, ResultRarity;
-
-        public GameObject IngredientPrefab;
+        public ItemBorderedIcon ResultItem;
+        
         public Transform Ingredients;
 
         public Button CreateButton;
@@ -67,20 +64,19 @@ namespace Assets.Scripts.UI
             UndrawRecipe();
             foreach (var ingredient in recipe.Ingredients)
             {
-                var settings = Instantiate(IngredientPrefab, Ingredients).GetComponent<CraftIngredientSubcomponent>();
-                settings.Sprite.sprite = DataLibrary.Items[ingredient.Item].Sprite;
-                settings.Rarity.color = Constants.RarityColors[DataLibrary.Items[ingredient.Item].Rarity];
-                settings.Amount.text = ingredient.Amount.ToString();
-                settings.CraftIngredient = ingredient;
-                settings.GetComponent<Image>().color = Engine.Player.CraftingSystem.PlayerHasRequiredIngredient(ingredient) ? Color.green : Color.red;
+                var settings = Instantiate(DataLibrary.ItemBorderedIcon, Ingredients).GetComponent<ItemBorderedIcon>();
+                settings.SetSprite(DataLibrary.Items[ingredient.Item].Sprite);
+                settings.SetBackgroundColor(Constants.RarityColors[DataLibrary.Items[ingredient.Item].Rarity]);
+                settings.SetCornerText(ingredient.Amount.ToString());
+                settings.SetBorderColor(Engine.Player.CraftingSystem.PlayerHasRequiredIngredient(ingredient) ? Color.green : Color.red);
             }
 
             var craftResult = recipe.Result;
             var item = DataLibrary.Items[craftResult.Item];
 
-            ResultSprite.sprite = item.Sprite;
-            ResultRarity.color = Constants.RarityColors[item.Rarity];
-            ResultAmount.text = craftResult.Amount.ToString();
+            ResultItem.SetSprite(item.Sprite);
+            ResultItem.SetBackgroundColor(Constants.RarityColors[item.Rarity]);
+            ResultItem.SetCornerText(craftResult.Amount.ToString());
 
             RecipeContainer.SetActive(true);
             DrawDescription(item);
