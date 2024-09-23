@@ -25,6 +25,8 @@ namespace Assets.Scripts.Objects
 
         public bool IsRotatable = true;
 
+        public bool CanBeConstructed = true;
+
         // Used for thing like doors
         public bool AutorotationRequired = false;
 

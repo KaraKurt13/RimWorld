@@ -4,6 +4,8 @@ using UnityEngine;
 
 public enum ThingTypeEnum
 {
+    None,
+
     MainTerminal,
     Storage,
     MetalDoor,

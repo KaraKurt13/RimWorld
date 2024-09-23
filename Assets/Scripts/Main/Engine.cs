@@ -22,6 +22,8 @@ public class Engine : MonoBehaviour
 
     public OxygenSystem OxygenSystem;
 
+    public ConstructionSystem ConstructionSystem;
+
     public TimeController TimeController;
 
     public VisionController VisionController;
@@ -77,13 +79,7 @@ public class Engine : MonoBehaviour
         var tiles = TilemapHelper.GetOrientationTiles(orientation, x, y, width, height);
         var id = GetNextId();
 
-        var thingCenter = new Vector2();
-        foreach (var tile in tiles)
-        {
-            thingCenter.x += tile.Center.x;
-            thingCenter.y += tile.Center.y;
-        }
-        thingCenter = thingCenter / tiles.Count();
+        var thingCenter = TilemapHelper.GetThingCenter(initTile, type, orientation);
 
         var thing = Instantiate(DataLibrary.BasicThingPrefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
         thing.Engine = this;

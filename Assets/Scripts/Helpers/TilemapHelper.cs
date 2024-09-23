@@ -3,6 +3,7 @@ using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public static class TilemapHelper
@@ -270,5 +271,31 @@ public static class TilemapHelper
                 }
             }
         }
+    }
+
+    public static Vector2 GetThingCenter(Tile tile, ThingTypeEnum type, ThingOrientation orientation)
+    {
+        var thingType = DataLibrary.ThingTypes[type];
+        var tiles = GetOrientationTiles(orientation, tile.X, tile.Y, thingType.Width, thingType.Height);
+        var thingCenter = new Vector2();
+        foreach (var t in tiles)
+        {
+            thingCenter.x += t.Center.x;
+            thingCenter.y += t.Center.y;
+        }
+        thingCenter = thingCenter / tiles.Count();
+        return thingCenter;
+    }
+
+    public static Vector2 GetThingCenter(IEnumerable<Tile> tiles)
+    {
+        var thingCenter = new Vector2();
+        foreach (var t in tiles)
+        {
+            thingCenter.x += t.Center.x;
+            thingCenter.y += t.Center.y;
+        }
+        thingCenter = thingCenter / tiles.Count();
+        return thingCenter;
     }
 }
