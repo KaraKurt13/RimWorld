@@ -21,9 +21,7 @@ namespace Assets.Scripts.Main
         {
             if (EventSystem.current.IsPointerOverGameObject()) return;
 
-            var mousePos = Input.mousePosition;
-            mousePos.z = Camera.main.transform.position.z * -1; // ?????????? WHY?
-            var position = Camera.main.ScreenToWorldPoint(mousePos);
+            var position = UnityHelper.GetMouseToWorldPosition();
             var tile = Engine.CurrentWorld.GetTile(position);
             if (tile != null && tile.Visibility != TileVisibility.Undiscovered)
             {

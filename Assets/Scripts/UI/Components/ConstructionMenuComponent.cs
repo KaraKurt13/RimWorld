@@ -25,6 +25,7 @@ namespace Assets.Scripts.UI
         {
             UnityHelper.DestroyAllChildren(ConstructionsContainer);
             UndrawConstructionDescription();
+            Engine.ConstructionSystem.EndConstructing();
         }
 
         public GameObject ConstructionPrefab;
@@ -40,7 +41,11 @@ namespace Assets.Scripts.UI
                 var prefab = Instantiate(ConstructionPrefab, ConstructionsContainer).GetComponent<ImageNamedButton>();
                 prefab.Name.text = type.Name;
                 var cType = type.Type;
-                prefab.Button.onClick.AddListener(() => DrawConstructionDescription(cType));
+                prefab.Button.onClick.AddListener(() => 
+                {
+                    Engine.ConstructionSystem.StartConstructing(cType);
+                    DrawConstructionDescription(cType); 
+                });
                 prefab.Image.sprite = type.GetSprite();
             }
         }

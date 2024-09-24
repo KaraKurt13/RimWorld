@@ -13,7 +13,7 @@ public class ConstructionSystem : MonoBehaviour
 
     public List<ThingTypeEnum> AvailableBuildings { get; private set; }
 
-    public ThingTypeEnum ConstructionType;
+    public ThingType ConstructionType;
 
     private bool _isConstructing = false;
     private ThingOrientation _constructionOrientation;
@@ -31,6 +31,7 @@ public class ConstructionSystem : MonoBehaviour
             _constructionOrientation--;
             if (_constructionOrientation < 0)
                 _constructionOrientation = (ThingOrientation)Enum.GetValues(typeof(ThingOrientation)).Length - 1;
+            UpdateBlueprint();
         }
 
         if (Input.GetKeyDown(KeyCode.E))
@@ -38,16 +39,22 @@ public class ConstructionSystem : MonoBehaviour
             _constructionOrientation++;
             if (_constructionOrientation >= (ThingOrientation)Enum.GetValues(typeof(ThingOrientation)).Length)
                 _constructionOrientation = 0;
+            UpdateBlueprint();
         }
+
+        var position = UnityHelper.GetMouseToWorldPosition();
+        var tile = Engine.CurrentWorld.GetTile(position);
+        if (_currentTile != tile) DrawConstructionBlueprint(tile);
     }
 
     public void StartConstructing(ThingTypeEnum type)
     {
         _isConstructing = true;
-        ConstructionType = type;
+        ConstructionType = DataLibrary.ThingTypes[type];
         _constructionOrientation = ThingOrientation.E;
 
         var mousePos = Input.mousePosition;
+        mousePos.z = -1;
         var position = Camera.main.ScreenToWorldPoint(mousePos);
         var tile = Engine.CurrentWorld.GetTile(position);
         DrawConstructionBlueprint(tile);
@@ -55,32 +62,70 @@ public class ConstructionSystem : MonoBehaviour
 
     public void EndConstructing()
     {
-        _isConstructing = false;
-        ConstructionType = ThingTypeEnum.None;
-        _constructionOrientation = ThingOrientation.E;
-    }
+        if (!_isConstructing) return;
 
-    public void UpdateBuildingsList()
-    {
-        
+        _isConstructing = false;
+        ConstructionType = null;
+        _constructionOrientation = ThingOrientation.E;
+        UndrawConstructionBlueprint();
     }
 
     public GameObject Blueprint;
     public SpriteRenderer BlueprintRenderer;
 
+    private Tile _currentTile;
+
     public void DrawConstructionBlueprint(Tile tile)
     {
-        var thingCenter = TilemapHelper.GetThingCenter(tile, ConstructionType, _constructionOrientation);
+        _currentTile = tile;
+        UpdateBlueprint();
+    }
+
+    private void UpdateBlueprint()
+    {
+        UpdateBlueprintSprite();
+        UpdateBlueprintColor();
+        UpdateBlueprintPosition();
         Blueprint.SetActive(true);
     }
 
-    public void UndrawConstructionBlueprint()
+    private void UpdateBlueprintPosition()
     {
+        var orientation = ConstructionType.IsRotatable ? _constructionOrientation : ThingOrientation.E;
+        var thingCenter = TilemapHelper.GetThingCenter(_currentTile, ConstructionType.Type, orientation);
+        Blueprint.transform.position = thingCenter;
+    }
 
+    private void UpdateBlueprintSprite()
+    {
+        var sprite = ConstructionType.GetSprite(_constructionOrientation);
+        BlueprintRenderer.sprite = sprite;
+    }
+
+    private void UpdateBlueprintColor()
+    {
+        var isAllowed = ConstructionIsAllowed(_currentTile) ? 1 : 0;
+        BlueprintRenderer.material.SetInt("_IsAllowed", isAllowed);
+    }
+
+    private void UndrawConstructionBlueprint()
+    {
+        Blueprint.SetActive(false);
+        BlueprintRenderer.sprite = null;
     }
 
     public void MoveConstructionBluePrint()
     {
 
+    }
+
+    private bool ConstructionIsAllowed(Tile tile)
+    {
+        var tiles = TilemapHelper.GetOrientationTiles(_constructionOrientation, tile.X, tile.Y, ConstructionType.Width, ConstructionType.Height);
+        if (tiles.All(t => t.Thing == null))
+        {
+            return true;
+        }
+        return false;
     }
 }
