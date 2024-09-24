@@ -25,8 +25,6 @@ namespace Assets.Scripts.Objects
             foreach (var consumer in PowerConsumers)
             {
                 consumer.TryConsume(ref totalGeneration);
-                Debug.Log(consumer.IsPowered);
-
             }
 
             if (PowerContainers.Count == 0) return;

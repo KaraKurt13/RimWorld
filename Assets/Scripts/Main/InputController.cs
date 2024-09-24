@@ -71,6 +71,11 @@ public class InputController : MonoBehaviour
         {
             Engine.InterfaceController.NotifyChange();
         }
+
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            Engine.InterfaceController.NotifyChange();
+        }
     }
 
     private void CheckForInteraction()

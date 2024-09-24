@@ -7,7 +7,7 @@
       "ThingCategory": "Building",
       "PropertyType": "SimpleItemsContainer",
       "PropertyParameters": {
-            "Size": 6,
+            "Size": 6
       },
       "Width": 1,
       "Height": 1,
@@ -33,7 +33,7 @@
       "ThingCategory": "Building",
       "PropertyType": "DeviceProperty",
       "PropertyParameters": {
-       "DeviceType": "Radar",
+       "DeviceType": "Radar"
       },
       "Width": 1,
       "Height": 2,
@@ -45,9 +45,10 @@
       "Type": "MainTerminal",
       "ThingCategory": "Building",
       "PropertyType": "MainTerminal",
-      "PropertyParameters":{
-            "RequiredPower" : 2.
+      "PropertyParameters": {
+        "RequiredPower": 2
       },
+      "IsRotatable": true,
       "Width": 2,
       "Height": 1,
       "Durability": 150,
@@ -73,7 +74,6 @@
       "Type": "WeatherControl",
       "ThingCategory": "Building",
       "PropertyType": "DeviceProperty",
-      "IsRotatable": false,
       "Width": 1,
       "Height": 2,
       "Durability": 150
@@ -227,6 +227,7 @@
       "IsRoomBoundary": true,
       "ThingCategory": "Building",
       "PropertyType": "SimpleDoor",
+      "IsRotatable": true,
       "AltStateNames": [ "Closed", "Opened" ],
       "IsVisionObstacle": true,
       "Width": 1,

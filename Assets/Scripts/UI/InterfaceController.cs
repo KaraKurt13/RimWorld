@@ -16,6 +16,9 @@ namespace Assets.Scripts.UI
         public DeviceComponentsController DeviceComponentsController;
         public TerminalComponentsController TerminalComponentsController;
 
+        public ConstructionMenuComponent ConstructionMenuComponent;
+        public SelectionModesComponent SelectionModesComponent;
+
         public PlayerInventoryComponent PlayerInventoryComponent;
         public PlayerStatsComponent PlayerStatsComponent;
 
@@ -30,8 +33,12 @@ namespace Assets.Scripts.UI
                 CraftingStationComponent.Hide();
                 DeviceComponentsController.HideAll();
                 TerminalComponentsController.HideAll();
-                return;
+                ConstructionMenuComponent.Hide();
             }
+
+            ConstructionMenuComponent.ShowIf(Input.GetKeyDown(KeyCode.B));
+            PlayerStatsComponent.ShowIf(!ConstructionMenuComponent.isActiveAndEnabled);
+            SelectionModesComponent.ShowIf(!ConstructionMenuComponent.isActiveAndEnabled && !PlayerInventoryComponent.isActiveAndEnabled);
             ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
             PlayerInventoryComponent.ShowIf(Input.GetKeyDown(KeyCode.I)
                 || Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.SimpleItemsContainer); ;

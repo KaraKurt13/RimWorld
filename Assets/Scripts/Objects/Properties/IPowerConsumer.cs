@@ -14,7 +14,6 @@ namespace Assets.Scripts.Objects
         public void TryConsume(ref float incommingPower)
         {
             var requiredPowerPerTick = GetConsumptionPerTick();
-            Debug.Log($"Consuming {incommingPower}V with required {requiredPowerPerTick}V");
             
             if (incommingPower - requiredPowerPerTick > 0)
             {

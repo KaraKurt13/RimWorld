@@ -11,17 +11,16 @@ public class ConstructionSystem : MonoBehaviour
 
     public Player Player;
 
-    public GameObject BuildingPrefab;
+    public List<ThingTypeEnum> AvailableBuildings { get; private set; }
 
-    private List<ThingTypeEnum> _availableBuildings;
+    public ThingTypeEnum ConstructionType;
 
     private bool _isConstructing = false;
-    private ThingTypeEnum _constructionType;
     private ThingOrientation _constructionOrientation;
 
     private void Start()
     {
-        _availableBuildings = new List<ThingTypeEnum>(DataLibrary.ThingTypes.Where(t => t.Value.CanBeConstructed).Select(x => x.Key));
+        AvailableBuildings = new List<ThingTypeEnum>(DataLibrary.ThingTypes.Where(t => t.Value.CanBeConstructed).Select(x => x.Key));
     }
 
     private void Update()
@@ -42,18 +41,22 @@ public class ConstructionSystem : MonoBehaviour
         }
     }
 
-    public void StartConstructing(Tile tile, ThingTypeEnum type, ThingOrientation orientation)
+    public void StartConstructing(ThingTypeEnum type)
     {
         _isConstructing = true;
-        _constructionType = type;
-        _constructionOrientation = orientation;
+        ConstructionType = type;
+        _constructionOrientation = ThingOrientation.E;
+
+        var mousePos = Input.mousePosition;
+        var position = Camera.main.ScreenToWorldPoint(mousePos);
+        var tile = Engine.CurrentWorld.GetTile(position);
         DrawConstructionBlueprint(tile);
     }
 
     public void EndConstructing()
     {
         _isConstructing = false;
-        _constructionType = ThingTypeEnum.None;
+        ConstructionType = ThingTypeEnum.None;
         _constructionOrientation = ThingOrientation.E;
     }
 
@@ -62,9 +65,13 @@ public class ConstructionSystem : MonoBehaviour
         
     }
 
+    public GameObject Blueprint;
+    public SpriteRenderer BlueprintRenderer;
+
     public void DrawConstructionBlueprint(Tile tile)
     {
-        var thingCenter = TilemapHelper.GetThingCenter(tile, _constructionType, _constructionOrientation);
+        var thingCenter = TilemapHelper.GetThingCenter(tile, ConstructionType, _constructionOrientation);
+        Blueprint.SetActive(true);
     }
 
     public void UndrawConstructionBlueprint()

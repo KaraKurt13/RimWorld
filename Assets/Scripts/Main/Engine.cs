@@ -97,7 +97,6 @@ public class Engine : MonoBehaviour
         if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
         thing.TriggerCollider.size = colliderSize;
 
-        thing.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(thingType.Type.ToString() + "_" + orientation.ToString());
         foreach (var altState in thingType.AltStateNames)
         {
             var sprite = DataLibrary.BuildingSprites.GetSprite(thingType.Type.ToString() + "_" + orientation.ToString() + "_" + altState);
@@ -109,14 +108,7 @@ public class Engine : MonoBehaviour
         }
         else
         {
-            if (thingType.Type == ThingTypeEnum.MainTerminal || thingType.Type == ThingTypeEnum.MetalDoor)
-            {
-                thing.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(thingType.Type.ToString() + "_" + orientation.ToString());
-            }
-            else // temp
-            {
-                thing.Renderer.sprite = DataLibrary.BuildingSprites.GetSprite(thingType.Type.ToString());
-            }
+            thing.Renderer.sprite = thing.Type.GetSprite(orientation);
         }
 
         if (thing.Type.ThingCategory != ThingCategoryEnum.None) thing.TriggerCollider.gameObject.tag = "InteractibleObject";

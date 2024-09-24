@@ -90,6 +90,7 @@ public static class DataLibrary
     public static void Init()
     {
         JsonDataReader.Init();
+        BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         InitData();
         InitPropertyTypes();
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
@@ -97,7 +98,7 @@ public static class DataLibrary
         WirePrefab = Resources.Load<GameObject>("Prefabs/Wire");
         BasicThingPrefab = Resources.Load<GameObject>("Prefabs/BasicThingPrefab");
         WireTileBase = Resources.Load<TileBase>("TileBases/WiresRuleset");
-        BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
+        
         ItemBorderedIcon = Resources.Load<GameObject>("Prefabs/UI/ItemBorderedIcon");
         TileSprites = new TileSprites();
         LoadObjectsPrefabs();
@@ -175,6 +176,20 @@ public static class DataLibrary
     private static void InitData()
     {
         ThingTypes = JsonDataReader.DeserializeObjects<ThingTypeEnum, ThingType>("Things");
+
+        foreach (var thing in ThingTypes.Values)
+        {
+            if (thing.IsRotatable)
+            {
+                thing.Sprite = BuildingSprites.GetSprite(thing.Type.ToString() + "_E");
+                thing.Sprite_N = BuildingSprites.GetSprite(thing.Type.ToString() + "_N");
+                thing.Sprite_W = BuildingSprites.GetSprite(thing.Type.ToString() + "_W");
+                thing.Sprite_S = BuildingSprites.GetSprite(thing.Type.ToString() + "_S");
+                continue;
+            }
+
+            thing.Sprite = BuildingSprites.GetSprite(thing.Type.ToString());
+        }
         Biomes = JsonDataReader.DeserializeObjects<BiomeTypeEnum, Biome>("Biomes");
         Items = JsonDataReader.DeserializeObjects<ItemTypeEnum, Item>("Items");
         Messages = JsonDataReader.DeserializeObjects<MessageTypeEnum, List<Message>>("Messages");

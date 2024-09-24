@@ -29,7 +29,6 @@ namespace Assets.Scripts.UI
 
         protected override void Undraw()
         {
-            throw new System.NotImplementedException();
         }
     }
 }
