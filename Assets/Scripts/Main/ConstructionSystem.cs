@@ -45,6 +45,12 @@ public class ConstructionSystem : MonoBehaviour
         var position = UnityHelper.GetMouseToWorldPosition();
         var tile = Engine.CurrentWorld.GetTile(position);
         if (_currentTile != tile) DrawConstructionBlueprint(tile);
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            Engine.CreateThing(ConstructionType.Type, _constructionOrientation, _currentTile);
+            EndConstructing();
+        }
     }
 
     public void StartConstructing(ThingTypeEnum type)
@@ -112,11 +118,6 @@ public class ConstructionSystem : MonoBehaviour
     {
         Blueprint.SetActive(false);
         BlueprintRenderer.sprite = null;
-    }
-
-    public void MoveConstructionBluePrint()
-    {
-
     }
 
     private bool ConstructionIsAllowed(Tile tile)

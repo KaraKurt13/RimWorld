@@ -6,8 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
-using UnityEditor.Tilemaps;
 
 namespace Assets.Scripts.Objects
 {

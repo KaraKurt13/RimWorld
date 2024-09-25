@@ -12,8 +12,6 @@ using UnityEngine.Video;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Objects.Content;
-using Assets.Scripts.Helpers;
-using UnityEditor.ShaderGraph.Internal;
 
 public class WorldTile
 {
