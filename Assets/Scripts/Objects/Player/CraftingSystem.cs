@@ -53,7 +53,7 @@ public class CraftingSystem
         }
     }
 
-    public bool PlayerHasRequiredIngredient(CraftIngredient ingredient)
+    public bool PlayerHasRequiredIngredient(ItemRequirement ingredient)
     {
         var playerInventory = Player.Inventory;
         var ingredientType = ingredient.Item;

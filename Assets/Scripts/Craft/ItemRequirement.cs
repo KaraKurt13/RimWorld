@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Craft
 {
-    public class CraftIngredient
+    public class ItemRequirement
     {
         public ItemTypeEnum Item;
 

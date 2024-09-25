@@ -6,7 +6,7 @@ namespace Assets.Scripts.Craft
 {
     public class CraftRecipe
     {
-        public List<CraftIngredient> Ingredients;
+        public List<ItemRequirement> Ingredients;
 
         public CraftResult Result;
     }
