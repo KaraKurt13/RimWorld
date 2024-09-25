@@ -16025,6 +16025,7 @@ GameObject:
   - component: {fileID: 1747130547}
   - component: {fileID: 1747130552}
   - component: {fileID: 1747130554}
+  - component: {fileID: 1747130555}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -16091,6 +16092,7 @@ MonoBehaviour:
   RigidBody: {fileID: 1747130547}
   PlayerMovement: {fileID: 1747130548}
   CurrentAction: 0
+  Animator: {fileID: 1747130555}
   Light: {fileID: 1196447791}
   InteractedThing: {fileID: 0}
   NormalizedActionProgress: 0
@@ -16238,6 +16240,27 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!95 &1747130555
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747130545}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a472a02f3cc05f54cacf5c9e49f19b05, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1752369206
 GameObject:
   m_ObjectHideFlags: 0
@@ -18343,7 +18366,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Engine: {fileID: 406199822}
   Player: {fileID: 1747130549}
-  ConstructionType: 0
   Blueprint: {fileID: 1761811301}
   BlueprintRenderer: {fileID: 1761811303}
 --- !u!1 &1936514193

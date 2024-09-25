@@ -18,6 +18,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void MovePlayer(Vector2 direction)
     {
+        Player.Animator.SetFloat("X", direction.x);
+        Player.Animator.SetFloat("Y", direction.y);
         Player.RigidBody.MovePosition(Player.RigidBody.position + direction * MoveSpeed * Time.deltaTime);
         Player.CancelAction();
     }

@@ -29,6 +29,8 @@ public class Player : MonoBehaviour
 
     public ActionTypeEnum CurrentAction = ActionTypeEnum.None;
 
+    public Animator Animator;
+
     public Tile CurrentTile;
 
     public Light2D Light;
