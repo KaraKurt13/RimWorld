@@ -12,6 +12,10 @@ public class MapUIGenerator : MonoBehaviour
 
     public Transform TilesContainer;
 
+    public Sprite RedWasteland, IcyWasteland, RockyWasteland;
+
+    public GridLayoutGroup Grid;
+
     [SerializeField]
     private TextMeshProUGUI _biome, _terrain, _coordinates;
     [SerializeField]
@@ -21,7 +25,18 @@ public class MapUIGenerator : MonoBehaviour
     {
         DataLibrary.Init();
         GameManager.GenerateNewWorld(); // Later move to another gamestart script
+        ResizeGridCells();
         GenerateUI();
+    }
+
+    private void ResizeGridCells()
+    {
+        RectTransform rectTransform = Grid.GetComponent<RectTransform>();
+
+        float cellWidth = (rectTransform.rect.width - Grid.padding.left - Grid.padding.right - Grid.spacing.x * (World.Width - 1)) / World.Width;
+        float cellHeight = (rectTransform.rect.height - Grid.padding.top - Grid.padding.bottom - Grid.spacing.y * (World.Height - 1)) / World.Height;
+
+        Grid.cellSize = new Vector2(cellWidth, cellHeight);
     }
 
     void GenerateUI()
@@ -35,17 +50,17 @@ public class MapUIGenerator : MonoBehaviour
                 {
                     case BiomeTypeEnum.RedWasteland:
                         {
-                            tile.GetComponent<Image>().color = Color.magenta;
+                            tile.GetComponent<Image>().sprite = RedWasteland;
                             break;
                         }
                         case BiomeTypeEnum.RockyWasteland: 
                         {
-                            tile.GetComponent<Image>().color = Color.green;
+                            tile.GetComponent<Image>().sprite = RockyWasteland;
                             break;
                         }
                     case BiomeTypeEnum.IcyWasteland:
                         {
-                            tile.GetComponent<Image>().color = Color.blue;
+                            tile.GetComponent<Image>().sprite = IcyWasteland;
                             break;
                         }
                 }
