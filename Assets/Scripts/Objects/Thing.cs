@@ -63,6 +63,7 @@ namespace Assets.Scripts.Objects
                 parameters = JsonConvert.DeserializeObject<ExpandoObject>(par, new JsonGameConverter());
                 JsonDataReader.InitObjectProperties(parameters, Property);
             }
+            Property.Init();
 
             if (Property is IPowerDevice)
             {

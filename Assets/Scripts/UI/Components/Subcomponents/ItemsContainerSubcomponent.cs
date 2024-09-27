@@ -33,7 +33,7 @@ namespace Assets.Scripts.UI
             int index = 0;
             var player = Engine.Player;
             var playerInv = player.Inventory;
-            foreach (var item in _currentContainer.Container)
+            foreach (var item in _currentContainer.ItemsContainer.Container)
             {
                 var itemObject = DataLibrary.Items[item.Key];
                 var slot = _containerSlots[index];
@@ -43,7 +43,7 @@ namespace Assets.Scripts.UI
                 slot.Rarity.color = Constants.RarityColors[itemObject.Rarity];
                 slot.Button.onClick.AddListener(() =>
                 {
-                    _currentContainer.MoveItemToAnotherContainer(playerInv, item.Key);
+                    _currentContainer.ItemsContainer.MoveItemToAnotherContainer(playerInv, item.Key);
                     Engine.InterfaceController.NotifyChange();
                 });
                 index++;

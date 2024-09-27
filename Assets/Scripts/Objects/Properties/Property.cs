@@ -22,6 +22,11 @@ namespace Assets.Scripts.Objects.Properties
 
         }
 
+        public virtual void Init()
+        {
+
+        }
+
         public Property(ExpandoObject parameters, Thing thing)
         {
             Thing = thing;

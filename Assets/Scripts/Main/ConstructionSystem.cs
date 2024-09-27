@@ -123,12 +123,19 @@ public class ConstructionSystem : MonoBehaviour
     private bool ConstructionIsAllowed(Tile tile)
     {
         var requiredItems = ConstructionType.ConstructionRecipe;
-        
-        var tiles = TilemapHelper.GetOrientationTiles(_constructionOrientation, tile.X, tile.Y, ConstructionType.Width, ConstructionType.Height);
-        if (tiles.All(t => t.Thing == null))
+        var inventory = Player.Inventory;
+        foreach (var item in requiredItems)
         {
-            return true;
+            
         }
-        return false;
+
+        var tiles = TilemapHelper.GetOrientationTiles(_constructionOrientation, tile.X, tile.Y, ConstructionType.Width, ConstructionType.Height);
+        if (!tiles.All(t => t.Thing == null))
+        {
+            return false;
+        }
+
+
+        return true;
     }
 }

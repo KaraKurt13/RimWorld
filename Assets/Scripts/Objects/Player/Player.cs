@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
 
     public Rigidbody2D RigidBody;
 
-    public UnitContainer Inventory;
+    public ItemsContainer Inventory;
 
     public Stats Stats;
 
@@ -127,13 +127,13 @@ public class Player : MonoBehaviour
 
     public void PutItemToContainer(SimpleItemsContainer container, ItemTypeEnum type)
     {
-        if (!container.ItemCanBeAdded(type))
+        if (!container.ItemsContainer.ItemCanBeAdded(type))
         {
             return;
         }
 
         var amount = Inventory.Container[type];
-        container.Add(type, amount);
+        container.ItemsContainer.Add(type, amount);
         Inventory.Remove(type, amount);
         Engine.InterfaceController.NotifyChange();
     }

@@ -6,9 +6,9 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class SimpleItemsContainer : Property , IItemsContainer
+    public class SimpleItemsContainer : Property
     {
-        public Dictionary<ItemTypeEnum, int> Container { get; set; } = new();
+        public ItemsContainer ItemsContainer { get; private set; }
 
         public int Size { get; set; }
 
@@ -23,41 +23,10 @@ namespace Assets.Scripts.Objects.Properties
             Name = thing.Name;
         }
 
-        public void Add(ItemTypeEnum item, int amount)
+        public override void Init()
         {
-            if (Container.ContainsKey(item))
-            {
-                Container[item] += amount;
-                return;
-            }
-            Container.Add(item, amount);
-        }
-
-        public void Remove(ItemTypeEnum item, int amount)
-        {
-            Container[item] -= amount;
-            if (Container[item] == 0) Container.Remove(item);
-        }
-
-        public bool ItemCanBeAdded(ItemTypeEnum item)
-        {
-            if (Container.ContainsKey(item) || Container.Count < Size)
-            {
-                return true;
-            }
-            return false;
-        }
-
-        public void MoveItemToAnotherContainer(IItemsContainer container, ItemTypeEnum type)
-        {
-            if (!container.ItemCanBeAdded(type))
-            {
-                return;
-            }
-
-            var amount = Container[type];
-            container.Add(type, amount);
-            Remove(type, amount);
+            Debug.Log(Size);
+            ItemsContainer = new ItemsContainer(Size);
         }
     }
 }
