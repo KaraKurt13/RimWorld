@@ -1,3 +1,4 @@
+using Assets.Scripts.Craft;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,6 +27,8 @@ namespace Assets.Scripts.Objects
         public bool IsRotatable = false;
 
         public bool CanBeConstructed = true;
+
+        public List<ItemRequirement> ConstructionRecipe = new();
 
         public Sprite Sprite, Sprite_N, Sprite_W, Sprite_S;
 

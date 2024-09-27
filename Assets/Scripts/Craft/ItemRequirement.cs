@@ -9,5 +9,10 @@ namespace Assets.Scripts.Craft
         public ItemTypeEnum Item;
 
         public int Amount;
+
+        public bool RequirementFulfilled()
+        {
+            return true;
+        }
     }
 }

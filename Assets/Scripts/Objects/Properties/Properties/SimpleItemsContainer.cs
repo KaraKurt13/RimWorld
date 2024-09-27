@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects.Properties
 {
-    public class SimpleItemsContainer : Property
+    public class SimpleItemsContainer : Property , IItemsContainer
     {
-        public Dictionary<ItemTypeEnum, int> Container = new();
+        public Dictionary<ItemTypeEnum, int> Container { get; set; } = new();
 
-        public int Size { get; private set; }
+        public int Size { get; set; }
 
         public string Name { get; private set; }
 
@@ -23,16 +23,14 @@ namespace Assets.Scripts.Objects.Properties
             Name = thing.Name;
         }
 
-        public bool Add(ItemTypeEnum item, int amount)
+        public void Add(ItemTypeEnum item, int amount)
         {
-            if (Container.Count == Size) return false;
             if (Container.ContainsKey(item))
             {
                 Container[item] += amount;
-                return true;
+                return;
             }
             Container.Add(item, amount);
-            return true;
         }
 
         public void Remove(ItemTypeEnum item, int amount)
@@ -50,15 +48,15 @@ namespace Assets.Scripts.Objects.Properties
             return false;
         }
 
-        public void TakeItemFromContainer(UnitContainer playerInventory, ItemTypeEnum type)
+        public void MoveItemToAnotherContainer(IItemsContainer container, ItemTypeEnum type)
         {
-            if (!playerInventory.ItemCanBeAdded(type))
+            if (!container.ItemCanBeAdded(type))
             {
                 return;
             }
 
             var amount = Container[type];
-            playerInventory.Add(type, amount);
+            container.Add(type, amount);
             Remove(type, amount);
         }
     }

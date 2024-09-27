@@ -43,7 +43,7 @@ namespace Assets.Scripts.UI
                 slot.Rarity.color = Constants.RarityColors[itemObject.Rarity];
                 slot.Button.onClick.AddListener(() =>
                 {
-                    _currentContainer.TakeItemFromContainer(playerInv, item.Key);
+                    _currentContainer.MoveItemToAnotherContainer(playerInv, item.Key);
                     Engine.InterfaceController.NotifyChange();
                 });
                 index++;

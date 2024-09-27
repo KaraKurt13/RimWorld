@@ -122,6 +122,8 @@ public class ConstructionSystem : MonoBehaviour
 
     private bool ConstructionIsAllowed(Tile tile)
     {
+        var requiredItems = ConstructionType.ConstructionRecipe;
+        
         var tiles = TilemapHelper.GetOrientationTiles(_constructionOrientation, tile.X, tile.Y, ConstructionType.Width, ConstructionType.Height);
         if (tiles.All(t => t.Thing == null))
         {

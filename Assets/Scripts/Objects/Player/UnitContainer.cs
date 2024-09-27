@@ -3,15 +3,27 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class UnitContainer
+public class UnitContainer : IItemsContainer
 {
-    public Dictionary<ItemTypeEnum, int> Container = new();
+    public Dictionary<ItemTypeEnum, int> Container { get; set; } = new();
 
-    public int Size;
+    public int Size { get; set; }
 
     public UnitContainer(int size)
     {
         Size = size;
+    }
+
+    public void MoveItemToAnotherContainer(IItemsContainer container, ItemTypeEnum type)
+    {
+        if (!container.ItemCanBeAdded(type))
+        {
+            return;
+        }
+
+        var amount = Container[type];
+        container.Add(type, amount);
+        Remove(type, amount);
     }
 
     public void Add(ItemTypeEnum item, int amount)
@@ -37,17 +49,5 @@ public class UnitContainer
             return true;
         }
         return false;
-    }
-
-    public void TakeItemFromContainer(SimpleItemsContainer playerInventory, ItemTypeEnum type)
-    {
-        if (!playerInventory.ItemCanBeAdded(type))
-        {
-            return;
-        }
-
-        var amount = Container[type];
-        playerInventory.Add(type, amount);
-        Remove(type, amount);
     }
 }

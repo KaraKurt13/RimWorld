@@ -16,11 +16,12 @@ public class ItemsContainerContentData : ContentGenerationData
         var prop = property as SimpleItemsContainer;
         foreach (var item in Items)
         {
-            if (!prop.Add(item.Key, item.Value))
+            if (!prop.ItemCanBeAdded(item.Key))
             {
                 Debug.LogWarning("Items cannot be added");
                 return;
             }
+            prop.Add(item.Key, item.Value);
         }
     }
 
