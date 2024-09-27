@@ -25,7 +25,6 @@ namespace Assets.Scripts.Objects.Properties
 
         public override void Init()
         {
-            Debug.Log(Size);
             ItemsContainer = new ItemsContainer(Size);
         }
     }

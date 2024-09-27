@@ -51,6 +51,7 @@ namespace Assets.Scripts.UI
         }
 
         public GameObject DescriptionContainer;
+        public GameObject ItemBorderedIcon;
         public TextMeshProUGUI ConstructionName, ConstructionDescription;
         public Image ConstructionImage; 
 
@@ -68,7 +69,15 @@ namespace Assets.Scripts.UI
             ConstructionDescription.text = constructionType.Description;
             ConstructionImage.sprite = constructionType.GetSprite();
             DescriptionContainer.SetActive(true);
-            // Draw required resources
+            foreach (var resource in constructionType.ConstructionRecipe)
+            {
+                // Add list and update color on inventory change
+                var itemType = DataLibrary.Items[resource.Item].Sprite;
+                var icon = Instantiate(ItemBorderedIcon, RequiredResources).GetComponent<ItemBorderedIcon>();
+                var color = Engine.Player.Inventory.HasItem(resource.Item, resource.Amount) ? Color.green : Color.red;
+                icon.SetBorderColor(color);
+                icon.SetSprite(itemType);
+            }
         }
 
         private void UndrawConstructionDescription()

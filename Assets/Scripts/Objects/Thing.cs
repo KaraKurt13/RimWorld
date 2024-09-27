@@ -94,6 +94,7 @@ namespace Assets.Scripts.Objects
             
             if (Collider != null) Collider.enabled = false;
             if (TriggerCollider != null) TriggerCollider.enabled = false;
+            if (Property?.Type == PropertyEnum.OxygenProducer) Engine.OxygenSystem.OxygenProducers.Remove(this);
             Engine.InterfaceController.NotifyChange();
             Destroy(this.gameObject);
         }

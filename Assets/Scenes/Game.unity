@@ -8136,6 +8136,7 @@ GameObject:
   - component: {fileID: 744599114}
   - component: {fileID: 744599116}
   - component: {fileID: 744599115}
+  - component: {fileID: 744599117}
   m_Layer: 5
   m_Name: RequiredResources
   m_TagString: Untagged
@@ -8200,6 +8201,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 744599113}
   m_CullTransparentMesh: 1
+--- !u!114 &744599117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744599113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 5
+    m_Right: 5
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 3
+  m_StartCorner: 0
+  m_StartAxis: 0
+  m_CellSize: {x: 75, y: 75}
+  m_Spacing: {x: 10, y: 0}
+  m_Constraint: 0
+  m_ConstraintCount: 2
 --- !u!1 &751101713
 GameObject:
   m_ObjectHideFlags: 0
@@ -11154,6 +11179,7 @@ MonoBehaviour:
   ConstructionPrefab: {fileID: 9066745246214942595, guid: a7d9b02973db15f4bb3ce79a8fe4f7f6, type: 3}
   ConstructionsContainer: {fileID: 369137822}
   DescriptionContainer: {fileID: 660952937}
+  ItemBorderedIcon: {fileID: 2449931317972439678, guid: e339ebca992e2954b9ddd04512206013, type: 3}
   ConstructionName: {fileID: 436803065}
   ConstructionDescription: {fileID: 1842834582}
   ConstructionImage: {fileID: 1730433409}

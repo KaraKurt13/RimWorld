@@ -64,6 +64,12 @@
         "RequiredPower": 1,
         "MaxProduceValue": 0.2
       },
+      "ConstructionRecipe": [
+        {
+          "Item": "Stone",
+          "Amount": 2
+        }
+      ],
       "Width": 2,
       "Height": 2,
       "Durability": 300

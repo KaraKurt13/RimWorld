@@ -15,7 +15,7 @@ public class ConstructionSystem : MonoBehaviour
 
     public ThingType ConstructionType;
 
-    private bool _isConstructing = false;
+    private bool _isConstructing = false, _constructionIsAllowed = false;
     private ThingOrientation _constructionOrientation;
 
     private void Start()
@@ -46,8 +46,12 @@ public class ConstructionSystem : MonoBehaviour
         var tile = Engine.CurrentWorld.GetTile(position);
         if (_currentTile != tile) DrawConstructionBlueprint(tile);
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && _constructionIsAllowed)
         {
+            foreach (var item in ConstructionType.ConstructionRecipe)
+            {
+                Player.Inventory.Remove(item.Item, item.Amount);
+            }
             Engine.CreateThing(ConstructionType.Type, _constructionOrientation, _currentTile);
             EndConstructing();
         }
@@ -89,10 +93,16 @@ public class ConstructionSystem : MonoBehaviour
 
     private void UpdateBlueprint()
     {
+        UpdateConstructionAllowance();
         UpdateBlueprintSprite();
         UpdateBlueprintColor();
         UpdateBlueprintPosition();
         Blueprint.SetActive(true);
+    }
+
+    private void UpdateConstructionAllowance()
+    {
+        _constructionIsAllowed = ConstructionIsAllowed(_currentTile);
     }
 
     private void UpdateBlueprintPosition()
@@ -110,7 +120,7 @@ public class ConstructionSystem : MonoBehaviour
 
     private void UpdateBlueprintColor()
     {
-        var isAllowed = ConstructionIsAllowed(_currentTile) ? 1 : 0;
+        var isAllowed = _constructionIsAllowed ? 1 : 0;
         BlueprintRenderer.material.SetInt("_IsAllowed", isAllowed);
     }
 
@@ -126,7 +136,7 @@ public class ConstructionSystem : MonoBehaviour
         var inventory = Player.Inventory;
         foreach (var item in requiredItems)
         {
-            
+            if (!inventory.HasItem(item.Item, item.Amount)) return false;
         }
 
         var tiles = TilemapHelper.GetOrientationTiles(_constructionOrientation, tile.X, tile.Y, ConstructionType.Width, ConstructionType.Height);

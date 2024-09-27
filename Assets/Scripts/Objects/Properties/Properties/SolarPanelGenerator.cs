@@ -11,21 +11,22 @@ namespace Assets.Scripts.Objects.Properties
     {
         public override PropertyEnum Type => PropertyEnum.SolarPanelGenerator;
 
+        private float _generationPerTick;
+
         public override float GenerationTick() // Change later depending on hom much network can take
         {
             var currentTime = Thing.Engine.TimeController.CurrentTimeOfDay;
-            var generationPerTick = MaxGenerationValue / TimeController.TicksPerSecond;
 
             switch (currentTime)
             {
                 case TimeOfDay.Morning:
-                    return _lastGenerationValue = generationPerTick * 0.6f;
+                    return _lastGenerationValue = _generationPerTick * 0.6f;
                 case TimeOfDay.Afternoon:
-                    return _lastGenerationValue = generationPerTick * 1f;
+                    return _lastGenerationValue = _generationPerTick * 1f;
                 case TimeOfDay.Evening:
-                    return _lastGenerationValue = generationPerTick * 0.3f;
+                    return _lastGenerationValue = _generationPerTick * 0.3f;
                 case TimeOfDay.Night:
-                    return _lastGenerationValue = generationPerTick * 0f;
+                    return _lastGenerationValue = _generationPerTick * 0f;
             }
 
             return 0f;
@@ -33,6 +34,11 @@ namespace Assets.Scripts.Objects.Properties
 
         public SolarPanelGenerator(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
+        }
+
+        public override void Init()
+        {
+            _generationPerTick = MaxGenerationValue / TimeController.TicksPerSecond;
         }
     }
 }
