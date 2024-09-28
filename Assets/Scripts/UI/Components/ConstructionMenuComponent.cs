@@ -1,3 +1,4 @@
+using Assets.Scripts.Craft;
 using Assets.Scripts.Objects;
 using Assets.Scripts.UI;
 using System.Collections;
@@ -10,6 +11,13 @@ namespace Assets.Scripts.UI
 {
     public class ConstructionMenuComponent : ComponentBase
     {
+        private List<(ItemRequirement Requirement, ItemBorderedIcon Icon)> _requiredItemsIcons = new();
+
+        private void Update()
+        {
+            Refresh();
+        }
+
         protected override void Draw()
         {
             UndrawConstructionDescription();
@@ -18,7 +26,13 @@ namespace Assets.Scripts.UI
 
         protected override void Refresh()
         {
-
+            foreach (var req in _requiredItemsIcons)
+            {
+                var item = req.Requirement;
+                var icon = req.Icon;
+                var color = Engine.Player.Inventory.HasItem(item.Item, item.Amount) ? Color.green : Color.red;
+                icon.SetBorderColor(color);
+            }
         }
 
         protected override void Undraw()
@@ -71,12 +85,12 @@ namespace Assets.Scripts.UI
             DescriptionContainer.SetActive(true);
             foreach (var resource in constructionType.ConstructionRecipe)
             {
-                // Add list and update color on inventory change
                 var itemType = DataLibrary.Items[resource.Item].Sprite;
                 var icon = Instantiate(ItemBorderedIcon, RequiredResources).GetComponent<ItemBorderedIcon>();
                 var color = Engine.Player.Inventory.HasItem(resource.Item, resource.Amount) ? Color.green : Color.red;
                 icon.SetBorderColor(color);
                 icon.SetSprite(itemType);
+                _requiredItemsIcons.Add((resource, icon));
             }
         }
 
@@ -89,6 +103,7 @@ namespace Assets.Scripts.UI
             ConstructionName.text = string.Empty;
             ConstructionDescription.text = string.Empty;
             ConstructionImage.sprite = null;
+            _requiredItemsIcons.Clear();
             UnityHelper.DestroyAllChildren(RequiredResources);
         }
 
