@@ -12,7 +12,7 @@ namespace Assets.Scripts.UI
 
         public TextMeshProUGUI Name, Description;
 
-        public Button DropButton;
+        public Button DropButton, UseButton;
 
         public void Undraw()
         {
@@ -29,6 +29,10 @@ namespace Assets.Scripts.UI
             Description.text = type.Description;
             DropButton.onClick.AddListener(() => { Engine.Player.DropItem(item); });
             DropButton.gameObject.SetActive(true);
+            if (type.Usage != null)
+            {
+                // draw
+            }
         }
     }
 }

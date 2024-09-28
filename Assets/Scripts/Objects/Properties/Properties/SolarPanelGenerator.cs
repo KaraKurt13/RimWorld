@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,7 +16,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public override float GenerationTick() // Change later depending on hom much network can take
         {
-            var currentTime = Thing.Engine.TimeController.CurrentTimeOfDay;
+            var currentTime = Find.TimeController.CurrentTimeOfDay;
 
             switch (currentTime)
             {

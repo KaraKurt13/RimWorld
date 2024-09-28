@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
@@ -33,7 +34,7 @@ namespace Assets.Scripts.UI
         private void UpdateInfoGraph()
         {
             _infoString.Clear();
-            _infoString.Append(Engine.TimeController.GetTimeString() + "\n");
+            _infoString.Append(Find.TimeController.GetTimeString() + "\n");
             _infoString.Append("+5\n"); // Replace with temperature later;
             InformationText.text = _infoString.ToString();
         }

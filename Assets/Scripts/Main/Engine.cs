@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
@@ -34,6 +35,13 @@ public class Engine : MonoBehaviour
 
     public InterfaceController InterfaceController;
 
+    private void Awake()
+    {
+        Find.Engine = this;
+        Find.TimeController = TimeController;
+        Find.Player = Player;
+    }
+
     private void Init()
     {
         TilemapHelper.Engine = this;
@@ -42,6 +50,7 @@ public class Engine : MonoBehaviour
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
         CurrentWorld.InitTerrain();
+        Find.CurrentWorld = CurrentWorld;
         foreach (var tile in CurrentWorld.GetAllTiles())
         {
             tile.UpdateObjectsRendering();

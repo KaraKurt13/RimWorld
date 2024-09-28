@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.UI;
@@ -38,18 +39,14 @@ namespace Assets.Scripts.UI
                 ConstructionMenuComponent.Hide();
             }
             
-            if (CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.None)
-            {
-                PlayerStatsComponent.Show();
-                SelectionModesComponent.Show();
-                ActionBarComponent.Show();
-            }
-
             ConstructionMenuComponent.ShowIf(CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.ConstructionMenu);
             PlayerInventoryComponent.ShowIf(CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.Inventory);
+            PlayerStatsComponent.ShowIf(CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.None);
+            SelectionModesComponent.ShowIf(CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.None);
+            ActionBarComponent.ShowIf(Find.Player.CurrentAction != ActionTypeEnum.None);
             DeviceComponentsController.ComponentsUpdate();
             TerminalComponentsController.ComponentsUpdate();
-            CraftingStationComponent.ShowIf(Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.CraftingStation);
+            CraftingStationComponent.ShowIf(Find.Player.InteractedThing?.Property?.Type == PropertyEnum.CraftingStation);
         }
 
         public void Init()

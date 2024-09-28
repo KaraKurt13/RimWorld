@@ -11,6 +11,7 @@ using Unity.VisualScripting;
 using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine.Rendering.Universal;
 using Assets.Scripts.UI;
+using Assets.Scripts.Helpers;
 
 public class Player : MonoBehaviour
 {
@@ -42,9 +43,9 @@ public class Player : MonoBehaviour
         SetPosition(Engine.CurrentWorld.GetTile(tile.x, tile.y).Center);
         CurrentTile = Engine.CurrentWorld.GetTile(Transform.position);
         Stats = new Stats(this, Engine);
-        Stats.VisionModifiers.Add(VisionModifierTypeEnum.TimeOfDayModifier, new TimeOfDayVisionModifier(this, Engine.TimeController.CurrentTimeOfDay));
+        Stats.VisionModifiers.Add(VisionModifierTypeEnum.TimeOfDayModifier, new TimeOfDayVisionModifier(this, Find.TimeController.CurrentTimeOfDay));
         Stats.UpdateVision();
-        UpdatePlayerLight(Engine.TimeController.CurrentTimeOfDay);
+        UpdatePlayerLight(Find.TimeController.CurrentTimeOfDay);
 
         Inventory = new UnitContainer(18);
         CraftingSystem = new CraftingSystem(Engine, this);
