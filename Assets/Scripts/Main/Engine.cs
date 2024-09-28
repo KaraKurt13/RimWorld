@@ -87,6 +87,7 @@ public class Engine : MonoBehaviour
         thing.Center = thingCenter;
         thing.Orientation = orientation;
         thing.gameObject.name = $"{thing.Type.Name}{id}";
+        thing.Name = thingType.Name;
 
         var colliderSize = new Vector2(Constants.TileSize * width, Constants.TileSize * height);
         if (thingType.IsObstacle)
@@ -138,11 +139,13 @@ public class Engine : MonoBehaviour
 
         var wallObject = Instantiate(DataLibrary.WallPrefab, tile.Center, Quaternion.identity).GetComponent<Thing>();
         var tileBase = DataLibrary.WallTileBases[type];
+        var wallType = DataLibrary.ThingTypes[type];
         wallObject.Engine = this;
         wallObject.Center = tile.Center;
-        wallObject.Type = DataLibrary.ThingTypes[type];
+        wallObject.Type = wallType;
         wallObject.Tiles.Add(tile);
         wallObject.InitProperties();
+        wallObject.Name = wallType.Name;
         tile.Thing = wallObject;
         tile.UpdateTileDueToObject();
         Terrain.SetWall(tile.X, tile.Y, tileBase);
@@ -184,7 +187,8 @@ public class Engine : MonoBehaviour
         droppedItem.SpriteRenderer.sprite = itemType.Sprite;
         droppedItem.Amount = amount;
         droppedItem.Tiles.Add(tile);
-        // droppedItem.Name; ????
+        droppedItem.Center = tile.Center;
+        droppedItem.Name = itemType.Name;
         tile.Thing = droppedItem;
         return droppedItem;
     }

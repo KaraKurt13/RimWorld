@@ -20,7 +20,6 @@ namespace Assets.Scripts.UI
 
         protected override void Draw()
         {
-            UndrawConstructionDescription();
             DrawPossibleConstructions();
         }
 
@@ -83,6 +82,7 @@ namespace Assets.Scripts.UI
             ConstructionDescription.text = constructionType.Description;
             ConstructionImage.sprite = constructionType.GetSprite();
             DescriptionContainer.SetActive(true);
+            UnityHelper.DestroyAllChildren(RequiredResources);
             foreach (var resource in constructionType.ConstructionRecipe)
             {
                 var itemType = DataLibrary.Items[resource.Item].Sprite;

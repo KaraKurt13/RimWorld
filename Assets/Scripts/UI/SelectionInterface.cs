@@ -1,9 +1,7 @@
+using Assets.Scripts.Objects;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
-using UnityEngine.Experimental.AI;
-using Unity.VisualScripting;
 
 namespace Assets.Scripts.UI
 {
@@ -14,6 +12,8 @@ namespace Assets.Scripts.UI
         public TileInformationUI TileInformation;
 
         public SelectionBox SelectionBox;
+
+        private Thing _selectedThing;
 
         public void DisplayTileInformation(Tile tile)
         {
@@ -43,12 +43,15 @@ namespace Assets.Scripts.UI
         {
             if (tile.Thing == null)
             {
+                if (_selectedThing != null) _selectedThing.IsSelected = false;
                 SelectionBox.gameObject.SetActive(false);
                 return;
             }
 
             SelectionBox.gameObject.SetActive(true);
-            SetSelectionBox(tile.Thing.Center, tile.Thing.Width, tile.Thing.Height, tile.Thing.Orientation);
+            _selectedThing = tile.Thing;
+            _selectedThing.IsSelected = true;
+            SetSelectionBox(_selectedThing.Center, _selectedThing.Width, _selectedThing.Height, _selectedThing.Orientation);
         }
 
         private void SetSelectionBox(Vector2 center, int width, int height, ThingOrientation orientation)

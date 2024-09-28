@@ -11,6 +11,10 @@ namespace Assets.Scripts.Objects
     {
         public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.DroppedItem;
 
+        public override int Width => 1;
+
+        public override int Height => 1;
+
         public ItemTypeEnum ItemType;
 
         public int Amount;
@@ -21,6 +25,12 @@ namespace Assets.Scripts.Objects
         {
             if (!container.ItemCanBeAdded(ItemType)) return;
             container.Add(ItemType, Amount);
+            Destroy();
+        }
+
+        public override void Destroy()
+        {
+            if (IsSelected) Engine.InterfaceController.SelectionInterface.SelectionBox.gameObject.SetActive(false);
             Destroy(gameObject);
         }
     }

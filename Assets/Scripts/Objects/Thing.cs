@@ -29,13 +29,13 @@ namespace Assets.Scripts.Objects
 
         public List<Tile> Tiles = new List<Tile>();
 
-        public string Name => Type.Name;
+        public string Name { get; set; }
 
         public virtual ThingCategoryEnum ThingCategory => Type.ThingCategory;
 
-        public int Width => Type.Width;
+        public virtual int Width => Type.Width;
 
-        public int Height => Type.Height;
+        public virtual int Height => Type.Height;
 
         public GameObject CollidersContainer;
 
@@ -95,6 +95,7 @@ namespace Assets.Scripts.Objects
             if (Collider != null) Collider.enabled = false;
             if (TriggerCollider != null) TriggerCollider.enabled = false;
             if (Property?.Type == PropertyEnum.OxygenProducer) Engine.OxygenSystem.OxygenProducers.Remove(this);
+            if (IsSelected) Engine.InterfaceController.SelectionInterface.SelectionBox.gameObject.SetActive(false);
             Engine.InterfaceController.NotifyChange();
             Destroy(this.gameObject);
         }
