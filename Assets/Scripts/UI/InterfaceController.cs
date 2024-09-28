@@ -25,6 +25,8 @@ namespace Assets.Scripts.UI
         public ActionBarComponent ActionBarComponent;
         public CraftingStationComponent CraftingStationComponent;
 
+        public PrimaryInterfaceComponentEnum CurrentPrimaryComponent;
+
         public void NotifyChange()
         {
             if (Input.GetKeyDown(KeyCode.Escape))
@@ -35,13 +37,16 @@ namespace Assets.Scripts.UI
                 TerminalComponentsController.HideAll();
                 ConstructionMenuComponent.Hide();
             }
+            
+            if (CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.None)
+            {
+                PlayerStatsComponent.Show();
+                SelectionModesComponent.Show();
+                ActionBarComponent.Show();
+            }
 
-            ConstructionMenuComponent.ShowIf(Input.GetKeyDown(KeyCode.B));
-            PlayerStatsComponent.ShowIf(!ConstructionMenuComponent.isActiveAndEnabled);
-            SelectionModesComponent.ShowIf(!ConstructionMenuComponent.isActiveAndEnabled && !PlayerInventoryComponent.isActiveAndEnabled);
-            ActionBarComponent.ShowIf(Engine.Player.CurrentAction != ActionTypeEnum.None);
-            PlayerInventoryComponent.ShowIf(Input.GetKeyDown(KeyCode.I)
-                || Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.SimpleItemsContainer); ;
+            ConstructionMenuComponent.ShowIf(CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.ConstructionMenu);
+            PlayerInventoryComponent.ShowIf(CurrentPrimaryComponent == PrimaryInterfaceComponentEnum.Inventory);
             DeviceComponentsController.ComponentsUpdate();
             TerminalComponentsController.ComponentsUpdate();
             CraftingStationComponent.ShowIf(Engine.Player.InteractedThing?.Property?.Type == PropertyEnum.CraftingStation);
@@ -59,6 +64,19 @@ namespace Assets.Scripts.UI
             if (DeviceComponentsController.isActiveAndEnabled) return true;
 
             return false;
+        }
+
+        public void SetPrimaryComponent(PrimaryInterfaceComponentEnum primaryComponent)
+        {
+            if (CurrentPrimaryComponent != PrimaryInterfaceComponentEnum.None) return;
+            CurrentPrimaryComponent = primaryComponent;
+            NotifyChange();
+        }
+
+        public void ResetPrimaryComponent()
+        {
+            CurrentPrimaryComponent = PrimaryInterfaceComponentEnum.None;
+            NotifyChange();
         }
     }
 }

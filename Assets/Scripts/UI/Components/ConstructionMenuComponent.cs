@@ -83,6 +83,7 @@ namespace Assets.Scripts.UI
             ConstructionImage.sprite = constructionType.GetSprite();
             DescriptionContainer.SetActive(true);
             UnityHelper.DestroyAllChildren(RequiredResources);
+
             foreach (var resource in constructionType.ConstructionRecipe)
             {
                 var itemType = DataLibrary.Items[resource.Item].Sprite;

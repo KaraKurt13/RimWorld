@@ -1,5 +1,6 @@
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
+using Assets.Scripts.UI;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -63,18 +64,17 @@ public class InputController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Player.CancelAction();
-            Engine.InterfaceController.NotifyChange();
+            Engine.InterfaceController.ResetPrimaryComponent();
         }
 
         if (Input.GetKeyDown(KeyCode.I))
         {
-            Engine.InterfaceController.NotifyChange();
+            Engine.InterfaceController.SetPrimaryComponent(PrimaryInterfaceComponentEnum.Inventory);
         }
 
         if (Input.GetKeyDown(KeyCode.B))
         {
-            Engine.InterfaceController.NotifyChange();
+            Engine.InterfaceController.SetPrimaryComponent(PrimaryInterfaceComponentEnum.ConstructionMenu);
         }
     }
 

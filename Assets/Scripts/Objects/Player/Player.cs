@@ -10,6 +10,7 @@ using Assets.Scripts.Objects;
 using Unity.VisualScripting;
 using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine.Rendering.Universal;
+using Assets.Scripts.UI;
 
 public class Player : MonoBehaviour
 {
@@ -180,7 +181,7 @@ public class Player : MonoBehaviour
         switch (building.Property.Type)
         {
             case PropertyEnum.SimpleItemsContainer:
-                EventManager.UIEvent.ContainerOpened?.Invoke(building);
+                Engine.InterfaceController.SetPrimaryComponent(PrimaryInterfaceComponentEnum.Inventory);
                 break;
             case PropertyEnum.DeviceProperty:
                 break;
