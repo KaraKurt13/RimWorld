@@ -1455,6 +1455,8 @@ MonoBehaviour:
   RedWasteland: {fileID: -1638231093, guid: 9809f9ff563e94147b5d27e0204e0d80, type: 3}
   IcyWasteland: {fileID: 255812272, guid: 9809f9ff563e94147b5d27e0204e0d80, type: 3}
   RockyWasteland: {fileID: -1632375895, guid: 9809f9ff563e94147b5d27e0204e0d80, type: 3}
+  Hills: {fileID: -1245969465, guid: 832a3c0620d3d8e48acf8c9acb653e38, type: 3}
+  Mountains: {fileID: -1382212812, guid: 832a3c0620d3d8e48acf8c9acb653e38, type: 3}
   Grid: {fileID: 633626958}
   _biome: {fileID: 2078380872}
   _terrain: {fileID: 2055982308}

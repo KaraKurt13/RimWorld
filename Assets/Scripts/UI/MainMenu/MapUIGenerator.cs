@@ -1,4 +1,5 @@
 using Assets.Scripts.Terrain;
+using Assets.Scripts.UI;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -13,6 +14,8 @@ public class MapUIGenerator : MonoBehaviour
     public Transform TilesContainer;
 
     public Sprite RedWasteland, IcyWasteland, RockyWasteland;
+
+    public Sprite Hills, Mountains;
 
     public GridLayoutGroup Grid;
 
@@ -45,28 +48,42 @@ public class MapUIGenerator : MonoBehaviour
         {
             for (int j = 0; j< World.Height; j++)
             {
-                var tile = Instantiate(TilePrefab, TilesContainer);
-                switch (World.MapTiles[i, j].BiomeType)
+                var mapTile = Instantiate(TilePrefab, TilesContainer).GetComponent<MapTile>();
+                var tile = World.MapTiles[i, j];
+                switch (tile.BiomeType)
                 {
                     case BiomeTypeEnum.RedWasteland:
                         {
-                            tile.GetComponent<Image>().sprite = RedWasteland;
+                            mapTile.BiomeType.sprite = RedWasteland;
                             break;
                         }
                         case BiomeTypeEnum.RockyWasteland: 
                         {
-                            tile.GetComponent<Image>().sprite = RockyWasteland;
+                            mapTile.BiomeType.sprite = RockyWasteland;
                             break;
                         }
                     case BiomeTypeEnum.IcyWasteland:
                         {
-                            tile.GetComponent<Image>().sprite = IcyWasteland;
+                            mapTile.BiomeType.sprite = IcyWasteland;
                             break;
                         }
                 }
+
+                switch (tile.TerrainType)
+                {
+                    case TerrainTypeEnum.Plain:
+                        mapTile.TerrainType.enabled = false;
+                        break;
+                    case TerrainTypeEnum.Hills:
+                        mapTile.TerrainType.sprite = Hills;
+                        break;
+                    case TerrainTypeEnum.Mountains:
+                        mapTile.TerrainType.sprite = Mountains;
+                        break;
+                }
                 var x = i;
                 var y = j;
-                tile.GetComponent<Button>().onClick.AddListener(() => { DisplayTileInfo(World.MapTiles[x, y]); });  
+                mapTile.Button.onClick.AddListener(() => { DisplayTileInfo(tile); });
             }
         }
     }
