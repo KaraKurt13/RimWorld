@@ -39,18 +39,18 @@ public static class XmlDataReader
         return objectTypes;
     }
 
-    public static Dictionary<ItemTypeEnum, Item> InitItemsData()
+    public static Dictionary<ItemTypeEnum, ItemType> InitItemsData()
     {
-        var dict = new Dictionary<ItemTypeEnum, Item>();
+        var dict = new Dictionary<ItemTypeEnum, ItemType>();
         var xmlDoc = new XmlDocument();
         xmlDoc.Load(_dataPath);
         XmlNodeList itemsNodes = xmlDoc.SelectNodes("Data/Items/Item");
-        XmlSerializer ser = new XmlSerializer(typeof(Item));
+        XmlSerializer ser = new XmlSerializer(typeof(ItemType));
 
         foreach (XmlNode itemNode in itemsNodes)
         {
             var reader = new XmlNodeReader(itemNode);
-            var item = (Item)ser.Deserialize(reader);
+            var item = (ItemType)ser.Deserialize(reader);
             var spritePath = itemNode.SelectSingleNode("SpritePath").InnerText;
             var sprite = Resources.Load<Sprite>(spritePath);
             item.Sprite = sprite;

@@ -64,20 +64,19 @@ namespace Assets.Scripts.UI
             ItemDescriptionSubcomponent.Undraw();
             ItemsContainerSubcomponent.Undraw();
 
-            var items = Engine.Player.Inventory.Container.ToList();
+            var items = Engine.Player.Inventory.GetAllItems();
             var index = 0;
+
             foreach (var item in items)
             {
+                var itemType = item.Type;
                 var slot = _inventorySlots[index];
-                if (slot.ItemType == item.Key) continue;
-                var itemData = DataLibrary.Items[item.Key];
-                slot.Sprite.sprite = itemData.Sprite;
-                slot.Rarity.color = Constants.RarityColors[itemData.Rarity];
-                slot.ItemType = item.Key;
+                slot.Sprite.sprite = itemType.Sprite;
+                slot.Rarity.color = Constants.RarityColors[itemType.Rarity];
                 slot.Button.onClick.RemoveAllListeners();
-                slot.Button.onClick.AddListener(() => { ItemDescriptionSubcomponent.Draw(item.Key); });
+                slot.Button.onClick.AddListener(() => { ItemDescriptionSubcomponent.Draw(item); });
                 slot.Amount.gameObject.SetActive(true);
-                slot.Amount.text = item.Value.ToString();
+                slot.Amount.text = item.StackCount.ToString();
                 index++;
             }
         }
@@ -89,20 +88,18 @@ namespace Assets.Scripts.UI
             ItemDescriptionSubcomponent.Undraw();
             UndrawItemSlots();
             
-            var items = Engine.Player.Inventory.Container.ToList();
+            var items = Engine.Player.Inventory.GetAllItems();
             var index = 0;
             foreach (var item in items)
             {
+                var itemType = item.Type;
                 var slot = _inventorySlots[index];
-                if (slot.ItemType == item.Key) continue;
-                var itemData = DataLibrary.Items[item.Key];
-                slot.Sprite.sprite = itemData.Sprite;
-                slot.Rarity.color = Constants.RarityColors[itemData.Rarity];
-                slot.ItemType = item.Key;
+                slot.Sprite.sprite = itemType.Sprite;
+                slot.Rarity.color = Constants.RarityColors[itemType.Rarity];
                 slot.Button.onClick.RemoveAllListeners();
-                slot.Button.onClick.AddListener(() => { Engine.Player.PutItemToContainer(currentContainer, slot.ItemType); });
+                slot.Button.onClick.AddListener(() => { Engine.Player.PutItemToContainer(currentContainer, item); });
                 slot.Amount.gameObject.SetActive(true);
-                slot.Amount.text = item.Value.ToString();
+                slot.Amount.text = item.StackCount.ToString();
                 index++;
             }
         }

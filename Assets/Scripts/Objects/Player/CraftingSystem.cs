@@ -18,7 +18,7 @@ public class CraftingSystem
     public void CraftItem(CraftRecipe recipe)
     {
         var playerInventory = Player.Inventory;
-        if (!playerInventory.ItemCanBeAdded(recipe.Result.Item)) return;
+        if (!playerInventory.ItemCanBeAdded(recipe.Result.Item, recipe.Result.Amount)) return;
 
         var ingredients = recipe.Ingredients;
         foreach (var ingredient in ingredients)
@@ -58,7 +58,7 @@ public class CraftingSystem
         var playerInventory = Player.Inventory;
         var ingredientType = ingredient.Item;
 
-        if (!playerInventory.Container.ContainsKey(ingredientType) || playerInventory.Container[ingredientType] < ingredient.Amount) return false;
+        if (!playerInventory.HasItem(ingredientType, ingredient.Amount)) return false;
 
         return true;
     }

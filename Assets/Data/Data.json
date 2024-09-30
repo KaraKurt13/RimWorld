@@ -266,6 +266,7 @@
       "Name": "Stone",
       "Type": "Stone",
       "Rarity": "Common",
+      "MaxStackCount": 99,
       "Description": "Piece of rock.",
       "SpritePath": "Sprites/Items/Materials/Stone",
       "IsStackable": true
@@ -274,6 +275,7 @@
       "Name": "Metal",
       "Type": "Metal",
       "Rarity": "Uncommon",
+      "MaxStackCount": 99,
       "Description": "Metal fragments.",
       "SpritePath": "Sprites/Items/Materials/Metal",
       "IsStackable": true
@@ -282,6 +284,7 @@
       "Name": "Basic component",
       "Type": "BasicComponent",
       "Rarity": "Rare",
+      "MaxStackCount": 99,
       "Description": "Basic computer component. Can be used to craft primitive electronic devices.",
       "SpritePath": "Sprites/Items/Materials/BasicComponent",
       "IsStackable": true,

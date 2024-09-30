@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Item
+public class ItemType
 {
     public string Name;
 
@@ -20,7 +20,7 @@ public class Item
 
     public string SpritePath;
 
-    public int Amount;
+    public int MaxStackCount;
 
     public bool IsStackable;
 

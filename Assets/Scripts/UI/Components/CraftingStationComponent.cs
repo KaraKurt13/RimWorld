@@ -102,7 +102,7 @@ namespace Assets.Scripts.UI
 
         public GameObject DescriptionContainer;
 
-        private void DrawDescription(Item item)
+        private void DrawDescription(ItemType item)
         {
             ItemName.text = item.Name;
             DescriptionText.text = item.Description;

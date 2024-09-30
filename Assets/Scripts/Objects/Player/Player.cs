@@ -90,22 +90,22 @@ public class Player : MonoBehaviour
     }
 
     #region Items
-    public void DropItem(ItemTypeEnum item)
+    public void DropItem(ItemThing item)
     {
         var currentTile = Engine.CurrentWorld.GetTile(Transform.position);
-        var itemAmount = Inventory.Container[item];
+        var itemAmount = item.StackCount;
 
-        if (DataLibrary.Items[item].IsStackable) // Try to find another droppedItem of this type
+        if (item.Type.IsStackable) // Try to find another droppedItem of this type
         {
             var filledTiles = currentTile.GetAllNeighbours().Where(x => x.Thing != null && x.Thing.ThingCategory == ThingCategoryEnum.DroppedItem).ToList();
             if (currentTile.Thing != null && currentTile.Thing.ThingCategory == ThingCategoryEnum.DroppedItem) filledTiles.Prepend(currentTile);
             foreach (var fTile in filledTiles)
             {
                 var droppedItem = fTile.Thing as DroppedItem;
-                if (droppedItem.ItemType == item)
+                if (droppedItem.ItemType == item.Type.Type)
                 {
-                    Engine.CreateDroppedItem(item, itemAmount, fTile);
-                    Inventory.Remove(item, itemAmount);
+                    Engine.CreateDroppedItem(item.Type.Type, itemAmount, fTile);
+                    Inventory.Remove(item);
                     Engine.InterfaceController.NotifyChange();
                     return;
                 }
@@ -114,29 +114,25 @@ public class Player : MonoBehaviour
 
         if (currentTile.Thing == null)
         {
-            Engine.CreateDroppedItem(item, itemAmount, currentTile);
-            Inventory.Remove(item, itemAmount);
+            Engine.CreateDroppedItem(item.Type.Type, itemAmount, currentTile);
+            Inventory.Remove(item);
             Engine.InterfaceController.NotifyChange();
             return;
         }
 
         var tile = currentTile.GetAllNeighbours().Where(x => x.Thing == null).First();
         if (tile == null) return;
-        Engine.CreateDroppedItem(item, itemAmount, tile);
-        Inventory.Remove(item, itemAmount);
+        Engine.CreateDroppedItem(item.Type.Type, itemAmount, tile);
+        Inventory.Remove(item);
         Engine.InterfaceController.NotifyChange();
     }
 
-    public void PutItemToContainer(SimpleItemsContainer container, ItemTypeEnum type)
+    public void PutItemToContainer(SimpleItemsContainer container, ItemThing item)
     {
-        if (!container.ItemsContainer.ItemCanBeAdded(type))
-        {
-            return;
-        }
+        if (!container.ItemsContainer.ItemCanBeAdded(item.Type.Type, item.StackCount)) return;
 
-        var amount = Inventory.Container[type];
-        container.ItemsContainer.Add(type, amount);
-        Inventory.Remove(type, amount);
+        container.ItemsContainer.Add(item);
+        Inventory.Remove(item);
         Engine.InterfaceController.NotifyChange();
     }
     #endregion Items

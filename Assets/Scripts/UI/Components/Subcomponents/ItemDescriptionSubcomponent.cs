@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -22,9 +23,9 @@ namespace Assets.Scripts.UI
             DropButton.gameObject.SetActive(false);
         }
 
-        public void Draw(ItemTypeEnum item)
+        public void Draw(ItemThing item)
         {
-            var type = DataLibrary.Items[item];
+            var type = item.Type;
             Name.text = type.Name;
             Description.text = type.Description;
             DropButton.onClick.AddListener(() => { Engine.Player.DropItem(item); });

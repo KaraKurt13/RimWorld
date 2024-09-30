@@ -23,7 +23,7 @@ namespace Assets.Scripts.Objects
 
         public void PickUp(ItemsContainer container)
         {
-            if (!container.ItemCanBeAdded(ItemType)) return;
+            if (!container.ItemCanBeAdded(ItemType, Amount)) return;
             container.Add(ItemType, Amount);
             Destroy();
         }

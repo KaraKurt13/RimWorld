@@ -33,17 +33,16 @@ namespace Assets.Scripts.UI
             int index = 0;
             var player = Engine.Player;
             var playerInv = player.Inventory;
-            foreach (var item in _currentContainer.ItemsContainer.Container)
+            foreach (var item in _currentContainer.ItemsContainer.GetAllItems())
             {
-                var itemObject = DataLibrary.Items[item.Key];
                 var slot = _containerSlots[index];
                 slot.Amount.gameObject.SetActive(true);
-                slot.Amount.text = item.Value.ToString();
-                slot.Sprite.sprite = itemObject.Sprite;
-                slot.Rarity.color = Constants.RarityColors[itemObject.Rarity];
+                slot.Amount.text = item.StackCount.ToString();
+                slot.Sprite.sprite = item.Type.Sprite;
+                slot.Rarity.color = Constants.RarityColors[item.Type.Rarity];
                 slot.Button.onClick.AddListener(() =>
                 {
-                    _currentContainer.ItemsContainer.MoveItemToAnotherContainer(playerInv, item.Key);
+                    _currentContainer.ItemsContainer.MoveItemToAnotherContainer(playerInv, item);
                     Engine.InterfaceController.NotifyChange();
                 });
                 index++;
