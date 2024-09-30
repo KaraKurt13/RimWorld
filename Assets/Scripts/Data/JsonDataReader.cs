@@ -10,6 +10,8 @@ using System.IO;
 using Newtonsoft.Json;
 using System;
 using Newtonsoft.Json.Linq;
+using Unity.VisualScripting;
+using System.Reflection;
 
 public static class JsonDataReader
 {
@@ -29,6 +31,8 @@ public static class JsonDataReader
     {
         var dataChapter = _data[name];
         var dictionary = new Dictionary<TEnum, TType>();
+        var currentType = typeof(TType);
+        var types = Assembly.GetExecutingAssembly().GetTypes();
 
         if (dataChapter is JObject jObject)
         {
@@ -44,15 +48,36 @@ public static class JsonDataReader
                     throw new ArgumentException($"Can't deserialize object in {name} dictionary!");
                 }
 
-                var typedObject = obj.ToObject<TType>();
-                var property = typeof(TType).GetField("Type");
-                if (property == null)
+                var property = currentType.GetProperty("Type");
+                var objToCreate = Activator.CreateInstance(currentType);
+
+                foreach (var prop in currentType.GetProperties())
                 {
-                    throw new ArgumentException($"Property TYPE not found in type {typeof(TType).Name}");
+                    if (item[prop.Name] != null)
+                    {
+                        if (prop.PropertyType.IsAbstract)
+                        {
+                            var token = item[prop.Name];
+                            var derivedType = types.FirstOrDefault(t => t.Name == token["Type"].ToString());
+                            var parameters = token["Parameters"];
+                            var v = parameters.ToObject(derivedType);
+                            prop.SetValue(objToCreate, v);
+                        }
+                        else
+                        {
+                            var v = item[prop.Name].ToObject(prop.PropertyType);
+                            prop.SetValue(objToCreate, v);
+                        }
+                    }
                 }
 
-                var value = (TEnum)Enum.Parse(typeof(TEnum), property.GetValue(typedObject).ToString());
-                dictionary.Add(value, typedObject);
+                if (property == null)
+                {
+                    throw new ArgumentException($"Property TYPE not found in type {currentType.Name}");
+                }
+
+                var value = (TEnum)Enum.Parse(typeof(TEnum), property.GetValue(objToCreate).ToString());
+                dictionary.Add(value, objToCreate as TType);
             }
         }
 

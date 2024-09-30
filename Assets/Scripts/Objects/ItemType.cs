@@ -6,23 +6,23 @@ using UnityEngine;
 
 public class ItemType
 {
-    public string Name;
+    public string Name { get; set; }
 
-    public ItemTypeEnum Type;
+    public ItemTypeEnum Type { get; set; }
 
-    public ItemRarity Rarity;
+    public ItemRarity Rarity { get; set; }
 
-    public ItemUsageBase Usage;
+    public ItemUsageBase Usage { get; set; }
 
-    public string Description;
+    public string Description { get; set; }
 
     public Sprite Sprite;
 
-    public string SpritePath;
+    public string SpritePath { get; set; }
 
-    public int MaxStackCount;
+    public int MaxStackCount { get; set; }
 
-    public bool IsStackable;
+    public bool IsStackable { get; set; }
 
-    public CraftRecipe CraftRecipe;
+    public CraftRecipe CraftRecipe { get; set; }
 }

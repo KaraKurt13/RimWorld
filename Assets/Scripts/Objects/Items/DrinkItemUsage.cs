@@ -16,7 +16,7 @@ namespace Assets.Scripts.Objects
             return true;
         }
 
-        public override void Use()
+        public override void Use(ItemsContainer container, ItemThing item)
         {
             Find.Player.Stats.Hydration += ThirstSatisfaction;
         }

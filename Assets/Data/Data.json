@@ -268,6 +268,12 @@
       "Rarity": "Common",
       "MaxStackCount": 99,
       "Description": "Piece of rock.",
+      "Usage": {
+        "Type": "EatItemUsage",
+        "Parameters": {
+          "HungerSatisfaction": 5
+        }
+      },
       "SpritePath": "Sprites/Items/Materials/Stone",
       "IsStackable": true
     },

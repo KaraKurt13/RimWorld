@@ -6,22 +6,23 @@ namespace Assets.Scripts.Terrain
 {
     public class Biome
     {
-        public string Name;
+        public string Name { get; set; }
 
-        public string Description;
+        public string Description { get; set; }
 
-        public BiomeTypeEnum Type;
+        public BiomeTypeEnum Type { get; set; }
 
-        public int AverageTemperature;
+        public int AverageTemperature { get; set; }
 
-        public List<GatheringClustersGroupSetup> GatheringClustersGroupSetups;
+        public List<GatheringClustersGroupSetup> GatheringClustersGroupSetups { get; set; } = new();
 
-        public TerrainTypeEnum TerrainType;
+        public TerrainTypeEnum TerrainType { get; set; }
 
-        public GroundTypeEnum PrimaryGround, SecondaryGround;
+        public GroundTypeEnum PrimaryGround { get; set; }
+        public GroundTypeEnum SecondaryGround { get; set; }
 
-        public ThingTypeEnum BasicMineralType;
+        public ThingTypeEnum BasicMineralType { get; set; }
 
-        public List<MineralGenerationData> MineralsGenerationData;
+        public List<MineralGenerationData> MineralsGenerationData { get; set; } = new();
     }
 }

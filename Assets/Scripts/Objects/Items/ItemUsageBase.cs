@@ -8,17 +8,19 @@ namespace Assets.Scripts.Objects
     {
         public abstract ItemUsageTypeEnum UsageType { get; }
 
-        public abstract void Use();
+        public int RequiredAmountToUse { get; set; } = 1;
+
+        public abstract void Use(ItemsContainer container, ItemThing item);
 
         public abstract bool CanBeUsed();
 
         public bool DestroyOnUse;
 
-        public bool TryUse()
+        public bool TryUse(ItemsContainer container, ItemThing item)
         {
             if (CanBeUsed())
             {
-                Use();
+                Use(container, item);
                 return true;
             }
 

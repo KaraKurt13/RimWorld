@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Objects;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,6 +22,8 @@ namespace Assets.Scripts.UI
             Description.text = string.Empty;
             DropButton.onClick.RemoveAllListeners();
             DropButton.gameObject.SetActive(false);
+            UseButton.onClick.RemoveAllListeners();
+            UseButton.gameObject.SetActive(false);
         }
 
         public void Draw(ItemThing item)
@@ -32,7 +35,11 @@ namespace Assets.Scripts.UI
             DropButton.gameObject.SetActive(true);
             if (type.Usage != null)
             {
-                // draw
+                UseButton.gameObject.SetActive(true);
+                UseButton.onClick.AddListener(() => { 
+                    item.Type.Usage.Use(Find.Player.Inventory, item);
+                    Engine.InterfaceController.NotifyChange();
+                });
             }
         }
     }

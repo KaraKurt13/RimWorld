@@ -10,46 +10,51 @@ namespace Assets.Scripts.Objects
 {
     public class ThingType
     {
+        #region GameData
+        public string Name { get; set; }
+
+        public string Description { get; set; }
+
+        public bool IsVisionObstacle { get; set; } = false;
+
+        public bool IsRoomBoundary { get; set; } = false;
+
+        public bool IsDestructible { get; set; } = true;
+
+        public bool IsObstacle { get; set; } = true;
+
+        public bool IsRotatable { get; set; } = false;
+
+        public bool CanBeConstructed { get; set; } = true;
+
+        public List<ItemRequirement> ConstructionRecipe { get; set; } = new();
+
+        public ThingTypeEnum Type { get; set; }
+
+        public ThingCategoryEnum ThingCategory { get; set; }
+
+        public bool AutorotationRequired { get; set; } = false;
+
+        public List<string> AltStateNames { get; set; } = new();
+
+        public PropertyEnum PropertyType { get; set; }
+
+        public dynamic PropertyParameters { get; set; }
+
+        public float Durability { get; set; }
+
+        public int Width { get; set; }
+
+        public int Height { get; set; }
+        #endregion GameData
+
         public GameObject Prefab;
-
-        public string Name;
-
-        public string Description;
-
-        public bool IsVisionObstacle = false;
-
-        public bool IsRoomBoundary = false;
-
-        public bool IsDestructible = true;
-
-        public bool IsObstacle = true;
-
-        public bool IsRotatable = false;
-
-        public bool CanBeConstructed = true;
-
-        public List<ItemRequirement> ConstructionRecipe = new();
 
         public Sprite Sprite, Sprite_N, Sprite_W, Sprite_S;
 
         // Used for thing like doors
-        public bool AutorotationRequired = false;
 
-        public ThingTypeEnum Type;
 
-        public ThingCategoryEnum ThingCategory;
-
-        public List<string> AltStateNames = new();
-
-        public PropertyEnum PropertyType;
-
-        public dynamic PropertyParameters { get; set; }
-
-        public float Durability;
-
-        public int Width;
-
-        public int Height;
 
         public Sprite GetSprite(ThingOrientation orientation = ThingOrientation.E)
         {
