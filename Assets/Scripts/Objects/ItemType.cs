@@ -4,25 +4,28 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ItemType
+namespace Assets.Scripts.Objects
 {
-    public string Name { get; set; }
+    public class ItemType
+    {
+        public string Name { get; set; }
 
-    public ItemTypeEnum Type { get; set; }
+        public ItemTypeEnum Type { get; set; }
 
-    public ItemRarity Rarity { get; set; }
+        public ItemRarity Rarity { get; set; }
 
-    public ItemUsageBase Usage { get; set; }
+        public ItemUsageBase Usage { get; set; }
 
-    public string Description { get; set; }
+        public string Description { get; set; }
 
-    public Sprite Sprite;
+        public Sprite Sprite;
 
-    public string SpritePath { get; set; }
+        public string SpritePath { get; set; }
 
-    public int MaxStackCount { get; set; }
+        public int MaxStackCount { get; set; }
 
-    public bool IsStackable { get; set; }
+        public bool IsStackable { get; set; }
 
-    public CraftRecipe CraftRecipe { get; set; }
+        public CraftRecipe CraftRecipe { get; set; }
+    }
 }

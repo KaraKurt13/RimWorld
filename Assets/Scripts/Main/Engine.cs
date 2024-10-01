@@ -193,7 +193,7 @@ public class Engine : MonoBehaviour
         
         droppedItem.Engine = this;
         droppedItem.ItemType = item;
-        droppedItem.SpriteRenderer.sprite = itemType.Sprite;
+        droppedItem.Renderer.sprite = itemType.Sprite;
         droppedItem.Amount = amount;
         droppedItem.Tiles.Add(tile);
         droppedItem.Center = tile.Center;

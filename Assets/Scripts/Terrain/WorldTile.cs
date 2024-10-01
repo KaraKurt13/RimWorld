@@ -154,8 +154,6 @@ public class WorldTile
                 case ThingCategoryEnum.Wall:
                     PlaceWall((WallGenerationData)objData);
                     break;
-                case ThingCategoryEnum.Trader:
-                    break;
             }
         }
 

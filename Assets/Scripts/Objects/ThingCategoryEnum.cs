@@ -10,6 +10,6 @@ public enum ThingCategoryEnum
     GatheringObject,
     Wall,
     Door,
-    Trader,
+    Plant,
     Wire,
 }

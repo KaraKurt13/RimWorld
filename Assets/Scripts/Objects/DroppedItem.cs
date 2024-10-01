@@ -19,8 +19,6 @@ namespace Assets.Scripts.Objects
 
         public int Amount;
 
-        public SpriteRenderer SpriteRenderer;
-
         public void PickUp(ItemsContainer container)
         {
             if (!container.ItemCanBeAdded(ItemType, Amount)) return;

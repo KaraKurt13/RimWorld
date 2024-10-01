@@ -52,10 +52,6 @@ namespace Assets.Scripts.Objects
 
         public Sprite Sprite, Sprite_N, Sprite_W, Sprite_S;
 
-        // Used for thing like doors
-
-
-
         public Sprite GetSprite(ThingOrientation orientation = ThingOrientation.E)
         {
             if (!IsRotatable) return Sprite;

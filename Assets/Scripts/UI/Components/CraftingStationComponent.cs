@@ -6,6 +6,7 @@ using Assets.Scripts.Objects.Properties;
 using UnityEngine.UI;
 using Assets.Scripts.Craft;
 using Unity.Burst.CompilerServices;
+using Assets.Scripts.Objects;
 
 namespace Assets.Scripts.UI
 {
