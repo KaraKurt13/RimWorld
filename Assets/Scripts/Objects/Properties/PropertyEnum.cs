@@ -22,5 +22,7 @@ namespace Assets.Scripts.Objects.Properties
 
         SolarPanelGenerator,
         PowerContainer,
+
+        Hydroponics,
     }
 }

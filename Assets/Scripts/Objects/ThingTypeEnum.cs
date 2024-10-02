@@ -18,6 +18,8 @@ public enum ThingTypeEnum
 
     SmallBattery,
     SolarPanel,
+    SmallHydroponics,
+    MediumHydroponics,
 
     BigMetalGarbage,
     MetalGarbage,

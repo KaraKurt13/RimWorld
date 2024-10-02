@@ -37,6 +37,8 @@ namespace Assets.Scripts.Objects
 
         public virtual int Height => Type.Height;
 
+        public float Durability { get; protected set; }
+
         public GameObject CollidersContainer;
 
         public bool IsSelected { get; set; }

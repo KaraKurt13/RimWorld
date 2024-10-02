@@ -25,6 +25,7 @@ public static class DataLibrary
     public static Dictionary<StructureCategoryEnum, StructureContentData> OverallStructureContent = new();
 
     public static SpriteAtlas BuildingSprites;
+    public static SpriteAtlas PlantSprites;
 
     public static Dictionary<MessageTypeEnum, List<Message>> Messages = new();
 
@@ -35,6 +36,8 @@ public static class DataLibrary
     public static Dictionary<ThingTypeEnum, TileBase> WallTileBases = new();
 
     public static Dictionary<ItemTypeEnum, ItemType> Items = new();
+
+    public static Dictionary<PlantTypeEnum, PlantType> Plants = new();
 
     public static Dictionary<BiomeTypeEnum, Biome> Biomes = new();
 
@@ -47,6 +50,7 @@ public static class DataLibrary
     public static TileBase WireTileBase;
     public static GameObject WirePrefab;
     public static GameObject BasicThingPrefab;
+    public static GameObject PlantPrefab;
 
     // UI prefabs
     public static GameObject ItemBorderedIcon;
@@ -89,12 +93,14 @@ public static class DataLibrary
     {
         JsonDataReader.Init();
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
+        PlantSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/PlantsSprites");
         InitData();
         InitPropertyTypes();
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
         WallPrefab = Resources.Load<GameObject>("Prefabs/Wall");
         WirePrefab = Resources.Load<GameObject>("Prefabs/Wire");
         BasicThingPrefab = Resources.Load<GameObject>("Prefabs/BasicThingPrefab");
+        PlantPrefab = Resources.Load<GameObject>("Prefabs/PlantPrefab");
         WireTileBase = Resources.Load<TileBase>("TileBases/WiresRuleset");
         
         ItemBorderedIcon = Resources.Load<GameObject>("Prefabs/UI/ItemBorderedIcon");
@@ -188,8 +194,17 @@ public static class DataLibrary
 
             thing.Sprite = BuildingSprites.GetSprite(thing.Type.ToString());
         }
+
         Biomes = JsonDataReader.DeserializeObjects<BiomeTypeEnum, Biome>("Biomes");
         Items = JsonDataReader.DeserializeObjects<ItemTypeEnum, ItemType>("Items");
+        Plants = JsonDataReader.DeserializeObjects<PlantTypeEnum, PlantType>("Plants");
+        foreach (var plant in Plants.Values)
+        {
+            plant.Stage1 = PlantSprites.GetSprite(plant.Type.ToString() + "_0");
+            plant.Stage2 = PlantSprites.GetSprite(plant.Type.ToString() + "_1");
+            plant.Stage3 = PlantSprites.GetSprite(plant.Type.ToString() + "_2");
+        }
+
         Messages = JsonDataReader.DeserializeObjects<MessageTypeEnum, List<Message>>("Messages");
         SpecificStructureContent = JsonDataReader.DeserializeObjects<StructureTypeEnum, StructureContentData>("SpecificStructureContent");
         OverallStructureContent = JsonDataReader.DeserializeObjects<StructureCategoryEnum, StructureContentData>("OverallStructureContent");

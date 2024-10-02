@@ -15,7 +15,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public DeviceProperty(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
-
+            
         }
     }
 }

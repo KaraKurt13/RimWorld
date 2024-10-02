@@ -83,7 +83,7 @@ namespace Assets.Scripts.Objects
         public bool RequiresPowerGeneration()
         {
             if (PowerContainers.Count(c => !c.IsFull()) > 0) return true;
-            if (PowerConsumers.Count > 0) return true; // maybe add check for functionality later
+            if (PowerConsumers.Count() > 0) return true; // maybe add check for functionality later
             return false;
         }
 

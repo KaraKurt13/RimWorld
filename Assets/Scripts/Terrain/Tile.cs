@@ -17,6 +17,7 @@ public class Tile
     public Chunk Chunk;
 
     public Thing Thing;
+    public Plant Plant;
     public Wire Wire;
 
     public OrderObject RelatedOrder;

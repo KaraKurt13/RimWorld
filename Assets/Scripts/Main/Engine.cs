@@ -33,6 +33,8 @@ public class Engine : MonoBehaviour
 
     public List<PowerNetwork> PowerNetworks = new();
 
+    public List<Plant> Plants = new();
+
     public InterfaceController InterfaceController;
 
     private void Awake()
@@ -175,6 +177,20 @@ public class Engine : MonoBehaviour
         tile.UpdatePowerNetwork();
         Terrain.SetWire(tile.X, tile.Y, DataLibrary.WireTileBase);
         return wireObject;
+    }
+
+    public Plant CreatePlant(Tile tile, PlantTypeEnum type)
+    {
+        var plant = Instantiate(DataLibrary.PlantPrefab).GetComponent<Plant>();
+        var plantType = DataLibrary.Plants[type];
+        plant.Engine = this;
+        plant.Center = tile.Center;
+        plant.Tiles.Add(tile);
+        plant.PlantType = plantType;
+        plant.SetGrowthStage(PlantGrowthStage.Seedling);
+        tile.Plant = plant;
+        Plants.Add(plant);
+        return plant;
     }
 
     public DroppedItem CreateDroppedItem(ItemTypeEnum item,int amount,Tile tile)

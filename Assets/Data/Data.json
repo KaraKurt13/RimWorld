@@ -259,6 +259,30 @@
       "CanBeConstructed": false,
       "Width": 1,
       "Height": 1
+    },
+    {
+      "Name": "Small Hydroponics",
+      "Type": "SmallHydroponics",
+      "ThingCategory": "Building",
+      "PropertyType": "Hydroponics",
+      "PropertyParameters": {
+        "SlotsCount": 1,
+        "RequiredPower": 1
+      },
+      "Width": 1,
+      "Height": 1
+    },
+    {
+      "Name": "Medium Hydroponics",
+      "Type": "MediumHydroponics",
+      "ThingCategory": "Building",
+      "PropertyType": "Hydroponics",
+      "PropertyParameters": {
+        "SlotsCount": 1,
+        "RequiredPower": 1
+      },
+      "Width": 2,
+      "Height": 1
     }
   ],
   "Items": [
@@ -311,6 +335,14 @@
         }
       }
     }
+  ],
+  "Plants": [
+    {
+      "Name": "Aloe",
+      "Description": "Healing",
+      "Type": "Aloe",
+      "GrowthTimeInSeconds": 60
+    },
   ],
   "Biomes": [
     {

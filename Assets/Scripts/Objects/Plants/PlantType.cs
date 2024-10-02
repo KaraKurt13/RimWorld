@@ -5,18 +5,20 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects
 {
-    public class PlantType : MonoBehaviour
+    public class PlantType
     {
         public string Name { get; set; }
 
         public string Description { get; set; }
 
-        public ItemTypeEnum Type { get; set; }
+        public PlantTypeEnum Type { get; set; }
 
         public int GrowthTimeInSeconds { get; set; }
 
         public int GrowthTimeInTicks { get => GrowthTimeInSeconds * TimeController.TicksPerSecond; }
 
         public List<ItemDrop> Drop { get; set; } = new();
+
+        public Sprite Stage1, Stage2, Stage3;
     }
 }

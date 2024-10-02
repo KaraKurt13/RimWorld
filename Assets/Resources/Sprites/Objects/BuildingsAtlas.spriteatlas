@@ -57,10 +57,13 @@ SpriteAtlas:
     - {fileID: 21300000, guid: ad9f5776eb3ee9143aad5ef16b8bebb9, type: 3}
     - {fileID: 21300000, guid: ceac42985df76934daa67bdfe17e9894, type: 3}
     - {fileID: 21300000, guid: f4a835e14db87a545bbddba4fae76163, type: 3}
+    - {fileID: 21300000, guid: 87d41a21845661244bcfc5a145b6b5fa, type: 3}
+    - {fileID: 21300000, guid: 8891f4a7cf5510145b6c164e3db5c3c4, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
+    - 87d41a21845661244bcfc5a145b6b5fa: 21300000
     - 8975a6517e2d22144be58547ab43b4d4: 21300000
     - d10145b14b3221f43bdcb299bb0a6f01: -1591172409
     - d10145b14b3221f43bdcb299bb0a6f01: -615618875
@@ -73,6 +76,7 @@ SpriteAtlas:
     - a94c3333f30e1764ba614f3f02921182: 1063517758
     - 471182a310573dd449b595ce47a26ce7: 21300000
     - ad9f5776eb3ee9143aad5ef16b8bebb9: 21300000
+    - 8891f4a7cf5510145b6c164e3db5c3c4: 21300000
     - 705c7c287c863c546b5b093822b9e673: 809028803
     - 705c7c287c863c546b5b093822b9e673: -1921049358
     - 705c7c287c863c546b5b093822b9e673: 229999570
@@ -84,6 +88,7 @@ SpriteAtlas:
     - bbf6d76d41e88bc4695ec74ee68084c1: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
+  - {fileID: 21300000, guid: 87d41a21845661244bcfc5a145b6b5fa, type: 3}
   - {fileID: 21300000, guid: 8975a6517e2d22144be58547ab43b4d4, type: 3}
   - {fileID: -1591172409, guid: d10145b14b3221f43bdcb299bb0a6f01, type: 3}
   - {fileID: -615618875, guid: d10145b14b3221f43bdcb299bb0a6f01, type: 3}
@@ -96,6 +101,7 @@ SpriteAtlas:
   - {fileID: 1063517758, guid: a94c3333f30e1764ba614f3f02921182, type: 3}
   - {fileID: 21300000, guid: 471182a310573dd449b595ce47a26ce7, type: 3}
   - {fileID: 21300000, guid: ad9f5776eb3ee9143aad5ef16b8bebb9, type: 3}
+  - {fileID: 21300000, guid: 8891f4a7cf5510145b6c164e3db5c3c4, type: 3}
   - {fileID: 809028803, guid: 705c7c287c863c546b5b093822b9e673, type: 3}
   - {fileID: -1921049358, guid: 705c7c287c863c546b5b093822b9e673, type: 3}
   - {fileID: 229999570, guid: 705c7c287c863c546b5b093822b9e673, type: 3}
@@ -106,6 +112,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 37877d2ce936843408d2812627702e17, type: 3}
   - {fileID: 21300000, guid: bbf6d76d41e88bc4695ec74ee68084c1, type: 3}
   m_PackedSpriteNamesToIndex:
+  - SmallHydroponics
   - OxygenGenerator
   - MetalDoor_E_Closed
   - MetalDoor_W_Closed
@@ -118,6 +125,7 @@ SpriteAtlas:
   - MetalDoor_S_Opened
   - Table
   - WeatherControl
+  - MediumHydroponics
   - MainTerminal_W
   - MainTerminal_S
   - MainTerminal_N
