@@ -158,6 +158,10 @@ public class Tile
                     {
                         Thing.Renderer.enabled = true;
                     }
+                    if (Plant != null && Plant.Renderer != null)
+                    {
+                        Plant.Renderer.enabled = true;
+                    }
                     break;
                 }
             case TileVisibility.Fog:
@@ -171,6 +175,16 @@ public class Tile
                         }
 
                         Thing.Renderer.enabled = false;
+                    }
+
+                    if (Plant != null && Plant.Renderer != null)
+                    {
+                        if (Plant.IsVisible())
+                        {
+                            Plant.Renderer.enabled = true;
+                            break;
+                        }
+                        Plant.Renderer.enabled = false;
                     }
                     break;
                 }

@@ -136,10 +136,6 @@ public class Engine : MonoBehaviour
         }
 
         thing.InitProperties();
-        if (thing.Property?.Type == PropertyEnum.OxygenProducer)
-        {
-            OxygenSystem.OxygenProducers.Add(thing);
-        }
 
         return thing;
     }
@@ -181,7 +177,7 @@ public class Engine : MonoBehaviour
 
     public Plant CreatePlant(Tile tile, PlantTypeEnum type)
     {
-        var plant = Instantiate(DataLibrary.PlantPrefab).GetComponent<Plant>();
+        var plant = Instantiate(DataLibrary.PlantPrefab, tile.Center, Quaternion.identity).GetComponent<Plant>();
         var plantType = DataLibrary.Plants[type];
         plant.Engine = this;
         plant.Center = tile.Center;
@@ -190,6 +186,7 @@ public class Engine : MonoBehaviour
         plant.SetGrowthStage(PlantGrowthStage.Seedling);
         tile.Plant = plant;
         Plants.Add(plant);
+        plant.StartGrowing();
         return plant;
     }
 

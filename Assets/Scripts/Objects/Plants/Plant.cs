@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -18,7 +19,11 @@ namespace Assets.Scripts.Objects
 
         public PlantType PlantType;
 
-        public PlantGrowthStage GrowthStage;
+        public Hydroponics RelatedHydroponics;
+
+        public PlantGrowthStage GrowthStage { get; private set; }
+
+        public PlantStatus WitherStatus { get; private set; }
 
         public int CurrentGrowthTick;
 
@@ -36,7 +41,7 @@ namespace Assets.Scripts.Objects
             _isGrowing = true;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             if (_isGrowing)
                 GrowthTick();
@@ -44,11 +49,13 @@ namespace Assets.Scripts.Objects
 
         public void GrowthTick()
         {
-            if (!CanGrow())
+            UpdateStatus();
+            if (WitherStatus != PlantStatus.None)
             {
                 WitherTick();
                 return;
             }
+
             CurrentGrowthTick++;
             if (CurrentGrowthTick == _stage2GrowthTick)
             {
@@ -62,6 +69,25 @@ namespace Assets.Scripts.Objects
         }
 
         private float _durablityLossPerTick = 0.1f;
+        
+        private void UpdateStatus()
+        {
+            if (!_isOxygenSatisfied)
+            {
+                WitherStatus = PlantStatus.OxygenDeficit;
+                return;
+            }
+
+            var tile = Tiles.Single();
+            var hydroponics = tile.Thing.Property as Hydroponics;
+            if (!hydroponics.IsPowered)
+            {
+                WitherStatus = PlantStatus.NoPoweredHydroponics;
+                return;
+            }
+
+            WitherStatus = PlantStatus.None;
+        }
 
         private void WitherTick()
         {
@@ -75,29 +101,7 @@ namespace Assets.Scripts.Objects
         public void SetGrowthStage(PlantGrowthStage stage)
         {
             GrowthStage = stage;
-            switch (stage)
-            {
-                case PlantGrowthStage.Seedling:
-                    Renderer.sprite = PlantType.Stage1;
-                    break;
-                case PlantGrowthStage.GrowingSprout:
-                    Renderer.sprite = PlantType.Stage2;
-                    break;
-                case PlantGrowthStage.MaturePlant:
-                    Renderer.sprite = PlantType.Stage2;
-                    break;
-            }
-        }
-
-        public bool CanGrow()
-        {
-            if (!_isOxygenSatisfied) return false;
-            var tile = Tiles.Single();
-            var hydroponics = tile.Thing.Property as Hydroponics;
-            
-            
-            
-            return true;
+            Renderer.sprite = GetActualSprite();
         }
 
         public void ConsumeOxygen()
@@ -112,11 +116,32 @@ namespace Assets.Scripts.Objects
             tile.DecreaseOxygen(_oxygenConsumingValue);
             _isOxygenSatisfied = true;
         }
+        
+        public Sprite GetActualSprite()
+        {
+            switch (GrowthStage)
+            {
+                case PlantGrowthStage.Seedling:
+                    return PlantType.Stage1;
+                case PlantGrowthStage.GrowingSprout:
+                    return PlantType.Stage2;
+                case PlantGrowthStage.MaturePlant:
+                    return PlantType.Stage3;
+            }
+
+            return null;
+        }
 
         private void Start()
         {
             Renderer = GetComponent<SpriteRenderer>();
             Durability = 100f;
+        }
+
+        public override void Destroy()
+        {
+            Engine.Plants.Remove(this);
+            Destroy(this.gameObject);
         }
     }
 }

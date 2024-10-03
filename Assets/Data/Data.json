@@ -278,7 +278,7 @@
       "ThingCategory": "Building",
       "PropertyType": "Hydroponics",
       "PropertyParameters": {
-        "SlotsCount": 1,
+        "SlotsCount": 2,
         "RequiredPower": 1
       },
       "Width": 2,

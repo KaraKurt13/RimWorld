@@ -42,6 +42,10 @@ namespace Assets.Scripts.Main
 
             ProduceOxygen();
             Engine.Player.Stats.OxygenTick();
+            foreach (var plant in Engine.Plants)
+            {
+                plant.ConsumeOxygen();
+            }
             _timeTillTick = _basicTimeForTick;
         }
 

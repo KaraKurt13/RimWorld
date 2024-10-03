@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
 using System.Dynamic;
@@ -21,6 +22,16 @@ namespace Assets.Scripts.Objects.Properties
 
         public OxygenProducer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
         {
+        }
+
+        public override void Init()
+        {
+            Find.Engine.OxygenSystem.OxygenProducers.Add(Thing);
+        }
+
+        public override void OnDestroy()
+        {
+            Find.Engine.OxygenSystem.OxygenProducers.Remove(Thing);
         }
     }
 }

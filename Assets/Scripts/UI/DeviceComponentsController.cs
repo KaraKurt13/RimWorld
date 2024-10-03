@@ -13,6 +13,8 @@ namespace Assets.Scripts.UI
 
         public OxygenProducerComponent OxygenProducerComponent;
 
+        public HydroponicsComponent HydroponicsComponent;
+
         public void Init()
         {
             RadarComponent.InitRadarMap();
@@ -28,6 +30,7 @@ namespace Assets.Scripts.UI
             var prop = Engine.Player.InteractedThing.Property as DeviceProperty;
             RadarComponent.ShowIf(prop.DeviceType == DeviceTypeEnum.Radar);
             OxygenProducerComponent.ShowIf(prop.Type == PropertyEnum.OxygenProducer);
+            HydroponicsComponent.ShowIf(prop.Type == PropertyEnum.Hydroponics);
 
             gameObject.SetActive(true);
         }
@@ -36,6 +39,8 @@ namespace Assets.Scripts.UI
         {
             gameObject.SetActive(false);
             RadarComponent.Hide();
+            OxygenProducerComponent.Hide();
+            HydroponicsComponent.Hide();
         }
     }
 }

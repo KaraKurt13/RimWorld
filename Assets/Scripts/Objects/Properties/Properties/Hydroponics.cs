@@ -20,11 +20,6 @@ public class Hydroponics : DeviceProperty, IPowerDevice, IPowerConsumer
 
     public Hydroponics(ExpandoObject parameters, Thing thing) : base(parameters, thing)
     {
-        for (int i = 0; i < SlotsCount; i++)
-        {
-            var tile = thing.Tiles[i];
-            var slot = new HydroponicSlot(tile);
-        }
     }
 
     public void PlantPlants()
@@ -39,5 +34,24 @@ public class Hydroponics : DeviceProperty, IPowerDevice, IPowerConsumer
     {
         var plant = Find.Engine.CreatePlant(slot.Tile, type);
         slot.Plant = plant;
+    }
+
+    public override void Init()
+    {
+        for (int i = 0; i < SlotsCount; i++)
+        {
+            var tile = Thing.Tiles[i];
+            var slot = new HydroponicSlot(tile);
+            Slots.Add(slot);
+        }
+        Debug.Log(Slots.Count);
+    }
+
+    public override void OnDestroy()
+    {
+        foreach (var slot in Slots)
+        {
+            slot.Plant?.Destroy();
+        }
     }
 }

@@ -27,6 +27,11 @@ namespace Assets.Scripts.Objects.Properties
 
         }
 
+        public virtual void OnDestroy()
+        {
+
+        }
+
         public Property(ExpandoObject parameters, Thing thing)
         {
             Thing = thing;
