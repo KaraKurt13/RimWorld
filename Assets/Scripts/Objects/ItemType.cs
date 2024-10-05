@@ -12,6 +12,8 @@ namespace Assets.Scripts.Objects
 
         public ItemTypeEnum Type { get; set; }
 
+        public ItemCategoryTypeEnum Category { get; set; }
+
         public ItemRarity Rarity { get; set; }
 
         public ItemUsageBase Usage { get; set; }

@@ -24,8 +24,8 @@ namespace Assets.Scripts.UI
                 {
                     hydroSlot.PlantIcon.Button.onClick.AddListener(() =>
                     {
-                        hydroponics.SetHydroponicSlot(slot, PlantTypeEnum.Aloe);
-                        hydroSlot.DrawSlot();
+                        ItemPicker.Draw(Input.mousePosition, item => hydroponics.SetHydroponicSlot(slot, PlantTypeEnum.Aloe));
+                        ItemPicker.Hide();
                     });
                 }
             }
