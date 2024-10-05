@@ -64,6 +64,11 @@ public class InputController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            if (ItemPicker.Instance.IsActive)
+            {
+                ItemPicker.Hide();
+                return;
+            }
             Engine.InterfaceController.ResetPrimaryComponent();
         }
 

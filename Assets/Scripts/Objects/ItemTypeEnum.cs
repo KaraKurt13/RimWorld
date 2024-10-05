@@ -8,4 +8,6 @@ public enum ItemTypeEnum
     Stone,
     Metal,
     BasicComponent,
+
+    AloeSeed,
 }

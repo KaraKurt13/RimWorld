@@ -1,4 +1,5 @@
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
@@ -24,8 +25,11 @@ namespace Assets.Scripts.UI
                 {
                     hydroSlot.PlantIcon.Button.onClick.AddListener(() =>
                     {
-                        ItemPicker.Draw(Input.mousePosition, item => hydroponics.SetHydroponicSlot(slot, PlantTypeEnum.Aloe));
-                        ItemPicker.Hide();
+                        ItemPicker.Draw(
+                            Input.mousePosition,
+                            item => hydroponics.SetHydroponicSlot(slot, DataLibrary.SeedToPlant[item.Type.Type]),
+                            i => i.Type.Category == ItemCategoryTypeEnum.Seed
+                            );
                     });
                 }
             }

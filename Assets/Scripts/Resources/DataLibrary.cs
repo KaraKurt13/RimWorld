@@ -55,6 +55,11 @@ public static class DataLibrary
     // UI prefabs
     public static GameObject ItemBorderedIcon;
 
+    public static readonly Dictionary<ItemTypeEnum, PlantTypeEnum> SeedToPlant = new()
+    {
+        { ItemTypeEnum.AloeSeed, PlantTypeEnum.Aloe },
+    };
+
     public static readonly List<PropertyEnum> PropertiesWithContent = new()
     {
         PropertyEnum.MainTerminal,

@@ -44,7 +44,6 @@ public class Hydroponics : DeviceProperty, IPowerDevice, IPowerConsumer
             var slot = new HydroponicSlot(tile);
             Slots.Add(slot);
         }
-        Debug.Log(Slots.Count);
     }
 
     public override void OnDestroy()

@@ -334,6 +334,16 @@
           "Amount": 2
         }
       }
+    },
+    {
+      "Name": "Aloe seed",
+      "Type": "AloeSeed",
+      "Rarity": "Uncommon",
+      "MaxStackCount": 99,
+      "Description": "Seeds of aloe.",
+      "SpritePath": "Sprites/Items/Seeds/AloeSeed",
+      "IsStackable": true,
+      "Category": "Seed"
     }
   ],
   "Plants": [
@@ -496,18 +506,23 @@
   },
   "SpecificStructureContent":{
         "MainStation":{
-            "Items":{
-                "Stone": {
-                    "MinAmount": 2,
-                    "MaxAmount": 4,
-                    "SpawnChance": 1
-                },
-                "BasicComponent": {
-                    "MinAmount": 1,
-                    "MaxAmount": 1,
-                    "SpawnChance": 1
-                }
+          "Items": {
+            "Stone": {
+              "MinAmount": 2,
+              "MaxAmount": 4,
+              "SpawnChance": 1
             },
+            "BasicComponent": {
+              "MinAmount": 1,
+              "MaxAmount": 1,
+              "SpawnChance": 1
+            },
+            "AloeSeed": {
+              "MinAmount": 5,
+              "MaxAmount": 5,
+              "SpawnChance": 1
+            }
+          },
             "Messages": [
                 "Welcoming",
                 "Quest"
