@@ -22,20 +22,6 @@ public class Hydroponics : DeviceProperty, IPowerDevice, IPowerConsumer
     {
     }
 
-    public void PlantPlants()
-    {
-        foreach (var slot in Slots)
-        {
-            SetHydroponicSlot(slot, PlantTypeEnum.Aloe);
-        }
-    }
-
-    public void SetHydroponicSlot(HydroponicSlot slot, PlantTypeEnum type)
-    {
-        var plant = Find.Engine.CreatePlant(slot.Tile, type);
-        slot.Plant = plant;
-    }
-
     public override void Init()
     {
         for (int i = 0; i < SlotsCount; i++)

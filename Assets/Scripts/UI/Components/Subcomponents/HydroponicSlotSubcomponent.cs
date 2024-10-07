@@ -14,6 +14,10 @@ namespace Assets.Scripts.UI
 
         public TextMeshProUGUI PlantName, PlantWitherStatus;
 
+        public Button PlantButton, CollectButton;
+
+        public ItemTypeEnum SelectedSeed = ItemTypeEnum.None;
+
         public Slider GrowthBar;
 
         public void DrawSlot()
@@ -21,17 +25,20 @@ namespace Assets.Scripts.UI
             if (RelatedSlot == null) return;
 
             var plant = RelatedSlot.Plant;
+
+            PlantButton.interactable = false;
+            CollectButton.interactable = false;
+
             if (plant == null)
             {
+                PlantIcon.SetSprite(null);
                 PlantName.text = "None";
                 PlantWitherStatus.text = string.Empty;
                 GrowthBar.value = 0;
                 return;
             }
-
             PlantName.text = plant.PlantType.Name;
             UpdatePlantStatus();
-
         }
 
         private void Update()
@@ -42,11 +49,43 @@ namespace Assets.Scripts.UI
             }
         }
 
+        public void SetSeed(ItemTypeEnum seed)
+        {
+            SelectedSeed = seed;
+            var sprite = DataLibrary.Items[seed].Sprite;
+            PlantIcon.SetSprite(sprite);
+            PlantButton.onClick.RemoveAllListeners();
+            PlantButton.onClick.AddListener(() =>
+            {
+                RelatedSlot.PlantSeed(SelectedSeed);
+                DrawSlot();
+            });
+            PlantButton.interactable = true;
+        }
+
+        private void Refresh()
+        {
+            if (RelatedSlot == null) return;
+        }
+
         private void UpdatePlantStatus()
         {
             var plant = RelatedSlot.Plant;
             PlantIcon.SetSprite(plant.GetActualSprite());
             GrowthBar.value = (float)plant.CurrentGrowthTick / plant.PlantType.GrowthTimeInTicks;
+            if (plant.GrowthStage == PlantGrowthStage.MaturePlant)
+            {
+                CollectButton.interactable = true;
+                CollectButton.onClick.RemoveAllListeners();
+                CollectButton.onClick.AddListener(() =>
+                {
+                    if (RelatedSlot.TryCollectPlant())
+                    {
+                        DrawSlot();
+                        Debug.Log("Collected!");
+                    }
+                });
+            }
             switch (plant.WitherStatus) 
             {
                 case PlantStatus.None:
@@ -62,7 +101,6 @@ namespace Assets.Scripts.UI
                     PlantWitherStatus.color = Color.red;
                     break;
             }
-
         }
     }
 }

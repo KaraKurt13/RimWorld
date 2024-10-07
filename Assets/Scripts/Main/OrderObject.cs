@@ -65,21 +65,18 @@ namespace Assets.Scripts.Main
                         var prop = Object.Property as MineableResource;
                         foreach (var item in prop.ItemDrops)
                         {
-                            var itemDropped = MathHelper.TryChance(item.DropChance);
-                            if (itemDropped)
-                            {
-                                var amount = Random.Range(item.MinAmount, item.MaxAmount + 1);
-                                var tile = Object.Tiles.First();
-                                if (tile.Thing != null)
-                                {
-                                    var newDropTile = tile.GetClosestEmptyTile();
-                                    Engine.CreateDroppedItem(item.Type, amount, newDropTile);
-                                }
-                                else
-                                {
-                                    Engine.CreateDroppedItem(item.Type, amount, tile);
-                                }
+                            var drop = item.GetItemDrop();
+                            if (drop.Value == 0) continue;
 
+                            var tile = Object.Tiles.First();
+                            if (tile.Thing != null)
+                            {
+                                var newDropTile = tile.GetClosestEmptyTile();
+                                Engine.CreateDroppedItem(drop.Key, drop.Value, newDropTile);
+                            }
+                            else
+                            {
+                                Engine.CreateDroppedItem(drop.Key, drop.Value, tile);
                             }
                         }
                         Object.Destroy();

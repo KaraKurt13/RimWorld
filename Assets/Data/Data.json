@@ -351,7 +351,15 @@
       "Name": "Aloe",
       "Description": "Healing",
       "Type": "Aloe",
-      "GrowthTimeInSeconds": 60
+      "GrowthTimeInSeconds": 15,
+      "Drop": [
+        {
+          "Type": "Stone",
+          "MinAmount": 1,
+          "MaxAmount": 3,
+          "DropChance": 1
+        }
+      ]
     },
   ],
   "Biomes": [

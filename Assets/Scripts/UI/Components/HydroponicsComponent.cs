@@ -27,7 +27,7 @@ namespace Assets.Scripts.UI
                     {
                         ItemPicker.Draw(
                             Input.mousePosition,
-                            item => hydroponics.SetHydroponicSlot(slot, DataLibrary.SeedToPlant[item.Type.Type]),
+                            item => hydroSlot.SetSeed(item.Type.Type),
                             i => i.Type.Category == ItemCategoryTypeEnum.Seed
                             );
                     });
