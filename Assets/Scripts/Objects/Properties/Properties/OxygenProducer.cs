@@ -12,9 +12,29 @@ namespace Assets.Scripts.Objects.Properties
 
         public float MaxProduceValue { get; private set; }
 
-        public float CurrentProduceValue { get; set; } = 0;
+        public float SetProduceValue { get; set; }
 
-        public float RequiredPower { get; set; }
+        public float CurrentProduceValue 
+        { 
+            get
+            {
+                if (!IsOn) return 0;
+                return SetProduceValue;
+            }
+        }
+
+        private float _requiredPower;
+        public float RequiredPower 
+        {
+            get
+            {
+                return _requiredPower * (CurrentProduceValue / MaxProduceValue);
+            }
+            set
+            {
+                _requiredPower = value;
+            }
+        }
 
         public bool IsPowered { get; set; } = false;
 

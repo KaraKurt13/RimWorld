@@ -106,12 +106,12 @@ namespace Assets.Scripts.UI
             var powerGenerators = network.PowerGenerators;
             var powerContainers = network.PowerContainers;
 
-            UpdatePoweGraph();
+            UpdatePowerGraph();
             foreach (var powerGenerator in powerGenerators)
             {
                 var generator = Instantiate(PowerDevicePrefab, PowerGenerators).GetComponent<PowerDevicePrefab>();
                 generator.Name.text = powerGenerator.Thing.Type.Name;
-                generator.AdditionalInfo.text = $"G: {powerGenerator.GetCurrentGenerationPerSecond()}W/s ";
+                generator.AdditionalInfo.text = $"G: {powerGenerator.GetCurrentGenerationPerSecond():F1}W/s ";
 
                 if (powerGenerator is IPowerControllable generatorControl) InitPowerToggle(generator.ToggleButton, generatorControl);
                 else generator.ToggleButton.DisableBothButtons();
@@ -123,7 +123,7 @@ namespace Assets.Scripts.UI
                 var consumer = Instantiate(PowerDevicePrefab, PowerConsumers).GetComponent<PowerDevicePrefab>();
                 var property = powerConsumer as Property;
                 consumer.Name.text = property.Thing.Type.Name;
-                consumer.AdditionalInfo.text = $"G: {powerConsumer.RequiredPower}W/s ";
+                consumer.AdditionalInfo.text = $"G: {powerConsumer.RequiredPower:F1}W/s ";
 
                 if (powerConsumer is IPowerControllable control) InitPowerToggle(consumer.ToggleButton, control);
                 else consumer.ToggleButton.DisableBothButtons();
@@ -144,23 +144,23 @@ namespace Assets.Scripts.UI
 
         private void InitPowerToggle(ToggleButton button, IPowerControllable control)
         {
-            button.SetState(!control.IsOn);
+            button.SetState(control.IsOn);
             button.On.onClick.AddListener(() =>
             {
-                control.TurnOn();
+                control.TurnOff();
                 button.SetState(false);
             });
 
             button.Off.onClick.AddListener(() =>
             {
-                control.TurnOff();
+                control.TurnOn();
                 button.SetState(true);
             });
         }
 
         private void UpdatePowerSection()
         {
-            UpdatePoweGraph();
+            UpdatePowerGraph();
             foreach (var consumer in _powerConsumers)
             {
                 var prefab = consumer.Item1;
@@ -187,7 +187,7 @@ namespace Assets.Scripts.UI
             }
         }
 
-        private void UpdatePoweGraph()
+        private void UpdatePowerGraph()
         {
             var network = _terminal.GetConnectedNetwork();
             _builder.Clear();

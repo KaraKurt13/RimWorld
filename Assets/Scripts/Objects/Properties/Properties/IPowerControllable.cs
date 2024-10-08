@@ -8,12 +8,12 @@ namespace Assets.Scripts.Objects.Properties
     {
         public bool IsOn { get; set; }
 
-        public void TurnOn()
+        public virtual void TurnOn()
         {
             IsOn = true;
         }
 
-        public void TurnOff()
+        public virtual void TurnOff()
         {
             IsOn = false;
         }

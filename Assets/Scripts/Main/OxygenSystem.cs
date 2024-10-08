@@ -55,6 +55,7 @@ namespace Assets.Scripts.Main
             {
                 if (building.Tiles.Any(t => t.RelatedRoom == null)) return;
                 var property = building.Property as OxygenProducer;
+                if (!property.IsPowered || !property.IsOn) continue;
                 var produceValue = property.CurrentProduceValue;
                 var tiles = building.Tiles;
 
