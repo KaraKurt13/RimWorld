@@ -15,6 +15,6 @@ public static class EventManager
 
     public static class InventoryEvent
     {
-        public static UnityEvent<ItemTypeEnum, int> ItemPickedUp = new UnityEvent<ItemTypeEnum, int>();      
+        public static UnityEvent<ItemTypeEnum, int> ItemPickedUp = new UnityEvent<ItemTypeEnum, int>();
     }
 }
