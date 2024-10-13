@@ -1,3 +1,5 @@
+using Assets.Scripts.Helpers;
+using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
 using System.Linq;
 using TMPro;
@@ -23,6 +25,8 @@ public class DebugUI : MonoBehaviour
     public Transform RoomSelection, OxygenTiles;
 
     public GameObject RoomWallSelectionPrefab, RoomTileSelectionPrefab, OxygenPrefab;
+
+    public TextMeshProUGUI DebugText;
 
     private void Start()
     {
@@ -92,6 +96,7 @@ public class DebugUI : MonoBehaviour
 
     private void Update()
     {
+        DebugText.text = $"Next event: {Find.EventSystem.TicksForNextEvent / TimeController.TicksPerSecond} sec.";
         var mousePos = Input.mousePosition;
         mousePos.z = Camera.main.transform.position.z * -1;
         var position = Camera.main.ScreenToWorldPoint(mousePos);

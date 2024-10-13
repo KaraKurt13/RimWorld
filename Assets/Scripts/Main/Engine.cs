@@ -1,5 +1,6 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
+using Assets.Scripts.Main.Events;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
@@ -25,6 +26,8 @@ public class Engine : MonoBehaviour
 
     public ConstructionSystem ConstructionSystem;
 
+    public GameEventSystem EventSystem;
+
     public TimeController TimeController;
 
     public VisionController VisionController;
@@ -42,6 +45,8 @@ public class Engine : MonoBehaviour
         Find.Engine = this;
         Find.TimeController = TimeController;
         Find.Player = Player;
+        EventSystem = new GameEventSystem();
+        Find.EventSystem = EventSystem;
     }
 
     private void Init()
@@ -62,6 +67,7 @@ public class Engine : MonoBehaviour
         Player.Init();
         InterfaceController.Init();
         VisionController.UpdatePlayerVision();
+        Find.EventSystem.ExecuteStartEvents();
     }
 
     public void TimeOfDayUpdate(TimeOfDay time)
@@ -76,6 +82,7 @@ public class Engine : MonoBehaviour
 
     private void FixedUpdate()
     {
+        EventSystem.Tick();
         OxygenSystem.Tick();
         foreach (var network in PowerNetworks) network.Tick();
     }
