@@ -26,6 +26,8 @@ namespace Assets.Scripts.UI
         public ActionBarComponent ActionBarComponent;
         public CraftingStationComponent CraftingStationComponent;
 
+        public EventMessagesComponent EventMessagesComponent;
+
         public PrimaryInterfaceComponentEnum CurrentPrimaryComponent;
 
         public void NotifyChange()

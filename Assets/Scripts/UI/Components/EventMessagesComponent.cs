@@ -1,4 +1,5 @@
 using Assets.Scripts.Main.Events;
+using Assets.Scripts.UI.Subcomponents;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +14,8 @@ namespace Assets.Scripts.UI
 
         public void DrawEventMessage(EventBase gameEvent)
         {
-
+            var message = Instantiate(MessagePrefab, MessagesContainer).GetComponent<EventMessageSubcomponent>();
+            message.SetEventDangerColor(gameEvent.DangerLevel);
         }
     }
 }

@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,7 +22,10 @@ namespace Assets.Scripts.Main.Events
 
         public void ExecuteStartEvents()
         {
-
+            var start1 = new WeatherConditionsChangeEvent();
+            var start2 = new FallingDebrisEvent();
+            start1.Execute();
+            start2.Execute();
         }
 
         public void ExecuteEvent(EventBase gameEvent)

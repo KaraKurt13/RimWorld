@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Assets.Scripts.Main.Events
         public override void Execute()
         {
             Debug.Log("Weather change!");
+            Find.InterfaceController.EventMessagesComponent.DrawEventMessage(this);
         }
     }
 }

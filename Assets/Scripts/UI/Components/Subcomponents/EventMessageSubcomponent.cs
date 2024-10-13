@@ -20,16 +20,16 @@ namespace Assets.Scripts.UI.Subcomponents
                     Image.color = Color.white;
                     break;
                 case EventDangerLevel.Caution:
-                    Image.color = new Color(231, 213, 125);
+                    Image.color = new Color32(231, 213, 125, 255);
                     break;
                 case EventDangerLevel.Dangerous:
-                    Image.color = new Color(251, 139, 46);
+                    Image.color = new Color(251, 139, 46, 255);
                     break;
                 case EventDangerLevel.Critical:
-                    Image.color = new Color(219, 67, 46);
+                    Image.color = new Color(219, 67, 46, 255);
                     break;
                 case EventDangerLevel.Catastrophic:
-                    Image.color = new Color(49, 37, 36);
+                    Image.color = new Color(49, 37, 36, 255);
                     break;
             }
         }

@@ -1,5 +1,6 @@
 using Assets.Scripts.Main;
 using Assets.Scripts.Main.Events;
+using Assets.Scripts.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,5 +18,7 @@ namespace Assets.Scripts.Helpers
         public static WorldTile CurrentWorld;
 
         public static GameEventSystem EventSystem;
+
+        public static InterfaceController InterfaceController;
     }
 }

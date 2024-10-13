@@ -44,6 +44,7 @@ public class Engine : MonoBehaviour
     {
         Find.Engine = this;
         Find.TimeController = TimeController;
+        Find.InterfaceController = InterfaceController;
         Find.Player = Player;
         EventSystem = new GameEventSystem();
         Find.EventSystem = EventSystem;

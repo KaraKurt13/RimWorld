@@ -20050,6 +20050,7 @@ MonoBehaviour:
   PlayerStatsComponent: {fileID: 1343764011}
   ActionBarComponent: {fileID: 1795146241}
   CraftingStationComponent: {fileID: 474501580}
+  EventMessagesComponent: {fileID: 2106724482}
   CurrentPrimaryComponent: 0
 --- !u!114 &2029991742
 MonoBehaviour:
