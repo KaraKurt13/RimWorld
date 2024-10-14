@@ -26,6 +26,7 @@ namespace Assets.Scripts.Main.Events
             var start2 = new FallingDebrisEvent();
             start1.Execute();
             start2.Execute();
+            TicksForNextEvent = GetRandomEventInterval();
         }
 
         public void ExecuteEvent(EventBase gameEvent)

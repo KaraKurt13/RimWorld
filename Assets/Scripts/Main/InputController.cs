@@ -69,6 +69,11 @@ public class InputController : MonoBehaviour
                 ItemPicker.Hide();
                 return;
             }
+            if (InspectWindow.Instance.IsActive)
+            {
+                InspectWindow.Instance.Hide();
+                return;
+            }
             Engine.InterfaceController.ResetPrimaryComponent();
         }
 

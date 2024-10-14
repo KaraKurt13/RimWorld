@@ -16,6 +16,11 @@ namespace Assets.Scripts.UI
         {
             var message = Instantiate(MessagePrefab, MessagesContainer).GetComponent<EventMessageSubcomponent>();
             message.SetEventDangerColor(gameEvent.DangerLevel);
+            message.Button.onClick.AddListener(() => 
+            {
+                InspectWindow.Instance.Draw(gameEvent.Name, gameEvent.Type.ToString(), "", gameEvent.EventTile);
+                Destroy(message.gameObject);
+            });
         }
     }
 }
