@@ -28,6 +28,8 @@ public class Engine : MonoBehaviour
 
     public GameEventSystem EventSystem;
 
+    public WeatherSystem WeatherSystem;
+
     public TimeController TimeController;
 
     public VisionController VisionController;
@@ -47,7 +49,9 @@ public class Engine : MonoBehaviour
         Find.InterfaceController = InterfaceController;
         Find.Player = Player;
         EventSystem = new GameEventSystem();
+        WeatherSystem = new WeatherSystem();
         Find.EventSystem = EventSystem;
+        Find.WeatherSystem = WeatherSystem;
     }
 
     private void Init()

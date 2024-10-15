@@ -13,7 +13,7 @@ namespace Assets.Scripts.Main
 
         public Light2D GlobalLight;
 
-        public TextMeshProUGUI TimeText; // Temp, later add special component
+        public TextMeshProUGUI TimeText, WeatherText; // Temp, later add special component
 
         public static int TicksPerSecond = 50, TicksPerGameHour = TicksPerSecond * 60;
 
