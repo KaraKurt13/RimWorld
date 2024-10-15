@@ -49,9 +49,16 @@ public class Engine : MonoBehaviour
         Find.InterfaceController = InterfaceController;
         Find.Player = Player;
         EventSystem = new GameEventSystem();
-        WeatherSystem = new WeatherSystem();
         Find.EventSystem = EventSystem;
         Find.WeatherSystem = WeatherSystem;
+        WeatherSystem.SetWeather(WeatherTypeEnum.Rain);
+        StartCoroutine(TempCor());
+    }
+
+    private IEnumerator TempCor()
+    {
+        yield return new WaitForSeconds(5);
+        WeatherSystem.SetWeather(WeatherTypeEnum.Snow);
     }
 
     private void Init()
