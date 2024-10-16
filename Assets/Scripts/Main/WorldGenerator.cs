@@ -32,6 +32,7 @@ public static class WorldGenerator
         var width = WorldSettings.MapWidth;
         var height = WorldSettings.MapHeight;
         _currentWorld.Tiles = new TileGenerationData[width, height];
+        _currentWorld.BiomeType = biomeType;
         var biomeSettings = DataLibrary.Biomes[biomeType];
 
         var groundMatrix = NoiseHelper.GeneratePerlinNoise(width, height, _currentWorld.TerrainType, seed);

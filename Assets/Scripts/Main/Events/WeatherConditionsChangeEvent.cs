@@ -1,6 +1,7 @@
 using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,10 +15,17 @@ namespace Assets.Scripts.Main.Events
 
         public override EventDangerLevel DangerLevel => EventDangerLevel.Caution;
 
+        public WeatherTypeEnum EventWeather;
+
         public override void Execute()
         {
-            Debug.Log("Weather change!");
+            Find.WeatherSystem.SetWeather(EventWeather);
             Find.InterfaceController.EventMessagesComponent.DrawEventMessage(this);
+        }
+
+        public WeatherConditionsChangeEvent(WeatherTypeEnum weather)
+        {
+            EventWeather = weather;
         }
     }
 }

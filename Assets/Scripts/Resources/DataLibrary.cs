@@ -1,3 +1,4 @@
+using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
@@ -38,6 +39,8 @@ public static class DataLibrary
     public static Dictionary<ItemTypeEnum, ItemType> Items = new();
 
     public static Dictionary<PlantTypeEnum, PlantType> Plants = new();
+
+    public static Dictionary<WeatherTypeEnum, WeatherType> WeatherTypes = new();
 
     public static Dictionary<BiomeTypeEnum, Biome> Biomes = new();
 
@@ -213,6 +216,7 @@ public static class DataLibrary
         Messages = JsonDataReader.DeserializeObjects<MessageTypeEnum, List<Message>>("Messages");
         SpecificStructureContent = JsonDataReader.DeserializeObjects<StructureTypeEnum, StructureContentData>("SpecificStructureContent");
         OverallStructureContent = JsonDataReader.DeserializeObjects<StructureCategoryEnum, StructureContentData>("OverallStructureContent");
+        WeatherTypes = JsonDataReader.DeserializeObjects<WeatherTypeEnum, WeatherType>("Weathers");
 
         foreach (var item in Items.Values)
         {

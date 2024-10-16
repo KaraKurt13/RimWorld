@@ -51,7 +51,6 @@ namespace Assets.Scripts.Main
 
                 if (hit.collider != null)
                 {
-                    //Debug.DrawLine(pos, tile.Center, Color.red, 3f);
                     if (tile.Visibility == TileVisibility.Visible)
                     {
                         tile.SetVisibility(TileVisibility.Fog);
@@ -67,7 +66,7 @@ namespace Assets.Scripts.Main
                     }
                     continue;
                 }
-                Debug.DrawLine(pos, tile.Center, Color.green, 3f);
+
                 tile.SetVisibility(TileVisibility.Visible);
                 visibleTiles.Add(tile);
                 FogTilemap.SetTile(new Vector3Int(tile.X, tile.Y), null);

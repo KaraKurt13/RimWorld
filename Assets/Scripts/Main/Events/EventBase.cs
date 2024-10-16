@@ -15,5 +15,10 @@ namespace Assets.Scripts.Main.Events
         public Tile EventTile { get; protected set; }
 
         public abstract void Execute();
+
+        public virtual string GetDescription()
+        {
+            return "Description";
+        }
     }
 }

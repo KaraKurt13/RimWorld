@@ -12,6 +12,7 @@ using UnityEngine.Video;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Objects.Content;
+using Assets.Scripts.Main.Modifiers;
 
 public class WorldTile
 {
@@ -20,6 +21,10 @@ public class WorldTile
     private Tile[,] Tiles;
 
     private Chunk[,] ChunksArray;
+
+    public List<WorldTileModifierBase> Modifiers;
+
+    public WorldTileStats Stats;
 
     public List<Chunk> Chunks = new();
 
@@ -92,8 +97,10 @@ public class WorldTile
         Width = WorldSettings.MapWidth;
         Height = WorldSettings.MapHeight;
         Tiles = new Tile[Width, Height];
+        Stats = new WorldTileStats();
 
         var worldTileData = GameManager.CurrentWorldTile;
+        BiomeType = GameManager.CurrentWorldTile.BiomeType;
         PlaceGroundTiles(worldTileData);
         InitChunks();
         PlaceObjects(worldTileData);

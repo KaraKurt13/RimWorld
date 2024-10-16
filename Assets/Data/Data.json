@@ -493,6 +493,27 @@
       ]
     }
   ],
+  "Weathers": [
+    {
+      "Name": "Sunny",
+      "Type": "Sunny"
+    },
+    {
+      "Name": "Snow",
+      "Type": "Snow",
+      "ParticlesType": "Snow",
+      "Requirements": {
+        "PossibleBiomes": [
+          "IcyWasteland"
+        ]
+      }
+    },
+    {
+      "Name": "Rain",
+      "Type": "Rain",
+      "ParticlesType": "Rain"
+    }
+  ],
   "Messages": {
         "Welcoming":[
             {

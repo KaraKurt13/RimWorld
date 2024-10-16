@@ -2,17 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WorldTileModifierBase : MonoBehaviour
+namespace Assets.Scripts.Main.Modifiers
 {
-    // Start is called before the first frame update
-    void Start()
+    public abstract class WorldTileModifierBase
     {
-        
-    }
+        public abstract void Apply(WorldTileStats tileStats);
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public abstract void Unapply(WorldTileStats tileStats);
     }
 }

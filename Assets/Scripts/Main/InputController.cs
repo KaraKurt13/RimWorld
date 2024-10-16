@@ -92,7 +92,6 @@ public class InputController : MonoBehaviour
     {
         Vector2 playerPos = Player.transform.position;
         var linecastEnd = playerPos + Constants.TileSize * _lastDirection;
-        Debug.DrawLine(playerPos, linecastEnd, Color.red, 5f);
         var hits = Physics2D.LinecastAll(playerPos, linecastEnd, _ignoreInteractionMask);
 
         if (hits.Length != 0 && hits.Any(t => t.collider.tag.Equals("InteractibleObject")))

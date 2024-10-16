@@ -51,14 +51,7 @@ public class Engine : MonoBehaviour
         EventSystem = new GameEventSystem();
         Find.EventSystem = EventSystem;
         Find.WeatherSystem = WeatherSystem;
-        WeatherSystem.SetWeather(WeatherTypeEnum.Rain);
-        StartCoroutine(TempCor());
-    }
-
-    private IEnumerator TempCor()
-    {
-        yield return new WaitForSeconds(5);
-        WeatherSystem.SetWeather(WeatherTypeEnum.Snow);
+        WeatherSystem.Init();
     }
 
     private void Init()
@@ -94,6 +87,7 @@ public class Engine : MonoBehaviour
 
     private void FixedUpdate()
     {
+        WeatherSystem.Tick();
         EventSystem.Tick();
         OxygenSystem.Tick();
         foreach (var network in PowerNetworks) network.Tick();

@@ -1,77 +1,80 @@
+using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Assets.Scripts.Main
 {
     public class WeatherSystem : MonoBehaviour
     {
-        public WeatherTypeEnum CurrentWeather { get; private set; }
+        public WeatherType CurrentWeather { get; private set; }
 
-        public ParticleSystem RainParticles, SnowParticles;
+        public ParticleSystem RainParticles, SnowParticles, FogParticles;
+
+        private Dictionary<WeatherParticlesType, ParticleSystem> _weatherParticles;
+
+        private void Awake()
+        {
+            _weatherParticles = new()
+            {
+                { WeatherParticlesType.Rain, RainParticles },
+                { WeatherParticlesType.Snow, SnowParticles },
+                { WeatherParticlesType.Fog, FogParticles },
+            };
+        }
+
+        public int TicksForNextWeatherUpdate = 1;
+        private int _minTicksForWeatherUpdate = TimeController.TicksPerGameHour * 24, _maxTicksForWeatherUpdate = TimeController.TicksPerGameHour * 96;
+
+        public void Tick()
+        {
+            TicksForNextWeatherUpdate--;
+            if (TicksForNextWeatherUpdate <= 0)
+            {
+                UpdateWeather();
+                TicksForNextWeatherUpdate = Random.Range(_minTicksForWeatherUpdate, _maxTicksForWeatherUpdate);
+            }
+        }
+
+        public void Init()
+        {
+            CurrentWeather = DataLibrary.WeatherTypes[WeatherTypeEnum.Sunny];
+            TicksForNextWeatherUpdate = Random.Range(_minTicksForWeatherUpdate, _maxTicksForWeatherUpdate);
+        }
+
+        private void UpdateWeather()
+        {
+            var possibleWeathers = DataLibrary.WeatherTypes.Values
+                .Where(t => t.Requirements == null || t.Requirements.IsFulfilled())
+                .ToList();
+            var newWeather = possibleWeathers.Random();
+            SetWeather(newWeather.Type);
+        }
 
         public void SetWeather(WeatherTypeEnum weather)
         {
-            if (weather == CurrentWeather) return;
-
-            var currentSystem = GetActualParticleSystem();
-            if (currentSystem != null)
+            if (weather == CurrentWeather?.Type) return;
+            if (_weatherParticles.TryGetValue(CurrentWeather.ParticlesType, out var currentSystem))
             {
                 StartCoroutine(StopParticleSystem(currentSystem));
             }
-            CurrentWeather = weather;
+            CurrentWeather = DataLibrary.WeatherTypes[weather];
             UpdateWeatherParticles();
         }
 
         private void UpdateWeatherParticles()
         {
-            switch (CurrentWeather)
-            {
-                case WeatherTypeEnum.Sunny:
-                    DisableAllParticles();
-                    break;
-                case WeatherTypeEnum.Cloudy:
-                    break;
-                case WeatherTypeEnum.Rain:
-                    RainParticles.gameObject.SetActive(true);
-                    RainParticles.Play();
-                    break;
-                case WeatherTypeEnum.Storm:
-                    RainParticles.gameObject.SetActive(true);
-                    RainParticles.Play();
-                    break;
-                case WeatherTypeEnum.Snow:
-                    SnowParticles.gameObject.SetActive(true);
-                    SnowParticles.Play();
-                    break;
-                case WeatherTypeEnum.SnowStorm:
-                    SnowParticles.gameObject.SetActive(true);
-                    SnowParticles.Play();
-                    break;
-                case WeatherTypeEnum.Fog:
-                    break;
-            }
-        }
-
-        private ParticleSystem GetActualParticleSystem()
-        {
-            switch (CurrentWeather)
-            {
-                case WeatherTypeEnum.Rain:
-                    return RainParticles;
-                case WeatherTypeEnum.Storm:
-                    return RainParticles;
-                case WeatherTypeEnum.Snow:
-                    return SnowParticles;
-                case WeatherTypeEnum.SnowStorm:
-                    return SnowParticles;
-            }
-            return null;
+            if (!_weatherParticles.TryGetValue(CurrentWeather.ParticlesType, out var particleSystem)) return;
+            particleSystem.Play();
+            particleSystem.gameObject.SetActive(true);
         }
 
         private void DisableAllParticles()
         {
+            RainParticles.Stop();
             RainParticles.gameObject.SetActive(false);
+            SnowParticles.Stop();
             SnowParticles.gameObject.SetActive(false);
         }
 
