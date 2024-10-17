@@ -55,11 +55,13 @@ namespace Assets.Scripts.Main
         public void SetWeather(WeatherTypeEnum weather)
         {
             if (weather == CurrentWeather?.Type) return;
+            CurrentWeather.Modifiers?.Unapply();
             if (_weatherParticles.TryGetValue(CurrentWeather.ParticlesType, out var currentSystem))
             {
                 StartCoroutine(StopParticleSystem(currentSystem));
             }
             CurrentWeather = DataLibrary.WeatherTypes[weather];
+            CurrentWeather.Modifiers?.Apply();
             UpdateWeatherParticles();
         }
 

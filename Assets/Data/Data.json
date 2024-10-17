@@ -496,7 +496,11 @@
   "Weathers": [
     {
       "Name": "Sunny",
-      "Type": "Sunny"
+      "Type": "Sunny",
+      "Modifiers": {
+        "SunPower": 1,
+        "Temperature": 2
+      },
     },
     {
       "Name": "Snow",
@@ -506,12 +510,23 @@
         "PossibleBiomes": [
           "IcyWasteland"
         ]
-      }
+      },
+      "Modifiers": {
+        "SunPower": -0.5,
+        "Winpower": 0.5
+      },
+      "IsRainy": true
     },
     {
       "Name": "Rain",
       "Type": "Rain",
-      "ParticlesType": "Rain"
+      "ParticlesType": "Rain",
+      "Modifiers": {
+        "SunPower": -0.3,
+        "Winpower": 1,
+        "Temperature": -5
+      },
+      "IsRainy": true
     }
   ],
   "Messages": {

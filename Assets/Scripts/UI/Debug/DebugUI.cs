@@ -15,6 +15,8 @@ public class DebugUI : MonoBehaviour
 
     public Button ChunkDisplay, RoomDisplay, OxygenDisplay, WiresDisplay, Destruction, WallConstruction, WiresConstruction, WiresDestruction;
 
+    public Button Fog, Rain, Snow, Sunny;
+
     public GameObject WiresLayer;
 
     public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false, _wallConstruction = false, _oxygen = false
@@ -39,6 +41,10 @@ public class DebugUI : MonoBehaviour
         WiresDisplay.GetComponent<Image>().color = Color.red;
         WiresConstruction.GetComponent<Image>().color = Color.red;
         WiresDestruction.GetComponent<Image>().color = Color.red;
+        Fog.onClick.AddListener(() => Find.WeatherSystem.SetWeather(WeatherTypeEnum.Fog));
+        Rain.onClick.AddListener(() => Find.WeatherSystem.SetWeather(WeatherTypeEnum.Rain));
+        Snow.onClick.AddListener(() => Find.WeatherSystem.SetWeather(WeatherTypeEnum.Snow));
+        Sunny.onClick.AddListener(() => Find.WeatherSystem.SetWeather(WeatherTypeEnum.Sunny));
     }
 
     public void ToggleDebugWindow()

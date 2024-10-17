@@ -6,8 +6,8 @@ namespace Assets.Scripts.Main.Modifiers
 {
     public abstract class WorldTileModifierBase
     {
-        public abstract void Apply(WorldTileStats tileStats);
+        public abstract void Apply();
 
-        public abstract void Unapply(WorldTileStats tileStats);
+        public abstract void Unapply();
     }
 }

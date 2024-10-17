@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Main.Modifiers;
 using System.Collections;
 using System.Collections.Generic;
@@ -5,25 +6,26 @@ using UnityEngine;
 
 public class WeatherModifiers : WorldTileModifierBase
 {
-    public float SunPower { get; set; }
-    
-    public float WindPower { get; set; }
+    public float SunPower { get; set; } = 0;
 
-    public float Humidity { get; set; }
+    public float WindPower { get; set; } = 0;
 
-    public float Temperature { get; set; }
+    public float Humidity { get; set; } = 0;
 
-    public override void Apply(WorldTileStats tileStats)
+    public float Temperature { get; set; } = 0;
+
+    public override void Apply()
     {
+        var tileStats = Find.CurrentWorld.Stats;
         tileStats.SunPower += SunPower;
         tileStats.WindPower += WindPower;
         tileStats.Humidity += Humidity;
         tileStats.Temperature += Temperature;
-    
     }
 
-    public override void Unapply(WorldTileStats tileStats)
+    public override void Unapply()
     {
+        var tileStats = Find.CurrentWorld.Stats;
         tileStats.SunPower -= SunPower;
         tileStats.WindPower -= WindPower;
         tileStats.Humidity -= Humidity;

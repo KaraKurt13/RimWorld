@@ -4,6 +4,8 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using TMPro;
+using Assets.Scripts.Helpers;
+using System.Text;
 
 namespace Assets.Scripts.Main
 {
@@ -73,7 +75,24 @@ namespace Assets.Scripts.Main
             if (TimeOfDayChanged()) Engine.TimeOfDayUpdate(CurrentTimeOfDay);
             LightColorUpdate();
             TimeText.text = GetTimeString();
+            UpdateWeatherStats();
         }
+
+        //temp
+        StringBuilder _builder = new();
+        private void UpdateWeatherStats()
+        {
+            var stats = Find.CurrentWorld.Stats;
+            _builder.Clear();
+            _builder.AppendLine($"Weather: {Find.WeatherSystem.CurrentWeather.Name}");
+            _builder.AppendLine($"Sun power: {stats.SunPower}");
+            _builder.AppendLine($"Wind power: {stats.WindPower}");
+            _builder.AppendLine($"Humidity: {stats.Humidity}");
+            _builder.AppendLine($"Temperature: {stats.Temperature}");
+            _builder.AppendLine($"Rainy: {Find.WeatherSystem.CurrentWeather.IsRainy}");
+            WeatherText.text = _builder.ToString();
+            
+        } 
 
         public string GetTimeString()
         {

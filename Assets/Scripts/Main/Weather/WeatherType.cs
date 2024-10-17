@@ -7,11 +7,7 @@ public class WeatherType
 {
     public string Name { get; set; }
 
-    public float SunModifier { get; set; }
-
-    public float TemperatureModifier { get; set; }
-
-    public float WindSpeed { get; set; }
+    public WeatherModifiers Modifiers { get; set;}
 
     public WeatherTypeEnum Type { get; set; }
 
