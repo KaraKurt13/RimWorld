@@ -18,7 +18,7 @@ namespace Assets.Scripts.UI
             message.SetEventDangerColor(gameEvent.DangerLevel);
             message.Button.onClick.AddListener(() => 
             {
-                InspectWindow.Instance.Draw(gameEvent.Name, gameEvent.Type.ToString(), "", gameEvent.EventTile);
+                InspectWindow.Instance.Draw(gameEvent.Name, gameEvent.GetDescription(), "", gameEvent.EventTile);
                 Destroy(message.gameObject);
             });
         }

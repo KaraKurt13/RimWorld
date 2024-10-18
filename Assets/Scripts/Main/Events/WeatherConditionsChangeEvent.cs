@@ -15,6 +15,8 @@ namespace Assets.Scripts.Main.Events
 
         public override EventDangerLevel DangerLevel => EventDangerLevel.Caution;
 
+        public override string Description => $"Unknown satelite changed weather in your region. It's {0} now!";
+
         public WeatherTypeEnum EventWeather;
 
         public override void Execute()
@@ -26,6 +28,11 @@ namespace Assets.Scripts.Main.Events
         public WeatherConditionsChangeEvent(WeatherTypeEnum weather)
         {
             EventWeather = weather;
+        }
+
+        public override string GetDescription()
+        {
+            return string.Format(Description, EventWeather);
         }
     }
 }

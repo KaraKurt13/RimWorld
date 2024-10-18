@@ -8,6 +8,8 @@ namespace Assets.Scripts.Main.Events
     {
         public abstract string Name { get; }
 
+        public abstract string Description { get; }
+
         public abstract EventTypeEnum Type { get; }
 
         public abstract EventDangerLevel DangerLevel { get; }
@@ -16,9 +18,6 @@ namespace Assets.Scripts.Main.Events
 
         public abstract void Execute();
 
-        public virtual string GetDescription()
-        {
-            return "Description";
-        }
+        public abstract string GetDescription();
     }
 }

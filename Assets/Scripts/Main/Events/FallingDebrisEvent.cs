@@ -13,10 +13,16 @@ namespace Assets.Scripts.Main.Events
 
         public override EventDangerLevel DangerLevel => EventDangerLevel.Safe;
 
+        public override string Description => "{0} has begun! Arounr {1} felt in your region.";
+
         public override void Execute()
         {
-            Debug.Log("Falling debris!");
             Find.InterfaceController.EventMessagesComponent.DrawEventMessage(this);
+        }
+
+        public override string GetDescription()
+        {
+            return string.Format(Description, Name, 5);
         }
     }
 }
