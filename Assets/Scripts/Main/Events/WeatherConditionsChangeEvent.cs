@@ -15,7 +15,7 @@ namespace Assets.Scripts.Main.Events
 
         public override EventDangerLevel DangerLevel => EventDangerLevel.Caution;
 
-        public override string Description => $"Unknown satelite changed weather in your region. It's {0} now!";
+        public override string Description => "Unknown satelite changed weather in your region. It's {0} now!";
 
         public WeatherTypeEnum EventWeather;
 
