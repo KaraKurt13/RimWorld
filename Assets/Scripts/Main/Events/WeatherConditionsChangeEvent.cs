@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Main.Events
 {
-    public class WeatherConditionsChangeEvent : EventBase
+    public class WeatherConditionsChangeEvent : ContinuousEvent
     {
         public override string Name => "Weather change";
 
@@ -16,6 +16,10 @@ namespace Assets.Scripts.Main.Events
         public override EventDangerLevel DangerLevel => EventDangerLevel.Caution;
 
         public override string Description => "Unknown satelite changed weather in your region. It's {0} now!";
+
+        protected override int _minDuration => TimeController.TicksPerGameHour * 6;
+
+        protected override int _maxDuration => TimeController.TicksPerGameHour * 72;
 
         public WeatherTypeEnum EventWeather;
 
@@ -28,6 +32,7 @@ namespace Assets.Scripts.Main.Events
         public WeatherConditionsChangeEvent(WeatherTypeEnum weather)
         {
             EventWeather = weather;
+            Debug.Log(Duration);
         }
 
         public override string GetDescription()

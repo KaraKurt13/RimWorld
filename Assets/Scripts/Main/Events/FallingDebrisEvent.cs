@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Main.Events
 {
-    public class FallingDebrisEvent : EventBase
+    public class FallingDebrisEvent : InstantEvent
     {
         public override string Name => "Falling debris";
 

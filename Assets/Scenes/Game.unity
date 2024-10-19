@@ -18906,8 +18906,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1174971747
-  m_SortingLayer: 8
+  m_SortingLayerID: 504280439
+  m_SortingLayer: 7
   m_SortingOrder: 59
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -26913,8 +26913,8 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1174971747
-  m_SortingLayer: 8
+  m_SortingLayerID: 504280439
+  m_SortingLayer: 7
   m_SortingOrder: 59
   m_RenderMode: 0
   m_MeshDistribution: 0

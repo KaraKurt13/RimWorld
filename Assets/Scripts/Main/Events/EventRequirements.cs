@@ -1,18 +1,18 @@
+using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EventRequirements : MonoBehaviour
+public class EventRequirements : RequirementBase
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public int AgressivityLevel { get; }
 
-    // Update is called once per frame
-    void Update()
+    public BiomeTypeEnum BiomeType { get; }
+
+    public override bool IsFulfilled()
     {
-        
+        if (Find.CurrentWorld.BiomeType != BiomeType) return false;
+
+        return true;
     }
 }

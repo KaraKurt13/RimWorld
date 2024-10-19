@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WeatherRequirements
+public class WeatherRequirements : RequirementBase
 {
     public List<BiomeTypeEnum> PossibleBiomes = new();
 
@@ -14,7 +14,7 @@ public class WeatherRequirements
 
     public List<TimeOfDay> PossibleTimesOfDay = new();
 
-    public bool IsFulfilled()
+    public override bool IsFulfilled()
     {
         if (PossibleTimesOfDay.Count != 0)
         {
