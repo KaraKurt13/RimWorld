@@ -13,6 +13,7 @@ public class StructureTilemap : MonoBehaviour
         yield return Walls;
         yield return Objects;
         yield return Wires;
+        yield return Roof;
     }
 
     public BoundsInt GetCombinedBounds()

@@ -58,12 +58,24 @@ namespace Assets.Scripts.Objects
             if (Type.PropertyType == PropertyEnum.None) return;
 
             dynamic parameters = new ExpandoObject();
-            string par = JsonConvert.SerializeObject(Type.PropertyParameters);
             Property = (Property)Activator.CreateInstance(DataLibrary.PropertyTypes[Type.PropertyType], new object[] { null, this });
-            if (Type.PropertyParameters != null)
+            try
             {
-                parameters = JsonConvert.DeserializeObject<ExpandoObject>(par, new JsonGameConverter());
-                JsonDataReader.InitObjectProperties(parameters, Property);
+                var paramet = (object)Type.PropertyParameters;
+                if (paramet != null)
+                {
+                    string par = JsonConvert.SerializeObject(paramet);
+                    parameters = JsonConvert.DeserializeObject<ExpandoObject>(par);
+                    JsonDataReader.InitObjectProperties(parameters as ExpandoObject, Property);
+                }
+                else
+                {
+                    Debug.LogWarning("Type.PropertyParameters is null.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"Exception occurred: {ex.Message}\nStackTrace: {ex.StackTrace}");
             }
             Property.Init();
 

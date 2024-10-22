@@ -51,7 +51,6 @@ public class Engine : MonoBehaviour
         EventSystem = new GameEventSystem();
         Find.EventSystem = EventSystem;
         Find.WeatherSystem = WeatherSystem;
-        WeatherSystem.Init();
     }
 
     private void Init()
@@ -67,7 +66,7 @@ public class Engine : MonoBehaviour
         {
             tile.UpdateObjectsRendering();
         }
-
+        WeatherSystem.Init();
         VisionController.Init();
         Player.Init();
         InterfaceController.Init();
@@ -164,7 +163,7 @@ public class Engine : MonoBehaviour
         wallObject.Center = tile.Center;
         wallObject.Type = wallType;
         wallObject.Tiles.Add(tile);
-        wallObject.InitProperties();
+        //wallObject.InitProperties();
         wallObject.Name = wallType.Name;
         tile.Thing = wallObject;
         tile.UpdateTileDueToObject();

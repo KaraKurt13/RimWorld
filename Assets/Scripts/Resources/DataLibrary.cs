@@ -17,6 +17,8 @@ using UnityEngine.Video;
 
 public static class DataLibrary
 {
+    public static TileBase RoofBase;
+
     public static TileSprites TileSprites;
 
     public static Dictionary<StructureTypeEnum, GameObject> StructurePrefabs = new();
@@ -102,6 +104,7 @@ public static class DataLibrary
         JsonDataReader.Init();
         BuildingSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/BuildingsAtlas");
         PlantSprites = Resources.Load<SpriteAtlas>("Sprites/Objects/PlantsSprites");
+        RoofBase = Resources.Load<TileBase>("TileBases/Roof/MetalRoof");
         InitData();
         InitPropertyTypes();
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");

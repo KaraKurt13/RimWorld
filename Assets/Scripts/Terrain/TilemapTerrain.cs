@@ -13,7 +13,7 @@ public class TilemapTerrain : MonoBehaviour
     public TextMeshProUGUI persistence, lacunarity; // temp
 
     [SerializeField]
-    private Tilemap _ground, _floor, _walls, _roof, _wires;
+    public Tilemap _ground, _floor, _walls, _roof, _wires;
     [SerializeField]
     private TilemapCollider2D _wallsCollider;
 
@@ -50,6 +50,7 @@ public class TilemapTerrain : MonoBehaviour
     public void SetRoof(int x, int y, TileBase tileBase)
     {
         _roof.SetTile(new Vector3Int(x, y), tileBase);
+        _roof.GetComponent<TilemapCollider2D>().ProcessTilemapChanges();
     }
 
     public void SetWire(int x, int y, TileBase tileBase)

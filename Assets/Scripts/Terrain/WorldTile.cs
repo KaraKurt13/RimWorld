@@ -135,6 +135,11 @@ public class WorldTile
                     var floorType = DataLibrary.TileSprites.FloorTiles[tileData.FloorType];
                     terrain.SetFloor(tile.X, tile.Y, floorType);
                 }
+
+                if (tileData.RoofType != RoofTypeEnum.None)
+                {
+                    terrain.SetRoof(tile.X, tile.Y, DataLibrary.RoofBase);
+                }
             }
         }
 

@@ -292,6 +292,7 @@ public static class WorldGenerator
             if (tilemapPrefab.Floor.HasTile(bound)) PlaceStructureFloor(tile, tilemapPrefab.Floor.GetTile(bound));
             if (tilemapPrefab.Objects.HasTile(bound)) PlaceStructureObject(tile, tilemapPrefab.Objects.GetTile(bound));
             if (tilemapPrefab.Wires.HasTile(bound)) _currentWorld.WireObjects.Add(tile);
+            if (tilemapPrefab.Roof.HasTile(bound)) PlaceStructureRoof(tile, tilemapPrefab.Roof.GetTile(bound));
         }
         
         return _structureData;
@@ -330,6 +331,11 @@ public static class WorldGenerator
     private static void PlaceStructureFloor(TileGenerationData tile, TileBase tileBase)
     {
         tile.FloorType = (FloorTypeEnum)Enum.Parse(typeof(FloorTypeEnum), tileBase.name);
+    }
+
+    private static void PlaceStructureRoof(TileGenerationData tile, TileBase tileBase)
+    {
+        tile.RoofType = RoofTypeEnum.Metal;
     }
 
     private static void PlaceStructureObject(TileGenerationData tile, TileBase tileBase)
