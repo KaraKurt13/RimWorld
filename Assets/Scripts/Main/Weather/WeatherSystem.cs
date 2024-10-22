@@ -39,10 +39,12 @@ namespace Assets.Scripts.Main
 
         public void Init()
         {
-            var shape = RainParticles.shape;
-            shape.scale = Find.Engine.Terrain._ground.localBounds.size;
+            var rainShape = RainParticles.shape;
+            var snowShape = SnowParticles.shape;
+            rainShape.scale = Find.Engine.Terrain._ground.localBounds.size;
+            snowShape.scale = Find.Engine.Terrain._ground.localBounds.size;
             RainParticles.transform.localPosition = Find.Engine.Terrain._ground.cellBounds.center * Constants.TileSize;
-
+            SnowParticles.transform.localPosition = Find.Engine.Terrain._ground.cellBounds.center * Constants.TileSize;
 
             CurrentWeather = DataLibrary.WeatherTypes[WeatherTypeEnum.Sunny];
             TicksForNextWeatherUpdate = Random.Range(_minTicksForWeatherUpdate, _maxTicksForWeatherUpdate);
