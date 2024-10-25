@@ -1,6 +1,7 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
 using Assets.Scripts.Main.Events;
+using Assets.Scripts.Main.Weather;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
@@ -146,6 +147,11 @@ public class Engine : MonoBehaviour
             tile.UpdateTileDueToObject();
             thing.Tiles.Add(tile);
         }
+        var chunks = tiles.Select(t => t.Chunk).Distinct();
+        foreach (var chunk in chunks)
+        {
+            chunk.RecalculateTiles();
+        }
 
         thing.InitProperties();
 
@@ -167,6 +173,7 @@ public class Engine : MonoBehaviour
         wallObject.Name = wallType.Name;
         tile.Thing = wallObject;
         tile.UpdateTileDueToObject();
+        tile.Chunk.RecalculateTiles();
         Terrain.SetWall(tile.X, tile.Y, tileBase);
         return wallObject;
     }

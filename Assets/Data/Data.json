@@ -515,6 +515,8 @@
         "SunPower": -0.5,
         "Winpower": 0.5
       },
+      "Precipitation": "Snow",
+      "PrecipitationIntensity": 0.25,
       "IsRainy": true
     },
     {

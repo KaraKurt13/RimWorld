@@ -1,10 +1,13 @@
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
 
-namespace Assets.Scripts.Main
+namespace Assets.Scripts.Main.Weather
 {
     public class WeatherSystem : MonoBehaviour
     {
@@ -35,6 +38,7 @@ namespace Assets.Scripts.Main
                 UpdateWeather();
                 TicksForNextWeatherUpdate = Random.Range(_minTicksForWeatherUpdate, _maxTicksForWeatherUpdate);
             }
+            if (CurrentWeather.Precipitation != PrecipitationTypeEnum.None) PrecipitationTick();
         }
 
         public void Init()
@@ -62,6 +66,7 @@ namespace Assets.Scripts.Main
         public void SetWeather(WeatherTypeEnum weather)
         {
             if (weather == CurrentWeather?.Type) return;
+
             CurrentWeather.Modifiers?.Unapply();
             if (_weatherParticles.TryGetValue(CurrentWeather.ParticlesType, out var currentSystem))
             {
@@ -70,6 +75,14 @@ namespace Assets.Scripts.Main
             CurrentWeather = DataLibrary.WeatherTypes[weather];
             CurrentWeather.Modifiers?.Apply();
             UpdateWeatherParticles();
+            if (CurrentWeather.Precipitation != PrecipitationTypeEnum.None)
+            {
+                SetRandomPrecipitationUpdateTime();
+                _precipitationTileBase = DataLibrary.TileSprites.PrecipitationTiles[CurrentWeather.Precipitation];
+                _precipitationIntensity = CurrentWeather.PrecipitationIntensity;
+                _precipitationTarget = _precipitationIntensity;
+            }
+            
         }
 
         private void UpdateWeatherParticles()
@@ -95,6 +108,89 @@ namespace Assets.Scripts.Main
                 yield return null;
             }
             system.gameObject.SetActive(false);
+        }
+
+        private int _minTicksForPrecipitationUpdate = TimeController.TicksPerSecond * 4, _maxTicksForPrecipitationUpdate = TimeController.TicksPerSecond * 6;
+
+        private int _ticksTillPrecipitationUpdate;
+
+        private void PrecipitationTick()
+        {
+            _ticksTillPrecipitationUpdate--;
+            if (_ticksTillPrecipitationUpdate <= 0)
+            {
+                PrecipitationUpdate();
+                SetRandomPrecipitationUpdateTime();
+            }
+        }
+
+        [SerializeField] Tilemap _precipitationTilemap;
+        private TileBase _precipitationTileBase;
+        private float _precipitationIntensity = 0f;
+        private float _precipitationTarget;
+ 
+        private void PrecipitationUpdate()
+        {
+            var allChunks = new List<Chunk>();
+            while (allChunks.Count == 0)
+            {
+                allChunks = Find.CurrentWorld.Chunks
+                    .Where(c => c.PrecipitationAffectedTiles
+                    .Any(t => t.PrecipitationValue < _precipitationTarget))
+                    .ToList();
+
+                if (allChunks.Count == 0)
+                {
+                    _precipitationTarget += _precipitationIntensity;
+                    if (_precipitationTarget > 1 + _precipitationIntensity) return;
+                }
+            }
+            //var allTIles = allChunks.Sum(c => c.PrecipitationAffectedTiles.Count);
+            //var randomTiles = allChunks.SelectMany(t => t.PrecipitationAffectedTiles).ToList(); // взяти рандомні 
+            var allTiles = Find.CurrentWorld.GetAllTiles().Where(t => t.RoofType == RoofTypeEnum.None && t.Thing == null).ToList();
+            //var vectors = allTiles.Select(t => new Vector3Int(t.X, t.Y)).ToArray();
+            //var tileBases = GetTilebasesArray(vectors.Count());
+            //_precipitationTilemap.SetTiles(vectors, tileBases);
+            StartCoroutine(DistributePrecipitation(allTiles));
+        }
+        
+        private void SetRandomPrecipitationUpdateTime()
+        {
+            _ticksTillPrecipitationUpdate = Random.Range(_minTicksForPrecipitationUpdate, _maxTicksForPrecipitationUpdate);
+        }
+
+        private IEnumerator DistributePrecipitation(List<Tile> tiles)
+        {
+            var color = Color.white;
+            var dividedList = tiles.Split(5);
+            Debug.Log(tiles.Count + " _ " + dividedList.Sum(c => c.Count));
+            for (int i = 0; i < dividedList.Count; i++)
+            {
+                var tileList = dividedList[i];
+                var vectors = tileList.Select(t => new Vector3Int(t.X, t.Y)).ToArray();
+                var tileBases = GetTilebasesArray(vectors.Count());
+                _precipitationTilemap.SetTiles(vectors, tileBases);
+                for (int j = 0; j < tileList.Count; j++)
+                {
+                    var tile = tileList[i];
+                    tile.PrecipitationValue = 1;
+                    color.a = tile.PrecipitationValue;
+                    _precipitationTilemap.SetColor(new Vector3Int(tile.X, tile.Y), color);
+                }
+
+                yield return new WaitForSeconds(1f);
+            }
+        }
+
+        private TileBase[] GetTilebasesArray(int count)
+        {
+            TileBase[] tiles = new TileBase[count];
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                tiles[i] = _precipitationTileBase;
+            }
+
+            return tiles;
         }
     }
 }

@@ -1,5 +1,6 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
+using Assets.Scripts.Main.Weather;
 using Assets.Scripts.Objects;
 using System.Linq;
 using TMPro;

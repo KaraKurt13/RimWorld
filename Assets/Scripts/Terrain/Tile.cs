@@ -20,6 +20,9 @@ public class Tile
     public Plant Plant;
     public Wire Wire;
 
+    public PrecipitationType PrecipitationType;
+    public float PrecipitationValue = 0;
+
     public OrderObject RelatedOrder;
 
     public Room RelatedRoom;
@@ -245,6 +248,11 @@ public class Tile
     {
         if (Thing != null && Thing.Type.IsRoomBoundary) return true;
         return false;
+    }
+
+    public bool IsPrecipitationAffected()
+    {
+        return RoofType == RoofTypeEnum.None && Thing == null;
     }
 
     public IEnumerable<Room> GetRelatedRooms()

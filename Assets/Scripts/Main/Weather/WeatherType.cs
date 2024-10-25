@@ -3,17 +3,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WeatherType
+namespace Assets.Scripts.Main.Weather
 {
-    public string Name { get; set; }
+    public class WeatherType
+    {
+        public string Name { get; set; }
 
-    public WeatherModifiers Modifiers { get; set;}
+        public WeatherModifiers Modifiers { get; set; }
 
-    public WeatherTypeEnum Type { get; set; }
+        public WeatherTypeEnum Type { get; set; }
 
-    public WeatherParticlesType ParticlesType { get; set; }
+        public WeatherParticlesType ParticlesType { get; set; }
 
-    public WeatherRequirements Requirements { get; set; }
+        public WeatherRequirements Requirements { get; set; }
 
-    public bool IsRainy { get; set; }
+        public PrecipitationTypeEnum Precipitation { get; set; }
+
+        public float PrecipitationIntensity { get; set; }
+
+        public bool IsRainy { get; set; }
+    }
 }

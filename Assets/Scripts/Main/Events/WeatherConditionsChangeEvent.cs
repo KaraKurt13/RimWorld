@@ -1,4 +1,5 @@
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Main.Weather;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +33,6 @@ namespace Assets.Scripts.Main.Events
         public WeatherConditionsChangeEvent(WeatherTypeEnum weather)
         {
             EventWeather = weather;
-            Debug.Log(Duration);
         }
 
         public override string GetDescription()

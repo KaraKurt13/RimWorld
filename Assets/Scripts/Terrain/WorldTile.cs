@@ -281,7 +281,7 @@ public class WorldTile
 
     private void InitChunks()
     {
-        var chunkSize = 6;
+        var chunkSize = 8;
         ChunkXAmount = Mathf.CeilToInt((float)Width / chunkSize);
         ChunkYAmount = Mathf.CeilToInt((float)Height / chunkSize);
         ChunksArray = new Chunk[ChunkXAmount, ChunkYAmount];
@@ -296,6 +296,7 @@ public class WorldTile
                 chunk.Y = j;
                 if (i == 0 || i == ChunkXAmount - 1 || j == 0 || j == ChunkYAmount - 1) chunk.IsBoundary = true;
                 else chunk.IsBoundary = false;
+                chunk.RecalculateTiles();
                 Chunks.Add(chunk);
                 ChunksArray[i, j] = chunk;
             }

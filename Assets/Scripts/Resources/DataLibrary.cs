@@ -1,4 +1,5 @@
 using Assets.Scripts.Main;
+using Assets.Scripts.Main.Weather;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;

@@ -1,5 +1,6 @@
 using Assets.Scripts.Main;
 using Assets.Scripts.Main.Events;
+using Assets.Scripts.Main.Weather;
 using Assets.Scripts.UI;
 using System.Collections;
 using System.Collections.Generic;

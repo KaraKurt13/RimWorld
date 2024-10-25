@@ -31,7 +31,6 @@ public class ParticlesTriggerHandler : MonoBehaviour
             var particle = exitParticles[i];
             var color = particle.GetCurrentColor(Particles);
             color.a = 255;
-            particle.color = color;
         }
         //Particles.SetTriggerParticles(ParticleSystemTriggerEventType.Exit, exitParticles);
 
