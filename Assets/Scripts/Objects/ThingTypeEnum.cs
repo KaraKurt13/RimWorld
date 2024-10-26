@@ -25,6 +25,7 @@ public enum ThingTypeEnum
     MetalGarbage,
 
     MetalWall,
+    AlienMetalWall,
     RockWall,
     BauxiteOre,
     IronOre,
@@ -36,6 +37,7 @@ public static class WallTypes
     public static readonly ThingTypeEnum[] All = new ThingTypeEnum[]
     {
         ThingTypeEnum.MetalWall,
+        ThingTypeEnum.AlienMetalWall,
         ThingTypeEnum.RockWall,
         ThingTypeEnum.BauxiteOre,
         ThingTypeEnum.IronOre,

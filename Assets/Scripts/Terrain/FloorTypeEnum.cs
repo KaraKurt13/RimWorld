@@ -6,4 +6,5 @@ public enum FloorTypeEnum
 {
     None,
     Metal,
+    AlienMetal
 }
