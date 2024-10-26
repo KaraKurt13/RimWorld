@@ -138,6 +138,7 @@ public class WorldTile
 
                 if (tileData.RoofType != RoofTypeEnum.None)
                 {
+                    tile.RoofType = RoofTypeEnum.Metal;
                     terrain.SetRoof(tile.X, tile.Y, DataLibrary.RoofBase);
                 }
             }

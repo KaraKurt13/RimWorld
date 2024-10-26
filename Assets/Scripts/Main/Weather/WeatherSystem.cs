@@ -138,20 +138,33 @@ namespace Assets.Scripts.Main.Weather
                     .Where(c => c.PrecipitationAffectedTiles
                     .Any(t => t.PrecipitationValue < _precipitationTarget))
                     .ToList();
-
+                
                 if (allChunks.Count == 0)
                 {
                     _precipitationTarget += _precipitationIntensity;
                     if (_precipitationTarget > 1 + _precipitationIntensity) return;
                 }
             }
-            //var allTIles = allChunks.Sum(c => c.PrecipitationAffectedTiles.Count);
-            //var randomTiles = allChunks.SelectMany(t => t.PrecipitationAffectedTiles).ToList(); // взяти рандомні 
-            var allTiles = Find.CurrentWorld.GetAllTiles().Where(t => t.RoofType == RoofTypeEnum.None && t.Thing == null).ToList();
-            //var vectors = allTiles.Select(t => new Vector3Int(t.X, t.Y)).ToArray();
-            //var tileBases = GetTilebasesArray(vectors.Count());
-            //_precipitationTilemap.SetTiles(vectors, tileBases);
-            StartCoroutine(DistributePrecipitation(allTiles));
+            Debug.Log(allChunks.Count);
+            var allTiles = allChunks.SelectMany(c => c.PrecipitationAffectedTiles).ToList();
+            var overallCount = allTiles.Count;
+            var tiles = allTiles.Where(t => t.PrecipitationValue < _precipitationTarget).ToList();
+
+            // Треба ділити більш точно, так як постііно залишається кілька тайлів із-за чого спрацьовує ще один апдейт на цей шар
+            var randomTiles = tiles.Random(Mathf.CeilToInt(overallCount / 2));
+            var vectors = randomTiles.Select(t => new Vector3Int(t.X, t.Y)).ToArray();
+            var tileBases = GetTilebasesArray(vectors.Count());
+
+            _precipitationTilemap.SetTiles(vectors, tileBases);
+            var color = Color.white;
+            for (int i = 0; i < randomTiles.Count; i++)
+            {
+                var tile = randomTiles[i];
+                tile.PrecipitationValue = _precipitationTarget;
+                color.a = tile.PrecipitationValue;
+                _precipitationTilemap.SetColor(new Vector3Int(tile.X, tile.Y), color);
+            }
+            //StartCoroutine(DistributePrecipitation(randomTiles.ToList()));  
         }
         
         private void SetRandomPrecipitationUpdateTime()
@@ -159,11 +172,11 @@ namespace Assets.Scripts.Main.Weather
             _ticksTillPrecipitationUpdate = Random.Range(_minTicksForPrecipitationUpdate, _maxTicksForPrecipitationUpdate);
         }
 
+        // refactor, not working
         private IEnumerator DistributePrecipitation(List<Tile> tiles)
         {
             var color = Color.white;
-            var dividedList = tiles.Split(5);
-            Debug.Log(tiles.Count + " _ " + dividedList.Sum(c => c.Count));
+            var dividedList = tiles.Split(2);
             for (int i = 0; i < dividedList.Count; i++)
             {
                 var tileList = dividedList[i];
@@ -178,7 +191,7 @@ namespace Assets.Scripts.Main.Weather
                     _precipitationTilemap.SetColor(new Vector3Int(tile.X, tile.Y), color);
                 }
 
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(0.5f);
             }
         }
 
