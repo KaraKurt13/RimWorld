@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fa3f39ee7257d8448900f508e79da195
+guid: df6a6609455d61a4ea5f706528be1ff5
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -123,7 +123,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PlayerSpriteSheet_E
+      name: PlayerWalk_Left_0
       rect:
         serializedVersion: 2
         x: 0
@@ -131,20 +131,20 @@ TextureImporter:
         width: 24
         height: 24
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f313230aefea3146a6a1a8d746ffc7f
-      internalID: -1137611973
+      spriteID: 1d45d6c21a94e0c4aa84fcf9e71822f5
+      internalID: 292459408
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerSpriteSheet_N
+      name: PlayerWalk_Left_1
       rect:
         serializedVersion: 2
         x: 24
@@ -152,20 +152,20 @@ TextureImporter:
         width: 24
         height: 24
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 09df095bcecc9064c9449a1615c9678e
-      internalID: -1709251711
+      spriteID: 4ab92b0e62c317a4e896c440ebf9df6d
+      internalID: 905499338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PlayerSpriteSheet_W
+      name: PlayerWalk_Left_2
       rect:
         serializedVersion: 2
         x: 48
@@ -173,35 +173,14 @@ TextureImporter:
         width: 24
         height: 24
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e412392869de8cc4e835b24b2530689a
-      internalID: 2122305220
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PlayerSpriteSheet_S
-      rect:
-        serializedVersion: 2
-        x: 72
-        y: 0
-        width: 24
-        height: 24
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 27cfcd99d461cf2439c3dffe10839815
-      internalID: -1126153943
+      spriteID: 322c71fecc111c146be5849dd83f697b
+      internalID: 277592552
       vertices: []
       indices: 
       edges: []
@@ -217,10 +196,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      PlayerSpriteSheet_E: -1137611973
-      PlayerSpriteSheet_N: -1709251711
-      PlayerSpriteSheet_S: -1126153943
-      PlayerSpriteSheet_W: 2122305220
+      PlayerWalk_Left_0: 292459408
+      PlayerWalk_Left_1: 905499338
+      PlayerWalk_Left_2: 277592552
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -35,7 +35,10 @@ public class InputController : MonoBehaviour
 
         if(Player.PlayerMovement.IsControllable)
         {
-            if (horizontal != 0 || vertical != 0)
+            var isMoving = horizontal != 0 || vertical != 0;
+            Player.Animator.SetBool("IsMoving", isMoving);
+
+            if (isMoving)
             {
                 var movement = new Vector2(horizontal, vertical);
 
