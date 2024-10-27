@@ -34,8 +34,6 @@ public class WorldTile
 
     public List<Thing> Things = new List<Thing>();
 
-    public BiomeTypeEnum BiomeType;
-
     private int Width, Height;
 
     /// <summary>
@@ -100,7 +98,9 @@ public class WorldTile
         Stats = new WorldTileStats();
 
         var worldTileData = GameManager.CurrentWorldTile;
-        BiomeType = GameManager.CurrentWorldTile.BiomeType;
+        Stats.BiomeType = worldTileData.BiomeType;
+        Stats.MinTemperature = worldTileData.MinTemperature;
+        Stats.MaxTemperature = worldTileData.MaxTemperature;
         PlaceGroundTiles(worldTileData);
         InitChunks();
         PlaceObjects(worldTileData);

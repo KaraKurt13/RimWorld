@@ -4,11 +4,9 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
 using Assets.Scripts.Terrain;
-using static UnityEngine.RuleTile.TilingRuleOutput;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
-using Unity.VisualScripting;
 
 public class Tile
 {
@@ -28,6 +26,8 @@ public class Tile
     public Room RelatedRoom;
 
     public float OxygenValue { get; private set; } = 0;
+
+    public int Temperature { get; set; }
 
     public List<Tile> Neighbours;
 

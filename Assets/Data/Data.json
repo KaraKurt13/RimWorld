@@ -377,7 +377,8 @@
       "Name": "Red wasteland",
       "Description": "Red wasteland descr",
       "Type": "RedWasteland",
-      "AverageTemperature": 20,
+      "MinTemperature": -10,
+      "MaxTemperature": 30,
       "GatheringClustersGroupSetups": [
         {
           "ClustersMinAmount": 20,
@@ -420,7 +421,8 @@
       "Name": "Icy Wasteland",
       "Description": "Icy Wasteland descr",
       "Type": "IcyWasteland",
-      "AverageTemperature": -20,
+      "MinTemperature": -40,
+      "MaxTemperature": 10,
       "GatheringClustersGroupSetups": [
         {
           "ClustersMinAmount": 20,
@@ -464,6 +466,8 @@
       "Description": "Rocky Wasteland descr",
       "Type": "RockyWasteland",
       "AverageTemperature": 10,
+      "MinTemperature": -20,
+      "MaxTemperature": 20,
       "GatheringClustersGroupSetups": [
         {
           "ClustersMinAmount": 22,

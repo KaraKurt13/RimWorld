@@ -10,4 +10,6 @@ public class MapTileInfo
     public TerrainTypeEnum TerrainType;
 
     public BiomeTypeEnum BiomeType;
+
+    public int MinTemperature, MaxTemperature;
 }

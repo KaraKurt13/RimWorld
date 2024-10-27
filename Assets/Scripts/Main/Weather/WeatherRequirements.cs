@@ -23,7 +23,7 @@ public class WeatherRequirements : RequirementBase
 
         if (PossibleBiomes.Count != 0)
         {
-            if (!PossibleBiomes.Contains(Find.CurrentWorld.BiomeType)) return false;
+            if (!PossibleBiomes.Contains(Find.CurrentWorld.Stats.BiomeType)) return false;
         }
 
         var temperature = Find.CurrentWorld.Stats.Temperature;

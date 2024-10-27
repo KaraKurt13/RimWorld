@@ -33,6 +33,8 @@ public class Engine : MonoBehaviour
 
     public TimeController TimeController;
 
+    public TemperatureSystem TemperatureSystem;
+
     public VisionController VisionController;
 
     public List<Room> Rooms = new();
@@ -50,8 +52,10 @@ public class Engine : MonoBehaviour
         Find.InterfaceController = InterfaceController;
         Find.Player = Player;
         EventSystem = new GameEventSystem();
+        TemperatureSystem = new TemperatureSystem();
         Find.EventSystem = EventSystem;
         Find.WeatherSystem = WeatherSystem;
+        Find.TemperatureSystem = TemperatureSystem;
     }
 
     private void Init()
@@ -67,6 +71,7 @@ public class Engine : MonoBehaviour
         {
             tile.UpdateObjectsRendering();
         }
+        TemperatureSystem.Init();
         WeatherSystem.Init();
         VisionController.Init();
         Player.Init();

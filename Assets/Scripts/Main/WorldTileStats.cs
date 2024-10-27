@@ -70,4 +70,10 @@ public class WorldTileStats
 
     public float Temperature { get; set; } = 1;
 
+    public int MinTemperature { get; set; }
+
+    public int MaxTemperature { get; set; }
+
+    public BiomeTypeEnum BiomeType { get; set; }
+
 }

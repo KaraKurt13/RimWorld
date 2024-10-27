@@ -24,6 +24,8 @@ public static class WorldGenerator
         var tileInfo = World.MapTiles[x, y];
         _currentWorld = new WorldTileGenerationData();
         InitTerrain(tileInfo.BiomeType, tileInfo.TerrainType, Random.Range(0, 1000f));
+        _currentWorld.MinTemperature = tileInfo.MinTemperature;
+        _currentWorld.MaxTemperature = tileInfo.MaxTemperature;
         return _currentWorld;
     }
 
@@ -213,9 +215,14 @@ public static class WorldGenerator
                         tileInfo.BiomeType = BiomeTypeEnum.RockyWasteland;
                     }
                 }
+
+                // Setting temperature
+                var biomeData = DataLibrary.Biomes[tileInfo.BiomeType];
+                var temperatureOffset = Random.Range(-8, 8);
+                tileInfo.MinTemperature = biomeData.MinTemperature + temperatureOffset;
+                tileInfo.MaxTemperature = biomeData.MaxTemperature + temperatureOffset;
             }
         }
-
     }
 
     static void GenerateTerrain(MapTileInfo[,] map)

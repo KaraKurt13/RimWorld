@@ -12,7 +12,9 @@ namespace Assets.Scripts.Terrain
 
         public BiomeTypeEnum Type { get; set; }
 
-        public int AverageTemperature { get; set; }
+        public int MinTemperature { get; set; } // At winter
+
+        public int MaxTemperature { get; set; } // At summer
 
         public List<GatheringClustersGroupSetup> GatheringClustersGroupSetups { get; set; } = new();
 

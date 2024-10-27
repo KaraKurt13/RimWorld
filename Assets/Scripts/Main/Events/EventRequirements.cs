@@ -11,7 +11,7 @@ public class EventRequirements : RequirementBase
 
     public override bool IsFulfilled()
     {
-        if (Find.CurrentWorld.BiomeType != BiomeType) return false;
+        if (Find.CurrentWorld.Stats.BiomeType != BiomeType) return false;
 
         return true;
     }

@@ -72,7 +72,7 @@ namespace Assets.Scripts.Main
         {
             CurrentTickTime++;
             if (CurrentTickTime == TotalTicksPerDay) CurrentTickTime = 0;
-            if (TimeOfDayChanged()) Engine.TimeOfDayUpdate(CurrentTimeOfDay);
+            if (TimeOfDayChanged()) OnTimeOfDayChange();
             LightColorUpdate();
             TimeText.text = GetTimeString();
             UpdateWeatherStats();
@@ -92,7 +92,13 @@ namespace Assets.Scripts.Main
             _builder.AppendLine($"Rainy: {Find.WeatherSystem.CurrentWeather.IsRainy}");
             WeatherText.text = _builder.ToString();
             
-        } 
+        }
+
+        private void OnTimeOfDayChange()
+        {
+            Engine.TimeOfDayUpdate(CurrentTimeOfDay);
+            Find.TemperatureSystem.UpdateTimeOfDayModifier(CurrentTimeOfDay);
+        }
 
         public string GetTimeString()
         {

@@ -22,6 +22,8 @@ namespace Assets.Scripts.Helpers
 
         public static WeatherSystem WeatherSystem;
 
+        public static TemperatureSystem TemperatureSystem;
+
         public static InterfaceController InterfaceController;
     }
 }

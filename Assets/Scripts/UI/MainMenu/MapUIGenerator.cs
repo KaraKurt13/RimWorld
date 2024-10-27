@@ -20,7 +20,7 @@ public class MapUIGenerator : MonoBehaviour
     public GridLayoutGroup Grid;
 
     [SerializeField]
-    private TextMeshProUGUI _biome, _terrain, _coordinates;
+    private TextMeshProUGUI _biome, _terrain, _coordinates, _temperature;
     [SerializeField]
     private Button _startButton;
 
@@ -93,6 +93,7 @@ public class MapUIGenerator : MonoBehaviour
         _biome.text = info.BiomeType.ToString();
         _terrain.text = info.TerrainType.ToString();
         _coordinates.text = info.X.ToString() + " | " + info.Y.ToString();
+        _temperature.text = $"{info.MinTemperature } - {info.MaxTemperature}";
         _startButton.onClick.RemoveAllListeners();
         _startButton.onClick.AddListener(() => GameManager.GenerateNewWorldTile(info.X,info.Y));
     }

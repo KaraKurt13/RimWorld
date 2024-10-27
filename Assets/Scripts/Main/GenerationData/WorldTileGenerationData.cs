@@ -16,6 +16,8 @@ namespace Assets.Scripts.Main.SaveData
         public List<StructureGenerationData> StructuresData = new();
 
         public BiomeTypeEnum BiomeType;
+        
+        public int MinTemperature, MaxTemperature;
 
         public TerrainTypeEnum TerrainType;
 
