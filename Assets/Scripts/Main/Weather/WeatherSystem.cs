@@ -145,7 +145,7 @@ namespace Assets.Scripts.Main.Weather
                     if (_precipitationTarget > 1 + _precipitationIntensity) return;
                 }
             }
-            Debug.Log(allChunks.Count);
+
             var allTiles = allChunks.SelectMany(c => c.PrecipitationAffectedTiles).ToList();
             var overallCount = allTiles.Count;
             var tiles = allTiles.Where(t => t.PrecipitationValue < _precipitationTarget).ToList();

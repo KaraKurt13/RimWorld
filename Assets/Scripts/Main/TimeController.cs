@@ -6,6 +6,7 @@ using UnityEngine.Rendering.Universal;
 using TMPro;
 using Assets.Scripts.Helpers;
 using System.Text;
+using Assets.Scripts.Main.Seasons;
 
 namespace Assets.Scripts.Main
 {
@@ -24,6 +25,8 @@ namespace Assets.Scripts.Main
         public static int TotalTicksPerDay = TicksPerGameHour * 24;
 
         public TimeOfDay CurrentTimeOfDay;
+
+        public Calendar Calendar;
 
         private Dictionary<TimeOfDay, (int startTick, int endTick)> _timeOfDayRanges;
 
@@ -60,18 +63,19 @@ namespace Assets.Scripts.Main
                 { (20 * TicksPerGameHour, 22 * TicksPerGameHour), (_timeOfDayColors[TimeOfDay.Evening], _timeOfDayColors[TimeOfDay.Night]) },
             };
             SetTime((int)((5.9f * TicksPerGameHour)));
+            Calendar = new();
             InitLightColorUpdate();
         }
 
-        private void FixedUpdate()
-        {
-            Tick();
-        }
-
-        private void Tick()
+        public void Tick()
         {
             CurrentTickTime++;
-            if (CurrentTickTime == TotalTicksPerDay) CurrentTickTime = 0;
+            if (CurrentTickTime == TotalTicksPerDay)
+            { 
+                CurrentTickTime = 0;
+                Calendar.AdvanceDay();
+            }
+
             if (TimeOfDayChanged()) OnTimeOfDayChange();
             LightColorUpdate();
             TimeText.text = GetTimeString();
@@ -90,6 +94,7 @@ namespace Assets.Scripts.Main
             _builder.AppendLine($"Humidity: {stats.Humidity}");
             _builder.AppendLine($"Temperature: {stats.Temperature}");
             _builder.AppendLine($"Rainy: {Find.WeatherSystem.CurrentWeather.IsRainy}");
+            _builder.AppendLine(Calendar.ToString());
             WeatherText.text = _builder.ToString();
             
         }

@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -68,7 +69,7 @@ public class WorldTileStats
         } 
     }
 
-    public float Temperature { get; set; } = 1;
+    public float Temperature => Find.TemperatureSystem.CurrentTemperature;
 
     public int MinTemperature { get; set; }
 

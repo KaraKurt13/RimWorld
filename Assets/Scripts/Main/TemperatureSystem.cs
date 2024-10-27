@@ -6,9 +6,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TemperatureSystem : MonoBehaviour
+public class TemperatureSystem
 {
-    public int AverageTemperture, CurrentTemperature;
+    public int AverageTemperture, CurrentTemperature, TargetTemperature;
 
     public int MinTemperature, MaxTemperature;
 
@@ -20,6 +20,13 @@ public class TemperatureSystem : MonoBehaviour
         MinTemperature = stats.MinTemperature;
         MaxTemperature = stats.MaxTemperature;
         AverageTemperture = GetMonthAverageTemperature(Month.May);
+        TargetTemperature = AverageTemperture;
+        CurrentTemperature = TargetTemperature;
+    }
+
+    public void Tick()
+    {
+
     }
 
     public void UpdateAverageTemperature()

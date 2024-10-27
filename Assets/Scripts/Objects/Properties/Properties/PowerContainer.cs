@@ -28,7 +28,6 @@ namespace Assets.Scripts.Objects.Properties
         public void RemovePower(float value)
         {
             CurrentCharge -= value;
-            Debug.Log($"current capacity of battery {CurrentCharge}");
         }
 
         public PowerContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)

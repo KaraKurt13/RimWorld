@@ -12,7 +12,7 @@ public class WeatherModifiers : WorldTileModifierBase
 
     public float Humidity { get; set; } = 0;
 
-    public float Temperature { get; set; } = 0;
+    public int Temperature { get; set; } = 0;
 
     public override void Apply()
     {
@@ -20,7 +20,7 @@ public class WeatherModifiers : WorldTileModifierBase
         tileStats.SunPower += SunPower;
         tileStats.WindPower += WindPower;
         tileStats.Humidity += Humidity;
-        tileStats.Temperature += Temperature;
+        Find.TemperatureSystem.TargetTemperature += Temperature;
     }
 
     public override void Unapply()
@@ -29,10 +29,10 @@ public class WeatherModifiers : WorldTileModifierBase
         tileStats.SunPower -= SunPower;
         tileStats.WindPower -= WindPower;
         tileStats.Humidity -= Humidity;
-        tileStats.Temperature -= Temperature;
+        Find.TemperatureSystem.TargetTemperature -= Temperature;
     }
 
-    public WeatherModifiers(float sunPower, float windPower, float humidity, float temperature)
+    public WeatherModifiers(float sunPower, float windPower, float humidity, int temperature)
     {
         SunPower = sunPower;
         WindPower = windPower;

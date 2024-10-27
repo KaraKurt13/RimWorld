@@ -92,7 +92,9 @@ public class Engine : MonoBehaviour
 
     private void FixedUpdate()
     {
+        TimeController.Tick();
         WeatherSystem.Tick();
+        TemperatureSystem.Tick();
         EventSystem.Tick();
         OxygenSystem.Tick();
         foreach (var network in PowerNetworks) network.Tick();
