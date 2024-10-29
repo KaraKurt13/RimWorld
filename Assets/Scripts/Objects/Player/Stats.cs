@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
 using System.Collections;
 using System.Collections.Generic;
@@ -148,6 +149,47 @@ public class Stats
         }
     }
     #endregion Thirst
+
+    #region Temperature
+
+    public int MinTemperature = -5, MaxTemperature = 30;
+
+    public PlayerTemperatureStatus TemperatureStatus = PlayerTemperatureStatus.Stable;
+
+    private int _extremeTemperatureOffset = 10;
+
+    public void UpdateTemperatureStatus()
+    {
+        //var currentTemperature = _player.CurrentTile.Temperature;
+        var currentTemperature = Find.CurrentWorld.Stats.Temperature;
+        if (currentTemperature <= MinTemperature)
+        {
+            if (currentTemperature <= MinTemperature - _extremeTemperatureOffset)
+            {
+                TemperatureStatus = PlayerTemperatureStatus.ExtremeFreezing;
+            }
+            else
+                TemperatureStatus = PlayerTemperatureStatus.Freezing;
+
+            return;
+        }
+
+        if (currentTemperature >= MaxTemperature)
+        {
+            if (currentTemperature >= MaxTemperature + _extremeTemperatureOffset)
+            {
+                TemperatureStatus = PlayerTemperatureStatus.ExtremeOverheat;
+            }
+            else
+                TemperatureStatus = PlayerTemperatureStatus.Overheat;
+
+            return;
+        }
+
+        TemperatureStatus = PlayerTemperatureStatus.Stable;
+    }
+
+    #endregion Temperature
 
     public Stats(Player player, Engine engine)
     {

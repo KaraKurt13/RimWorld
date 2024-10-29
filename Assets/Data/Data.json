@@ -514,7 +514,7 @@
       "Modifiers": {
         "SunPower": 1,
         "Temperature": 2
-      },
+      }
     },
     {
       "Name": "Snow",
@@ -527,7 +527,8 @@
       },
       "Modifiers": {
         "SunPower": -0.5,
-        "Winpower": 0.5
+        "Winpower": 0.5,
+        "Temperature": -5
       },
       "Precipitation": "Snow",
       "PrecipitationIntensity": 0.25,

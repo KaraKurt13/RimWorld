@@ -50,7 +50,7 @@ namespace Assets.Scripts.Main.Weather
             RainParticles.transform.localPosition = Find.Engine.Terrain._ground.cellBounds.center * Constants.TileSize;
             SnowParticles.transform.localPosition = Find.Engine.Terrain._ground.cellBounds.center * Constants.TileSize;
 
-            CurrentWeather = DataLibrary.WeatherTypes[WeatherTypeEnum.Sunny];
+            SetWeather(WeatherTypeEnum.Sunny);
             TicksForNextWeatherUpdate = Random.Range(_minTicksForWeatherUpdate, _maxTicksForWeatherUpdate);
         }
 
@@ -67,8 +67,8 @@ namespace Assets.Scripts.Main.Weather
         {
             if (weather == CurrentWeather?.Type) return;
 
-            CurrentWeather.Modifiers?.Unapply();
-            if (_weatherParticles.TryGetValue(CurrentWeather.ParticlesType, out var currentSystem))
+            CurrentWeather?.Modifiers?.Unapply();
+            if (CurrentWeather != null && _weatherParticles.TryGetValue(CurrentWeather.ParticlesType, out var currentSystem))
             {
                 StartCoroutine(StopParticleSystem(currentSystem));
             }

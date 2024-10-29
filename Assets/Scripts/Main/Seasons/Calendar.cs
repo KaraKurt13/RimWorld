@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Main.Seasons;
 using System;
 using System.Collections;
@@ -12,7 +13,7 @@ public class Calendar
 
     public int Day { get; private set; }
 
-    public Calendar(int startYear = 0, Month startMonth = Month.April, int startDay = 1)
+    public Calendar(int startYear = 0, Month startMonth = Month.July, int startDay = 1)
     {
         Year = startYear;
         CurrentMonth = startMonth;
@@ -40,6 +41,7 @@ public class Calendar
         {
             CurrentMonth++;
         }
+        Find.TemperatureSystem.UpdateAverageTemperature();
     }
 
     public override string ToString()

@@ -77,6 +77,7 @@ public class Player : MonoBehaviour
         }
 
         Stats.VitalsTick();
+        Stats.UpdateTemperatureStatus();
 
         if (CurrentAction != ActionTypeEnum.None)
         {

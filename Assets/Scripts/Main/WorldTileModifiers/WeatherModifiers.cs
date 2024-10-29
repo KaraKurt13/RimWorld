@@ -20,7 +20,8 @@ public class WeatherModifiers : WorldTileModifierBase
         tileStats.SunPower += SunPower;
         tileStats.WindPower += WindPower;
         tileStats.Humidity += Humidity;
-        Find.TemperatureSystem.TargetTemperature += Temperature;
+        Debug.Log(Temperature);
+        Find.TemperatureSystem.UpdateWeatherModifier(Temperature);
     }
 
     public override void Unapply()
@@ -29,7 +30,7 @@ public class WeatherModifiers : WorldTileModifierBase
         tileStats.SunPower -= SunPower;
         tileStats.WindPower -= WindPower;
         tileStats.Humidity -= Humidity;
-        Find.TemperatureSystem.TargetTemperature -= Temperature;
+        Find.TemperatureSystem.UpdateWeatherModifier(-Temperature);
     }
 
     public WeatherModifiers(float sunPower, float windPower, float humidity, int temperature)
