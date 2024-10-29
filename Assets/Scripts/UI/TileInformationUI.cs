@@ -10,4 +10,6 @@ public class TileInformationUI : MonoBehaviour
     public TextMeshProUGUI BuildingTileText;
 
     public TextMeshProUGUI TileCoordinatesText;
+
+    public TextMeshProUGUI TemperatureText;
 }

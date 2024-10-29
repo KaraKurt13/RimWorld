@@ -36,6 +36,7 @@ namespace Assets.Scripts.UI
                 TileInformation.GroundTileText.text = tile.GroundType.ToString() + " ground";
             }
 
+            TileInformation.TemperatureText.text = tile.Temperature.ToString();
             TileInformation.TileCoordinatesText.text = "X:" + tile.X + " | Y:" + tile.Y;
         }
 

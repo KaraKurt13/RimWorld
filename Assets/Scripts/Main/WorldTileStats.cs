@@ -69,7 +69,7 @@ public class WorldTileStats
         } 
     }
 
-    public float Temperature => Find.TemperatureSystem.CurrentTemperature;
+    public int Temperature => Find.TemperatureSystem.CurrentTemperature;
 
     public int MinTemperature { get; set; }
 

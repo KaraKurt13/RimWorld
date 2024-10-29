@@ -35,6 +35,11 @@ public class TemperatureSystem
         MaxTemperature = stats.MaxTemperature;
         AverageTemperature = GetMonthAverageTemperature(Find.TimeController.Calendar.CurrentMonth);
         CurrentTemperature = TargetTemperature;
+
+        foreach (var room in Find.Engine.Rooms)
+        {
+            // update temperatureZone
+        }
     }
 
     private int _ticksTillTemperatureChange;

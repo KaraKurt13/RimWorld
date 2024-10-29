@@ -160,8 +160,8 @@ public class Stats
 
     public void UpdateTemperatureStatus()
     {
-        //var currentTemperature = _player.CurrentTile.Temperature;
-        var currentTemperature = Find.CurrentWorld.Stats.Temperature;
+        var currentTemperature = _player.CurrentTile.Temperature;
+
         if (currentTemperature <= MinTemperature)
         {
             if (currentTemperature <= MinTemperature - _extremeTemperatureOffset)

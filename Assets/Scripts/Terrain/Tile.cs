@@ -7,6 +7,8 @@ using Assets.Scripts.Terrain;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
+using UnityEngine.Rendering.UI;
+using Assets.Scripts.Helpers;
 
 public class Tile
 {
@@ -27,7 +29,15 @@ public class Tile
 
     public float OxygenValue { get; private set; } = 0;
 
-    public int Temperature { get; set; }
+    public int Temperature
+    {
+        get
+        {
+            if (RelatedRoom == null)
+                return Find.TemperatureSystem.CurrentTemperature;
+            else return 100;
+        }
+    }
 
     public List<Tile> Neighbours;
 
