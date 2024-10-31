@@ -35,10 +35,9 @@ public class TemperatureSystem
         MaxTemperature = stats.MaxTemperature;
         AverageTemperature = GetMonthAverageTemperature(Find.TimeController.Calendar.CurrentMonth);
         CurrentTemperature = TargetTemperature;
-
         foreach (var room in Find.Engine.Rooms)
         {
-            // update temperatureZone
+            room.InitTemperatureZone();
         }
     }
 
@@ -46,17 +45,21 @@ public class TemperatureSystem
 
     public void Tick()
     {
-        Debug.Log($"Modifiers | weather: {_weatherModifier} | time of day: {_timeOfDayModifier}");
-        Debug.Log(CurrentTemperature + " | " + TargetTemperature);
+        _ticksTillTemperatureChange--;
 
-        if (CurrentTemperature != TargetTemperature)
+        foreach (var room in Find.Engine.Rooms)
         {
-            _ticksTillTemperatureChange--;
-            if (_ticksTillTemperatureChange <= 0)
+            room.TemperatureZone.Tick();
+        }
+
+        if (_ticksTillTemperatureChange < 0)
+        {
+            if (CurrentTemperature != TargetTemperature)
             {
                 CurrentToTargetUpdate();
-                _ticksTillTemperatureChange = UnityEngine.Random.Range(_minTicks, _maxTicks);
             }
+
+            _ticksTillTemperatureChange = UnityEngine.Random.Range(_minTicks, _maxTicks);
         }
     }
 

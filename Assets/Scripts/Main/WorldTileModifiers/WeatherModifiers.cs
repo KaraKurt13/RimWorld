@@ -20,7 +20,6 @@ public class WeatherModifiers : WorldTileModifierBase
         tileStats.SunPower += SunPower;
         tileStats.WindPower += WindPower;
         tileStats.Humidity += Humidity;
-        Debug.Log(Temperature);
         Find.TemperatureSystem.UpdateWeatherModifier(Temperature);
     }
 

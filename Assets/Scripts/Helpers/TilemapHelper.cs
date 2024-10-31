@@ -92,6 +92,7 @@ public static class TilemapHelper
         room.Chunks = roomTiles.Union(walls).Select(t => t.Chunk)
             .Distinct()
             .ToList();
+        room.InitTemperatureZone();
         foreach (var tile in room.Tiles)
         {
             if (tile.RelatedRoom != null)
@@ -100,7 +101,6 @@ public static class TilemapHelper
             }
             tile.RelatedRoom = room;
         }
-
         Engine.Rooms.Add(room);
         return room;
     }
@@ -109,11 +109,14 @@ public static class TilemapHelper
     {
         var tiles = rooms.SelectMany(r => r.Tiles).Distinct().ToList();
 
+        var roomsTemperature = rooms.Sum(r => r.TemperatureZone.CurrentTemperature) / rooms.Count();
+
         foreach (var room in rooms)
         {
             room.Destroy();
         }
         var newRoom = CreateRoom(tiles);
+        newRoom.TemperatureZone.CurrentTemperature = roomsTemperature;
         return newRoom;
     }
     #endregion Rooms

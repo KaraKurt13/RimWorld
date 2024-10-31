@@ -14,6 +14,8 @@ namespace Assets.Scripts.Terrain
 
         public List<Chunk> Chunks = new();
 
+        public TemperatureZone TemperatureZone;
+
         public void UpdateDueToTileChange(Tile tile)
         {
             if (tile.Thing == null)
@@ -34,6 +36,7 @@ namespace Assets.Scripts.Terrain
             if (orthogonalNeighbours.Any(t => t.RelatedRoom == this))
             {
                 Tiles.Add(tile);
+                TemperatureZone.UpdateDueToNewTile(tile);
                 tile.RelatedRoom = this;
             }
 
@@ -120,6 +123,12 @@ namespace Assets.Scripts.Terrain
             if (GetBoundaryTiles().Any(t => !t.HasRoomBoundaryObject())) return false;
 
             return true;
+        }
+
+        public void InitTemperatureZone()
+        {
+            TemperatureZone = new(this);
+            TemperatureZone.InitTemperature();
         }
     }
 }

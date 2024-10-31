@@ -35,7 +35,7 @@ public class Tile
         {
             if (RelatedRoom == null)
                 return Find.TemperatureSystem.CurrentTemperature;
-            else return 100;
+            else return RelatedRoom.TemperatureZone.CurrentTemperature;
         }
     }
 
