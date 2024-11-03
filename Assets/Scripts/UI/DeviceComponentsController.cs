@@ -10,10 +10,9 @@ namespace Assets.Scripts.UI
         public Engine Engine;
 
         public RadarComponent RadarComponent;
-
         public OxygenProducerComponent OxygenProducerComponent;
-
         public HydroponicsComponent HydroponicsComponent;
+        public BasicHeaterComponent BasicHeaterComponent;
 
         public void Init()
         {
@@ -31,6 +30,7 @@ namespace Assets.Scripts.UI
             RadarComponent.ShowIf(prop.DeviceType == DeviceTypeEnum.Radar);
             OxygenProducerComponent.ShowIf(prop.Type == PropertyEnum.OxygenProducer);
             HydroponicsComponent.ShowIf(prop.Type == PropertyEnum.Hydroponics);
+            BasicHeaterComponent.ShowIf(prop.Type == PropertyEnum.BasicHeatProducer);
 
             gameObject.SetActive(true);
         }
@@ -41,6 +41,7 @@ namespace Assets.Scripts.UI
             RadarComponent.Hide();
             OxygenProducerComponent.Hide();
             HydroponicsComponent.Hide();
+            BasicHeaterComponent.Hide();
         }
     }
 }

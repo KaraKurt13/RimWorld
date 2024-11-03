@@ -20,6 +20,7 @@ public enum ThingTypeEnum
     SolarPanel,
     SmallHydroponics,
     MediumHydroponics,
+    SmallHeater,
 
     BigMetalGarbage,
     MetalGarbage,

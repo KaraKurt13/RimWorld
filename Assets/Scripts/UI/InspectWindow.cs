@@ -17,7 +17,7 @@ namespace Assets.Scripts.UI
 
         public bool IsActive;
 
-        private void Awake()
+        public void Init()
         {
             Instance = this;
             CloseButton.onClick.AddListener(Hide);

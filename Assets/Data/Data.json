@@ -27,6 +27,22 @@
       "Durability": 100
     },
     {
+      "Name": "Small Heater",
+      "Description": "Used for heating.",
+      "Type": "SmallHeater",
+      "ThingCategory": "Building",
+      "AltStateNames": [ "Off", "On" ],
+      "PropertyType": "BasicHeatProducer",
+      "PropertyParameters": {
+        "MinHeatGeneration": 0,
+        "MaxHeatGeneration": 3000,
+        "PowerPerHeatUnit": 0.01 
+      },
+      "Width": 1,
+      "Height": 1,
+      "Durability": 100
+    },
+    {
       "Name": "Radar",
       "Description": "Radar desc.",
       "Type": "Radar",

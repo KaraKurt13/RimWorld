@@ -59,6 +59,7 @@ SpriteAtlas:
     - {fileID: 21300000, guid: f4a835e14db87a545bbddba4fae76163, type: 3}
     - {fileID: 21300000, guid: 87d41a21845661244bcfc5a145b6b5fa, type: 3}
     - {fileID: 21300000, guid: 8891f4a7cf5510145b6c164e3db5c3c4, type: 3}
+    - {fileID: 2800000, guid: 9cd67f8d7bd0b3442bfd7a6aee25caaa, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
@@ -86,6 +87,8 @@ SpriteAtlas:
     - f979125b09396c34c9b335c347c0da8d: 21300000
     - 37877d2ce936843408d2812627702e17: 21300000
     - bbf6d76d41e88bc4695ec74ee68084c1: 21300000
+    - 9cd67f8d7bd0b3442bfd7a6aee25caaa: -1678459344
+    - 9cd67f8d7bd0b3442bfd7a6aee25caaa: 1648980946
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 87d41a21845661244bcfc5a145b6b5fa, type: 3}
@@ -111,6 +114,8 @@ SpriteAtlas:
   - {fileID: 21300000, guid: f979125b09396c34c9b335c347c0da8d, type: 3}
   - {fileID: 21300000, guid: 37877d2ce936843408d2812627702e17, type: 3}
   - {fileID: 21300000, guid: bbf6d76d41e88bc4695ec74ee68084c1, type: 3}
+  - {fileID: -1678459344, guid: 9cd67f8d7bd0b3442bfd7a6aee25caaa, type: 3}
+  - {fileID: 1648980946, guid: 9cd67f8d7bd0b3442bfd7a6aee25caaa, type: 3}
   m_PackedSpriteNamesToIndex:
   - SmallHydroponics
   - OxygenGenerator
@@ -135,6 +140,8 @@ SpriteAtlas:
   - CraftingStation
   - Storage
   - Radar
+  - SmallHeater_E_Off
+  - SmallHeater_E_On
   m_RenderDataMap: {}
   m_Tag: BuildingsAtlas
   m_IsVariant: 0

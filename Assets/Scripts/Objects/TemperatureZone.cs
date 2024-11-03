@@ -1,6 +1,7 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
 using System.Collections;
 using System.Collections.Generic;
@@ -17,7 +18,9 @@ public class TemperatureZone
 
     private int _zoneBonus = 5;
 
-    private int _producedTemperature = 0, _targetProducedTemperature = 15;
+    private int _producedTemperature = 0;
+
+    private int _targetProducedTemperature => GetTargetProducedHeat();
 
     private int _ticksTillUpdate, _minTicks = TimeController.TicksPerSecond, _maxTicks = TimeController.TicksPerSecond * 2;
 
@@ -72,5 +75,12 @@ public class TemperatureZone
 
         if (_producedTemperature > _targetProducedTemperature)
             _producedTemperature--;
+    }
+
+    private int GetTargetProducedHeat()
+    {
+        var heatProducers = _relatedRoom.Tiles.Select(t => t.Thing?.Property as IHeatProducer).OfType<IHeatProducer>();
+        var totalHeatGeneration = heatProducers.Sum(h => h.CurrentGeneration / 100);
+        return totalHeatGeneration;
     }
 }

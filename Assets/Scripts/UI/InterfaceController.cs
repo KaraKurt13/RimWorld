@@ -28,6 +28,8 @@ namespace Assets.Scripts.UI
 
         public EventMessagesComponent EventMessagesComponent;
 
+        public InspectWindow InspectWindow;
+
         public PrimaryInterfaceComponentEnum CurrentPrimaryComponent;
 
         public void NotifyChange()
@@ -53,6 +55,7 @@ namespace Assets.Scripts.UI
 
         public void Init()
         {
+            InspectWindow.Init();
             DeviceComponentsController.Init();
             PlayerInventoryComponent.Init();
         }

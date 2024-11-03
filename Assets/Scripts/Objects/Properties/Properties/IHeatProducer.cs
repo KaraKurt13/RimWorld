@@ -6,5 +6,8 @@ namespace Assets.Scripts.Objects.Properties
 {
     public interface IHeatProducer
     {
+        public int BasicHeatProducing { get; set; }
+
+        public int CurrentGeneration { get; }
     }
 }

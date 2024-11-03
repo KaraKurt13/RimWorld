@@ -24,5 +24,7 @@ namespace Assets.Scripts.Objects.Properties
         PowerContainer,
 
         Hydroponics,
+
+        BasicHeatProducer,
     }
 }
