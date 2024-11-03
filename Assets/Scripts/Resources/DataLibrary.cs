@@ -176,7 +176,7 @@ public static class DataLibrary
             Lacunarity = 8f,
             Scale = 30,
             Octaves = 3,
-            MinWallSetValue = 0.68f
+            MinWallSetValue = 0.6f
         });
 
         TerrainTypeSettings.Add(TerrainTypeEnum.Mountains, new TerrainTypeSettings()
@@ -185,7 +185,7 @@ public static class DataLibrary
             Lacunarity = 8f,
             Scale = 30,
             Octaves = 3,
-            MinWallSetValue = 0.65f
+            MinWallSetValue = 0.5f
         });
     }
 

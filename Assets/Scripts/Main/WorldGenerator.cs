@@ -23,19 +23,20 @@ public static class WorldGenerator
     {
         var tileInfo = World.MapTiles[x, y];
         _currentWorld = new WorldTileGenerationData();
-        InitTerrain(tileInfo.BiomeType, tileInfo.TerrainType, Random.Range(0, 1000f));
+        _currentWorld.TerrainType = tileInfo.TerrainType;
+        _currentWorld.BiomeType = tileInfo.BiomeType;
+        InitTerrain(Random.Range(0, 1000f));
         _currentWorld.MinTemperature = tileInfo.MinTemperature;
         _currentWorld.MaxTemperature = tileInfo.MaxTemperature;
         return _currentWorld;
     }
 
-    private static void InitTerrain(BiomeTypeEnum biomeType, TerrainTypeEnum terrainType, float seed)
+    private static void InitTerrain(float seed)
     {
         var width = WorldSettings.MapWidth;
         var height = WorldSettings.MapHeight;
         _currentWorld.Tiles = new TileGenerationData[width, height];
-        _currentWorld.BiomeType = biomeType;
-        var biomeSettings = DataLibrary.Biomes[biomeType];
+        var biomeSettings = DataLibrary.Biomes[_currentWorld.BiomeType];
 
         var groundMatrix = NoiseHelper.GeneratePerlinNoise(width, height, _currentWorld.TerrainType, seed);
 

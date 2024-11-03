@@ -17,6 +17,10 @@ namespace Assets.Scripts.Objects
 
         public int GrowthTimeInTicks { get => GrowthTimeInSeconds * TimeController.TicksPerSecond; }
 
+        public int MinTemperature { get; set; }
+
+        public int MaxTemperature { get; set; }
+
         public List<ItemDrop> Drop { get; set; } = new();
 
         public Sprite Stage1, Stage2, Stage3;
