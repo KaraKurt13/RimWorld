@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using Assets.Scripts.Objects;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,7 +37,9 @@ namespace Assets.Scripts.UI
                 TileInformation.GroundTileText.text = tile.GroundType.ToString() + " ground";
             }
 
-            TileInformation.TemperatureText.text = tile.Temperature.ToString();
+            var targetTemperature = tile.RelatedRoom?.TemperatureZone.TargetTemperature
+                        ?? Find.TemperatureSystem.TargetTemperature;
+            TileInformation.TemperatureText.text = $"{tile.Temperature} -> {targetTemperature}";
             TileInformation.TileCoordinatesText.text = "X:" + tile.X + " | Y:" + tile.Y;
         }
 

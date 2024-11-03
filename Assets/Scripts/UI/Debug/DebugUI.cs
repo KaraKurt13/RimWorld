@@ -5,7 +5,6 @@ using Assets.Scripts.Objects;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.UI;
 
 public class DebugUI : MonoBehaviour

@@ -14,7 +14,7 @@ public class TemperatureZone
 
     public int CurrentTemperature = 10;
 
-    private int _targetTemperature => Find.CurrentWorld.Stats.Temperature + _zoneBonus + _targetProducedTemperature;
+    public int TargetTemperature => Find.CurrentWorld.Stats.Temperature + _zoneBonus + _targetProducedTemperature;
 
     private int _zoneBonus = 5;
 
@@ -38,10 +38,10 @@ public class TemperatureZone
     {
         UpdateProducedHeat();
 
-        if (CurrentTemperature < _targetTemperature)
+        if (CurrentTemperature < TargetTemperature)
             CurrentTemperature++;
 
-        if (CurrentTemperature > _targetTemperature)
+        if (CurrentTemperature > TargetTemperature)
             CurrentTemperature--;
 
 
