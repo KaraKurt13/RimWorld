@@ -78,9 +78,16 @@ namespace Assets.Scripts.Objects
 
             var tile = Tiles.Single();
             var hydroponics = tile.Thing.Property as Hydroponics;
+
             if (!hydroponics.IsPowered)
             {
                 WitherStatus = PlantStatus.NoPoweredHydroponics;
+                return;
+            }
+
+            if (tile.Temperature > PlantType.MaxTemperature || tile.Temperature < PlantType.MinTemperature)
+            {
+                WitherStatus = PlantStatus.WrongTemperature;
                 return;
             }
 

@@ -8,6 +8,7 @@ namespace Assets.Scripts.Objects
     {
         None,
         OxygenDeficit,
-        NoPoweredHydroponics
+        NoPoweredHydroponics,
+        WrongTemperature
     }
 }

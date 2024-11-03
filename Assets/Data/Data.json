@@ -378,6 +378,8 @@
       "Description": "Healing",
       "Type": "Aloe",
       "GrowthTimeInSeconds": 15,
+      "MinTemperature": 10,
+      "MaxTemperature": 55,
       "Drop": [
         {
           "Type": "Stone",
@@ -386,7 +388,7 @@
           "DropChance": 1
         }
       ]
-    },
+    }
   ],
   "Biomes": [
     {
