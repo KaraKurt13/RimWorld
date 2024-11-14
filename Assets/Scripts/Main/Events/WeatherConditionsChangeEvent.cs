@@ -22,6 +22,10 @@ namespace Assets.Scripts.Main.Events
 
         protected override int _maxDuration => TimeController.TicksPerGameHour * 72;
 
+        private int _duration;
+
+        public override int MinimumAgressionLevel => 0;
+
         public WeatherTypeEnum EventWeather;
 
         public override void Execute()
@@ -30,14 +34,28 @@ namespace Assets.Scripts.Main.Events
             Find.InterfaceController.EventMessagesComponent.DrawEventMessage(this);
         }
 
-        public WeatherConditionsChangeEvent(WeatherTypeEnum weather)
+        public WeatherConditionsChangeEvent(WeatherTypeEnum weather = WeatherTypeEnum.Sunny)
         {
-            EventWeather = weather;
+            if (weather != WeatherTypeEnum.Sunny)
+            {
+                EventWeather = weather;
+            }
+        }
+
+        public WeatherConditionsChangeEvent()
+        {
+
         }
 
         public override string GetDescription()
         {
             return string.Format(Description, EventWeather);
+        }
+
+        public override void GenerateRandomValues()
+        {
+            _duration = Random.Range(_minDuration, _maxDuration);
+            EventWeather = WeatherTypeEnum.Rain;
         }
     }
 }

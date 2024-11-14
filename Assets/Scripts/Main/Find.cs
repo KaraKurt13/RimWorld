@@ -1,4 +1,5 @@
 using Assets.Scripts.Main;
+using Assets.Scripts.Main.AIAgression;
 using Assets.Scripts.Main.Events;
 using Assets.Scripts.Main.Weather;
 using Assets.Scripts.UI;
@@ -25,5 +26,7 @@ namespace Assets.Scripts.Helpers
         public static TemperatureSystem TemperatureSystem;
 
         public static InterfaceController InterfaceController;
+
+        public static AIAggressionController AIAgressionController;
     }
 }

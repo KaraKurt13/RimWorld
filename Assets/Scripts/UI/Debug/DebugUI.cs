@@ -17,6 +17,9 @@ public class DebugUI : MonoBehaviour
 
     public Button Fog, Rain, Snow, Sunny;
 
+    public Button PlusTenAgression, MinusTenAgression;
+    public TextMeshProUGUI AgressLevel, AgressValue;
+
     public GameObject WiresLayer;
 
     public bool _chunkDisplay = false, _roomDisplay = false, _objectDestruction = false, _wallConstruction = false, _oxygen = false
@@ -45,6 +48,8 @@ public class DebugUI : MonoBehaviour
         Rain.onClick.AddListener(() => Find.WeatherSystem.SetWeather(WeatherTypeEnum.Rain));
         Snow.onClick.AddListener(() => Find.WeatherSystem.SetWeather(WeatherTypeEnum.Snow));
         Sunny.onClick.AddListener(() => Find.WeatherSystem.SetWeather(WeatherTypeEnum.Sunny));
+        PlusTenAgression.onClick.AddListener(() => Find.AIAgressionController.IncreaseAgressionLevel(10));
+        MinusTenAgression.onClick.AddListener(() => Find.AIAgressionController.DecreaseAgressionLevel(10));
     }
 
     public void ToggleDebugWindow()
@@ -121,6 +126,9 @@ public class DebugUI : MonoBehaviour
             if (_wiresDestruction) DestroyWire(tile);
             if (_objectDestruction) DestroyObject(tile.Thing);
         }
+
+        AgressLevel.text = $"Level: {Find.AIAgressionController.CurrentAgressionLevel}";
+        AgressValue.text = $"Value: {Find.AIAgressionController.AgressionValue}";
     }
 
     private void DisplayChunk(Tile tile)

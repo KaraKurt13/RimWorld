@@ -13,16 +13,25 @@ namespace Assets.Scripts.Main.Events
 
         public override EventDangerLevel DangerLevel => EventDangerLevel.Safe;
 
-        public override string Description => "{0} has begun! Arounr {1} felt in your region.";
+        public override string Description => "{0} has begun! Around {1} felt in your region.";
+
+        public override int MinimumAgressionLevel => 0;
+
+        private int _debrisAmount;
 
         public override void Execute()
         {
             Find.InterfaceController.EventMessagesComponent.DrawEventMessage(this);
         }
 
+        public override void GenerateRandomValues()
+        {
+            _debrisAmount = Random.Range(4, 8);
+        }
+
         public override string GetDescription()
         {
-            return string.Format(Description, Name, 5);
+            return string.Format(Description, Name, _debrisAmount);
         }
     }
 }

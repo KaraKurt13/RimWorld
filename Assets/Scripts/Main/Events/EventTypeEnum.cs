@@ -7,6 +7,7 @@ namespace Assets.Scripts.Main.Events
     public enum EventTypeEnum
     {
         WeatherConditionsChange,
+        AIAgression,
         ScoutDrones,
         AgressiveDrones,
         FallingDebris,

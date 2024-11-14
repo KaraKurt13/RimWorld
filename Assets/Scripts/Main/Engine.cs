@@ -1,5 +1,6 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
+using Assets.Scripts.Main.AIAgression;
 using Assets.Scripts.Main.Events;
 using Assets.Scripts.Main.Weather;
 using Assets.Scripts.Objects;
@@ -35,6 +36,8 @@ public class Engine : MonoBehaviour
 
     public TemperatureSystem TemperatureSystem;
 
+    public AIAggressionController AIAggressionController;
+
     public VisionController VisionController;
 
     public List<Room> Rooms = new();
@@ -53,9 +56,11 @@ public class Engine : MonoBehaviour
         Find.Player = Player;
         EventSystem = new GameEventSystem();
         TemperatureSystem = new TemperatureSystem();
+        AIAggressionController = new();
         Find.EventSystem = EventSystem;
         Find.WeatherSystem = WeatherSystem;
         Find.TemperatureSystem = TemperatureSystem;
+        Find.AIAgressionController = AIAggressionController;
     }
 
     private void Init()
