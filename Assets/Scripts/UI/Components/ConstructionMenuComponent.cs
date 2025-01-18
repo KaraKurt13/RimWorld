@@ -50,7 +50,7 @@ namespace Assets.Scripts.UI
             var constructions = Engine.ConstructionSystem.AvailableBuildings;
             foreach (var c in constructions)
             {
-                var type = DataLibrary.ThingTypes[c];
+                var type = DataLibrary.BuildingTypes[c];
                 var prefab = Instantiate(ConstructionPrefab, ConstructionsContainer).GetComponent<ImageNamedButton>();
                 prefab.Name.text = type.Name;
                 var cType = type.Type;
@@ -70,13 +70,13 @@ namespace Assets.Scripts.UI
 
         public Transform RequiredResources;
 
-        private ThingTypeEnum _displayedConstruction = ThingTypeEnum.None;
+        private BuildingTypeEnum _displayedConstruction = BuildingTypeEnum.None;
 
-        private void DrawConstructionDescription(ThingTypeEnum type)
+        private void DrawConstructionDescription(BuildingTypeEnum type)
         {
             if (_displayedConstruction == type) return;
 
-            var constructionType = DataLibrary.ThingTypes[type];
+            var constructionType = DataLibrary.BuildingTypes[type];
             _displayedConstruction = type;
             ConstructionName.text = constructionType.Name;
             ConstructionDescription.text = constructionType.Description;
@@ -98,7 +98,7 @@ namespace Assets.Scripts.UI
         private void UndrawConstructionDescription()
         {
             if (!DescriptionContainer.activeSelf) return;
-            _displayedConstruction = ThingTypeEnum.None;
+            _displayedConstruction = BuildingTypeEnum.None;
 
             DescriptionContainer.SetActive(false);
             ConstructionName.text = string.Empty;

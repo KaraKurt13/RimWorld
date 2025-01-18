@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects
 {
-    public class Wire : Thing, ISelectable
+    public class Wire : Thing
     {
         public PowerNetwork RelatedNetwork;
 

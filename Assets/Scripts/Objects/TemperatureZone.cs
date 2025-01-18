@@ -79,7 +79,7 @@ public class TemperatureZone
 
     private int GetTargetProducedHeat()
     {
-        var heatProducers = _relatedRoom.Tiles.Select(t => t.Thing?.Property as IHeatProducer).OfType<IHeatProducer>();
+        var heatProducers = _relatedRoom.Tiles.Select(t => t.Building?.Property as IHeatProducer).OfType<IHeatProducer>();
         var totalHeatGeneration = heatProducers.Sum(h => h.CurrentGeneration / 100);
         return totalHeatGeneration;
     }

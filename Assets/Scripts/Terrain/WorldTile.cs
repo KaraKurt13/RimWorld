@@ -14,6 +14,7 @@ using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Objects.Content;
 using Assets.Scripts.Main.Modifiers;
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Objects.Infrastructure;
 
 public class WorldTile
 {
@@ -187,7 +188,7 @@ public class WorldTile
         FillContentPool(structure.Type, contentPool);
 
         var thingsWithContent = structure.Buildings
-            .Select(b => (BuildingData: b, Category: DataLibrary.GetPropertyCategory(DataLibrary.ThingTypes[b.Type].PropertyType)))
+            .Select(b => (BuildingData: b, Category: DataLibrary.GetPropertyCategory(DataLibrary.BuildingTypes[b.Type].PropertyType)))
             .Where(b => b.Category != PropertyCategoryEnum.None)
             .ToList();
 
@@ -246,14 +247,14 @@ public class WorldTile
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
-        Engine.CreateThing(data.Type, ThingOrientation.E, tile);
+        Engine.CreateBuilding(data.Type, ThingOrientation.E, tile);
     }
 
     private void PlaceBuilding(BuildingGenerationData data)
     {
         var tileInfo = data.InitTile;
         var tile = GetTile(tileInfo.X, tileInfo.Y);
-        var building = Engine.CreateThing(data.Type, data.Orientation, tile);
+        var building = Engine.CreateBuilding(data.Type, data.Orientation, tile);
         if (data.Content != null) data.Content.ApplyContent(building.Property);
 
     }
@@ -274,7 +275,7 @@ public class WorldTile
             for (int j = 0; j < height; j++)
             {
                 var t = GetTile(x + i, y + j);
-                if (t == null || t.Thing != null) return false;
+                if (t == null || t.Building != null) return false;
             }
         }
 

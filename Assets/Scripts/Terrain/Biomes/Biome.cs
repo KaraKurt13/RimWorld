@@ -23,7 +23,7 @@ namespace Assets.Scripts.Terrain
         public GroundTypeEnum PrimaryGround { get; set; }
         public GroundTypeEnum SecondaryGround { get; set; }
 
-        public ThingTypeEnum BasicMineralType { get; set; }
+        public BuildingTypeEnum BasicMineralType { get; set; }
 
         public List<MineralGenerationData> MineralsGenerationData { get; set; } = new();
     }

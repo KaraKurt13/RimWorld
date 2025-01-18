@@ -37,7 +37,7 @@ namespace Assets.Scripts.UI
                 GrowthBar.value = 0;
                 return;
             }
-            PlantName.text = plant.PlantType.Name;
+            PlantName.text = plant.SpecificType.Name;
             UpdatePlantStatus();
         }
 
@@ -72,7 +72,7 @@ namespace Assets.Scripts.UI
         {
             var plant = RelatedSlot.Plant;
             PlantIcon.SetSprite(plant.GetActualSprite());
-            GrowthBar.value = (float)plant.CurrentGrowthTick / plant.PlantType.GrowthTimeInTicks;
+            GrowthBar.value = (float)plant.CurrentGrowthTick / plant.SpecificType.GrowthTimeInTicks;
             if (plant.GrowthStage == PlantGrowthStage.MaturePlant)
             {
                 CollectButton.interactable = true;

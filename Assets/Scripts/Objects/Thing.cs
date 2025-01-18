@@ -6,14 +6,72 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Newtonsoft.Json;
+using Assets.Scripts.Objects.Infrastructure;
 
 namespace Assets.Scripts.Objects
 {
-    public class Thing : MonoBehaviour, ISelectable
+    public abstract class Thing: MonoBehaviour
     {
         public Engine Engine;
 
-        public ThingType Type;
+        public int Width { get; set; }
+
+        public int Height { get; set; }
+
+        public Vector2 Center;
+
+        public string Name;
+
+        //public abstract IThingType Type { get; }
+
+        public Property Property { get; set; }
+
+        public Dictionary<string, Sprite> AltStateSprites { get; set; } = new();
+
+        public ThingOrientation Orientation { get; set; }
+
+        public List<Tile> Tiles { get; set; } = new();
+
+        public float Durability { get; set; }
+
+        public SpriteRenderer Renderer;
+
+        public BoxCollider2D Collider, TriggerCollider;
+
+        public bool IsSelected { get; set; } = false;
+
+        public abstract ThingCategoryEnum ThingCategory { get; }
+
+        public virtual void Destroy()
+        {
+            foreach (var tile in Tiles)
+            {
+                tile.Building = null;
+                if (ThingCategory == ThingCategoryEnum.Wall) Engine.CurrentWorld.DestroyWallObject(tile);
+            }
+
+            if (Collider != null) Collider.enabled = false;
+            if (TriggerCollider != null) TriggerCollider.enabled = false;
+            Engine.InterfaceController.NotifyChange();
+            Destroy(this.gameObject);
+        }
+
+        public bool IsVisible()
+        {
+            return Tiles.Any(t => t.Visibility == TileVisibility.Visible);
+        }
+
+        public PowerNetwork GetConnectedNetwork()
+        {
+            return Tiles.Select(t => t?.Wire.RelatedNetwork).Distinct().SingleOrDefault();
+        }
+    }
+    /*
+    public class Thing : MonoBehaviour
+    {
+        public Engine Engine;
+
+        public BuildingType Type;
 
         public Vector2 Center;
 
@@ -123,5 +181,5 @@ namespace Assets.Scripts.Objects
         {
             return Tiles.Select(t => t?.Wire.RelatedNetwork).Distinct().SingleOrDefault();
         }
-    }
+    }*/
 }

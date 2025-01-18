@@ -275,9 +275,9 @@ public static class TilemapHelper
         }
     }
 
-    public static Vector2 GetThingCenter(Tile tile, ThingTypeEnum type, ThingOrientation orientation)
+    public static Vector2 GetThingCenter(Tile tile, BuildingTypeEnum type, ThingOrientation orientation)
     {
-        var thingType = DataLibrary.ThingTypes[type];
+        var thingType = DataLibrary.BuildingTypes[type];
         var tiles = GetOrientationTiles(orientation, tile.X, tile.Y, thingType.Width, thingType.Height);
         var thingCenter = new Vector2();
         foreach (var t in tiles)

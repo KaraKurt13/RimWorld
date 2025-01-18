@@ -1,4 +1,5 @@
 using Assets.Scripts.Craft;
+using Assets.Scripts.Objects.Infrastructure;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using UnityEngine;
 
 namespace Assets.Scripts.Objects
 {
-    public class ThingType
+    public class BuildingType : IThingType
     {
         #region GameData
         public string Name { get; set; }
@@ -29,7 +30,7 @@ namespace Assets.Scripts.Objects
 
         public List<ItemRequirement> ConstructionRecipe { get; set; } = new();
 
-        public ThingTypeEnum Type { get; set; }
+        public BuildingTypeEnum Type { get; set; }
 
         public ThingCategoryEnum ThingCategory { get; set; }
 
@@ -46,11 +47,15 @@ namespace Assets.Scripts.Objects
         public int Width { get; set; }
 
         public int Height { get; set; }
+
+        public Sprite Sprite { get; set; }
+
+        public float MaxDurability { get; set; }
         #endregion GameData
 
         public GameObject Prefab;
 
-        public Sprite Sprite, Sprite_N, Sprite_W, Sprite_S;
+        public Sprite Sprite_N, Sprite_W, Sprite_S;
 
         public Sprite GetSprite(ThingOrientation orientation = ThingOrientation.E)
         {

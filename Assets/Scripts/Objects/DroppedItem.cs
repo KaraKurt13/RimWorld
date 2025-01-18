@@ -1,4 +1,5 @@
 using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Infrastructure;
 using Assets.Scripts.Objects.Properties;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,18 +8,19 @@ using UnityEngine.Events;
 
 namespace Assets.Scripts.Objects
 {
-    public class DroppedItem : Thing, ISelectable
+    public class DroppedItem : TypedThing<ItemType>
     {
         public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.DroppedItem;
-
-        public override int Width => 1;
-
-        public override int Height => 1;
 
         public ItemTypeEnum ItemType;
 
         public int Amount;
 
+        private void Start()
+        {
+            Width = 1;
+            Height = 1;
+        }
         public void PickUp(ItemsContainer container)
         {
             if (!container.ItemCanBeAdded(ItemType, Amount)) return;

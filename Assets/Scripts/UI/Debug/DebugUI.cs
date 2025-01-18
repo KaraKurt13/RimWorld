@@ -124,7 +124,7 @@ public class DebugUI : MonoBehaviour
             if (_wallConstruction) BuildWall(tile);
             if (_wiresConstruction) BuildWire(tile);
             if (_wiresDestruction) DestroyWire(tile);
-            if (_objectDestruction) DestroyObject(tile.Thing);
+            if (_objectDestruction) DestroyObject(tile.Building);
         }
 
         AgressLevel.text = $"Level: {Find.AIAgressionController.CurrentAgressionLevel}";
@@ -190,7 +190,7 @@ public class DebugUI : MonoBehaviour
 
     private void BuildWall(Tile tile)
     {
-        Engine.CreateWall(tile, ThingTypeEnum.MetalWall);
+        Engine.CreateWall(tile, BuildingTypeEnum.MetalWall);
         tile.UpdateTileDueToObject();
     }
 

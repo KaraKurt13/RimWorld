@@ -21,7 +21,7 @@ namespace Assets.Scripts.UI
             if (tile.HasObject())
             {
                 TileInformation.BuildingTileText.gameObject.SetActive(true);
-                TileInformation.BuildingTileText.text = tile.Thing.Name;
+                TileInformation.BuildingTileText.text = tile.Building.Type.Name;
             }
             else
             {
@@ -45,7 +45,7 @@ namespace Assets.Scripts.UI
 
         public void DisplayObjectInformation(Tile tile)
         {
-            if (tile.Thing == null)
+            if (tile.Building == null)
             {
                 if (_selectedThing != null) _selectedThing.IsSelected = false;
                 SelectionBox.gameObject.SetActive(false);
@@ -53,7 +53,7 @@ namespace Assets.Scripts.UI
             }
 
             SelectionBox.gameObject.SetActive(true);
-            _selectedThing = tile.Thing;
+            _selectedThing = tile.Building;
             _selectedThing.IsSelected = true;
             SetSelectionBox(_selectedThing.Center, _selectedThing.Width, _selectedThing.Height, _selectedThing.Orientation);
         }

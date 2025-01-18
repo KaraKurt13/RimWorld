@@ -37,7 +37,7 @@ namespace Assets.Scripts.UI
                 if (tiles.Count() == 0) break;
                 foreach (var tile in tiles)
                 {
-                    var color = tile.Thing?.ThingCategory == ThingCategoryEnum.Wall ? Color.black : Color.grey;
+                    var color = tile.Building?.ThingCategory == ThingCategoryEnum.Wall ? Color.black : Color.grey;
                     MapTexture.SetPixel(tile.X, tile.Y, color);
                 }
 

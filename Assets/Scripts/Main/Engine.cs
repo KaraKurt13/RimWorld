@@ -105,11 +105,11 @@ public class Engine : MonoBehaviour
         foreach (var network in PowerNetworks) network.Tick();
     }
 
-    public Thing CreateThing(ThingTypeEnum type, ThingOrientation orientation, Tile initTile)
+    public Building CreateBuilding(BuildingTypeEnum type, ThingOrientation orientation, Tile initTile)
     {
-        var thingType = DataLibrary.ThingTypes[type];
-        var width = thingType.Width;
-        var height = thingType.Height;
+        var buildingType = DataLibrary.BuildingTypes[type];
+        var width = buildingType.Width;
+        var height = buildingType.Height;
         var x = initTile.X;
         var y = initTile.Y;
         var tiles = TilemapHelper.GetOrientationTiles(orientation, x, y, width, height);
@@ -117,47 +117,47 @@ public class Engine : MonoBehaviour
 
         var thingCenter = TilemapHelper.GetThingCenter(initTile, type, orientation);
 
-        var thing = Instantiate(DataLibrary.BasicThingPrefab, thingCenter, Quaternion.identity).GetComponent<Thing>();
-        thing.Engine = this;
-        thing.Type = thingType;
-        thing.Center = thingCenter;
-        thing.Orientation = orientation;
-        thing.gameObject.name = $"{thing.Type.Name}{id}";
-        thing.Name = thingType.Name;
+        var building = Instantiate(DataLibrary.BuildingPrefab, thingCenter, Quaternion.identity).GetComponent<Building>();
+        building.Engine = this;
+        building.Type = buildingType;
+        building.SpecificType = buildingType;
+        building.Center = thingCenter;
+        building.Orientation = orientation;
+        building.gameObject.name = $"{building.Type.Name}{id}";
 
         var colliderSize = new Vector2(Constants.TileSize * width, Constants.TileSize * height);
-        if (thingType.IsObstacle)
+        if (buildingType.IsObstacle)
         {
-            thing.Collider.enabled = true;
-            thing.Collider.size = colliderSize;
+            building.Collider.enabled = true;
+            building.Collider.size = colliderSize;
         }
-        if (thingType.IsVisionObstacle) thing.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
-        thing.TriggerCollider.size = colliderSize;
+        if (buildingType.IsVisionObstacle) building.Collider.gameObject.layer = LayerMask.NameToLayer("VisionBlock");
+        building.TriggerCollider.size = colliderSize;
 
-        foreach (var altState in thingType.AltStateNames)
+        foreach (var altState in buildingType.AltStateNames)
         {
-            var sprite = DataLibrary.BuildingSprites.GetSprite(thingType.Type.ToString() + "_" + orientation.ToString() + "_" + altState);
-            thing.AltStateSprites.Add(altState, sprite);
+            var sprite = DataLibrary.BuildingSprites.GetSprite(buildingType.Type.ToString() + "_" + orientation.ToString() + "_" + altState);
+            building.AltStateSprites.Add(altState, sprite);
         }
-        if (thingType.AltStateNames.Count != 0)
+        if (buildingType.AltStateNames.Count != 0)
         {
-            thing.Renderer.sprite = thing.AltStateSprites.Values.First();
+            building.Renderer.sprite = building.AltStateSprites.Values.First();
         }
         else
         {
-            thing.Renderer.sprite = thing.Type.GetSprite(orientation);
+            building.Renderer.sprite = building.SpecificType.GetSprite(orientation);
         }
 
-        if (thing.Type.ThingCategory != ThingCategoryEnum.None) thing.TriggerCollider.gameObject.tag = "InteractibleObject";
+        if (building.ThingCategory != ThingCategoryEnum.None) building.TriggerCollider.gameObject.tag = "InteractibleObject";
 
         var rotation = Constants.GetOrientationRotation(orientation);
-        thing.CollidersContainer.transform.localEulerAngles = new Vector3(0, 0, rotation);
+        building.CollidersContainer.transform.localEulerAngles = new Vector3(0, 0, rotation);
 
         foreach (var tile in tiles)
         {
-            tile.Thing = thing;
+            tile.Building = building;
             tile.UpdateTileDueToObject();
-            thing.Tiles.Add(tile);
+            building.Tiles.Add(tile);
         }
         var chunks = tiles.Select(t => t.Chunk).Distinct();
         foreach (var chunk in chunks)
@@ -165,25 +165,26 @@ public class Engine : MonoBehaviour
             chunk.RecalculateTiles();
         }
 
-        thing.InitProperties();
+        building.InitProperties();
 
-        return thing;
+        return building;
     }
     
-    public Thing CreateWall(Tile tile, ThingTypeEnum type)
+    public Building CreateWall(Tile tile, BuildingTypeEnum type)
     {
-        if (tile.Thing != null) return null;
+        if (tile.Building != null) return null;
 
-        var wallObject = Instantiate(DataLibrary.WallPrefab, tile.Center, Quaternion.identity).GetComponent<Thing>();
+        var wallObject = Instantiate(DataLibrary.WallPrefab, tile.Center, Quaternion.identity).GetComponent<Building>();
         var tileBase = DataLibrary.WallTileBases[type];
-        var wallType = DataLibrary.ThingTypes[type];
+        var wallType = DataLibrary.BuildingTypes[type];
         wallObject.Engine = this;
         wallObject.Center = tile.Center;
         wallObject.Type = wallType;
+        wallObject.SpecificType = wallType;
         wallObject.Tiles.Add(tile);
         //wallObject.InitProperties();
         wallObject.Name = wallType.Name;
-        tile.Thing = wallObject;
+        tile.Building = wallObject;
         tile.UpdateTileDueToObject();
         tile.Chunk.RecalculateTiles();
         Terrain.SetWall(tile.X, tile.Y, tileBase);
@@ -213,7 +214,8 @@ public class Engine : MonoBehaviour
         plant.Engine = this;
         plant.Center = tile.Center;
         plant.Tiles.Add(tile);
-        plant.PlantType = plantType;
+        plant.Type = plantType;
+        plant.SpecificType = plantType;
         plant.SetGrowthStage(PlantGrowthStage.Seedling);
         tile.Plant = plant;
         Plants.Add(plant);
@@ -223,9 +225,9 @@ public class Engine : MonoBehaviour
 
     public DroppedItem CreateDroppedItem(ItemTypeEnum item,int amount,Tile tile)
     {   
-        if(tile.Thing != null)
+        if(tile.Building != null)
         {
-            var obj = (DroppedItem)tile.Thing;
+            var obj = (DroppedItem)tile.Building;
             if(obj.ItemType == item && DataLibrary.Items[item].IsStackable)
             {
                 obj.Amount += amount;
@@ -237,12 +239,14 @@ public class Engine : MonoBehaviour
         
         droppedItem.Engine = this;
         droppedItem.ItemType = item;
+        droppedItem.Type = itemType;
+        droppedItem.SpecificType = itemType;
         droppedItem.Renderer.sprite = itemType.Sprite;
         droppedItem.Amount = amount;
         droppedItem.Tiles.Add(tile);
         droppedItem.Center = tile.Center;
         droppedItem.Name = itemType.Name;
-        tile.Thing = droppedItem;
+        tile.Building = droppedItem;
         return droppedItem;
     }
 

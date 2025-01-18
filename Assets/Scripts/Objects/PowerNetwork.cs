@@ -115,19 +115,19 @@ namespace Assets.Scripts.Objects
             var tiles = wires.SelectMany(w => w.Tiles);
             PowerGenerators.AddRange(
                 tiles
-                .Select(t => t.Thing?.Property)
+                .Select(t => t.Building?.Property)
                 .OfType<PowerGenerator>()
                 .Distinct());
 
             PowerContainers.AddRange(
                 tiles
-                .Select(t => t.Thing?.Property)
+                .Select(t => t.Building?.Property)
                 .OfType<PowerContainer>()
                 .Distinct());
 
             PowerConsumers.AddRange(
                 tiles
-                .Select(t => t.Thing?.Property)
+                .Select(t => t.Building?.Property)
                 .OfType<IPowerConsumer>()
                 .Distinct());
         }

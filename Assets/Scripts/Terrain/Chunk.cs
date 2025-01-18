@@ -19,7 +19,7 @@ namespace Assets.Scripts.Terrain
 
         public void RecalculateTiles()
         {
-            PrecipitationAffectedTiles = Tiles.Where(t => t.RoofType == RoofTypeEnum.None && t.Thing == null).ToList();
+            PrecipitationAffectedTiles = Tiles.Where(t => t.RoofType == RoofTypeEnum.None && t.Building == null).ToList();
         }
     }
 }

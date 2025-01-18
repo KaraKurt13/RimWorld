@@ -50,7 +50,10 @@ namespace Assets.Scripts.UI
             ActionBarComponent.ShowIf(Find.Player.CurrentAction != ActionTypeEnum.None);
             DeviceComponentsController.ComponentsUpdate();
             TerminalComponentsController.ComponentsUpdate();
-            CraftingStationComponent.ShowIf(Find.Player.InteractedThing?.Property?.Type == PropertyEnum.CraftingStation);
+            if (Find.Player.InteractedThing is Building building)
+            {
+                CraftingStationComponent.ShowIf(building.Property?.Type == PropertyEnum.CraftingStation);
+            }
         }
 
         public void Init()

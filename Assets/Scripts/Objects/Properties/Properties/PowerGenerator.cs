@@ -16,7 +16,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public abstract float GenerationTick();
 
-        protected PowerGenerator(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        protected PowerGenerator(ExpandoObject parameters, Thing building) : base(parameters, building)
         {
         }
 

@@ -11,7 +11,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public override float RequiredPower { get; set; }
 
-        public SimpleTerminal(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        public SimpleTerminal(ExpandoObject parameters, Building building) : base(parameters, building)
         {
         }
     }

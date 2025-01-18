@@ -120,9 +120,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2072525324464902546}
   - component: {fileID: 51753013888769535}
-  - component: {fileID: 3204535148546507531}
+  - component: {fileID: -7151610430192599303}
   m_Layer: 0
-  m_Name: BasicThingPrefab
+  m_Name: BuildingPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -196,7 +196,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3204535148546507531
+--- !u!114 &-7151610430192599303
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -205,15 +205,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 4219408117987768996}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d584d0109bf8eb241917b313ab95b622, type: 3}
+  m_Script: {fileID: 11500000, guid: fe733fd7ab9690b45974829abeeed076, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Engine: {fileID: 0}
   Center: {x: 0, y: 0}
+  Name: 
   Renderer: {fileID: 51753013888769535}
   Collider: {fileID: 822525445396721826}
   TriggerCollider: {fileID: 7382704440107752454}
-  Orientation: 0
   CollidersContainer: {fileID: 3352376140923248977}
 --- !u!1 &6707483211230243969
 GameObject:

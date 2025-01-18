@@ -1,4 +1,4 @@
-using Assets.Scripts.Craft;
+/*using Assets.Scripts.Craft;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Infrastructure;
@@ -77,7 +77,7 @@ namespace REFACTOR
     }
 
 
-    public class Building : Thing<BuildingType>, ISelectable
+    public class Building : Thing<BuildingType>
     {
         public Property Property { get; set; }
 
@@ -145,7 +145,7 @@ namespace REFACTOR
 
     #region Plant
 
-    public class PlantType : IThingType, ISelectable
+    public class PlantType : IThingType
     {
         #region General
         public string Name { get; set; }
@@ -314,7 +314,7 @@ namespace REFACTOR
             Engine.Plants.Remove(this);
             Destroy(this.gameObject);
         }*/
-    }
+   /* }
 
     #endregion Plant
 
@@ -337,4 +337,4 @@ namespace REFACTOR
         public RoofTypeEnum RoofType; // Roof as Thing?
     }
 
-}
+}*/

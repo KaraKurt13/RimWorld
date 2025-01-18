@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class MineralGenerationData
 {
-    public ThingTypeEnum MineralType;
+    public BuildingTypeEnum MineralType;
 
     public float MineralRatio;
 

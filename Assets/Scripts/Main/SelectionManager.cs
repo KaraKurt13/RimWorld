@@ -75,7 +75,7 @@ namespace Assets.Scripts.Main
 
         private void CreateMiningOrder(Tile tile)
         {
-            if (tile.RelatedOrder != null || tile.Thing == null || tile.Thing.Property.Type != PropertyEnum.MineableResource) return;
+            if (tile.RelatedOrder != null || tile.Building == null || tile.Building.Property.Type != PropertyEnum.MineableResource) return;
             var order = Instantiate(OrderTilePrefab, tile.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.CreateOrder(OrderMode.Mining, tile, Engine);
             tile.RelatedOrder = order;
@@ -83,8 +83,8 @@ namespace Assets.Scripts.Main
 
         private void CreateDestructionOrder(Tile tile)
         {
-            if (tile.RelatedOrder != null || tile.Thing == null || tile.Thing.ThingCategory != ThingCategoryEnum.Building || !tile.Thing.Type.IsDestructible) return;
-            var building = tile.Thing;
+            if (tile.RelatedOrder != null || tile.Building == null || tile.Building.ThingCategory != ThingCategoryEnum.Building || !tile.Building.Type.IsDestructible) return;
+            var building = tile.Building;
             var order = Instantiate(OrderTilePrefab, building.Center, Quaternion.identity).GetComponent<OrderObject>();
             order.OrderBorders.size = new Vector3(0.24f * building.Width, 0.24f * building.Height);
             order.CreateOrder(OrderMode.Destruction, tile, Engine);

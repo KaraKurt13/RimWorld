@@ -35,9 +35,9 @@ public static class DataLibrary
 
     public static Dictionary<PropertyEnum, Type> PropertyTypes = new();
 
-    public static Dictionary<ThingTypeEnum, ThingType> ThingTypes;
+    public static Dictionary<BuildingTypeEnum, BuildingType> BuildingTypes;
 
-    public static Dictionary<ThingTypeEnum, TileBase> WallTileBases = new();
+    public static Dictionary<BuildingTypeEnum, TileBase> WallTileBases = new();
 
     public static Dictionary<ItemTypeEnum, ItemType> Items = new();
 
@@ -55,7 +55,7 @@ public static class DataLibrary
 
     public static TileBase WireTileBase;
     public static GameObject WirePrefab;
-    public static GameObject BasicThingPrefab;
+    public static GameObject BuildingPrefab;
     public static GameObject PlantPrefab;
 
     // UI prefabs
@@ -111,7 +111,7 @@ public static class DataLibrary
         DroppedItemPrefab = Resources.Load<GameObject>("Prefabs/DroppedItem");
         WallPrefab = Resources.Load<GameObject>("Prefabs/Wall");
         WirePrefab = Resources.Load<GameObject>("Prefabs/Wire");
-        BasicThingPrefab = Resources.Load<GameObject>("Prefabs/BasicThingPrefab");
+        BuildingPrefab = Resources.Load<GameObject>("Prefabs/BuildingPrefab");
         PlantPrefab = Resources.Load<GameObject>("Prefabs/PlantPrefab");
         WireTileBase = Resources.Load<TileBase>("TileBases/WiresRuleset");
         
@@ -135,8 +135,9 @@ public static class DataLibrary
 
     private static void LoadObjectsPrefabs()
     {
-        foreach (var thing in ThingTypes)
+        foreach (var thing in BuildingTypes)
         {
+            Debug.Log(thing.Key);
             thing.Value.Prefab = Resources.Load<GameObject>("Prefabs/Things/" + thing.Value.Name.ToString());
         }
     }
@@ -191,9 +192,9 @@ public static class DataLibrary
 
     private static void InitData()
     {
-        ThingTypes = JsonDataReader.DeserializeObjects<ThingTypeEnum, ThingType>("Things");
+        BuildingTypes = JsonDataReader.DeserializeObjects<BuildingTypeEnum, BuildingType>("Things");
 
-        foreach (var thing in ThingTypes.Values)
+        foreach (var thing in BuildingTypes.Values)
         {
             if (thing.IsRotatable)
             {

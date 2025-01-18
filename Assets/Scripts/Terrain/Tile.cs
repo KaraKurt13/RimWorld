@@ -9,6 +9,7 @@ using Assets.Scripts.Main;
 using Assets.Scripts.Objects;
 using UnityEngine.Rendering.UI;
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Objects.Infrastructure;
 
 public class Tile
 {
@@ -16,7 +17,7 @@ public class Tile
 
     public Chunk Chunk;
 
-    public Thing Thing;
+    public TypedThing Building;
     public Plant Plant;
     public Wire Wire;
 
@@ -61,7 +62,7 @@ public class Tile
 
     public bool HasObject() // Later add check for objects 
     {
-        if (Thing != null)
+        if (Building != null)
         {
             return true;
         }
@@ -122,7 +123,7 @@ public class Tile
 
     public Tile GetClosestEmptyTile()
     {
-        var neighbours = GetAllNeighbours().Where(t => t.Thing == null);
+        var neighbours = GetAllNeighbours().Where(t => t.Building == null);
         var tileFound = false;
         var previousTiles = new List<Tile>();
         var newTiles = new List<Tile>();
@@ -135,7 +136,7 @@ public class Tile
 
             foreach (var tile in neighbours)
             {
-                if (tile.Thing == null)
+                if (tile.Building == null)
                 {
                     return tile;
                 }
@@ -167,9 +168,9 @@ public class Tile
         {
             case TileVisibility.Visible:
                 {
-                    if (Thing != null && Thing.Renderer != null)
+                    if (Building != null && Building.Renderer != null)
                     {
-                        Thing.Renderer.enabled = true;
+                        Building.Renderer.enabled = true;
                     }
                     if (Plant != null && Plant.Renderer != null)
                     {
@@ -179,15 +180,15 @@ public class Tile
                 }
             case TileVisibility.Fog:
                 {
-                    if (Thing != null && Thing.Renderer != null)
+                    if (Building != null && Building.Renderer != null)
                     {
-                        if (Thing.IsVisible())
+                        if (Building.IsVisible())
                         {
-                            Thing.Renderer.enabled = true;
+                            Building.Renderer.enabled = true;
                             break;
                         }
 
-                        Thing.Renderer.enabled = false;
+                        Building.Renderer.enabled = false;
                     }
 
                     if (Plant != null && Plant.Renderer != null)
@@ -203,14 +204,14 @@ public class Tile
                 }
             case TileVisibility.Undiscovered:
                 {
-                    if (Thing != null && Thing.Renderer != null)
+                    if (Building != null && Building.Renderer != null)
                     {
-                        if (Thing.IsVisible())
+                        if (Building.IsVisible())
                         {
-                            Thing.Renderer.enabled = true;
+                            Building.Renderer.enabled = true;
                             break;
                         }
-                        Thing.Renderer.enabled = false;
+                        Building.Renderer.enabled = false;
                     }
                     break;
                 }
@@ -256,13 +257,16 @@ public class Tile
 
     public bool HasRoomBoundaryObject()
     {
-        if (Thing != null && Thing.Type.IsRoomBoundary) return true;
+        if (Building is Building building)
+        {
+            return building.SpecificType.IsRoomBoundary;
+        }
         return false;
     }
 
     public bool IsPrecipitationAffected()
     {
-        return RoofType == RoofTypeEnum.None && Thing == null;
+        return RoofType == RoofTypeEnum.None && Building == null;
     }
 
     public IEnumerable<Room> GetRelatedRooms()
@@ -345,8 +349,8 @@ public class Tile
 
     public float GetOxygenConductivityValue()
     {
-        if (Thing?.ThingCategory == ThingCategoryEnum.Wall) return 0;
-        if (Thing?.Property is SimpleDoor door)
+        if (Building?.ThingCategory == ThingCategoryEnum.Wall) return 0;
+        if (Building?.Property is SimpleDoor door)
         {
             return door.IsLocked ? 0.4f : 0.9f; // Return oxygenproductivity value of door
         }
@@ -364,9 +368,9 @@ public class Tile
     private float GetOxygenPenalties()
     {
         float total = 0;
-        if (Thing != null && Thing.Property?.Type == PropertyEnum.SimpleDoor && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
+        if (Building != null && Building.Property?.Type == PropertyEnum.SimpleDoor && GetOrthogonalNeighbours().Any(t => !t.HasRoomBoundaryObject() && t.RelatedRoom == null))
         {
-            var prop = Thing.Property as SimpleDoor;
+            var prop = Building.Property as SimpleDoor;
             total += prop.IsLocked ? 0.2f : 0.8f;
         }
 

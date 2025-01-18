@@ -46,12 +46,12 @@ namespace Assets.Scripts.Objects.Properties
 
         public override void Init()
         {
-            Find.Engine.OxygenSystem.OxygenProducers.Add(Thing);
+            Find.Engine.OxygenSystem.OxygenProducers.Add(RelatedThing);
         }
 
         public override void OnDestroy()
         {
-            Find.Engine.OxygenSystem.OxygenProducers.Remove(Thing);
+            Find.Engine.OxygenSystem.OxygenProducers.Remove(RelatedThing);
         }
     }
 }

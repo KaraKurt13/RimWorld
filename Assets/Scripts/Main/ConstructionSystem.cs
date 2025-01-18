@@ -11,16 +11,16 @@ public class ConstructionSystem : MonoBehaviour
 
     public Player Player;
 
-    public List<ThingTypeEnum> AvailableBuildings { get; private set; }
+    public List<BuildingTypeEnum> AvailableBuildings { get; private set; }
 
-    public ThingType ConstructionType;
+    public BuildingType ConstructionType;
 
     private bool _isConstructing = false, _constructionIsAllowed = false;
     private ThingOrientation _constructionOrientation;
 
     private void Start()
     {
-        AvailableBuildings = new List<ThingTypeEnum>(DataLibrary.ThingTypes.Where(t => t.Value.CanBeConstructed).Select(x => x.Key));
+        AvailableBuildings = new List<BuildingTypeEnum>(DataLibrary.BuildingTypes.Where(t => t.Value.CanBeConstructed).Select(x => x.Key));
     }
 
     private void Update()
@@ -52,15 +52,15 @@ public class ConstructionSystem : MonoBehaviour
             {
                 Player.Inventory.Remove(item.Item, item.Amount);
             }
-            Engine.CreateThing(ConstructionType.Type, _constructionOrientation, _currentTile);
+            Engine.CreateBuilding(ConstructionType.Type, _constructionOrientation, _currentTile);
             EndConstructing();
         }
     }
 
-    public void StartConstructing(ThingTypeEnum type)
+    public void StartConstructing(BuildingTypeEnum type)
     {
         _isConstructing = true;
-        ConstructionType = DataLibrary.ThingTypes[type];
+        ConstructionType = DataLibrary.BuildingTypes[type];
         _constructionOrientation = ThingOrientation.E;
 
         var mousePos = Input.mousePosition;
@@ -140,7 +140,7 @@ public class ConstructionSystem : MonoBehaviour
         }
 
         var tiles = TilemapHelper.GetOrientationTiles(_constructionOrientation, tile.X, tile.Y, ConstructionType.Width, ConstructionType.Height);
-        if (!tiles.All(t => t.Thing == null))
+        if (!tiles.All(t => t.Building == null))
         {
             return false;
         }

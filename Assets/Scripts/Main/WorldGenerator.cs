@@ -113,7 +113,7 @@ public static class WorldGenerator
         }
     }
 
-    private static void GenerateMineralDeposit(TileGenerationData tile, ThingTypeEnum basicType, ThingTypeEnum type, int depositAmount)
+    private static void GenerateMineralDeposit(TileGenerationData tile, BuildingTypeEnum basicType, BuildingTypeEnum type, int depositAmount)
     {
         var tileForMineral = tile;
         for (int i = 0; i < depositAmount; i++)
@@ -330,7 +330,7 @@ public static class WorldGenerator
     private static void PlaceStructureWall(TileGenerationData tile, TileBase tileBase)
     {
         var wall = new WallGenerationData();
-        wall.Type = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), tileBase.name);
+        wall.Type = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), tileBase.name);
         wall.InitTile = tile;
         tile.Object = wall;
         _currentWorld.Objects.Add(wall);
@@ -350,11 +350,11 @@ public static class WorldGenerator
     {
         var objFullName = tileBase.name;
         var parts = objFullName.Split("_");
-        var objectType = (ThingTypeEnum)Enum.Parse(typeof(ThingTypeEnum), parts[0]);
+        var objectType = (BuildingTypeEnum)Enum.Parse(typeof(BuildingTypeEnum), parts[0]);
         var objectOrientation = parts.Count() >= 2 ?  // Temp, remove after adding multiple orientations to all objects
             (ThingOrientation)Enum.Parse(typeof(ThingOrientation), parts[1]) : ThingOrientation.E;
 
-        var objectData = DataLibrary.ThingTypes[objectType];
+        var objectData = DataLibrary.BuildingTypes[objectType];
         var obj = new BuildingGenerationData();
         obj.Type = objectType;
         obj.InitTile = tile;
@@ -434,7 +434,7 @@ public static class WorldGenerator
         {
             var type = gathering.Key;
             var amount = gathering.Value;
-            var gatheringObject = DataLibrary.ThingTypes[type];
+            var gatheringObject = DataLibrary.BuildingTypes[type];
 
             for (int i = 0; i < amount; i++)
             {
@@ -451,7 +451,7 @@ public static class WorldGenerator
         return clusterTiles.ToList();
     }
 
-    private static void PlaceGatheringObject(int width, int height, ThingTypeEnum type, TileGenerationData center)
+    private static void PlaceGatheringObject(int width, int height, BuildingTypeEnum type, TileGenerationData center)
     {
         var tiles = new List<TileGenerationData>();
 

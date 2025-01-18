@@ -18,7 +18,7 @@ namespace Assets.Scripts.Terrain
 
         public void UpdateDueToTileChange(Tile tile)
         {
-            if (tile.Thing == null)
+            if (tile.Building == null)
             {
                 UpdateRoomDueToWallDestruction(tile);
                 return;

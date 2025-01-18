@@ -11,19 +11,19 @@ public static class XmlDataReader
 {
     private const string _dataPath = "Assets/Data/Data.xml";
 
-    public static Dictionary<ThingTypeEnum, ThingType> InitObjectsData()
+    public static Dictionary<BuildingTypeEnum, BuildingType> InitObjectsData()
     {
-        var objectTypes = new Dictionary<ThingTypeEnum, ThingType>();
+        var objectTypes = new Dictionary<BuildingTypeEnum, BuildingType>();
         XmlDocument xmlDoc = new XmlDocument();
         xmlDoc.Load(_dataPath);
         XmlNodeList objects = xmlDoc.SelectNodes("Data/Things/ThingType");
-        XmlSerializer ser = new XmlSerializer(typeof(ThingType));
+        XmlSerializer ser = new XmlSerializer(typeof(BuildingType));
 
 
         foreach (XmlNode objectType in objects)
         {
             var reader = new XmlNodeReader(objectType);
-            var obj = (ThingType)ser.Deserialize(reader);
+            var obj = (BuildingType)ser.Deserialize(reader);
             if (obj.PropertyParameters != null)
             {
                 var dict = (ExpandoObject)obj.PropertyParameters;

@@ -8,15 +8,15 @@ namespace Assets.Scripts.Terrain
     {
         public ClusterGatheringsGenerationType GenerationType;
 
-        public List<ThingTypeEnum> GatheringTypes;
+        public List<BuildingTypeEnum> GatheringTypes;
 
         public List<int> GatheringAmounts;
 
-        public IEnumerable<KeyValuePair<ThingTypeEnum, int>> GetGatherings()
+        public IEnumerable<KeyValuePair<BuildingTypeEnum, int>> GetGatherings()
         {
             for (int i = 0; i< GatheringTypes.Count; i++)
             {
-                yield return new KeyValuePair<ThingTypeEnum, int>(GatheringTypes[i], GatheringAmounts[i]);
+                yield return new KeyValuePair<BuildingTypeEnum, int>(GatheringTypes[i], GatheringAmounts[i]);
             }
         }
     }

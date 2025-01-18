@@ -8,7 +8,7 @@ namespace Assets.Scripts.Main.SaveData
     {
         public override ThingCategoryEnum ObjectCategory => ThingCategoryEnum.Building;
 
-        public ThingTypeEnum Type;
+        public BuildingTypeEnum Type;
 
         public ContentGenerationData Content;
     }

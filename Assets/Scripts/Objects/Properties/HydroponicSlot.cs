@@ -26,7 +26,7 @@ namespace Assets.Scripts.Objects.Properties
         public bool TryCollectPlant()
         {
             var player = Find.Player;
-            foreach (var item in Plant.PlantType.Drop)
+            foreach (var item in Plant.SpecificType.Drop)
             {
                 var drop = item.GetItemDrop();
                 if (drop.Value == 0) continue;

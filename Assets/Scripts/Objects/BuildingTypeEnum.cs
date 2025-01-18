@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum ThingTypeEnum
+public enum BuildingTypeEnum
 {
     None,
 
@@ -35,14 +35,14 @@ public enum ThingTypeEnum
 
 public static class WallTypes
 {
-    public static readonly ThingTypeEnum[] All = new ThingTypeEnum[]
+    public static readonly BuildingTypeEnum[] All = new BuildingTypeEnum[]
     {
-        ThingTypeEnum.MetalWall,
-        ThingTypeEnum.AlienMetalWall,
-        ThingTypeEnum.RockWall,
-        ThingTypeEnum.BauxiteOre,
-        ThingTypeEnum.IronOre,
-        ThingTypeEnum.QuartzOre
+        BuildingTypeEnum.MetalWall,
+        BuildingTypeEnum.AlienMetalWall,
+        BuildingTypeEnum.RockWall,
+        BuildingTypeEnum.BauxiteOre,
+        BuildingTypeEnum.IronOre,
+        BuildingTypeEnum.QuartzOre
     };
 }
 

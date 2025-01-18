@@ -11,7 +11,7 @@ namespace Assets.Scripts.Objects.Properties
 {
     public abstract class Property
     {
-        public Thing Thing;
+        public Thing RelatedThing;
 
         public abstract PropertyEnum Type { get; }
 
@@ -34,7 +34,7 @@ namespace Assets.Scripts.Objects.Properties
 
         public Property(ExpandoObject parameters, Thing thing)
         {
-            Thing = thing;
+            RelatedThing = thing;
             if (parameters == null) return;
 
             var type = GetType();

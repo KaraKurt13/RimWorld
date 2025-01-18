@@ -18,9 +18,9 @@ namespace Assets.Scripts.Objects.Properties
 
         public override PropertyCategoryEnum Category => PropertyCategoryEnum.ItemsContainer;
 
-        public SimpleItemsContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        public SimpleItemsContainer(ExpandoObject parameters, Building building) : base(parameters, building)
         {
-            Name = thing.Name;
+            Name = building.Name;
         }
 
         public override void Init()

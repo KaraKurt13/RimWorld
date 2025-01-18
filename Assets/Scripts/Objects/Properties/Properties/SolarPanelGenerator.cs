@@ -33,7 +33,7 @@ namespace Assets.Scripts.Objects.Properties
             return 0f;
         }
 
-        public SolarPanelGenerator(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        public SolarPanelGenerator(ExpandoObject parameters, Building building) : base(parameters, building)
         {
         }
 

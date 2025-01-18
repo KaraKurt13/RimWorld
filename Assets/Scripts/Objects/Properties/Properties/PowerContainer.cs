@@ -30,7 +30,7 @@ namespace Assets.Scripts.Objects.Properties
             CurrentCharge -= value;
         }
 
-        public PowerContainer(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+        public PowerContainer(ExpandoObject parameters, Building building) : base(parameters, building)
         {
         }
     }

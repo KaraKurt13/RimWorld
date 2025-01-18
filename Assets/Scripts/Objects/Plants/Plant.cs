@@ -1,3 +1,4 @@
+using Assets.Scripts.Objects.Infrastructure;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,21 +8,15 @@ using UnityEngine.UIElements;
 
 namespace Assets.Scripts.Objects
 {
-    public class Plant : Thing
+    public class Plant : TypedThing<PlantType>
     {
-        public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.Plant;
-
-        public override int Width => 1;
-
-        public override int Height => 1;
-
-        public PlantType PlantType;
-
         public Hydroponics RelatedHydroponics;
 
         public PlantGrowthStage GrowthStage { get; private set; }
 
         public PlantStatus WitherStatus { get; private set; }
+
+        public override ThingCategoryEnum ThingCategory => ThingCategoryEnum.Plant;
 
         public int CurrentGrowthTick;
 
@@ -34,7 +29,7 @@ namespace Assets.Scripts.Objects
         public void StartGrowing()
         {
             CurrentGrowthTick = 0;
-            _stage2GrowthTick = PlantType.GrowthTimeInTicks / 2;
+            _stage2GrowthTick = SpecificType.GrowthTimeInTicks / 2;
             SetGrowthStage(PlantGrowthStage.Seedling);
             _isGrowing = true;
         }
@@ -59,7 +54,7 @@ namespace Assets.Scripts.Objects
             {
                 SetGrowthStage(PlantGrowthStage.GrowingSprout);
             }
-            if (CurrentGrowthTick == PlantType.GrowthTimeInTicks)
+            if (CurrentGrowthTick == SpecificType.GrowthTimeInTicks)
             {
                 _isGrowing = false;
                 SetGrowthStage(PlantGrowthStage.MaturePlant);
@@ -67,7 +62,7 @@ namespace Assets.Scripts.Objects
         }
 
         private float _durablityLossPerTick = 0.1f;
-        
+
         private void UpdateStatus()
         {
             if (!_isOxygenSatisfied)
@@ -77,7 +72,7 @@ namespace Assets.Scripts.Objects
             }
 
             var tile = Tiles.Single();
-            var hydroponics = tile.Thing.Property as Hydroponics;
+            var hydroponics = tile.Building.Property as Hydroponics;
 
             if (!hydroponics.IsPowered)
             {
@@ -85,7 +80,7 @@ namespace Assets.Scripts.Objects
                 return;
             }
 
-            if (tile.Temperature > PlantType.MaxTemperature || tile.Temperature < PlantType.MinTemperature)
+            if (tile.Temperature > SpecificType.MaxTemperature || tile.Temperature < SpecificType.MinTemperature)
             {
                 WitherStatus = PlantStatus.WrongTemperature;
                 return;
@@ -99,7 +94,7 @@ namespace Assets.Scripts.Objects
             Durability -= _durablityLossPerTick;
             if (Durability <= 0)
             {
-                Destroy();
+                //Destroy();
             }
         }
 
@@ -121,17 +116,17 @@ namespace Assets.Scripts.Objects
             tile.DecreaseOxygen(_oxygenConsumingValue);
             _isOxygenSatisfied = true;
         }
-        
+
         public Sprite GetActualSprite()
         {
             switch (GrowthStage)
             {
                 case PlantGrowthStage.Seedling:
-                    return PlantType.Stage1;
+                    return SpecificType.Stage1;
                 case PlantGrowthStage.GrowingSprout:
-                    return PlantType.Stage2;
+                    return SpecificType.Stage2;
                 case PlantGrowthStage.MaturePlant:
-                    return PlantType.Stage3;
+                    return SpecificType.Stage3;
             }
 
             return null;
@@ -143,10 +138,10 @@ namespace Assets.Scripts.Objects
             Durability = 100f;
         }
 
-        public override void Destroy()
-        {
-            Engine.Plants.Remove(this);
-            Destroy(this.gameObject);
-        }
+        /* public override void Destroy()
+         {
+             Engine.Plants.Remove(this);
+             Destroy(this.gameObject);
+         }*/
     }
 }

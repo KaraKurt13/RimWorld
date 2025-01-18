@@ -1,4 +1,5 @@
 using Assets.Scripts.Objects;
+using Assets.Scripts.Objects.Infrastructure;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

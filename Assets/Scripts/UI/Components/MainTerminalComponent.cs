@@ -16,7 +16,7 @@ namespace Assets.Scripts.UI
 
         public GameObject MessagesSection, PowerSection, SignalsSection;
 
-        private Thing _terminal;
+        private Building _terminal;
 
         private void Update()
         {
@@ -25,7 +25,7 @@ namespace Assets.Scripts.UI
 
         protected override void Draw()
         {
-            _terminal = Engine.Player.InteractedThing;
+            _terminal = Engine.Player.InteractedThing as Building;
             InfoGraph.Draw();
         }
 
@@ -110,7 +110,8 @@ namespace Assets.Scripts.UI
             foreach (var powerGenerator in powerGenerators)
             {
                 var generator = Instantiate(PowerDevicePrefab, PowerGenerators).GetComponent<PowerDevicePrefab>();
-                generator.Name.text = powerGenerator.Thing.Type.Name;
+                var building = powerGenerator.RelatedThing as Building;
+                generator.Name.text = building.Type.Name;
                 generator.AdditionalInfo.text = $"G: {powerGenerator.GetCurrentGenerationPerSecond():F1}W/s ";
 
                 if (powerGenerator is IPowerControllable generatorControl) InitPowerToggle(generator.ToggleButton, generatorControl);
@@ -122,7 +123,8 @@ namespace Assets.Scripts.UI
             {
                 var consumer = Instantiate(PowerDevicePrefab, PowerConsumers).GetComponent<PowerDevicePrefab>();
                 var property = powerConsumer as Property;
-                consumer.Name.text = property.Thing.Type.Name;
+                var building = property.RelatedThing as Building;
+                consumer.Name.text = building.Type.Name;
                 consumer.AdditionalInfo.text = $"G: {powerConsumer.RequiredPower:F1}W/s ";
 
                 if (powerConsumer is IPowerControllable control) InitPowerToggle(consumer.ToggleButton, control);
@@ -133,7 +135,8 @@ namespace Assets.Scripts.UI
             foreach (var powerContainer in powerContainers)
             {
                 var container = Instantiate(PowerDevicePrefab, PowerContainers).GetComponent<PowerDevicePrefab>();
-                container.Name.text = powerContainer.Thing.Type.Name;
+                var building = powerContainer.RelatedThing as Building;
+                container.Name.text = building.Type.Name;
                 container.AdditionalInfo.text = $"{powerContainer.CurrentCharge:F1}W / {powerContainer.MaxCapacity:F0}W";
                 container.ToggleButton.DisableBothButtons();
                 _powerContainers.Add((container, powerContainer));
@@ -166,7 +169,8 @@ namespace Assets.Scripts.UI
                 var prefab = consumer.Item1;
                 var consumerThing = consumer.Item2;
                 var property = consumerThing as Property;
-                prefab.Name.text = property.Thing.Type.Name;
+                var building = property.RelatedThing as Building;
+                prefab.Name.text = building.Type.Name;
                 prefab.AdditionalInfo.text = $"G: {consumerThing.RequiredPower}W/s ";
             }
 
@@ -174,7 +178,8 @@ namespace Assets.Scripts.UI
             {
                 var prefab = generator.Item1;
                 var generatorThing = generator.Item2;
-                prefab.Name.text = generatorThing.Thing.Type.Name;
+                var building = generatorThing.RelatedThing as Building;
+                prefab.Name.text = building.Type.Name;
                 prefab.AdditionalInfo.text = $"G: {generatorThing.GetCurrentGenerationPerSecond()}W/s ";
             }
 
@@ -182,7 +187,8 @@ namespace Assets.Scripts.UI
             {
                 var prefab = container.Item1;
                 var containerThing = container.Item2;
-                prefab.Name.text = containerThing.Thing.Type.Name;
+                var building = containerThing.RelatedThing as Building;
+                prefab.Name.text = building.Type.Name;
                 prefab.AdditionalInfo.text = $"{containerThing.CurrentCharge:F0}W / {containerThing.MaxCapacity:F0}W";
             }
         }

@@ -18,7 +18,7 @@ public class Hydroponics : DeviceProperty, IPowerDevice, IPowerConsumer
 
     public bool IsPowered { get; set; }
 
-    public Hydroponics(ExpandoObject parameters, Thing thing) : base(parameters, thing)
+    public Hydroponics(ExpandoObject parameters, Building building) : base(parameters, building)
     {
     }
 
@@ -26,7 +26,7 @@ public class Hydroponics : DeviceProperty, IPowerDevice, IPowerConsumer
     {
         for (int i = 0; i < SlotsCount; i++)
         {
-            var tile = Thing.Tiles[i];
+            var tile = RelatedThing.Tiles[i];
             var slot = new HydroponicSlot(tile);
             Slots.Add(slot);
         }
