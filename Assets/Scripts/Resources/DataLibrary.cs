@@ -137,7 +137,6 @@ public static class DataLibrary
     {
         foreach (var thing in BuildingTypes)
         {
-            Debug.Log(thing.Key);
             thing.Value.Prefab = Resources.Load<GameObject>("Prefabs/Things/" + thing.Value.Name.ToString());
         }
     }

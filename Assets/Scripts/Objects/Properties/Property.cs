@@ -50,7 +50,6 @@ namespace Assets.Scripts.Objects.Properties
 
                 Debug.Log($"Succesfully added {kvp.Key} to object {type.Name} with value {kvp.Value}");
                 var value = kvp.Value;
-                Debug.Log(value.GetType());
                 property.SetValue(this, value);
             }
         }

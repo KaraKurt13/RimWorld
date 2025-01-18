@@ -119,7 +119,6 @@ public class Engine : MonoBehaviour
 
         var building = Instantiate(DataLibrary.BuildingPrefab, thingCenter, Quaternion.identity).GetComponent<Building>();
         building.Engine = this;
-        building.Type = buildingType;
         building.SpecificType = buildingType;
         building.Center = thingCenter;
         building.Orientation = orientation;
@@ -179,7 +178,6 @@ public class Engine : MonoBehaviour
         var wallType = DataLibrary.BuildingTypes[type];
         wallObject.Engine = this;
         wallObject.Center = tile.Center;
-        wallObject.Type = wallType;
         wallObject.SpecificType = wallType;
         wallObject.Tiles.Add(tile);
         //wallObject.InitProperties();
@@ -214,7 +212,6 @@ public class Engine : MonoBehaviour
         plant.Engine = this;
         plant.Center = tile.Center;
         plant.Tiles.Add(tile);
-        plant.Type = plantType;
         plant.SpecificType = plantType;
         plant.SetGrowthStage(PlantGrowthStage.Seedling);
         tile.Plant = plant;
@@ -239,7 +236,6 @@ public class Engine : MonoBehaviour
         
         droppedItem.Engine = this;
         droppedItem.ItemType = item;
-        droppedItem.Type = itemType;
         droppedItem.SpecificType = itemType;
         droppedItem.Renderer.sprite = itemType.Sprite;
         droppedItem.Amount = amount;
