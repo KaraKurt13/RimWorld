@@ -61,6 +61,7 @@ public class Engine : MonoBehaviour
         Find.WeatherSystem = WeatherSystem;
         Find.TemperatureSystem = TemperatureSystem;
         Find.AIAgressionController = AIAggressionController;
+        Init();
     }
 
     private void Init()
@@ -88,11 +89,6 @@ public class Engine : MonoBehaviour
     public void TimeOfDayUpdate(TimeOfDay time)
     {
         Player.TimeOfDayUpdate(time);
-    }
-
-    public void Start()
-    {
-        Init();
     }
 
     private void FixedUpdate()

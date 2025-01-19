@@ -17,7 +17,7 @@ public class ItemPicker : MonoBehaviour
 
     public bool IsActive = false;
 
-    private void Awake()
+    public void Init()
     {
         Instance = this;
         Hide();

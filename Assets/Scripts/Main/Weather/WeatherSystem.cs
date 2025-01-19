@@ -17,16 +17,6 @@ namespace Assets.Scripts.Main.Weather
 
         private Dictionary<WeatherParticlesType, ParticleSystem> _weatherParticles;
 
-        private void Awake()
-        {
-            _weatherParticles = new()
-            {
-                { WeatherParticlesType.Rain, RainParticles },
-                { WeatherParticlesType.Snow, SnowParticles },
-                { WeatherParticlesType.Fog, FogParticles },
-            };
-        }
-
         public int TicksForNextWeatherUpdate = 1;
         private int _minTicksForWeatherUpdate = TimeController.TicksPerGameHour * 24, _maxTicksForWeatherUpdate = TimeController.TicksPerGameHour * 96;
 
@@ -43,6 +33,13 @@ namespace Assets.Scripts.Main.Weather
 
         public void Init()
         {
+            _weatherParticles = new()
+            {
+                { WeatherParticlesType.Rain, RainParticles },
+                { WeatherParticlesType.Snow, SnowParticles },
+                { WeatherParticlesType.Fog, FogParticles },
+            };
+
             var rainShape = RainParticles.shape;
             var snowShape = SnowParticles.shape;
             rainShape.scale = Find.Engine.Terrain._ground.localBounds.size;

@@ -6,7 +6,7 @@ public class TooltipController : MonoBehaviour
 {
     public static TooltipController Instance;
 
-    void Start()
+    void Awake()
     {
         Instance = this;
     }

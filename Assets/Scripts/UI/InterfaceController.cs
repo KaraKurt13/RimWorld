@@ -32,6 +32,9 @@ namespace Assets.Scripts.UI
 
         public PrimaryInterfaceComponentEnum CurrentPrimaryComponent;
 
+        [SerializeField]
+        private ItemPicker _itemPicker;
+
         public void NotifyChange()
         {
             if (Input.GetKeyDown(KeyCode.Escape))
@@ -61,6 +64,7 @@ namespace Assets.Scripts.UI
             InspectWindow.Init();
             DeviceComponentsController.Init();
             PlayerInventoryComponent.Init();
+            _itemPicker.Init();
         }
 
         public bool HasMovementBlockingInterface()
