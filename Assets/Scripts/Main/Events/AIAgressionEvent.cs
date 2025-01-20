@@ -23,12 +23,12 @@ namespace Assets.Scripts.Main.Events
         public override void Execute()
         {
             var randomEvent = GetEvent(e => 
-            e.MinimumAgressionLevel == Find.AIAgressionController.CurrentAgressionLevel 
+            e.MinimumAgressionLevel == Find.AIAgressionController.CurrentAggressionLevel 
             && e.DangerLevel >= EventDangerLevel.Dangerous);
             Find.InterfaceController.EventMessagesComponent.DrawEventMessage(this);
             if (randomEvent == null)
             {
-                Debug.LogWarning($"Event not found for level {Find.AIAgressionController.CurrentAgressionLevel}");
+                Debug.LogWarning($"Event not found for level {Find.AIAgressionController.CurrentAggressionLevel}");
                 return;
             }
             randomEvent.GenerateRandomValues();
@@ -42,7 +42,7 @@ namespace Assets.Scripts.Main.Events
 
         public override string GetDescription()
         {
-            return string.Format(Description, Find.AIAgressionController.CurrentAgressionLevel);
+            return string.Format(Description, Find.AIAgressionController.CurrentAggressionLevel);
         }
 
         private EventBase GetEvent(Func<EventBase, bool> pred)

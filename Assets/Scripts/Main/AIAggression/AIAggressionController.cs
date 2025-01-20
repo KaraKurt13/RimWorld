@@ -11,27 +11,27 @@ namespace Assets.Scripts.Main.AIAgression
 {
     public class AIAggressionController
     {
-        public int CurrentAgressionLevel { get; private set; } = 0;
+        public int CurrentAggressionLevel { get; private set; } = 0;
 
-        public int AgressionValue { get; private set; } = 0;
+        public int AggressionValue { get; private set; } = 0;
 
-        public float NormalizedAgressionValue
+        public float NormalizedAggressionValue
         {
             get
             {
-                return AgressionValue / 100f;
+                return AggressionValue / 100f;
             }
         }
 
         public void IncreaseAgressionLevel(int value)
         {
-            AgressionValue += value;
-            if (AgressionValue >= 100)
+            AggressionValue += value;
+            if (AggressionValue >= 100)
             {
-                CurrentAgressionLevel++;
+                CurrentAggressionLevel++;
                 OnAgressionLevelUp();
-                AgressionValue = 0;
-                var addValue = AgressionValue - 100;
+                AggressionValue = 0;
+                var addValue = AggressionValue - 100;
                 if (addValue > 0)
                 {
                     IncreaseAgressionLevel(value);
@@ -41,13 +41,13 @@ namespace Assets.Scripts.Main.AIAgression
 
         public void DecreaseAgressionLevel(int value)
         {
-            AgressionValue -= value;
-            if (AgressionValue <= 0)
+            AggressionValue -= value;
+            if (AggressionValue <= 0)
             {
-                if (CurrentAgressionLevel != 0)
-                    CurrentAgressionLevel--;
-                var addValue = Mathf.Abs(AgressionValue);
-                AgressionValue = 99;
+                if (CurrentAggressionLevel != 0)
+                    CurrentAggressionLevel--;
+                var addValue = Mathf.Abs(AggressionValue);
+                AggressionValue = 99;
                 if (addValue > 0)
                 {
                     DecreaseAgressionLevel(value);
@@ -64,8 +64,8 @@ namespace Assets.Scripts.Main.AIAgression
 
         public AIAggressionController(int currentAgressionLevel = 0, int agressionValue = 0)
         {
-            CurrentAgressionLevel = currentAgressionLevel;
-            AgressionValue = agressionValue;
+            CurrentAggressionLevel = currentAgressionLevel;
+            AggressionValue = agressionValue;
         }
     }
 }

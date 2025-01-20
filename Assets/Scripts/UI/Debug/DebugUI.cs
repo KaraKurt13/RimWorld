@@ -127,8 +127,8 @@ public class DebugUI : MonoBehaviour
             if (_objectDestruction) DestroyObject(tile.Building);
         }
 
-        AgressLevel.text = $"Level: {Find.AIAgressionController.CurrentAgressionLevel}";
-        AgressValue.text = $"Value: {Find.AIAgressionController.AgressionValue}";
+        AgressLevel.text = $"Level: {Find.AIAgressionController.CurrentAggressionLevel}";
+        AgressValue.text = $"Value: {Find.AIAgressionController.AggressionValue}";
     }
 
     private void DisplayChunk(Tile tile)

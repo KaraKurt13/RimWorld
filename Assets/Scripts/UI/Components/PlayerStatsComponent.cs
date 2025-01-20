@@ -19,7 +19,7 @@ namespace Assets.Scripts.UI
             Hydration.value =  stats.Hydration / stats.MaxHydration;
             Oxygen.value = stats.Oxygen / stats.MaxOxygen;
             UpdateTemperatureEffect(stats.TemperatureStatus);
-            UpdateAgressionLevel();
+            UpdateAggressionLevel();
         }
 
         [SerializeField] Sprite _freezingSprite, _overheatSprite;
@@ -73,23 +73,23 @@ namespace Assets.Scripts.UI
         // Later move to terminal
 
         [SerializeField]
-        private TextMeshProUGUI _agressionLevel, _agressionProgressText;
+        private TextMeshProUGUI _aggressionLevel, _aggressionProgressText;
 
         [SerializeField]
-        private Slider _agressionProgressBar;
+        private Slider _aggressionProgressBar;
 
-        private AIAggressionController _agressionController;
+        private AIAggressionController _aggressionController;
 
-        private void UpdateAgressionLevel() 
+        private void UpdateAggressionLevel() 
         {
-            _agressionLevel.text = _agressionController.CurrentAgressionLevel.ToString();
-            _agressionProgressText.text = $"{_agressionController.AgressionValue} / 100";
-            _agressionProgressBar.value = _agressionController.NormalizedAgressionValue;
+            _aggressionLevel.text = _aggressionController.CurrentAggressionLevel.ToString();
+            _aggressionProgressText.text = $"{_aggressionController.AggressionValue} / 100";
+            _aggressionProgressBar.value = _aggressionController.NormalizedAggressionValue;
         }
 
         private void Awake()
         {
-            _agressionController = Find.AIAgressionController;
+            _aggressionController = Find.AIAgressionController;
         }
 
     }
