@@ -15,6 +15,14 @@ namespace Assets.Scripts.Main.AIAgression
 
         public int AgressionValue { get; private set; } = 0;
 
+        public float NormalizedAgressionValue
+        {
+            get
+            {
+                return AgressionValue / 100f;
+            }
+        }
+
         public void IncreaseAgressionLevel(int value)
         {
             AgressionValue += value;

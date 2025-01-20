@@ -1,3 +1,6 @@
+using Assets.Scripts.Helpers;
+using Assets.Scripts.Main.AIAgression;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,6 +19,7 @@ namespace Assets.Scripts.UI
             Hydration.value =  stats.Hydration / stats.MaxHydration;
             Oxygen.value = stats.Oxygen / stats.MaxOxygen;
             UpdateTemperatureEffect(stats.TemperatureStatus);
+            UpdateAgressionLevel();
         }
 
         [SerializeField] Sprite _freezingSprite, _overheatSprite;
@@ -65,5 +69,28 @@ namespace Assets.Scripts.UI
         protected override void Undraw()
         {
         }
+
+        // Later move to terminal
+
+        [SerializeField]
+        private TextMeshProUGUI _agressionLevel, _agressionProgressText;
+
+        [SerializeField]
+        private Slider _agressionProgressBar;
+
+        private AIAggressionController _agressionController;
+
+        private void UpdateAgressionLevel() 
+        {
+            _agressionLevel.text = _agressionController.CurrentAgressionLevel.ToString();
+            _agressionProgressText.text = $"{_agressionController.AgressionValue} / 100";
+            _agressionProgressBar.value = _agressionController.NormalizedAgressionValue;
+        }
+
+        private void Awake()
+        {
+            _agressionController = Find.AIAgressionController;
+        }
+
     }
 }
