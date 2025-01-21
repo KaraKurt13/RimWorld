@@ -6,6 +6,7 @@ using Assets.Scripts.Main.Weather;
 using Assets.Scripts.Objects;
 using Assets.Scripts.Objects.Properties;
 using Assets.Scripts.Terrain;
+using Assets.Scripts.Terrain.Navigation;
 using Assets.Scripts.UI;
 using System;
 using System.Collections;
@@ -48,6 +49,8 @@ public class Engine : MonoBehaviour
 
     public InterfaceController InterfaceController;
 
+    public NavigationManager NavigationManager;
+
     private void Awake()
     {
         Find.Engine = this;
@@ -71,8 +74,8 @@ public class Engine : MonoBehaviour
         OxygenSystem = new(this);
         CurrentWorld = new WorldTile();
         CurrentWorld.Engine = this;
-        CurrentWorld.InitTerrain();
         Find.CurrentWorld = CurrentWorld;
+        CurrentWorld.InitTerrain();
         foreach (var tile in CurrentWorld.GetAllTiles())
         {
             tile.UpdateObjectsRendering();
@@ -182,6 +185,7 @@ public class Engine : MonoBehaviour
         tile.UpdateTileDueToObject();
         tile.Chunk.RecalculateTiles();
         Terrain.SetWall(tile.X, tile.Y, tileBase);
+        NavigationManager.UpdateNode(tile.X, tile.Y, false);
         return wallObject;
     }
 

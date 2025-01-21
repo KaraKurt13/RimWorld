@@ -1,6 +1,7 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects.Units.Behaviour;
+using Assets.Scripts.Terrain.Navigation;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,12 +18,16 @@ namespace Assets.Scripts.Objects.Units
 
         public float MovementSpeed { get; set; }
 
+        public NavigationAgent Agent;
+
         public MicroBehaviour MicroBehaviour;
 
         private void Start()
         {
             Engine = Find.Engine;
             MovementSpeed = 5f / TimeController.TicksPerSecond;
+            var player = Find.Player;
+            Agent.SetDestination(player.transform.position);
         }
 
         public Vector2 GetPosition()
@@ -42,7 +47,7 @@ namespace Assets.Scripts.Objects.Units
 
         private void FixedUpdate()
         {
-            MicroBehaviour.Tick();
+            // MicroBehaviour.Tick();
         }
     }
 }

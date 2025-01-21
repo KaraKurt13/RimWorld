@@ -15,6 +15,7 @@ using Assets.Scripts.Objects.Content;
 using Assets.Scripts.Main.Modifiers;
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Objects.Infrastructure;
+using Assets.Scripts.Terrain.Navigation;
 
 public class WorldTile
 {
@@ -36,7 +37,7 @@ public class WorldTile
 
     public List<Thing> Things = new List<Thing>();
 
-    private int Width, Height;
+    public int Width, Height;
 
     /// <summary>
     /// Returns tile of certain cell coordinates
@@ -104,6 +105,8 @@ public class WorldTile
         Stats.MinTemperature = worldTileData.MinTemperature;
         Stats.MaxTemperature = worldTileData.MaxTemperature;
         PlaceGroundTiles(worldTileData);
+        Engine.NavigationManager.Initialize(new NavigationGrid(Width, Height, Constants.TileSize));
+
         InitChunks();
         PlaceObjects(worldTileData);
     }

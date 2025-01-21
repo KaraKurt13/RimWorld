@@ -70,6 +70,12 @@ public class Tile
         return false;
     }
 
+    public bool IsWalkable()
+    {
+        Debug.Log(Building + " _ " + Building?.Type.IsObstacle);
+        return Building != null && !Building.Type.IsObstacle;
+    }
+
     public bool HasFloor()
     {
         if(FloorType != FloorTypeEnum.None)
