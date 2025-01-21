@@ -1,4 +1,6 @@
 using Assets.Scripts.Helpers;
+using Assets.Scripts.Main;
+using Assets.Scripts.Objects.Units.Behaviour;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,9 +15,19 @@ namespace Assets.Scripts.Objects.Units
 
         public BoxCollider2D HitBoxCollider;
 
+        public float MovementSpeed { get; set; }
+
+        public MicroBehaviour MicroBehaviour;
+
         private void Start()
         {
             Engine = Find.Engine;
+            MovementSpeed = 5f / TimeController.TicksPerSecond;
+        }
+
+        public Vector2 GetPosition()
+        {
+            return transform.position;
         }
 
         public void Die()
@@ -26,6 +38,11 @@ namespace Assets.Scripts.Objects.Units
         private void DetachFromGame()
         {
 
+        }
+
+        private void FixedUpdate()
+        {
+            MicroBehaviour.Tick();
         }
     }
 }
