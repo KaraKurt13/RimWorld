@@ -37595,11 +37595,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2474195872854299706, guid: 3beed5d06820a34429716fa6aa76d27d, type: 3}
       propertyPath: m_Size.x
-      value: 0.24
+      value: 0.17
       objectReference: {fileID: 0}
     - target: {fileID: 2474195872854299706, guid: 3beed5d06820a34429716fa6aa76d27d, type: 3}
       propertyPath: m_Size.y
-      value: 0.24
+      value: 0.17
       objectReference: {fileID: 0}
     - target: {fileID: 3708594263695815320, guid: 3beed5d06820a34429716fa6aa76d27d, type: 3}
       propertyPath: HitBoxCollider
@@ -37619,7 +37619,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9096909243065746676, guid: 3beed5d06820a34429716fa6aa76d27d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9096909243065746676, guid: 3beed5d06820a34429716fa6aa76d27d, type: 3}
       propertyPath: m_LocalRotation.w
