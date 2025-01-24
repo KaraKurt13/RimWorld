@@ -36,6 +36,12 @@ public class Stats
     private float _hydration;
     public float MaxHydration = 100f;
 
+    public bool IsAlive()
+    {
+        // return Health > 0;
+        return true; 
+    }
+
     public void VitalsTick()
     {
         HungerTick();

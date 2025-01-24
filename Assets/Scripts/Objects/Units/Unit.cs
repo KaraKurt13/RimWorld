@@ -22,6 +22,8 @@ namespace Assets.Scripts.Objects.Units
 
         public MicroBehaviour MicroBehaviour;
 
+        public bool IsAlive = true;
+
         private void Start()
         {
             Engine = Find.Engine;
@@ -37,6 +39,7 @@ namespace Assets.Scripts.Objects.Units
 
         public void Die()
         {
+            IsAlive = false;
             HitBoxCollider.enabled = false;
         }
 

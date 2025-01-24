@@ -38,6 +38,8 @@ public class Player : MonoBehaviour
 
     public Light2D Light;
 
+    public bool IsAlive = true;
+
     public void Init()
     {
         var tile = GameManager.CurrentWorldTile.PlayerSpawnPoint;

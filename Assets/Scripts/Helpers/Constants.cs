@@ -16,6 +16,8 @@ public static class Constants
 
     public static float TileSize = 0.24f;
 
+    public static float FollowingRange = 0.2f;
+
     public static float GetOrientationRotation(ThingOrientation orientation)
     {
         switch (orientation)
