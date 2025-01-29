@@ -22,5 +22,10 @@ namespace Assets.Scripts.Objects.Units.Behaviour.Targets
         {
             return _player.transform.position;
         }
+
+        public override Tile Tile()
+        {
+            return _player.CurrentTile;
+        }
     }
 }

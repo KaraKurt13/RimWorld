@@ -21639,6 +21639,7 @@ MonoBehaviour:
   CurrentAction: 0
   Animator: {fileID: 1747130555}
   Light: {fileID: 1196447791}
+  IsAlive: 1
   InteractedThing: {fileID: 0}
   NormalizedActionProgress: 0
 --- !u!212 &1747130550

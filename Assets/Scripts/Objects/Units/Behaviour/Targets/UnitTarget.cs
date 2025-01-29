@@ -21,5 +21,10 @@ namespace Assets.Scripts.Objects.Units.Behaviour.Targets
         {
             return Unit.GetPosition();
         }
+
+        public override Tile Tile()
+        {
+            return Unit.CurrentTile;
+        }
     }
 }

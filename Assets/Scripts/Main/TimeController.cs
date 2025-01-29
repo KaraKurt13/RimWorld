@@ -182,5 +182,17 @@ namespace Assets.Scripts.Main
             var minutes = Mathf.FloorToInt((ticks / TicksPerSecond) % 60);
             return $"{hours:D2}:{minutes:D2}";
         }
+
+        #region Static
+        public static int SecondsToTicks(float seconds)
+        {
+            return Mathf.CeilToInt(seconds * TicksPerSecond);
+        }
+
+        public static float TicksToSeconds(int ticks)
+        {
+            return ticks / (float)TicksPerSecond;
+        }
+        #endregion Static
     }
 }

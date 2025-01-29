@@ -20,6 +20,11 @@ namespace Assets.Scripts.Objects.Units.Behaviour
 
         private int _ticksBeforeMovementCheck;
 
+        public void Stop()
+        {
+
+        }
+
         public void Tick()
         {
 

@@ -72,8 +72,7 @@ public class Tile
 
     public bool IsWalkable()
     {
-        Debug.Log(Building + " _ " + Building?.Type.IsObstacle);
-        return Building != null && !Building.Type.IsObstacle;
+        return Building == null || !Building.Type.IsObstacle;
     }
 
     public bool HasFloor()

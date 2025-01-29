@@ -63,5 +63,10 @@ namespace Assets.Scripts.Terrain.Navigation
             _path = null;
             _currentPathIndex = 0;
         }
+
+        public bool HasPath()
+        {
+            return _path.Count > 0;
+        }
     }
 }

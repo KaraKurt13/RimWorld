@@ -1,9 +1,11 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects.Units.Behaviour;
+using Assets.Scripts.Objects.Units.Behaviour.Targets;
 using Assets.Scripts.Terrain.Navigation;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
 
 namespace Assets.Scripts.Objects.Units
@@ -18,9 +20,13 @@ namespace Assets.Scripts.Objects.Units
 
         public float MovementSpeed { get; set; }
 
+        public Tile CurrentTile { get; private set; }
+
         public NavigationAgent Agent;
 
         public MicroBehaviour MicroBehaviour;
+
+        public BehaviourTree BehaviourTree;
 
         public bool IsAlive = true;
 
@@ -29,7 +35,18 @@ namespace Assets.Scripts.Objects.Units
             Engine = Find.Engine;
             MovementSpeed = 5f / TimeController.TicksPerSecond;
             var player = Find.Player;
-            Agent.SetDestination(player.transform.position);
+            //Agent.SetDestination(player.transform.position);
+            var world = Find.CurrentWorld;
+            var tile = world.GetTile(transform.position);
+            var idleNode = new IdleNode(3f, 5f);
+            var patrolNode = new PatrolNode(this, new PointTarget(transform.position), 5);
+
+            BehaviourTree = new BehaviourTree(
+                new Sequence(new List<BehaviourNode> // Patrol
+                {
+                    idleNode,
+                    patrolNode
+                }));
         }
 
         public Vector2 GetPosition()
@@ -50,6 +67,7 @@ namespace Assets.Scripts.Objects.Units
 
         private void FixedUpdate()
         {
+            BehaviourTree.Tick();
             // MicroBehaviour.Tick();
         }
     }
