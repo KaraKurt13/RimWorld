@@ -1,3 +1,4 @@
+using Assets.Scripts.Helpers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,9 +9,9 @@ namespace Assets.Scripts.Objects.Units.Behaviour.Targets
     {
         private Player _player;
 
-        public PlayerTarget(Player player)
+        public PlayerTarget()
         {
-            _player = player;
+            _player = Find.Player;
         }
 
         public override bool IsValid()

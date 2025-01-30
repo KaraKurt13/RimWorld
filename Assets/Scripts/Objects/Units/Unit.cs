@@ -40,13 +40,15 @@ namespace Assets.Scripts.Objects.Units
             var tile = world.GetTile(transform.position);
             var idleNode = new IdleNode(3f, 5f);
             var patrolNode = new PatrolNode(this, new PointTarget(transform.position), 5);
+            var followNode = new FollowNode(this, new PlayerTarget(), 0.6f);
 
             BehaviourTree = new BehaviourTree(
-                new Sequence(new List<BehaviourNode> // Patrol
+                followNode
+                /*new Sequence(new List<BehaviourNode> // Patrol
                 {
                     idleNode,
                     patrolNode
-                }));
+                })*/);
         }
 
         public Vector2 GetPosition()

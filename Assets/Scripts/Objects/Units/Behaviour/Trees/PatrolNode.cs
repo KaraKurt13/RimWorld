@@ -19,12 +19,6 @@ namespace Assets.Scripts.Objects.Units.Behaviour
 
         private Unit _unit;
 
-        /// <summary>
-        /// Uses for unit to walk around certain target
-        /// </summary>
-        /// <param name="unit"></param>
-        /// <param name="patrolTarget"></param>
-        /// <param name="patrolRadius"></param>
         public PatrolNode(Unit unit, Target patrolTarget, int patrolRadius)
         {
             _patrolTarget = patrolTarget;
