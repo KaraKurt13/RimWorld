@@ -1,5 +1,6 @@
 using Assets.Scripts.Helpers;
 using Assets.Scripts.Objects.Units.Behaviour.Targets;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +20,7 @@ namespace Assets.Scripts.Objects.Units.Behaviour
 
         private Unit _unit;
 
-        public PatrolNode(Unit unit, Target patrolTarget, int patrolRadius)
+        public PatrolNode(Unit unit, Target patrolTarget, int patrolRadius, Func<Target, bool> target)
         {
             _patrolTarget = patrolTarget;
             _patrolRadius = patrolRadius;

@@ -1,9 +1,6 @@
 using Assets.Scripts.Main;
 using Assets.Scripts.Objects.Units.Behaviour.Targets;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEngine;
+using System;
 
 namespace Assets.Scripts.Objects.Units.Behaviour
 {
@@ -17,10 +14,10 @@ namespace Assets.Scripts.Objects.Units.Behaviour
 
         private float _followDistance;
 
-        public FollowNode(Unit unit, Target followTarget, float followDistance)
+        public FollowNode(Unit unit, Func<Target, bool> func, float followDistance)
         {
             _ticksBeforeMovementCheck = TimeController.SecondsToTicks(2f);
-            _target = followTarget;
+            //_target = followTarget;
             _unit = unit;
             _followDistance = followDistance;
             //_ticksBeforeMovementCheck = (int)(distance / speed * Engine.TicksPerSecond);

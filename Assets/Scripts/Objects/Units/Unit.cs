@@ -30,6 +30,8 @@ namespace Assets.Scripts.Objects.Units
 
         public bool IsAlive = true;
 
+        public Target PatrolTarget, FollowTarget, ChaseTarget, FleeTarget;
+
         private void Start()
         {
             Engine = Find.Engine;
@@ -39,16 +41,6 @@ namespace Assets.Scripts.Objects.Units
             var world = Find.CurrentWorld;
             var tile = world.GetTile(transform.position);
             var idleNode = new IdleNode(3f, 5f);
-            var patrolNode = new PatrolNode(this, new PointTarget(transform.position), 5);
-            var followNode = new FollowNode(this, new PlayerTarget(), 0.6f);
-
-            BehaviourTree = new BehaviourTree(
-                followNode
-                /*new Sequence(new List<BehaviourNode> // Patrol
-                {
-                    idleNode,
-                    patrolNode
-                })*/);
         }
 
         public Vector2 GetPosition()

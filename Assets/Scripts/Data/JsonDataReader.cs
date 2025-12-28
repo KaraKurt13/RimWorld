@@ -91,21 +91,26 @@ public static class JsonDataReader
         var objType = obj.GetType();
         var dict = data as IDictionary<string, object>;
 
+        // Проходим по всем ключам в dynamic данных
         foreach (var kvp in dict)
         {
-            var property = objType.GetProperty(kvp.Key);
+            var propertyName = kvp.Key;
+            var value = kvp.Value;
+
+            // Ищем свойство в целевом объекте
+            var property = objType.GetProperty(propertyName);
 
             if (property == null)
             {
-                Debug.LogWarning($"Property '{kvp.Key}' not found on type '{objType}'");
+                Debug.LogWarning($"Property '{propertyName}' not found on type '{objType}'");
                 continue;
             }
 
             var propertyType = property.PropertyType;
-            var value = kvp.Value;
 
             try
             {
+                // Обработка разных типов данных
                 if (propertyType == typeof(int) && value is long)
                 {
                     value = Convert.ToInt32(value);
@@ -134,25 +139,23 @@ public static class JsonDataReader
                 }
                 else
                 {
-                    if (propertyType.IsInstanceOfType(value))
+                    if (!propertyType.IsInstanceOfType(value))
                     {
-                        value = kvp.Value;
-                    }
-                    else
-                    {
-                        // Обработка других типов
+                        // Если тип значения не совпадает с типом свойства, пытаемся преобразовать
                         value = Convert.ChangeType(value, propertyType);
                     }
                 }
 
+                // Устанавливаем значение свойства
                 property.SetValue(obj, value);
-                //Debug.Log($"Successfully set property '{kvp.Key}' on type '{objType}' with value '{value}'");
+                //Debug.Log($"Successfully set property '{propertyName}' on type '{objType}' with value '{value}'");
             }
             catch (Exception ex)
             {
-                Debug.LogError($"Failed to set property '{kvp.Key}' on type '{objType}': {ex.Message}");
+                Debug.LogError($"Failed to set property '{propertyName}' on type '{objType}': {ex.Message}");
             }
         }
     }
+
 
 }
